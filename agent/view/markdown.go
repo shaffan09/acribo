@@ -44,14 +44,11 @@ func (mb *markdownBlock) parse(th *theme.Theme, content []byte) error {
 	digest := contentDigest(content)
 	contentUpdated := digest != mb.digest
 
-	var textColor color.NRGBA
-	var textSize unit.Sp
-
-	if mb.Color == (color.NRGBA{}) {
+	textColor, textSize := mb.Color, mb.TextSize
+	if textColor == (color.NRGBA{}) {
 		textColor = th.Fg
 	}
-
-	if mb.TextSize == 0 {
+	if textSize == 0 {
 		textSize = th.TextSize
 	}
 

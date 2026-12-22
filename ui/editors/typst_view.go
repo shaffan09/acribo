@@ -1,8 +1,6 @@
 package editors
 
 import (
-	//"image"
-
 	"context"
 	"errors"
 	"log"
@@ -16,10 +14,9 @@ import (
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
 	"github.com/oligo/gvcode"
-	"looz.ws/typstify/agent"
-	agentview "looz.ws/typstify/agent/view"
 	"looz.ws/typstify/editor"
 	"looz.ws/typstify/i18n"
+	"looz.ws/typstify/keymap"
 	"looz.ws/typstify/lsp"
 	lspProtocol "looz.ws/typstify/lsp/protocol"
 	"looz.ws/typstify/service"
@@ -27,14 +24,10 @@ import (
 	uipreview "looz.ws/typstify/ui/preview"
 	"looz.ws/typstify/ui/viewer"
 	"looz.ws/typstify/utils"
-	"looz.ws/typstify/widgets"
 	appIcons "looz.ws/typstify/widgets/icons"
 
 	"gioui.org/layout"
 	"gioui.org/op"
-	"gioui.org/unit"
-	"gioui.org/widget"
-	"gioui.org/widget/material"
 )
 
 type (
@@ -45,8 +38,6 @@ type (
 var (
 	TypstEditorViewID = view.NewViewID("TypstEditor")
 	searchIcon        = appIcons.NewSvgIcon(appIcons.Search)
-	presentationIcon  = appIcons.NewSvgIcon(appIcons.Presentation)
-	chatIcon          = appIcons.NewSvgIcon(appIcons.Sparkles)
 )
 
 // caretContextSize is the number of characters around the caret which are used to find
@@ -62,10 +53,8 @@ type TypstEditor struct {
 	lspReady   bool
 	lspClient  *lsp.Client
 
-	// Preview. The visibility state is owned by the shared previewer, the
-	// previewer itself is used to render the preview mode toggle.
-	uiPreviewer   *uipreview.Previewer
-	toggleModeBtn widget.Clickable
+	// The preview is shared by all views.
+	uiPreviewer *uipreview.Previewer
 
 	// Outline
 	cachedSymbols   atomic.Pointer[[]lspProtocol.DocumentSymbol]
@@ -78,17 +67,6 @@ type TypstEditor struct {
 	laidOut bool
 	// pendingGoTo resolves the requested caret position, see GoTo.
 	pendingGoTo func(text string) (line, col int)
-
-	// chat resizer (editor | chat split)
-	chatResizer *widgets.Resize
-	chatBar     *widgets.ResizeBar
-
-	// chat panel (toggled from editor header)
-	showChat  bool
-	chatView  *agentview.AgentChat
-	authView  *agentview.AuthenticationView
-	chatErr   error
-	chatReady atomic.Bool
 }
 
 func (te *TypstEditor) ID() view.ViewID {
@@ -238,15 +216,9 @@ func (te *TypstEditor) setupLsp(gtx layout.Context) {
 func (te *TypstEditor) headerActions() []editorHeaderAction {
 	return []editorHeaderAction{
 		{
-			Name: "AI Assistant",
-			Icon: chatIcon,
-			OnClicked: func(gtx C) {
-				te.toggleChat()
-			},
-		},
-		{
-			Name: "Search & Replace",
-			Icon: searchIcon,
+			Name:     i18n.Translate("Find & Replace"),
+			Shortcut: func() string { return te.srv.Keymap().Label(keymap.Find) },
+			Icon:     searchIcon,
 			OnClicked: func(gtx C) {
 				te.srcEditor.ToggleSearchBar(gtx)
 			},
@@ -268,139 +240,19 @@ func (te *TypstEditor) Layout(gtx layout.Context, th *theme.Theme) layout.Dimens
 		}
 	}()
 
-	return layout.Inset{
-		Left:  unit.Dp(1),
-		Right: unit.Dp(1),
-		Top:   unit.Dp(1),
-	}.Layout(gtx, func(gtx C) D {
-		return layout.Flex{
-			Axis: layout.Vertical,
-		}.Layout(gtx,
-			layout.Rigid(func(gtx C) D {
-				return te.header.Layout(gtx, th)
-			}),
-			layout.Rigid(layout.Spacer{Height: unit.Dp(4)}.Layout),
-			layout.Flexed(1, func(gtx C) D {
-				if te.showChat {
-					if te.chatResizer == nil {
-						te.chatResizer = &widgets.Resize{Axis: layout.Horizontal, Ratio: 0.6}
-					}
-
-					return te.chatResizer.Layout(gtx,
-						func(gtx C) D {
-							return te.srcEditor.Layout(gtx, th, te.srv.Settings().Editor())
-						},
-						func(gtx C) D {
-							if te.chatReady.Load() && te.chatView != nil {
-								return te.chatView.Layout(gtx, th)
-							} else {
-								gtx.Constraints.Max.X = int(float32(gtx.Constraints.Max.X) * 0.8)
-
-								return layout.Center.Layout(gtx, func(gtx C) D {
-									if te.chatErr != nil && errors.Is(te.chatErr, agent.AuthRequiredErr) {
-										return te.layoutAuthView(gtx, th)
-									}
-									if te.chatErr != nil {
-										return material.Label(th.Theme, th.TextSize, te.chatErr.Error()).Layout(gtx)
-									}
-									return material.Label(th.Theme, th.TextSize, i18n.Translate("Starting AI Assistant...")).Layout(gtx)
-								})
-							}
-						},
-						func(gtx C) D {
-							if te.chatBar == nil {
-								te.chatBar = widgets.NewResizeBar(layout.Vertical)
-							}
-							return te.chatBar.Layout(gtx, th)
-						},
-					)
-
-				}
-
-				return te.srcEditor.Layout(gtx, th, te.srv.Settings().Editor())
-			}),
-		)
-	})
+	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+		layout.Rigid(func(gtx C) D { return te.header.Layout(gtx, th) }),
+		layout.Flexed(1, func(gtx C) D { return te.srcEditor.Layout(gtx, th, te.srv.Settings().Editor()) }),
+	)
 }
 
-func (te *TypstEditor) layoutAuthView(gtx layout.Context, th *theme.Theme) layout.Dimensions {
-	if !errors.Is(te.chatErr, agent.AuthRequiredErr) {
-		return layout.Dimensions{}
-	}
+// Focus moves the keyboard focus to the text.
+func (te *TypstEditor) Focus(gtx C) { te.srcEditor.Focus(gtx) }
 
-	if te.authView == nil {
-		sm := te.srv.AcpSessionManager()
-		if sm == nil {
-			return layout.Dimensions{}
-		}
-
-		conn := sm.AgentConn()
-		if conn == nil {
-			return layout.Dimensions{}
-		}
-
-		te.authView = agentview.NewAuthenticationView(conn.AgentInfo, conn.AuthMethods, sm.Authenticate)
-	}
-
-	if te.authView.Authenticated() {
-		te.chatErr = nil
-		te.showChat = false
-		te.toggleChat()
-	}
-
-	return te.authView.Layout(gtx, th)
-}
-
-// SetPreviewer implements the previewable interface, so the status bar can
-// render the preview mode toggle.
+// SetPreviewer implements the previewable interface, to synchronize the
+// preview with the caret.
 func (te *TypstEditor) SetPreviewer(previewer *uipreview.Previewer) {
 	te.uiPreviewer = previewer
-}
-
-func (te *TypstEditor) toggleChat() {
-	te.showChat = !te.showChat
-
-	if !te.showChat {
-		return
-	}
-
-	projectDir := te.srv.CurrentProjectDir()
-	if projectDir == "" {
-		te.showChat = false
-		return
-	}
-
-	// If we already have a chat view for this project, just show it.
-	if te.chatView != nil && te.chatView.Session() != nil && te.chatView.Session().Cwd == projectDir {
-		return
-	}
-
-	// Close old chat view if switching projects.
-	if te.chatView != nil {
-		te.closeChat()
-	}
-
-	if te.chatReady.CompareAndSwap(false, true) {
-		go func() {
-			session, err := te.srv.StartACPSession(context.Background(), projectDir)
-			if err != nil {
-				log.Printf("chat: failed to start ACP session: %v", err)
-				te.showChat = false
-				te.chatErr = err
-				te.chatReady.Store(false)
-				te.srv.RefreshWindow()
-				return
-			}
-
-			te.chatView = agentview.NewAgentChat(session)
-			te.chatView.SetInvalidator(func() {
-				te.srv.RefreshWindow()
-			})
-			te.chatErr = nil
-			te.chatReady.Store(true)
-			te.srv.RefreshWindow()
-		}()
-	}
 }
 
 // Implements StatusIndicator to let statusbar render it.
@@ -413,37 +265,7 @@ func (te *TypstEditor) LayoutStatus(gtx C, th *theme.Theme) D {
 			return te.layoutCompileStatus(gtx, th)
 		}),
 		layout.Rigid(func(gtx C) D {
-			return te.layoutEditorStatus(gtx, th)
-		}),
-	)
-}
-
-func (te *TypstEditor) layoutEditorStatus(gtx C, th *theme.Theme) D {
-	if te.uiPreviewer == nil || !te.uiPreviewer.IsVisible() {
-		return te.srcEditor.LayoutStatus(gtx, th, te.srv)
-	}
-
-	return layout.Flex{
-		Axis:      layout.Horizontal,
-		Alignment: layout.Middle,
-	}.Layout(gtx,
-		layout.Rigid(func(gtx C) D {
 			return te.srcEditor.LayoutStatus(gtx, th, te.srv)
-		}),
-		layout.Rigid(layout.Spacer{Width: unit.Dp(12)}.Layout),
-		layout.Rigid(func(gtx C) D {
-			if te.toggleModeBtn.Clicked(gtx) {
-				te.uiPreviewer.ToggleMode()
-			}
-
-			iconColor := utils.DisableColor(th.Fg)
-			if te.uiPreviewer.Mode() == lsp.SlidePreviewMode {
-				iconColor = th.ContrastBg
-			}
-
-			return te.toggleModeBtn.Layout(gtx, func(gtx C) D {
-				return presentationIcon.Layout(gtx, iconColor, th.TextSize)
-			})
 		}),
 	)
 }
@@ -500,23 +322,11 @@ func (te *TypstEditor) GetActiveDocument() mcp.ActiveDocument {
 	return doc
 }
 
-func (te *TypstEditor) closeChat() {
-	// Close chat view.
-	if te.chatView != nil {
-		te.chatView.Close()
-		te.srv.CloseACPSession(context.Background(), te.chatView.Session().SessionID)
-		te.chatView = nil
-	}
-}
-
 func (te *TypstEditor) OnFinish() {
 	te.BaseView.OnFinish()
 	if te.srcEditor != nil {
 		te.srcEditor.Close()
 	}
-
-	// Close chat view.
-	te.closeChat()
 }
 
 func (te *TypstEditor) openLink(link string, external bool) {

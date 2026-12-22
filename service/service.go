@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"image"
 	"io"
 	"log"
 	"os"
@@ -14,9 +15,10 @@ import (
 
 	"github.com/coder/acp-go-sdk"
 	"github.com/oligo/gioview/explorer"
-	"github.com/oligo/gioview/image"
+	gvimage "github.com/oligo/gioview/image"
 	"github.com/oligo/gioview/view"
 	"looz.ws/typstify/agent"
+	"looz.ws/typstify/keymap"
 	"looz.ws/typstify/lsp"
 	"looz.ws/typstify/service/bus"
 	"looz.ws/typstify/service/mcp"
@@ -48,21 +50,25 @@ type ServiceFacade struct {
 	acpSessionManager  *agent.SessionManager
 	acpMu              sync.Mutex
 	mcpServer          *agent.McpServer // the built-in mcp server
+	keymap             *keymap.Keymap
 
 	currentProjectDir string
 	// sourceJump is the last click in the preview which is not handled yet.
 	sourceJump atomic.Pointer[lsp.SourceJump]
 
-	// Window layout metrics for native webview positioning.
-	// Set by the home view each frame.
-	WindowContentWidth int
-	ViewAreaTopOffset  int
+	// PreviewOrigin is the position of the preview in the window. Set by the home view each
+	// frame, as the native webview is not positioned by the layout.
+	PreviewOrigin image.Point
 }
 
 func NewService(ctx context.Context) *ServiceFacade {
 	eventbus := bus.NewEventBus(ctx, false)
-	st := settings.NewSettings(eventbus)
+	s := newService(ctx, eventbus, settings.NewSettings(eventbus))
+	s.RegisterDevice()
+	return s
+}
 
+func newService(ctx context.Context, eventbus *bus.EventBus, st *settings.Settings) *ServiceFacade {
 	s := &ServiceFacade{
 		eventbus:     eventbus,
 		settings:     st,
@@ -94,9 +100,19 @@ func NewService(ctx context.Context) *ServiceFacade {
 	lsp.SetupCmdBuilder(s.settings.General().ExternalTinymist)
 	typst.SetupCmdBuilder(s.settings.General().ExternalTypst)
 
-	s.RegisterDevice()
+	shortcuts := st.Shortcuts()
+	s.keymap = keymap.New(shortcuts.Bindings)
+	s.keymap.OnChange(func(overrides map[string][]string) error {
+		shortcuts.Bindings = overrides
+		return shortcuts.Save()
+	})
 
 	return s
+}
+
+// Keymap returns the keyboard shortcuts of the application.
+func (s *ServiceFacade) Keymap() *keymap.Keymap {
+	return s.keymap
 }
 
 func (s *ServiceFacade) EventBus() *bus.EventBus {
@@ -144,7 +160,7 @@ func (s *ServiceFacade) RefreshWindow() {
 }
 
 func (s *ServiceFacade) Close(ctx context.Context) {
-	image.ClearCache()
+	gvimage.ClearCache()
 	s.workspaceSrv.Close()
 	s.windowSrv.Shutdown()
 	s.windowSrv.Wait()
@@ -513,6 +529,11 @@ func (s *ServiceFacade) startAcpSessionManager(ctx context.Context) error {
 		return err
 	}
 
+	if s.CurrentProjectDir() != cwd {
+		// The project was switched in the meantime.
+		mgr.Close(context.Background())
+		return errors.New("The project was closed")
+	}
 	s.acpSessionManager = mgr
 	return nil
 }

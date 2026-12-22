@@ -17,24 +17,24 @@ type UIPalette struct {
 var themeMap = map[string]UIPalette{
 	"Default Light": {
 		Palette: th.Palette{
-			Fg:            misc.HexColor(0x383A42),
-			Bg:            misc.HexColor(0xFAFAFA),
-			ContrastFg:    misc.HexColor(0xFAFAFA),
-			ContrastBg:    misc.HexColor(0x5A5A5A),
-			Bg2:           misc.HexColor(0xF0F0F0),
-			HoverAlpha:    30,
-			SelectedAlpha: 50,
+			Fg:            misc.HexColor(0x2B2D37),
+			Bg:            misc.HexColor(0xFFFFFF),
+			ContrastFg:    misc.HexColor(0xFFFFFF),
+			ContrastBg:    misc.HexColor(0x6A3DE8), // violet of the app icon
+			Bg2:           misc.HexColor(0xF5F5F8),
+			HoverAlpha:    24,
+			SelectedAlpha: 44,
 		},
 		CodeColorScheme: "emacs",
 	},
 
 	"Default Dark": {
 		Palette: th.Palette{
-			Fg:            misc.HexColor(0xABB2BF),
-			Bg:            misc.HexColor(0x282C34),
-			ContrastFg:    misc.HexColor(0xABB2BF),
-			ContrastBg:    misc.HexColor(0x5C6370), // Muted gray
-			Bg2:           misc.HexColor(0x21252B),
+			Fg:            misc.HexColor(0xC9CCD6),
+			Bg:            misc.HexColor(0x1E1F26),
+			ContrastFg:    misc.HexColor(0x17181D),
+			ContrastBg:    misc.HexColor(0xA48BFF), // violet of the app icon, brightened
+			Bg2:           misc.HexColor(0x17181D),
 			HoverAlpha:    36,
 			SelectedAlpha: 60,
 		},

@@ -1,17 +1,16 @@
 package editors
 
 import (
+	"image"
 	"path/filepath"
 	"strings"
 
 	"gioui.org/layout"
 	"gioui.org/op/clip"
-	"gioui.org/op/paint"
 	"gioui.org/unit"
-	"gioui.org/widget"
 	"gioui.org/widget/material"
-	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
+	"looz.ws/typstify/widgets"
 	appIcons "looz.ws/typstify/widgets/icons"
 )
 
@@ -21,13 +20,9 @@ var (
 
 type editorHeaderAction struct {
 	Name      string
+	Shortcut  func() string
 	Icon      *appIcons.SvgIcon
 	OnClicked func(gtx C)
-}
-
-type ViewActionState struct {
-	btn widget.Clickable
-	//tip wg.TipArea
 }
 
 type editorHeader struct {
@@ -36,7 +31,7 @@ type editorHeader struct {
 	segments    []breadcrumbSegment
 	pathList    layout.List
 	actions     []editorHeaderAction
-	actionState []ViewActionState
+	actionState []widgets.IconButton
 }
 
 type breadcrumbSegment struct {
@@ -50,7 +45,7 @@ func newEditorHeader(rootDir, currentPath string, actions []editorHeaderAction) 
 		actions: actions,
 	}
 	eh.pathList.Axis = layout.Horizontal
-	eh.actionState = make([]ViewActionState, len(actions))
+	eh.actionState = make([]widgets.IconButton, len(actions))
 	eh.SetCurrentPath(currentPath)
 	return eh
 }
@@ -65,24 +60,18 @@ func (eh *editorHeader) SetCurrentPath(path string) {
 }
 
 func (eh *editorHeader) Layout(gtx C, th *theme.Theme) D {
-	defer clip.Rect{Max: gtx.Constraints.Max}.Push(gtx.Ops).Pop()
-	paint.FillShape(gtx.Ops, misc.WithAlpha(th.Bg2, 0xe8), clip.Rect{Max: gtx.Constraints.Max}.Op())
+	size := image.Pt(gtx.Constraints.Max.X, gtx.Dp(unit.Dp(28)))
+	gtx.Constraints = layout.Exact(size)
+	defer clip.Rect{Max: size}.Push(gtx.Ops).Pop()
 
-	return layout.Inset{
-		Left:   unit.Dp(12),
-		Right:  unit.Dp(12),
-		Top:    unit.Dp(4),
-		Bottom: unit.Dp(4),
-	}.Layout(gtx, func(gtx C) D {
-		return layout.Flex{
-			Axis:      layout.Horizontal,
-			Alignment: layout.Middle,
-			Spacing:   layout.SpaceBetween,
-		}.Layout(gtx,
+	return layout.Inset{Left: unit.Dp(14), Right: unit.Dp(10)}.Layout(gtx, func(gtx C) D {
+		return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
 			layout.Flexed(1, func(gtx C) D {
+				gtx.Constraints.Min.Y = 0
 				return eh.layoutSegments(gtx, th)
 			}),
 			layout.Rigid(func(gtx C) D {
+				gtx.Constraints.Min = image.Point{}
 				return eh.layoutActions(gtx, th)
 			}),
 		)
@@ -103,9 +92,9 @@ func (eh *editorHeader) layoutSegments(gtx C, th *theme.Theme) D {
 			layout.Rigid(func(gtx C) D {
 				label := material.Label(th.Theme, th.TextSize*0.9, segment.label)
 				if segment.current {
-					label.Color = th.Fg
+					label.Color = widgets.MutedColor(th)
 				} else {
-					label.Color = misc.WithAlpha(th.Fg, 0x9d)
+					label.Color = widgets.FaintColor(th)
 				}
 				return label.Layout(gtx)
 			}),
@@ -117,7 +106,7 @@ func (eh *editorHeader) layoutSegments(gtx C, th *theme.Theme) D {
 					Left:  unit.Dp(3),
 					Right: unit.Dp(3),
 				}.Layout(gtx, func(gtx C) D {
-					return headerChevronIcon.Layout(gtx, misc.WithAlpha(th.Fg, 0x72), th.TextSize)
+					return headerChevronIcon.Layout(gtx, widgets.FaintColor(th), th.TextSize*0.9)
 				})
 			}),
 		)
@@ -125,41 +114,19 @@ func (eh *editorHeader) layoutSegments(gtx C, th *theme.Theme) D {
 }
 
 func (eh *editorHeader) layoutActions(gtx C, th *theme.Theme) D {
-	if len(eh.actions) == 0 {
-		return D{}
-	}
-
-	children := make([]layout.FlexChild, 0, len(eh.actions)*2)
-	for i := range eh.actions {
-		action := eh.actions[i]
-		state := &eh.actionState[i]
-
-		if i > 0 {
-			children = append(children, layout.Rigid(layout.Spacer{Width: unit.Dp(6)}.Layout))
-		}
-
+	children := make([]layout.FlexChild, 0, len(eh.actions))
+	for i, action := range eh.actions {
+		btn := &eh.actionState[i]
 		children = append(children, layout.Rigid(func(gtx C) D {
-			if state.btn.Clicked(gtx) && action.OnClicked != nil {
+			if btn.Clicked(gtx) && action.OnClicked != nil {
 				action.OnClicked(gtx)
 			}
-
-			return layout.UniformInset(unit.Dp(2)).Layout(gtx, func(gtx C) D {
-				return state.btn.Layout(gtx, func(gtx C) D {
-					iconColor := th.Fg
-					if state.btn.Hovered() {
-						iconColor = th.ContrastBg
-					}
-					return action.Icon.Layout(gtx, iconColor, th.TextSize)
-				})
+			return btn.Layout(gtx, th, widgets.IconButtonStyle{
+				Icon: action.Icon, Tip: action.Name, Shortcut: action.Shortcut(), TipSide: layout.W, Size: unit.Dp(22),
 			})
-
 		}))
 	}
-
-	return layout.Flex{
-		Axis:      layout.Horizontal,
-		Alignment: layout.Middle,
-	}.Layout(gtx, children...)
+	return layout.Flex{Alignment: layout.Middle}.Layout(gtx, children...)
 }
 
 func buildBreadcrumbSegments(rootDir, currentPath string) []breadcrumbSegment {

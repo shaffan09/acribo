@@ -3,8 +3,8 @@ package navpanel
 import (
 	"fmt"
 	"image/color"
-	"strings"
 
+	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/unit"
@@ -51,21 +51,14 @@ func (o *OutlineNav) Title() string {
 }
 
 func (o *OutlineNav) LayoutHeader(gtx C, th *theme.Theme) D {
-	return layout.Inset{
-		Top:    unit.Dp(2),
-		Bottom: unit.Dp(2),
-		Left:   unit.Dp(4),
-		Right:  unit.Dp(4),
-	}.Layout(gtx, func(gtx C) D {
-		return material.Subtitle2(th.Theme, strings.ToUpper(o.Title())).Layout(gtx)
+	return layout.Inset{Left: unit.Dp(6)}.Layout(gtx, func(gtx C) D {
+		lb := material.Label(th.Theme, th.TextSize, o.Title())
+		lb.Font.Weight = font.SemiBold
+		return lb.Layout(gtx)
 	})
 }
 
 func (o *OutlineNav) OnClose() {}
-
-func (o *OutlineNav) Icon() *icons.SvgIcon {
-	return tocIcon
-}
 
 func (o *OutlineNav) SetProvider(p func() OutlineProvider) {
 	o.providerFunc = p
@@ -80,14 +73,17 @@ func (o *OutlineNav) Layout(gtx C, th *theme.Theme) D {
 		return D{}
 	}
 
+	var symbols []protocol.DocumentSymbol
 	provider := o.providerFunc()
-	if provider == nil {
-		return D{}
+	if provider != nil {
+		symbols = provider.OutlineSymbols()
 	}
-
-	symbols := provider.OutlineSymbols()
 	if len(symbols) == 0 {
-		return D{}
+		return layout.UniformInset(unit.Dp(12)).Layout(gtx, func(gtx C) D {
+			lb := material.Label(th.Theme, th.TextSize, i18n.Translate("The headings of the open Typst document are shown here."))
+			lb.Color = widgets.MutedColor(th)
+			return lb.Layout(gtx)
+		})
 	}
 
 	var items []flatSymbol
@@ -236,43 +232,47 @@ var (
 )
 
 func (o *OutlineNav) layoutItem(gtx C, th *theme.Theme, item flatSymbol, btn *widgets.InteractiveLabel) D {
-	indent := unit.Dp(float32(item.depth)*16 + 8)
+	indent := unit.Dp(float32(item.depth)*14 + 2)
 
-	return btn.Layout(gtx, th, func(gtx C, textColor color.NRGBA) D {
-		return layout.Inset{
-			Left:   indent,
-			Right:  unit.Dp(8),
-			Top:    unit.Dp(3),
-			Bottom: unit.Dp(3),
-		}.Layout(gtx, func(gtx C) D {
-			return layout.Flex{Axis: layout.Horizontal, Alignment: layout.Middle}.Layout(gtx,
-				layout.Rigid(func(gtx C) D {
-					if !item.hasChildren {
-						return layout.Spacer{Width: unit.Dp(16)}.Layout(gtx)
-					}
-					toggleBtn := o.toggleBtns[item.key]
-					return toggleBtn.Layout(gtx, func(gtx C) D {
-						chevron := chevronRightIcon
-						if item.expanded {
-							chevron = chevronDownIcon
+	btn.Radius = widgets.Radius
+	margin := layout.Inset{Left: unit.Dp(6), Right: unit.Dp(6)}
+	return margin.Layout(gtx, func(gtx C) D {
+		return btn.Layout(gtx, th, func(gtx C, textColor color.NRGBA) D {
+			return layout.Inset{
+				Left:   indent,
+				Right:  unit.Dp(8),
+				Top:    unit.Dp(4),
+				Bottom: unit.Dp(4),
+			}.Layout(gtx, func(gtx C) D {
+				return layout.Flex{Axis: layout.Horizontal, Alignment: layout.Middle}.Layout(gtx,
+					layout.Rigid(func(gtx C) D {
+						if !item.hasChildren {
+							return layout.Spacer{Width: unit.Dp(16)}.Layout(gtx)
 						}
-						return layout.UniformInset(unit.Dp(2)).Layout(gtx, func(gtx C) D {
-							return chevron.Layout(gtx, misc.WithAlpha(textColor, 0xb6), th.TextSize*0.85)
+						toggleBtn := o.toggleBtns[item.key]
+						return toggleBtn.Layout(gtx, func(gtx C) D {
+							chevron := chevronRightIcon
+							if item.expanded {
+								chevron = chevronDownIcon
+							}
+							return layout.UniformInset(unit.Dp(2)).Layout(gtx, func(gtx C) D {
+								return chevron.Layout(gtx, misc.WithAlpha(textColor, 0xb6), th.TextSize*0.85)
+							})
 						})
-					})
-				}),
-				layout.Rigid(func(gtx C) D {
-					icon := symbolIcon(item.symbol.Kind)
-					return icon.Layout(gtx, misc.WithAlpha(th.Fg, 0xb6), th.TextSize*0.85)
-				}),
-				layout.Rigid(layout.Spacer{Width: unit.Dp(4)}.Layout),
-				layout.Rigid(func(gtx C) D {
-					label := material.Label(th.Theme, th.TextSize*0.9, item.symbol.Name)
-					label.Color = th.Fg
-					label.MaxLines = 1
-					return label.Layout(gtx)
-				}),
-			)
+					}),
+					layout.Rigid(func(gtx C) D {
+						icon := symbolIcon(item.symbol.Kind)
+						return icon.Layout(gtx, misc.WithAlpha(th.Fg, 0xb6), th.TextSize*0.85)
+					}),
+					layout.Rigid(layout.Spacer{Width: unit.Dp(4)}.Layout),
+					layout.Rigid(func(gtx C) D {
+						label := material.Label(th.Theme, th.TextSize, item.symbol.Name)
+						label.Color = th.Fg
+						label.MaxLines = 1
+						return label.Layout(gtx)
+					}),
+				)
+			})
 		})
 	})
 }

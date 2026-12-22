@@ -1,7 +1,6 @@
 package navpanel
 
 import (
-	"errors"
 	"log"
 	"os"
 	"sync"
@@ -12,26 +11,24 @@ import (
 	"gioui.org/widget"
 	"gioui.org/widget/material"
 	"github.com/inkeliz/giohyperlink"
-	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 	"looz.ws/typstify/i18n"
 	"looz.ws/typstify/service"
+	"looz.ws/typstify/widgets"
 	appicons "looz.ws/typstify/widgets/icons"
 )
 
 var (
 
 	//infoIcon, _       = widget.NewIcon(icons.ActionInfoOutline)
-	infoIcon       = appicons.NewSvgIcon(appicons.Info)
-	explorerIcon   = appicons.NewSvgIcon(appicons.FolderTree)
-	viewListIcon   = appicons.NewSvgIcon(appicons.List)
-	arrowRightIcon = appicons.NewSvgIcon(appicons.ChevronRight)
-	arrowDownIcon  = appicons.NewSvgIcon(appicons.ChevronDown)
-	tocIcon        = appicons.NewSvgIcon(appicons.TableOfContents)
-	ellipsisIcon   = appicons.NewSvgIcon(appicons.Ellipsis)
-	functionIcon   = appicons.NewSvgIcon(appicons.SquareFunction)
-	variableIcon   = appicons.NewSvgIcon(appicons.Variable)
-	classIcon      = appicons.NewSvgIcon(appicons.Package)
+	infoIcon     = appicons.NewSvgIcon(appicons.Info)
+	explorerIcon = appicons.NewSvgIcon(appicons.FolderTree)
+	viewListIcon = appicons.NewSvgIcon(appicons.List)
+	tocIcon      = appicons.NewSvgIcon(appicons.TableOfContents)
+	ellipsisIcon = appicons.NewSvgIcon(appicons.Ellipsis)
+	functionIcon = appicons.NewSvgIcon(appicons.SquareFunction)
+	variableIcon = appicons.NewSvgIcon(appicons.Variable)
+	classIcon    = appicons.NewSvgIcon(appicons.Package)
 )
 
 type UpdateTips struct {
@@ -73,7 +70,7 @@ func (ut *UpdateTips) Layout(gtx C, th *theme.Theme) D {
 	}
 
 	return layout.UniformInset(unit.Dp(8)).Layout(gtx, func(gtx C) D {
-		return widget.Border{Width: unit.Dp(1), CornerRadius: unit.Dp(8), Color: misc.WithAlpha(th.Fg, th.SelectedAlpha)}.Layout(gtx, func(gtx C) D {
+		return widget.Border{Width: unit.Dp(1), CornerRadius: unit.Dp(8), Color: widgets.LineColor(th)}.Layout(gtx, func(gtx C) D {
 			return layout.UniformInset(unit.Dp(12)).Layout(gtx, func(gtx C) D {
 				return layout.Flex{
 					Axis:      layout.Vertical,
@@ -96,18 +93,10 @@ func (ut *UpdateTips) Layout(gtx C, th *theme.Theme) D {
 							Spacing: layout.SpaceBetween,
 						}.Layout(gtx,
 							layout.Rigid(func(gtx C) D {
-								btn := material.Button(th.Theme, &ut.cancelBtn, i18n.Translate("Later"))
-								btn.Inset = layout.UniformInset(unit.Dp(6))
-								btn.Background = misc.WithAlpha(th.ContrastBg, 0xff)
-								btn.TextSize = th.TextSize * 0.8
-								return btn.Layout(gtx)
+								return widgets.ButtonStyle{Text: i18n.Translate("Later")}.Layout(gtx, th, &ut.cancelBtn)
 							}),
 							layout.Rigid(func(gtx C) D {
-								btn := material.Button(th.Theme, &ut.confirmBtn, i18n.Translate("Download"))
-								btn.Inset = layout.UniformInset(unit.Dp(6))
-								btn.Background = misc.WithAlpha(th.ContrastBg, 0xff)
-								btn.TextSize = th.TextSize * 0.8
-								return btn.Layout(gtx)
+								return widgets.ButtonStyle{Text: i18n.Translate("Download"), Primary: true}.Layout(gtx, th, &ut.confirmBtn)
 							}),
 						)
 
@@ -121,14 +110,5 @@ func (ut *UpdateTips) Layout(gtx C, th *theme.Theme) D {
 
 func dirExists(path string) bool {
 	st, err := os.Stat(path)
-	return !errors.Is(err, os.ErrNotExist) && st.IsDir()
-}
-
-func isFile(path string) bool {
-	st, err := os.Stat(path)
-	if err != nil {
-		return false
-	}
-
-	return !st.IsDir()
+	return err == nil && st.IsDir()
 }

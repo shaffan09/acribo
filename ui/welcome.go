@@ -4,21 +4,19 @@ import (
 	"log"
 
 	"gioui.org/font"
-	"gioui.org/io/key"
 	"gioui.org/layout"
 	"gioui.org/unit"
 	"gioui.org/widget"
 	"gioui.org/widget/material"
 	"github.com/inkeliz/giohyperlink"
-	"github.com/oligo/gioview/misc"
-	"github.com/oligo/gioview/page"
+	gvimg "github.com/oligo/gioview/image"
 	"github.com/oligo/gioview/theme"
-	"github.com/oligo/gioview/view"
 	"looz.ws/typstify/i18n"
+	"looz.ws/typstify/keymap"
 	"looz.ws/typstify/service"
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/ui/dialog"
-	"looz.ws/typstify/ui/pkgmgmt"
+	"looz.ws/typstify/ui/navpanel"
+	"looz.ws/typstify/version"
+	"looz.ws/typstify/widgets"
 	"looz.ws/typstify/widgets/icons"
 )
 
@@ -31,255 +29,188 @@ var (
 	openFolderIcon    = icons.NewSvgIcon(icons.FolderOpen)
 	createProjectIcon = icons.NewSvgIcon(icons.FolderPlus)
 	browseIcon        = icons.NewSvgIcon(icons.PackageSearch)
-	userIcon          = icons.NewSvgIcon(icons.User)
+	searchIcon        = icons.NewSvgIcon(icons.Search)
+	newFileIcon       = icons.NewSvgIcon(icons.FilePlus)
+	keyboardIcon      = icons.NewSvgIcon(icons.Keyboard)
+	linkIcon          = icons.NewSvgIcon(icons.ExternalLink)
+	appIcon           = gvimg.ImageFromBuf(version.AppIcon)
 )
 
+// WelcomeView is shown if no tab is open.
 type WelcomeView struct {
-	vm view.ViewManager
-	page.PageStyle
-	srv             *service.ServiceFacade
-	createBtn       widget.Clickable
-	openBtn         widget.Clickable
-	browsePkgBtn    widget.Clickable
-	tpixWebsiteLink widget.Clickable
-	typstifyLink    widget.Clickable
+	srv *service.ServiceFacade
+	run func(id keymap.ID)
+
+	list    widget.List
+	actions [6]widget.Clickable
+	recent  []widget.Clickable
+	links   [2]widget.Clickable
 }
 
-// func (vw *WelcomeView) ID() view.ViewID {
-// 	return HelpViewID
-// }
+type welcomeAction struct {
+	id   keymap.ID
+	icon *icons.SvgIcon
+	text string
+}
 
-func (vw *WelcomeView) Title() string {
-	return i18n.Translate("Start")
+// welcomeActions returns the most useful commands, depending on whether a project is open.
+func (vw *WelcomeView) welcomeActions() []welcomeAction {
+	if vw.srv.CurrentProjectDir() != "" {
+		return []welcomeAction{
+			{keymap.SearchFiles, searchIcon, i18n.Translate("Search files and text")},
+			{keymap.NewFile, newFileIcon, i18n.Translate("New file")},
+			{keymap.ToggleAssistant, assistantIcon, i18n.Translate("Ask the AI assistant")},
+			{keymap.TogglePreview, previewIcon, i18n.Translate("Show the preview")},
+			{keymap.OpenPath, openFolderIcon, i18n.Translate("Open a file or folder")},
+			{keymap.CommandPalette, keyboardIcon, i18n.Translate("Show all commands")},
+		}
+	}
+	return []welcomeAction{
+		{keymap.OpenPath, openFolderIcon, i18n.Translate("Open a file or folder")},
+		{keymap.NewProject, createProjectIcon, i18n.Translate("New project")},
+		{keymap.OpenPackages, browseIcon, i18n.Translate("Browse packages and templates")},
+		{keymap.CommandPalette, keyboardIcon, i18n.Translate("Show all commands")},
+	}
 }
 
 func (vw *WelcomeView) Layout(gtx C, th *theme.Theme) D {
-	vw.update(gtx)
-	viewport := gtx.Constraints
+	urls := [...]string{typstifyUrl, tpixUrl}
+	for i := range vw.links {
+		if vw.links[i].Clicked(gtx) {
+			if err := giohyperlink.Open(urls[i]); err != nil {
+				log.Printf("error: opening hyperlink: %v", err)
+			}
+		}
+	}
 
-	return vw.PageStyle.Layout(gtx, th, func(gtx C) D {
-		gtx.Constraints.Min.Y = viewport.Max.Y
-		gtx.Constraints.Max.Y = viewport.Max.Y
-
-		return layout.Flex{
-			Axis: layout.Vertical,
-		}.Layout(gtx,
-			layout.Flexed(1, func(gtx C) D {
-				return vw.layoutMain(gtx, th)
-			}),
-			layout.Rigid(func(gtx C) D {
-				return vw.layoutShortcuts(gtx, th)
-
-			}),
-		)
-	})
-
-}
-
-func (vw *WelcomeView) layoutMain(gtx C, th *theme.Theme) D {
-	top := gtx.Metric.PxToDp(int(float32(gtx.Constraints.Max.Y) * 0.2))
-
-	return layout.Inset{
-		Left:  unit.Dp(80),
-		Right: unit.Dp(80),
-		Top:   top,
-	}.Layout(gtx, func(gtx C) D {
-		return layout.Flex{
-			Axis: layout.Vertical,
-		}.Layout(gtx,
-			layout.Rigid(func(gtx C) D {
-				label := material.H3(th.Theme, i18n.Translate("Typstify"))
-				label.Color = th.Fg
-				return label.Layout(gtx)
-			}),
-			layout.Rigid(layout.Spacer{Height: unit.Dp(12)}.Layout),
-
-			layout.Rigid(func(gtx C) D {
-				slogan := material.Label(th.Theme, th.TextSize*1.2, i18n.Translate("Crafting Typst documents at the speed of thought."))
-				slogan.Color = misc.WithAlpha(th.Fg, 0xb6)
-				slogan.Font.Weight = font.Medium
-				slogan.Font.Style = font.Italic
-				return slogan.Layout(gtx)
-			}),
-
-			layout.Rigid(layout.Spacer{Height: unit.Dp(36)}.Layout),
-
-			layout.Rigid(func(gtx C) D {
-				if vw.srv.Settings().Tpix().Username == "" {
-					return D{}
-				}
-
-				return layout.Flex{
-					Gap: gtx.Dp(unit.Dp(8)),
-				}.Layout(gtx,
-					layout.Rigid(func(gtx C) D {
-						return userIcon.Layout(gtx, th.Fg, th.TextSize)
-					}),
-					layout.Rigid(func(gtx C) D {
-						return material.Label(th.Theme, th.TextSize, i18n.Translate("Welcome, %s!", vw.srv.Settings().Tpix().Username)).Layout(gtx)
-					}),
-				)
-			}),
-
-			layout.Rigid(layout.Spacer{Height: unit.Dp(36)}.Layout),
-
-			layout.Rigid(func(gtx C) D {
-				label := material.H5(th.Theme, i18n.Translate("Getting Started"))
-				label.Color = th.Fg
-				return label.Layout(gtx)
-			}),
-
-			layout.Rigid(layout.Spacer{Height: unit.Dp(24)}.Layout),
-			layout.Rigid(func(gtx C) D {
-				return layoutOp(gtx, th, &vw.createBtn, i18n.Translate("New project..."), createProjectIcon)
-			}),
-			layout.Rigid(layout.Spacer{Height: unit.Dp(8)}.Layout),
-
-			layout.Rigid(func(gtx C) D {
-				return layoutOp(gtx, th, &vw.openBtn, i18n.Translate("Open existing project..."), openFolderIcon)
-			}),
-			layout.Rigid(layout.Spacer{Height: unit.Dp(8)}.Layout),
-
-			layout.Rigid(func(gtx C) D {
-				return layoutOp(gtx, th, &vw.browsePkgBtn, i18n.Translate("Browse Packages/Templates..."), browseIcon)
-			}),
-
-			layout.Rigid(layout.Spacer{Height: unit.Dp(24)}.Layout),
-
-			layout.Rigid(func(gtx C) D {
-				label := material.H5(th.Theme, i18n.Translate("Learn more"))
-				label.Color = th.Fg
-				return label.Layout(gtx)
-			}),
-			layout.Rigid(layout.Spacer{Height: unit.Dp(24)}.Layout),
-
-			layout.Rigid(func(gtx C) D {
-				return layout.Flex{}.Layout(gtx,
-					layout.Rigid(func(gtx C) D {
-						return material.Label(th.Theme, th.TextSize, i18n.Translate("To learn more about Typstify, go to ")).Layout(gtx)
-					}),
-					layout.Rigid(func(gtx C) D {
-						return material.Clickable(gtx, &vw.typstifyLink, func(gtx C) D {
-							label := material.Label(th.Theme, th.TextSize, typstifyUrl)
-							label.Color = th.ContrastBg
-							return label.Layout(gtx)
-						})
-					}),
-				)
-			}),
-			layout.Rigid(layout.Spacer{Height: unit.Dp(8)}.Layout),
-			layout.Rigid(func(gtx C) D {
-				return layout.Flex{}.Layout(gtx,
-					layout.Rigid(func(gtx C) D {
-						return material.Label(th.Theme, th.TextSize, i18n.Translate("To learn more about TPIX, click ")).Layout(gtx)
-					}),
-					layout.Rigid(func(gtx C) D {
-						return material.Clickable(gtx, &vw.tpixWebsiteLink, func(gtx C) D {
-							label := material.Label(th.Theme, th.TextSize, tpixUrl)
-							label.Color = th.ContrastBg
-							return label.Layout(gtx)
-						})
-					}),
-				)
-
-			}),
-		)
-	})
-}
-
-func layoutOp(gtx C, th *theme.Theme, btn *widget.Clickable, text string, icon *icons.SvgIcon) D {
-	return layout.Flex{
-		Axis:      layout.Horizontal,
-		Alignment: layout.Middle,
-	}.Layout(gtx,
-		layout.Rigid(func(gtx C) D {
-			return layout.Inset{Right: unit.Dp(6)}.Layout(gtx, func(gtx C) D {
-				return icon.Layout(gtx, th.Fg, th.TextSize*1.4)
+	size := gtx.Constraints.Max
+	vw.list.Axis = layout.Vertical
+	vw.list.List.Layout(gtx, 1, func(gtx C, _ int) D {
+		// Center the content if there is enough space.
+		gtx.Constraints.Min = size
+		return layout.Center.Layout(gtx, func(gtx C) D {
+			gtx.Constraints.Max.X = min(gtx.Constraints.Max.X, gtx.Dp(unit.Dp(480)))
+			return layout.UniformInset(unit.Dp(24)).Layout(gtx, func(gtx C) D {
+				gtx.Constraints.Min.X = gtx.Constraints.Max.X
+				gtx.Constraints.Min.Y = 0
+				return vw.layoutContent(gtx, th)
 			})
-		}),
-		layout.Rigid(layout.Spacer{Width: unit.Dp(4)}.Layout),
-		layout.Flexed(1, func(gtx C) D {
-			return material.Clickable(gtx, btn, func(gtx C) D {
-				return layout.UniformInset(unit.Dp(4)).Layout(gtx, func(gtx C) D {
-					label := material.Label(th.Theme, th.TextSize, text)
-					label.Font.Weight = font.Medium
-					label.Color = misc.WithAlpha(th.ContrastBg, 0xff)
-					return label.Layout(gtx)
+		})
+	})
+	return D{Size: size}
+}
+
+func (vw *WelcomeView) layoutContent(gtx C, th *theme.Theme) D {
+	children := []layout.FlexChild{
+		layout.Rigid(func(gtx C) D { return vw.layoutTitle(gtx, th) }),
+		layout.Rigid(layout.Spacer{Height: unit.Dp(24)}.Layout),
+	}
+
+	for i, action := range vw.welcomeActions() {
+		children = append(children, layout.Rigid(func(gtx C) D {
+			if vw.actions[i].Clicked(gtx) {
+				vw.run(action.id)
+			}
+			return vw.layoutAction(gtx, th, &vw.actions[i], action)
+		}))
+	}
+
+	if vw.srv.CurrentProjectDir() == "" {
+		recent := navpanel.RecentProjects(vw.srv, 6)
+		for len(vw.recent) < len(recent) {
+			vw.recent = append(vw.recent, widget.Clickable{})
+		}
+		if len(recent) > 0 {
+			children = append(children, layout.Rigid(func(gtx C) D {
+				return layout.Inset{Top: unit.Dp(20), Bottom: unit.Dp(4), Left: unit.Dp(8)}.Layout(gtx, func(gtx C) D {
+					lb := material.Label(th.Theme, th.TextSize*0.9, i18n.Translate("Recent Projects"))
+					lb.Color = widgets.FaintColor(th)
+					return lb.Layout(gtx)
 				})
-			})
+			}))
+		}
+		for i, project := range recent {
+			children = append(children, layout.Rigid(func(gtx C) D {
+				if vw.recent[i].Clicked(gtx) {
+					project.OnClick()
+				}
+				return navpanel.LayoutProject(gtx, th, &vw.recent[i], project)
+			}))
+		}
+	}
+
+	children = append(children,
+		layout.Rigid(layout.Spacer{Height: unit.Dp(24)}.Layout),
+		layout.Rigid(func(gtx C) D {
+			return layout.Flex{Gap: gtx.Dp(unit.Dp(8))}.Layout(gtx,
+				layout.Rigid(func(gtx C) D { return layoutLink(gtx, th, &vw.links[0], i18n.Translate("About Typstify")) }),
+				layout.Rigid(func(gtx C) D { return layoutLink(gtx, th, &vw.links[1], i18n.Translate("About TPIX")) }),
+			)
 		}),
 	)
-
+	return layout.Flex{Axis: layout.Vertical}.Layout(gtx, children...)
 }
 
-func (vw *WelcomeView) update(gtx C) {
-	if vw.createBtn.Clicked(gtx) {
-		vw.vm.RequestSwitch(view.Intent{
-			Target:      dialog.CreateProjectDialogViewID,
-			ShowAsModal: true,
-		})
-	}
-
-	if vw.openBtn.Clicked(gtx) {
-		go func() {
-			projectDir, err := vw.srv.FileChooser().ChooseFolder()
-			if err != nil {
-				log.Println("failed to choose folder: ", projectDir, err)
-				return
-			}
-
-			log.Println("choosed folder: ", projectDir)
-			vw.srv.EventBus().Emit(bus.TopicProjectSwitched, projectDir)
-		}()
-	}
-
-	if vw.browsePkgBtn.Clicked(gtx) {
-		vw.vm.RequestSwitch(view.Intent{
-			Target:     pkgmgmt.PkgListViewID,
-			RequireNew: true,
-		})
-	}
-
-	if vw.tpixWebsiteLink.Clicked(gtx) {
-		if err := giohyperlink.Open(tpixUrl); err != nil {
-			log.Printf("error: opening hyperlink: %v", err)
-		}
-	}
-
-	if vw.typstifyLink.Clicked(gtx) {
-		if err := giohyperlink.Open(typstifyUrl); err != nil {
-			log.Printf("error: opening hyperlink: %v", err)
-		}
-	}
+func (vw *WelcomeView) layoutTitle(gtx C, th *theme.Theme) D {
+	return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(14))}.Layout(gtx,
+		layout.Rigid(func(gtx C) D {
+			size := gtx.Dp(unit.Dp(52))
+			gtx.Constraints.Min.X, gtx.Constraints.Max.X = size, size
+			gtx.Constraints.Min.Y, gtx.Constraints.Max.Y = size, size
+			return gvimg.ImageStyle{Src: appIcon}.Layout(gtx)
+		}),
+		layout.Flexed(1, func(gtx C) D {
+			return layout.Flex{Axis: layout.Vertical, Gap: gtx.Dp(unit.Dp(2))}.Layout(gtx,
+				layout.Rigid(func(gtx C) D {
+					lb := material.Label(th.Theme, th.TextSize*1.7, i18n.Translate("Typstify"))
+					lb.Font.Weight = font.SemiBold
+					return lb.Layout(gtx)
+				}),
+				layout.Rigid(func(gtx C) D {
+					slogan := i18n.Translate("Crafting Typst documents at the speed of thought.")
+					if name := vw.srv.Settings().Tpix().Username; name != "" {
+						slogan = i18n.Translate("Welcome, %s!", name)
+					}
+					lb := material.Label(th.Theme, th.TextSize, slogan)
+					lb.Color = widgets.MutedColor(th)
+					return lb.Layout(gtx)
+				}),
+			)
+		}),
+	)
 }
 
-func (vw *WelcomeView) layoutShortcuts(gtx C, th *theme.Theme) D {
-	shortcutLabel := func(gtx C, text string) D {
-		label := material.Caption(th.Theme, text)
-		label.Color = misc.WithAlpha(th.Fg, 0xb0)
-		return label.Layout(gtx)
-	}
+func (vw *WelcomeView) layoutAction(gtx C, th *theme.Theme, click *widget.Clickable, action welcomeAction) D {
+	inset := layout.Inset{Top: unit.Dp(8), Bottom: unit.Dp(8), Left: unit.Dp(8), Right: unit.Dp(8)}
+	return widgets.Row(gtx, th, click, false, inset, func(gtx C) D {
+		return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(12))}.Layout(gtx,
+			layout.Rigid(func(gtx C) D { return action.icon.Layout(gtx, th.ContrastBg, th.TextSize*1.3) }),
+			layout.Flexed(1, func(gtx C) D {
+				lb := material.Label(th.Theme, th.TextSize, action.text)
+				lb.MaxLines = 1
+				return lb.Layout(gtx)
+			}),
+			layout.Rigid(func(gtx C) D {
+				gtx.Constraints.Min.X = 0
+				chords := vw.srv.Keymap().Bindings(action.id)
+				if len(chords) == 0 {
+					return D{}
+				}
+				return widgets.KeyCaps(gtx, th, chords[0].Keys())
+			}),
+		)
+	})
+}
 
-	return layout.Inset{
-		Left:  unit.Dp(80),
-		Right: unit.Dp(80),
-	}.Layout(gtx, func(gtx C) D {
-		return layout.Flex{
-			Axis: layout.Horizontal,
-			Gap:  gtx.Dp(unit.Dp(8)),
-		}.Layout(gtx,
+func layoutLink(gtx C, th *theme.Theme, click *widget.Clickable, text string) D {
+	return widgets.Row(gtx, th, click, false, layout.UniformInset(unit.Dp(8)), func(gtx C) D {
+		return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(5))}.Layout(gtx,
 			layout.Rigid(func(gtx C) D {
-				return shortcutLabel(gtx, i18n.Translate("Open/Hide File Explorer: %s + D", key.ModShortcut.String()))
+				lb := material.Label(th.Theme, th.TextSize*0.9, text)
+				lb.Color = widgets.MutedColor(th)
+				return lb.Layout(gtx)
 			}),
-			layout.Rigid(func(gtx C) D {
-				return shortcutLabel(gtx, i18n.Translate("Open/Hide Console: %s + K", key.ModShortcut.String()))
-			}),
-			layout.Rigid(func(gtx C) D {
-				return shortcutLabel(gtx, i18n.Translate("Open/Hide Previewer: %s + P", key.ModShortcut.String()))
-			}),
-			layout.Rigid(func(gtx C) D {
-				return shortcutLabel(gtx, i18n.Translate("Open AI Assistant: %s + L", key.ModShortcut.String()))
-			}),
+			layout.Rigid(func(gtx C) D { return linkIcon.Layout(gtx, widgets.FaintColor(th), th.TextSize*0.9) }),
 		)
 	})
 }

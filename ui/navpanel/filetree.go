@@ -1,28 +1,24 @@
 package navpanel
 
 import (
-	"image"
 	"image/color"
 	"log"
 	"os"
 	"path/filepath"
 	"slices"
-	"strings"
 
+	"gioui.org/f32"
 	"gioui.org/font"
-	"gioui.org/io/pointer"
 	"gioui.org/layout"
 	"gioui.org/op"
-	"gioui.org/op/clip"
-	"gioui.org/op/paint"
 	"gioui.org/unit"
 	"gioui.org/widget"
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/explorer"
-	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
 	"looz.ws/typstify/i18n"
+	"looz.ws/typstify/keymap"
 	"looz.ws/typstify/service"
 	"looz.ws/typstify/service/bus"
 	"looz.ws/typstify/ui/dialog"
@@ -30,6 +26,7 @@ import (
 	"looz.ws/typstify/ui/statusbar"
 	"looz.ws/typstify/ui/viewer"
 	"looz.ws/typstify/utils"
+	"looz.ws/typstify/widgets"
 	"looz.ws/typstify/widgets/filetree"
 	"looz.ws/typstify/widgets/icons"
 	"looz.ws/typstify/widgets/menu"
@@ -40,28 +37,54 @@ type (
 	D = layout.Dimensions
 )
 
+var (
+	openFolder     = icons.NewSvgIcon(icons.FolderOpen)
+	newFolder      = icons.NewSvgIcon(icons.FolderPlus)
+	newFileIcon    = icons.NewSvgIcon(icons.FilePlus)
+	collapseIcon   = icons.NewSvgIcon(icons.ChevronsDownUp)
+	switchSideIcon = icons.NewSvgIcon(icons.ArrowLeftRight)
+)
+
 type FileTreeNav struct {
 	title string
 	tree  *filetree.TreeView
 	srv   *service.ServiceFacade
 	vm    view.ViewManager
 
-	rootSwitched bool
-	newRoot      string
+	run   RunCommand
+	queue utils.UIQueue
 
-	historyBtn      widget.Clickable
-	historyProjects *RecentProjects
+	newRoot string
+	// openAfterSwitch is opened after the project is switched to newRoot.
+	openAfterSwitch string
+	// revealed is the file of the current view which is selected in the tree.
+	revealed string
+
+	projectBtn    widget.Clickable
+	projectMenu   widgets.DropMenu
+	newFileBtn    widgets.IconButton
+	newFolderBtn  widgets.IconButton
+	collapseBtn   widgets.IconButton
+	moreBtn       widgets.IconButton
+	openBtn       widget.Clickable
+	createBtn     widget.Clickable
+	recentBtns    []widget.Clickable
+	recentList    widget.List
+	headerWidth   int
+	createPending bool
+	focusPending  bool
 }
 
 // Construct a FileTreeNav object that loads files and folders from rootDir. The skipFolders
 // parameter allows you to specify folder name prefixes to exclude from the navigation.
-func NewFileTreeNav(title string, srv *service.ServiceFacade, vm view.ViewManager) *FileTreeNav {
+func NewFileTreeNav(title string, srv *service.ServiceFacade, vm view.ViewManager, run RunCommand) *FileTreeNav {
 	ftn := &FileTreeNav{
-		title:           title,
-		srv:             srv,
-		vm:              vm,
-		historyProjects: NewRecentProjects(srv),
+		title: title,
+		srv:   srv,
+		vm:    vm,
+		run:   run,
 	}
+	ftn.queue.Invalidate = vm.Invalidate
 
 	srv.EventBus().Subscribe(ftn, "filetree", `project\.(switched|create)$`, func(topic string, data interface{}) {
 		path, ok := data.(string)
@@ -69,16 +92,52 @@ func NewFileTreeNav(title string, srv *service.ServiceFacade, vm view.ViewManage
 			panic("not a path")
 		}
 
-		if ftn.tree != nil && path == ftn.tree.Root() {
-			return
-		}
-
-		ftn.saveLastWorkplace()
-		ftn.newRoot = path
+		ftn.queue.Post(func() { ftn.switchProject(path) })
 	})
 
 	return ftn
 }
+
+func (tn *FileTreeNav) switchProject(path string) {
+	if tn.tree != nil && path == tn.tree.Root() {
+		return
+	}
+	tn.saveLastWorkplace()
+	tn.newRoot = path
+}
+
+// OpenPath opens a folder as the project, or a file in a new tab. The folder of the file
+// becomes the project if there is none.
+func (tn *FileTreeNav) OpenPath(path string) {
+	if dirExists(path) {
+		tn.switchProject(path)
+		return
+	}
+	if tn.tree == nil && tn.newRoot == "" {
+		tn.openAfterSwitch = path
+		tn.switchProject(filepath.Dir(path))
+		return
+	}
+	if err := tn.OpenFile(path); err != nil {
+		tn.notify(err.Error(), 1)
+	}
+}
+
+// OpenFile opens a file in the view for its type.
+func (tn *FileTreeNav) OpenFile(path string) error {
+	node, err := explorer.NewFileTree(path)
+	if err != nil {
+		return err
+	}
+	tn.onFileSelected(node)
+	return nil
+}
+
+// Focus moves the keyboard focus to the tree when it is laid out.
+func (tn *FileTreeNav) Focus() { tn.focusPending = true }
+
+// NewFile creates a file in the selected folder when the explorer is laid out.
+func (tn *FileTreeNav) NewFile() { tn.createPending = tn.tree != nil }
 
 func (tn *FileTreeNav) switchRoot() {
 	if tn.newRoot == "" {
@@ -130,13 +189,15 @@ func (tn *FileTreeNav) switchRoot() {
 
 	tn.tree = newTree
 
-	for _, file := range tn.srv.Workspace().Current().OpenedFiles {
-		node, err := explorer.NewFileTree(file)
-		if err != nil {
+	files := slices.Clone(tn.srv.Workspace().Current().OpenedFiles)
+	if tn.openAfterSwitch != "" {
+		files = append(files, tn.openAfterSwitch)
+		tn.openAfterSwitch = ""
+	}
+	for _, file := range files {
+		if err := tn.OpenFile(file); err != nil {
 			log.Println("open file failed: ", err)
-			continue
 		}
-		tn.onFileSelected(node)
 	}
 
 }
@@ -176,85 +237,215 @@ func (tn *FileTreeNav) Title() string {
 	return tn.title
 }
 
-func (tn *FileTreeNav) Icon() *icons.SvgIcon {
-	return explorerIcon
-}
-
 func (tn *FileTreeNav) LayoutHeader(gtx C, th *theme.Theme) D {
-	if tn.historyBtn.Clicked(gtx) {
-		tn.historyProjects.Show()
+	if tn.projectBtn.Clicked(gtx) {
+		tn.projectMenu.Toggle(gtx)
 	}
 
-	title := i18n.Translate("No project")
+	title := i18n.Translate("Explorer")
 	if tn.tree != nil {
-		root := filepath.Base(tn.tree.Root())
-		if root != "" {
-			title = root
-		}
+		title = filepath.Base(tn.tree.Root())
 	}
+	tn.headerWidth = gtx.Constraints.Max.X
 
-	title = strings.ToUpper(title)
-
-	return tn.historyProjects.Layout(gtx, th,
-		func(gtx C) D {
-			return tn.historyBtn.Layout(gtx, func(gtx C) D {
-				macro := op.Record(gtx.Ops)
-				dims := layout.Inset{
-					Top:    unit.Dp(2),
-					Bottom: unit.Dp(2),
-					Left:   unit.Dp(4),
-					Right:  unit.Dp(4),
-				}.Layout(gtx, func(gtx C) D {
-					return material.Subtitle2(th.Theme, title).Layout(gtx)
+	children := []layout.FlexChild{
+		layout.Flexed(1, func(gtx C) D {
+			gtx.Constraints.Min.X = 0
+			tn.projectMenu.Width = unit.Dp(300)
+			return tn.projectMenu.Layout(gtx, th, func(gtx C) D {
+				inset := layout.Inset{Top: unit.Dp(4), Bottom: unit.Dp(4), Left: unit.Dp(6), Right: unit.Dp(4)}
+				return widgets.Row(gtx, th, &tn.projectBtn, false, inset, func(gtx C) D {
+					return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+						layout.Flexed(1, func(gtx C) D {
+							gtx.Constraints.Min.X = 0
+							lb := material.Label(th.Theme, th.TextSize, title)
+							lb.Font.Weight = font.SemiBold
+							lb.MaxLines = 1
+							return lb.Layout(gtx)
+						}),
+						layout.Rigid(func(gtx C) D {
+							return chevronDownIcon.Layout(gtx, widgets.FaintColor(th), th.TextSize)
+						}),
+					)
 				})
-				callOp := macro.Stop()
-
-				defer clip.UniformRRect(
-					image.Rectangle{
-						Max: dims.Size,
-					},
-					gtx.Dp(unit.Dp(4)),
-				).Push(gtx.Ops).Pop()
-
-				if tn.historyBtn.Hovered() {
-					pointer.CursorPointer.Add(gtx.Ops)
-					paint.ColorOp{Color: misc.WithAlpha(th.ContrastBg, th.HoverAlpha)}.Add(gtx.Ops)
-					paint.PaintOp{}.Add(gtx.Ops)
-
-				}
-
-				callOp.Add(gtx.Ops)
-
-				return dims
-			})
-		},
-	)
-
-}
-
-func (tn *FileTreeNav) Update(gtx C) bool {
-	updated := tn.newRoot != ""
-	if tn.newRoot != "" {
-		tn.switchRoot()
+			}, tn.projectItems())
+		}),
 	}
-
-	tn.newRoot = ""
-	return updated
+	if tn.tree != nil {
+		children = append(children, tn.headerButtons(th)...)
+	}
+	return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(2))}.Layout(gtx, children...)
 }
 
-func (tn *FileTreeNav) Layout(gtx C, th *theme.Theme) D {
-	tn.Update(gtx)
+// projectItems returns the menu to switch between projects.
+func (tn *FileTreeNav) projectItems() []widgets.MenuItem {
+	if !tn.projectMenu.IsOpen() {
+		return nil
+	}
+	km := tn.srv.Keymap()
+	items := []widgets.MenuItem{
+		{Label: i18n.Translate("Open File or Folder"), Detail: km.Label(keymap.OpenPath), Icon: openFolder, OnClick: func() { tn.run(keymap.OpenPath) }},
+		{Label: i18n.Translate("New Project"), Detail: km.Label(keymap.NewProject), Icon: newFolder, OnClick: func() { tn.run(keymap.NewProject) }},
+		{Label: i18n.Translate("Move Explorer to the Other Side"), Detail: km.Label(keymap.MoveExplorer), Icon: switchSideIcon, OnClick: func() { tn.run(keymap.MoveExplorer) }},
+	}
+	if recent := RecentProjects(tn.srv, 20); len(recent) > 0 {
+		items = append(items, widgets.MenuItem{}, widgets.MenuItem{Label: i18n.Translate("Recent Projects")})
+		items = append(items, recent...)
+	}
+	return items
+}
 
-	if tn.tree == nil {
-		return layout.UniformInset(unit.Dp(8)).Layout(gtx, func(gtx C) D {
-			lb := material.Label(th.Theme, th.TextSize*0.9, i18n.Translate("No open project."))
-			lb.Font.Style = font.Italic
-			lb.Color = misc.WithAlpha(th.Fg, 0xb6)
-			return lb.Layout(gtx)
+func (tn *FileTreeNav) headerButtons(th *theme.Theme) []layout.FlexChild {
+	button := func(btn *widgets.IconButton, icon *icons.SvgIcon, tip, shortcut string, onClick func(gtx C)) layout.FlexChild {
+		return layout.Rigid(func(gtx C) D {
+			if btn.Clicked(gtx) {
+				onClick(gtx)
+				gtx.Execute(op.InvalidateCmd{})
+			}
+			return btn.Layout(gtx, th, widgets.IconButtonStyle{Icon: icon, Tip: tip, Shortcut: shortcut, Size: unit.Dp(24)})
 		})
 	}
 
+	return []layout.FlexChild{
+		button(&tn.newFileBtn, newFileIcon, i18n.Translate("New File"), tn.srv.Keymap().Label(keymap.NewFile), func(gtx C) {
+			tn.tree.CreateNode(gtx, explorer.FileNode)
+		}),
+		button(&tn.newFolderBtn, newFolder, i18n.Translate("New Folder"), "", func(gtx C) {
+			tn.tree.CreateNode(gtx, explorer.FolderNode)
+		}),
+		button(&tn.collapseBtn, collapseIcon, i18n.Translate("Collapse Folders"), "", func(gtx C) {
+			tn.tree.CollapseAll()
+		}),
+		button(&tn.moreBtn, ellipsisIcon, i18n.Translate("More Actions"), "", func(gtx C) {
+			tn.tree.ShowRootMenu(f32.Pt(float32(tn.headerWidth), 0))
+		}),
+	}
+}
+
+// Update switches the project if requested. It has to be called in every frame, even if
+// the explorer is not visible.
+func (tn *FileTreeNav) Update(gtx C) {
+	tn.queue.Run()
+	if tn.newRoot != "" {
+		tn.switchRoot()
+		tn.newRoot = ""
+		tn.revealed = ""
+		gtx.Execute(op.InvalidateCmd{})
+	}
+}
+
+// revealCurrent selects the file of the current view.
+func (tn *FileTreeNav) revealCurrent() {
+	current := ""
+	if vw := tn.vm.CurrentView(); vw != nil && !vw.Finished() {
+		location := vw.Location()
+		current = location.Query().Get("path")
+	}
+	if current == tn.revealed || tn.tree.IsEditing() {
+		return
+	}
+	tn.revealed = current
+	if current != "" {
+		tn.tree.Reveal(current)
+	}
+}
+
+func (tn *FileTreeNav) Layout(gtx C, th *theme.Theme) D {
+	if tn.tree == nil {
+		return tn.layoutEmpty(gtx, th)
+	}
+
+	tn.revealCurrent()
+	if tn.focusPending {
+		tn.focusPending = false
+		tn.tree.Focus(gtx)
+	}
+	if tn.createPending {
+		tn.createPending = false
+		tn.tree.CreateNode(gtx, explorer.FileNode)
+	}
 	return tn.tree.Layout(gtx, th)
+}
+
+// layoutEmpty offers to open a project.
+func (tn *FileTreeNav) layoutEmpty(gtx C, th *theme.Theme) D {
+	if tn.openBtn.Clicked(gtx) {
+		tn.run(keymap.OpenPath)
+	}
+	if tn.createBtn.Clicked(gtx) {
+		tn.run(keymap.NewProject)
+	}
+
+	recent := RecentProjects(tn.srv, 12)
+	for len(tn.recentBtns) < len(recent) {
+		tn.recentBtns = append(tn.recentBtns, widget.Clickable{})
+	}
+
+	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+		layout.Rigid(func(gtx C) D {
+			return layout.UniformInset(unit.Dp(12)).Layout(gtx, func(gtx C) D {
+				return layout.Flex{Axis: layout.Vertical, Gap: gtx.Dp(unit.Dp(10))}.Layout(gtx,
+					layout.Rigid(func(gtx C) D {
+						lb := material.Label(th.Theme, th.TextSize, i18n.Translate("Open a folder to see its files here."))
+						lb.Color = widgets.MutedColor(th)
+						return lb.Layout(gtx)
+					}),
+					layout.Rigid(func(gtx C) D {
+						return widgets.Flow{Gap: unit.Dp(8)}.Layout(gtx,
+							func(gtx C) D {
+								return widgets.ButtonStyle{Text: i18n.Translate("Open"), Icon: openFolder, Primary: true}.Layout(gtx, th, &tn.openBtn)
+							},
+							func(gtx C) D {
+								return widgets.ButtonStyle{Text: i18n.Translate("New Project"), Icon: newFolder}.Layout(gtx, th, &tn.createBtn)
+							},
+						)
+					}),
+				)
+			})
+		}),
+		layout.Rigid(func(gtx C) D {
+			if len(recent) == 0 {
+				return D{}
+			}
+			return layout.Inset{Left: unit.Dp(12), Top: unit.Dp(8), Bottom: unit.Dp(4)}.Layout(gtx, func(gtx C) D {
+				lb := material.Label(th.Theme, th.TextSize*0.85, i18n.Translate("Recent Projects"))
+				lb.Color = widgets.FaintColor(th)
+				return lb.Layout(gtx)
+			})
+		}),
+		layout.Flexed(1, func(gtx C) D {
+			tn.recentList.Axis = layout.Vertical
+			return tn.recentList.List.Layout(gtx, len(recent), func(gtx C, i int) D {
+				if tn.recentBtns[i].Clicked(gtx) {
+					recent[i].OnClick()
+				}
+				return layout.Inset{Left: unit.Dp(6), Right: unit.Dp(6)}.Layout(gtx, func(gtx C) D {
+					return LayoutProject(gtx, th, &tn.recentBtns[i], recent[i])
+				})
+			})
+		}),
+	)
+}
+
+// LayoutProject lays out a row to open a recent project.
+func LayoutProject(gtx C, th *theme.Theme, click *widget.Clickable, project widgets.MenuItem) D {
+	inset := layout.Inset{Top: unit.Dp(5), Bottom: unit.Dp(5), Left: unit.Dp(6), Right: unit.Dp(6)}
+	return widgets.Row(gtx, th, click, false, inset, func(gtx C) D {
+		return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(8))}.Layout(gtx,
+			layout.Rigid(func(gtx C) D { return project.Icon.Layout(gtx, widgets.MutedColor(th), th.TextSize*1.15) }),
+			layout.Rigid(func(gtx C) D {
+				lb := material.Label(th.Theme, th.TextSize, project.Label)
+				lb.MaxLines = 1
+				return lb.Layout(gtx)
+			}),
+			layout.Flexed(1, func(gtx C) D {
+				lb := material.Label(th.Theme, th.TextSize*0.9, project.Detail)
+				lb.Color = widgets.FaintColor(th)
+				lb.MaxLines = 1
+				return lb.Layout(gtx)
+			}),
+		)
+	})
 }
 
 // onFileUpdated close opened view, and then re-open the updated file.

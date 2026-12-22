@@ -34,8 +34,8 @@ import (
 )
 
 var (
-	NodePadding = unit.Dp(3)
-	IndentUnit  = unit.Dp(16)
+	NodePadding = unit.Dp(4)
+	IndentUnit  = unit.Dp(14)
 )
 
 type OnDropConfirmFunc func(srcPath string, dest *FileNode, onConfirmed func())
@@ -149,13 +149,14 @@ func (t *TreeView) deleteState(path string) {
 // not on every single frame.
 func (t *TreeView) Rebuild() {
 	t.visibleNodes = t.visibleNodes[:0]
-	t.flatten(t.root, 0)
+	// The root is not displayed, as its name is in the header of the panel.
+	t.flatten(t.root, -1)
 }
 
 func (t *TreeView) flatten(node *FileNode, depth int) {
 	state := t.GetState(node.Path)
 
-	if node != nil {
+	if node != t.root {
 		flatNode := FlatNode{
 			Node:            node,
 			Depth:           depth,
@@ -178,7 +179,17 @@ func (t *TreeView) flatten(node *FileNode, depth int) {
 		// deleted ones, so its safe to call it as existing nodes does not change
 		// its pointer.
 		node.Refresh(nil)
-		for _, child := range node.Children() {
+		children := slices.Clone(node.Children())
+		slices.SortStableFunc(children, func(a, b *FileNode) int {
+			if a.IsDir() != b.IsDir() {
+				if a.IsDir() {
+					return -1
+				}
+				return 1
+			}
+			return strings.Compare(strings.ToLower(a.Name()), strings.ToLower(b.Name()))
+		})
+		for _, child := range children {
 			t.flatten(child, depth+1)
 		}
 	}
@@ -207,8 +218,8 @@ func (t *TreeView) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions
 	dims := func(gtx layout.Context) layout.Dimensions {
 		if t.root == t.contextNode {
 			return widget.Border{
-				Color:        th.ContrastBg,
-				CornerRadius: 0,
+				Color:        misc.WithAlpha(th.ContrastBg, 0x60),
+				CornerRadius: widgets.Radius,
 				Width:        unit.Dp(1),
 			}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 				return t.layout(gtx, th, dropTarget)
@@ -339,6 +350,15 @@ func (t *TreeView) processKeyEvents(gtx layout.Context) error {
 		key.Filter{Focus: t, Name: "C", Required: key.ModShortcut},
 		key.Filter{Focus: t, Name: "V", Required: key.ModShortcut},
 		key.Filter{Focus: t, Name: "X", Required: key.ModShortcut},
+		key.Filter{Focus: t, Name: key.NameUpArrow},
+		key.Filter{Focus: t, Name: key.NameDownArrow},
+		key.Filter{Focus: t, Name: key.NameLeftArrow},
+		key.Filter{Focus: t, Name: key.NameRightArrow},
+		key.Filter{Focus: t, Name: key.NameReturn},
+		key.Filter{Focus: t, Name: key.NameEnter},
+		key.Filter{Focus: t, Name: key.NameF2},
+		key.Filter{Focus: t, Name: key.NameDeleteForward},
+		key.Filter{Focus: t, Name: key.NameDeleteBackward, Required: key.ModShortcut},
 		transfer.TargetFilter{Target: t, Type: mimeText},
 		transfer.TargetFilter{Target: t, Type: mimeDnd},
 		// Detect if pointer is inside of the dir item, so we can highlight it when dropping items to it.
@@ -353,11 +373,29 @@ func (t *TreeView) processKeyEvents(gtx layout.Context) error {
 
 		switch event := ke.(type) {
 		case key.Event:
-			if !event.Modifiers.Contain(key.ModShortcut) {
+			if event.State != key.Press {
 				break
 			}
 
 			switch event.Name {
+			case key.NameUpArrow:
+				t.moveSelection(-1)
+			case key.NameDownArrow:
+				t.moveSelection(1)
+			case key.NameLeftArrow:
+				t.collapseSelected()
+			case key.NameRightArrow:
+				t.expandSelected()
+			case key.NameReturn, key.NameEnter:
+				if t.selectedNode != nil {
+					t.OnSelect(t.selectedNode)
+				}
+			case key.NameF2:
+				if t.selectedNode != nil {
+					t.StartEditing(gtx, t.selectedNode)
+				}
+			case key.NameDeleteForward, key.NameDeleteBackward:
+				t.OnRemove(t.selectedNode)
 			// Initiate a paste operation, by requesting the clipboard contents; other
 			// half is in DataEvent.
 			case "V":
@@ -390,8 +428,9 @@ func (t *TreeView) processKeyEvents(gtx layout.Context) error {
 					// and clear the node selection.
 					t.OnContextNodeChange(nil)
 					// clear node selection
-					t.OnSelect(nil)
-
+					if !t.pointerOnRow() {
+						t.setSelected(nil)
+					}
 				}
 			}
 		case key.FocusEvent:
@@ -492,6 +531,9 @@ func (t *TreeView) Remove(node *FileNode) {
 		}
 	}
 	t.deleteState(node.Path)
+	if t.selectedNode == node {
+		t.selectedNode = nil
+	}
 	t.pendingRebuild = true
 }
 
@@ -607,13 +649,136 @@ func (t *TreeView) OnContextNodeChange(fileNode *FileNode) {
 	}
 }
 
-func (t *TreeView) OnSelect(fileNode *FileNode) {
+// setSelected highlights the node without opening it.
+func (t *TreeView) setSelected(fileNode *FileNode) {
 	if t.selectedNode != nil {
-		prevState := t.GetState(t.selectedNode.Path)
-		prevState.Label.Unselect()
+		t.GetState(t.selectedNode.Path).Label.Unselect()
+	}
+	t.selectedNode = fileNode
+	if fileNode != nil {
+		t.GetState(fileNode.Path).Label.Select()
+	}
+}
+
+func (t *TreeView) pointerOnRow() bool {
+	return slices.ContainsFunc(t.visibleNodes, func(n FlatNode) bool { return n.State.Entered })
+}
+
+func (t *TreeView) selectedIndex() int {
+	return slices.IndexFunc(t.visibleNodes, func(n FlatNode) bool { return n.Node == t.selectedNode })
+}
+
+func (t *TreeView) moveSelection(delta int) {
+	if len(t.visibleNodes) == 0 {
+		return
+	}
+	idx := min(max(t.selectedIndex()+delta, 0), len(t.visibleNodes)-1)
+	t.setSelected(t.visibleNodes[idx].Node)
+	t.scrollTo(idx)
+}
+
+// scrollTo makes the row visible, without moving the list if it already is.
+func (t *TreeView) scrollTo(idx int) {
+	pos := t.list.Position
+	if pos.Count == 0 || idx <= pos.First {
+		t.list.ScrollTo(idx)
+	} else if last := pos.First + pos.Count - 1; idx >= last {
+		t.list.ScrollTo(pos.First + idx - last + 1)
+	}
+}
+
+func (t *TreeView) expandSelected() {
+	if t.selectedNode == nil || !t.selectedNode.IsDir() {
+		return
+	}
+	if state := t.GetState(t.selectedNode.Path); !state.Expanded {
+		state.Expanded = true
+		t.pendingRebuild = true
+		return
+	}
+	t.moveSelection(1)
+}
+
+func (t *TreeView) collapseSelected() {
+	if t.selectedNode == nil {
+		return
+	}
+	if state := t.GetState(t.selectedNode.Path); t.selectedNode.IsDir() && state.Expanded {
+		state.Expanded = false
+		t.pendingRebuild = true
+		return
+	}
+	if parent := t.selectedNode.Parent; parent != nil && parent != t.root {
+		t.setSelected(parent)
+		if idx := t.selectedIndex(); idx >= 0 {
+			t.scrollTo(idx)
+		}
+	}
+}
+
+// CollapseAll collapses all folders.
+func (t *TreeView) CollapseAll() {
+	t.statesLock.Lock()
+	for path, state := range t.states {
+		state.Expanded = path == t.root.Path
+	}
+	t.statesLock.Unlock()
+	t.pendingRebuild = true
+}
+
+// Focus moves the keyboard focus to the tree.
+func (t *TreeView) Focus(gtx layout.Context) { gtx.Execute(key.FocusCmd{Tag: t}) }
+
+// IsEditing reports whether the name of a file is edited.
+func (t *TreeView) IsEditing() bool { return t.isEditingNode }
+
+// Reveal expands the parent folders of a file and selects it, without opening it.
+func (t *TreeView) Reveal(path string) {
+	rel, err := filepath.Rel(t.root.Path, path)
+	if err != nil || !filepath.IsLocal(rel) || rel == "." {
+		return
 	}
 
-	t.selectedNode = fileNode
+	node := t.root
+	for _, name := range strings.Split(rel, string(filepath.Separator)) {
+		t.GetState(node.Path).Expanded = true
+		node.Refresh(nil)
+		idx := slices.IndexFunc(node.Children(), func(n *FileNode) bool { return n.Name() == name })
+		if idx < 0 {
+			return
+		}
+		node = node.Children()[idx]
+	}
+
+	t.Rebuild()
+	t.pendingRebuild = false
+	t.setSelected(node)
+	if idx := t.selectedIndex(); idx >= 0 {
+		t.scrollTo(idx)
+	}
+}
+
+// CreateNode creates a file or folder next to or in the selected node, and starts to edit
+// its name.
+func (t *TreeView) CreateNode(gtx layout.Context, kind explorer.NodeKind) error {
+	parent := t.selectedNode
+	if parent != nil && !parent.IsDir() {
+		parent = parent.Parent
+	}
+	if parent == nil {
+		parent = t.root
+	}
+	return t.CreateChild(gtx, parent, kind)
+}
+
+// ShowRootMenu opens the context menu of the root folder.
+func (t *TreeView) ShowRootMenu(pos f32.Point) {
+	t.contextMenuPos = pos
+	t.OnContextNodeChange(t.root)
+}
+
+func (t *TreeView) OnSelect(fileNode *FileNode) {
+	t.setSelected(fileNode)
 	if fileNode != nil {
 		state := t.GetState(fileNode.Path)
 		state.Expanded = fileNode.IsDir() && !state.Expanded

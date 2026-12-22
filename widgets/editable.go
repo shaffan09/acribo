@@ -129,7 +129,7 @@ func (e *Editable) Layout(gtx C, th *material.Theme) D {
 			Width:        unit.Dp(1),
 			CornerRadius: unit.Dp(4),
 		}.Layout(gtx, func(gtx C) D {
-			return layout.UniformInset(unit.Dp(4)).Layout(gtx, func(gtx C) D {
+			return layout.UniformInset(unit.Dp(2)).Layout(gtx, func(gtx C) D {
 				editor := material.Editor(th, &e.editor, "")
 				editor.TextSize = textSize
 				editor.Color = e.Color
@@ -145,6 +145,7 @@ func (e *Editable) Layout(gtx C, th *material.Theme) D {
 	dims := func() D {
 		lb := material.Label(th, textSize, e.Text)
 		lb.Color = e.Color
+		lb.MaxLines = 1
 		if e.Bold {
 			lb.Font.Weight = font.Bold
 		}

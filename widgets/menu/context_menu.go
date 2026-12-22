@@ -28,8 +28,8 @@ type (
 
 var (
 	defaultOptionInset = layout.Inset{
-		Left:   unit.Dp(24),
-		Right:  unit.Dp(24),
+		Left:   unit.Dp(16),
+		Right:  unit.Dp(32),
 		Top:    unit.Dp(4),
 		Bottom: unit.Dp(4),
 	}
@@ -180,15 +180,15 @@ func (m *ContextMenu) precomputeWidth(gtx C, th *theme.Theme) int {
 func (m *ContextMenu) layoutOptions(gtx C, th *theme.Theme) D {
 	surface := component.Surface(th.Theme)
 	surface.Fill = th.Bg
-	surface.CornerRadius = unit.Dp(4)
+	surface.CornerRadius = unit.Dp(8)
 
 	maxWidth := m.precomputeWidth(gtx, th)
 
 	return surface.Layout(gtx, func(gtx C) D {
 		macro := op.Record(gtx.Ops)
 		dims := layout.Inset{
-			Top:    unit.Dp(8),
-			Bottom: unit.Dp(8),
+			Top:    unit.Dp(6),
+			Bottom: unit.Dp(2),
 		}.Layout(gtx, func(gtx C) D {
 			if maxWidth > 0 {
 				gtx.Constraints.Max.X = maxWidth
@@ -202,9 +202,9 @@ func (m *ContextMenu) layoutOptions(gtx C, th *theme.Theme) D {
 		})
 
 		call := macro.Stop()
-		defer clip.Rect(image.Rectangle{Max: dims.Size}).Push(gtx.Ops).Pop()
+		defer clip.UniformRRect(image.Rectangle{Max: dims.Size}, gtx.Dp(surface.CornerRadius)).Push(gtx.Ops).Pop()
 		if m.Background == (color.NRGBA{}) {
-			paint.ColorOp{Color: th.Bg2}.Add(gtx.Ops)
+			paint.ColorOp{Color: th.Bg}.Add(gtx.Ops)
 		} else {
 			paint.ColorOp{Color: m.Background}.Add(gtx.Ops)
 		}

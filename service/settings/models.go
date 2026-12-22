@@ -23,6 +23,8 @@ var (
 	_ Model = (*TpixSettings)(nil)
 	_ Model = (*AcpAgentSettings)(nil)
 	_ Model = (*GrammarSettings)(nil)
+	_ Model = (*LayoutSettings)(nil)
+	_ Model = (*ShortcutSettings)(nil)
 )
 
 var (

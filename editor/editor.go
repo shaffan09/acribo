@@ -40,6 +40,7 @@ import (
 	"github.com/oligo/gvcode/textstyle/decoration"
 	"github.com/oligo/gvcode/textstyle/syntax"
 
+	"looz.ws/typstify/keymap"
 	"looz.ws/typstify/lsp"
 	"looz.ws/typstify/lsp/protocol"
 	"looz.ws/typstify/service"
@@ -77,6 +78,9 @@ type TextEditor struct {
 	lspClient *lsp.Client
 	hoverTips *HoverTips
 	popup     *completion.CompletionPopup
+	// completion was set up with the shortcuts of keymapVersion.
+	completion    *completion.DefaultCompletion
+	keymapVersion int
 	// diagnostics decorations
 	diagnosticsDecos []decoration.Decoration
 	overviewRuler    OverviewRuler
@@ -265,6 +269,9 @@ func (me *TextEditor) update(gtx layout.Context, th *theme.Theme) {
 		me.hoverTips.SetColorScheme(colorScheme)
 	}
 
+	if me.completion != nil && me.keymapVersion != me.keymap().Version() {
+		me.setupCompletion(me.popup.Size)
+	}
 	if me.popup != nil {
 		me.popup.TextSize = th.TextSize - 1
 		me.popup.Theme = th.Theme
@@ -350,14 +357,13 @@ func (me *TextEditor) handleEvents(gtx layout.Context) {
 		}
 	}
 
+	for _, id := range me.keymap().Pressed(gtx, keymap.Editor, me.state) {
+		me.run(gtx, id)
+	}
+
 	// key and pointer handler
 	for {
 		e, ok := gtx.Event(
-			key.Filter{Focus: me.state, Name: "S", Required: key.ModShortcut},
-			key.Filter{Focus: me.state, Name: "F", Required: key.ModShortcut},
-			key.Filter{Focus: me.state, Name: "L", Required: key.ModShortcut},
-			key.Filter{Focus: me.state, Name: "W", Required: key.ModShortcut},
-			key.Filter{Focus: me.state, Name: ";", Required: key.ModShortcut},
 			pointer.Filter{
 				Target:  me,
 				Kinds:   pointer.Press | pointer.Scroll,
@@ -377,34 +383,50 @@ func (me *TextEditor) handleEvents(gtx layout.Context) {
 				me.contextClickPos = event.Position
 			}
 		case key.Event:
-			if event.Modifiers == key.ModShortcut && event.State == key.Press {
-				if event.Name == "S" {
-					if me.state.Mode() != gvcode.ModeReadOnly {
-						me.onTextChanged()
-					}
-				}
-				if event.Name == "F" {
-					me.searchbar.Show(gtx)
-				}
-				if event.Name == "L" {
-					me.state.WithOptions(gvcode.ReadOnlyMode(me.state.Mode() != gvcode.ModeReadOnly))
-				}
-				if event.Name == "W" {
-					me.state.WithOptions(gvcode.WrapLine(!me.wrapLine))
-					me.wrapLine = !me.wrapLine
-				}
-				if event.Name == ";" {
-					caret, _ := me.state.Selection()
-					me.ShowQuickFix(caret)
-				}
-			}
-
 			if event.Name == key.NameEscape {
 				me.searchbar.Hide(gtx)
 			}
 		}
 	}
 
+}
+
+// defaultKeymap is used by editors which are not bound to the services of the application.
+var defaultKeymap = keymap.New(nil)
+
+func (me *TextEditor) keymap() *keymap.Keymap {
+	if me.srv == nil {
+		return defaultKeymap
+	}
+	return me.srv.Keymap()
+}
+
+// run executes a command of the editor scope.
+func (me *TextEditor) run(gtx layout.Context, id keymap.ID) {
+	switch id {
+	case keymap.Save:
+		if me.state.Mode() != gvcode.ModeReadOnly {
+			me.onTextChanged()
+		}
+	case keymap.Find:
+		me.searchbar.Show(gtx)
+	case keymap.QuickFix:
+		caret, _ := me.state.Selection()
+		me.ShowQuickFix(caret)
+	case keymap.ToggleLock:
+		me.toggleLock()
+	case keymap.ToggleWrap:
+		me.toggleWrap()
+	}
+}
+
+func (me *TextEditor) toggleLock() {
+	me.state.WithOptions(gvcode.ReadOnlyMode(me.state.Mode() != gvcode.ModeReadOnly))
+}
+
+func (me *TextEditor) toggleWrap() {
+	me.wrapLine = !me.wrapLine
+	me.state.WithOptions(gvcode.WrapLine(me.wrapLine))
 }
 
 func (me *TextEditor) queryDocOnHover(pos gvcode.Position) (string, f32.Point) {
@@ -773,26 +795,45 @@ func (me *TextEditor) Close() error {
 
 func (te *TextEditor) SetupLsp(gtx layout.Context, client *lsp.Client) {
 	te.lspClient = client
+	maxSize := gtx.Constraints.Max
+	te.setupCompletion(image.Point{
+		X: min(gtx.Dp(unit.Dp(550)), maxSize.X),
+		Y: min(gtx.Dp(unit.Dp(350)), maxSize.Y),
+	})
+	client.OnEditorUpdated(te.filename, te.state.GetReader())
+}
 
-	// Setting up auto-completion.
+// setupCompletion enables the auto completion with the current shortcuts.
+func (te *TextEditor) setupCompletion(popupSize image.Point) {
+	if te.completion != nil {
+		te.completion.Cancel()
+		te.state.RemoveCommands(te.completion)
+		te.state.RemoveCommands(te.popup)
+	}
+
 	cm := &completion.DefaultCompletion{Editor: te.state}
-	//cm.SetDelay(10 * time.Millisecond)
-	completor := lsp.NewLspAutoCompletor(client, te.filename, te.state)
+	completor := lsp.NewLspAutoCompletor(te.lspClient, te.filename, te.state)
 	if completor == nil {
 		log.Println("failed to setup auto completor")
 		return
 	}
-
+	te.completion = cm
 	te.popup = completion.NewCompletionPopup(te.state, cm)
-	maxSize := gtx.Constraints.Max
-	te.popup.Size = image.Point{
-		X: min(gtx.Dp(unit.Dp(550)), maxSize.X),
-		Y: min(gtx.Dp(unit.Dp(350)), maxSize.Y),
-	}
+	te.popup.Size = popupSize
 
-	cm.AddCompletor(completor, te.popup)
+	// A completor has only one key, so there is one for each of the shortcuts.
+	te.keymapVersion = te.keymap().Version()
+	typed := false
+	for _, chord := range te.keymap().Bindings(keymap.Suggest) {
+		for _, name := range chord.Names() {
+			cm.AddCompletor(completor.WithKey(name, chord.Modifiers, typed), te.popup)
+			typed = true
+		}
+	}
+	if !typed {
+		cm.AddCompletor(completor, te.popup)
+	}
 	te.state.WithOptions(gvcode.WithAutoCompletion(cm))
-	client.OnEditorUpdated(te.filename, te.state.GetReader())
 }
 
 func (me *TextEditor) updateDiff() {

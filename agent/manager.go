@@ -291,17 +291,13 @@ func (sm *SessionManager) LoadSession(ctx context.Context, session *ACPSession) 
 		return nil, fmt.Errorf("not connected to agent")
 	}
 
-	// If the agent does not support loading session, return without error.
 	if !sm.conn.AgentCapabilities.LoadSession {
-		return nil, nil
+		return nil, fmt.Errorf("Agent does not support loading sessions")
 	}
 
 	// Agents will call 'session/update' before returing from LoadSession, so we have to make
 	// it an active session before the rpc return.
-	sm.mu.Lock()
-	session.SetConn(sm.conn)
-	sm.activeSessions = append(sm.activeSessions, session)
-	sm.mu.Unlock()
+	sm.activate(session)
 
 	resp, err := sm.conn.Conn.LoadSession(ctx, acp.LoadSessionRequest{
 		Cwd:        session.Cwd,
@@ -341,10 +337,7 @@ func (sm *SessionManager) ResumeSession(ctx context.Context, session *ACPSession
 
 	// Agents will call 'session/update' before returing from ResumeSession, so we have to make
 	// it an active session before the rpc return.
-	sm.mu.Lock()
-	session.SetConn(sm.conn)
-	sm.activeSessions = append(sm.activeSessions, session)
-	sm.mu.Unlock()
+	sm.activate(session)
 
 	resp, err := sm.conn.Conn.ResumeSession(ctx, acp.ResumeSessionRequest{
 		Cwd:        session.Cwd,
@@ -400,6 +393,19 @@ func (sm *SessionManager) CloseSession(ctx context.Context, sessionID string) er
 	sm.mu.Unlock()
 
 	return nil
+}
+
+// activate makes the session receive the updates of the agent, instead of a session with
+// the same ID that was opened before.
+func (sm *SessionManager) activate(session *ACPSession) {
+	sm.mu.Lock()
+	defer sm.mu.Unlock()
+
+	session.SetConn(sm.conn)
+	sm.activeSessions = slices.DeleteFunc(sm.activeSessions, func(sn *ACPSession) bool {
+		return sn.SessionID == session.SessionID
+	})
+	sm.activeSessions = append(sm.activeSessions, session)
 }
 
 func (sm *SessionManager) getActiveSession(sessionID string) *ACPSession {

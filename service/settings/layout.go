@@ -1,0 +1,68 @@
+package settings
+
+import "slices"
+
+// Places where a panel can be shown.
+const (
+	PlaceLeft  = "left"
+	PlaceRight = "right"
+	// PlaceTab shows the AI assistant in the main area.
+	PlaceTab = "tab"
+)
+
+// LayoutSettings are the positions and sizes of the panels in the main window. The switch
+// is saved as "true" or "false", as a zero value is replaced by the default when loading.
+type LayoutSettings struct {
+	baseModel
+
+	ExplorerSide   string  `key:"explorerSide" json:"explorerSide"`
+	ExplorerWidth  float32 `key:"explorerWidth" json:"explorerWidth"` // in dp
+	HideSidebar    string  `key:"hideSidebar" json:"hideSidebar"`
+	AssistantPlace string  `key:"assistantPlace" json:"assistantPlace"`
+	AssistantWidth float32 `key:"assistantWidth" json:"assistantWidth"` // in dp
+}
+
+var defaultLayoutSettings = &LayoutSettings{
+	ExplorerSide:   PlaceLeft,
+	ExplorerWidth:  260,
+	HideSidebar:    "false",
+	AssistantPlace: PlaceRight,
+	AssistantWidth: 380,
+}
+
+func (l *LayoutSettings) Load() error { return l.load(l, defaultLayoutSettings) }
+
+func (l *LayoutSettings) Save() error {
+	if err := l.Validate(); err != nil {
+		return err
+	}
+	return l.save(l)
+}
+
+// Validate replaces unknown values, as the file can be edited by hand.
+func (l *LayoutSettings) Validate() error {
+	if !slices.Contains([]string{PlaceLeft, PlaceRight}, l.ExplorerSide) {
+		l.ExplorerSide = defaultLayoutSettings.ExplorerSide
+	}
+	if !slices.Contains([]string{PlaceLeft, PlaceRight, PlaceTab}, l.AssistantPlace) {
+		l.AssistantPlace = defaultLayoutSettings.AssistantPlace
+	}
+	return nil
+}
+
+// ShortcutSettings are the keyboard shortcuts which differ from the defaults. It maps the
+// ID of a command to its shortcuts, see the keymap package.
+type ShortcutSettings struct {
+	baseModel
+
+	Bindings map[string][]string `json:"bindings"`
+}
+
+func (s *ShortcutSettings) Load() error {
+	// Decoding merges into an existing map.
+	s.Bindings = nil
+	return s.load(s, nil)
+}
+
+func (s *ShortcutSettings) Save() error     { return s.save(s) }
+func (s *ShortcutSettings) Validate() error { return nil }

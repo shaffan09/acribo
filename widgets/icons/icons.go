@@ -184,6 +184,36 @@ var SquareCheck []byte
 //go:embed lucide/messages-square.svg
 var MessagesSquare []byte
 
+//go:embed lucide/plus.svg
+var Plus []byte
+
+//go:embed lucide/square.svg
+var Square []byte
+
+//go:embed lucide/check.svg
+var Check []byte
+
+//go:embed lucide/panel-left.svg
+var PanelLeft []byte
+
+//go:embed lucide/panel-right.svg
+var PanelRight []byte
+
+//go:embed lucide/panel-top.svg
+var PanelTop []byte
+
+//go:embed lucide/folder.svg
+var Folder []byte
+
+//go:embed lucide/keyboard.svg
+var Keyboard []byte
+
+//go:embed lucide/chevrons-down-up.svg
+var ChevronsDownUp []byte
+
+//go:embed lucide/rotate-ccw.svg
+var RotateCcw []byte
+
 func newIcon(iconData []byte) *giosvg.Icon {
 	vector, err := giosvg.NewVector(iconData)
 	if err != nil {

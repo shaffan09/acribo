@@ -131,8 +131,11 @@ func (t *TipArea) Layout(gtx C, tip cmp.Tooltip, w layout.Widget) D {
 					xOffset = originalMin.X
 					yOffset = (originalMin.Y / 2) - (dims.Size.Y / 2)
 				case layout.W:
-					xOffset = -originalMin.X
+					xOffset = -dims.Size.X
 					yOffset = (originalMin.Y / 2) - (dims.Size.Y / 2)
+				case layout.N:
+					xOffset = (originalMin.X / 2) - (dims.Size.X / 2)
+					yOffset = -dims.Size.Y
 				default:
 					xOffset = (originalMin.X / 2) - (dims.Size.X / 2)
 					yOffset = originalMin.Y
@@ -157,9 +160,13 @@ type TipIconButtonStyle struct {
 
 // TipIconButton creates a TipIconButtonStyle.
 func TipIconButton(th *theme.Theme, area *TipArea, label string) TipIconButtonStyle {
+	tip := cmp.PlatformTooltip(th.Theme, label)
+	tip.Bg = th.Fg
+	tip.Text.Color = th.Bg
+	tip.Text.TextSize = th.TextSize * 0.9
 	return TipIconButtonStyle{
 		State:   area,
-		Tooltip: cmp.PlatformTooltip(th.Theme, label),
+		Tooltip: tip,
 	}
 }
 

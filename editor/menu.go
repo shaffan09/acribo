@@ -1,7 +1,6 @@
 package editor
 
 import (
-	"fmt"
 	"io"
 	"strings"
 
@@ -15,6 +14,8 @@ import (
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gvcode"
 	"looz.ws/typstify/i18n"
+	"looz.ws/typstify/keymap"
+	"looz.ws/typstify/widgets"
 )
 
 func EditorMenuOptions(gtx C, editor *TextEditor) [][]menu.MenuOption {
@@ -27,7 +28,7 @@ func EditorMenuOptions(gtx C, editor *TextEditor) [][]menu.MenuOption {
 			},
 
 			Layout: func(gtx C, th *theme.Theme) D {
-				return layoutOption(gtx, th, i18n.Translate("Quick Fix"), ";")
+				return layoutOption(gtx, th, i18n.Translate("Quick Fix"), editor.keymap().Label(keymap.QuickFix))
 			},
 		})
 	}
@@ -48,7 +49,7 @@ func editorMenuOptions(gtx C, editor *TextEditor) [][]menu.MenuOption {
 				},
 
 				Layout: func(gtx C, th *theme.Theme) D {
-					return layoutOption(gtx, th, i18n.Translate("Copy"), "C")
+					return layoutOption(gtx, th, i18n.Translate("Copy"), textShortcut("C"))
 				},
 			},
 			// cut
@@ -63,7 +64,7 @@ func editorMenuOptions(gtx C, editor *TextEditor) [][]menu.MenuOption {
 				},
 
 				Layout: func(gtx C, th *theme.Theme) D {
-					return layoutOption(gtx, th, i18n.Translate("Cut"), "X")
+					return layoutOption(gtx, th, i18n.Translate("Cut"), textShortcut("X"))
 				},
 			},
 			// paste
@@ -78,7 +79,7 @@ func editorMenuOptions(gtx C, editor *TextEditor) [][]menu.MenuOption {
 				},
 
 				Layout: func(gtx C, th *theme.Theme) D {
-					return layoutOption(gtx, th, i18n.Translate("Paste"), "V")
+					return layoutOption(gtx, th, i18n.Translate("Paste"), textShortcut("V"))
 				},
 			},
 			// search & replace
@@ -89,13 +90,13 @@ func editorMenuOptions(gtx C, editor *TextEditor) [][]menu.MenuOption {
 				},
 
 				Layout: func(gtx C, th *theme.Theme) D {
-					return layoutOption(gtx, th, i18n.Translate("Find & Replace"), "F")
+					return layoutOption(gtx, th, i18n.Translate("Find & Replace"), editor.keymap().Label(keymap.Find))
 				},
 			},
 			// Lock & Unlock
 			{
 				OnClicked: func() error {
-					editor.state.WithOptions(gvcode.ReadOnlyMode(editor.state.Mode() != gvcode.ModeReadOnly))
+					editor.toggleLock()
 					return nil
 				},
 
@@ -104,14 +105,13 @@ func editorMenuOptions(gtx C, editor *TextEditor) [][]menu.MenuOption {
 					if editor.state.Mode() == gvcode.ModeReadOnly {
 						label = i18n.Translate("Unlock")
 					}
-					return layoutOption(gtx, th, label, "L")
+					return layoutOption(gtx, th, label, editor.keymap().Label(keymap.ToggleLock))
 				},
 			},
 			// wrap line
 			{
 				OnClicked: func() error {
-					editor.state.WithOptions(gvcode.WrapLine(!editor.wrapLine))
-					editor.wrapLine = !editor.wrapLine
+					editor.toggleWrap()
 					return nil
 				},
 
@@ -120,14 +120,19 @@ func editorMenuOptions(gtx C, editor *TextEditor) [][]menu.MenuOption {
 					if !editor.wrapLine {
 						label = i18n.Translate("Wrap Lines")
 					}
-					return layoutOption(gtx, th, label, "W")
+					return layoutOption(gtx, th, label, editor.keymap().Label(keymap.ToggleWrap))
 				},
 			},
 		},
 	}
 }
 
-func layoutOption(gtx C, th *theme.Theme, name string, shortcutKey string) D {
+// textShortcut returns the label of a shortcut which is handled by all text fields.
+func textShortcut(name key.Name) string {
+	return keymap.Chord{Modifiers: key.ModShortcut, Name: name}.Label()
+}
+
+func layoutOption(gtx C, th *theme.Theme, name string, shortcut string) D {
 	return layout.Flex{
 		Axis:      layout.Horizontal,
 		Alignment: layout.Middle,
@@ -138,14 +143,9 @@ func layoutOption(gtx C, th *theme.Theme, name string, shortcutKey string) D {
 		}),
 		layout.Rigid(layout.Spacer{Width: unit.Dp(20)}.Layout),
 		layout.Rigid(func(gtx C) D {
-			var modKey key.Name
-			if key.ModShortcut == key.ModCommand {
-				modKey = key.NameCommand
-			} else {
-				modKey = key.NameCtrl
-			}
-
-			return material.Label(th.Theme, th.TextSize, fmt.Sprintf("%s+%s", modKey, shortcutKey)).Layout(gtx)
+			lb := material.Label(th.Theme, th.TextSize*0.9, shortcut)
+			lb.Color = widgets.FaintColor(th)
+			return lb.Layout(gtx)
 		}),
 	)
 }

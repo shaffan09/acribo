@@ -19,6 +19,8 @@ type Settings struct {
 	tpix     *TpixSettings
 	acpAgent *AcpAgentSettings
 	grammar  *GrammarSettings
+	layout   *LayoutSettings
+	shortcut *ShortcutSettings
 }
 
 // ConfigRoot returns the directory where the settings and app data are stored.
@@ -135,6 +137,29 @@ func (s *Settings) Grammar() *GrammarSettings {
 
 	s.grammar.Load()
 	return s.grammar
+}
+
+func (s *Settings) Layout() *LayoutSettings {
+	if s.layout == nil {
+		s.layout = &LayoutSettings{
+			baseModel: s.initModel("layout"),
+		}
+	}
+
+	s.layout.Load()
+	s.layout.Validate()
+	return s.layout
+}
+
+func (s *Settings) Shortcuts() *ShortcutSettings {
+	if s.shortcut == nil {
+		s.shortcut = &ShortcutSettings{
+			baseModel: s.initModel("shortcuts"),
+		}
+	}
+
+	s.shortcut.Load()
+	return s.shortcut
 }
 
 func (s *Settings) initModel(name string) baseModel {

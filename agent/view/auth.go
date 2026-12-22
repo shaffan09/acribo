@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"sync"
 
 	"gioui.org/font"
 	"gioui.org/layout"
@@ -13,6 +14,7 @@ import (
 	"github.com/coder/acp-go-sdk"
 	"github.com/oligo/gioview/theme"
 	"looz.ws/typstify/i18n"
+	"looz.ws/typstify/widgets"
 )
 
 type AuthFunction func(ctx context.Context, methodID string) error
@@ -22,33 +24,57 @@ type AuthenticationView struct {
 	authMethods     []acp.AuthMethod
 	authMethodClick []*widget.Clickable
 	authFunc        AuthFunction
-	authErr         error
-	authSuccess     bool
+	invalidate      func()
+
+	mu          sync.Mutex
+	authErr     error
+	authSuccess bool
+	running     bool
 }
 
-func NewAuthenticationView(agentInfo acp.Implementation, authMethods []acp.AuthMethod, authFunc AuthFunction) *AuthenticationView {
+func NewAuthenticationView(agentInfo acp.Implementation, authMethods []acp.AuthMethod, authFunc AuthFunction, invalidate func()) *AuthenticationView {
 	return &AuthenticationView{
 		agentInfo:   agentInfo,
 		authMethods: authMethods,
 		authFunc:    authFunc,
+		invalidate:  invalidate,
 	}
 }
 
-func (a *AuthenticationView) AuthErr() error {
-	return a.authErr
+func (a *AuthenticationView) Authenticated() bool {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	return a.authSuccess
 }
 
-func (a *AuthenticationView) Authenticated() bool {
-	return a.authSuccess
+// authenticate runs in the background, as the user may have to sign in with the browser.
+func (a *AuthenticationView) authenticate(method acp.AuthMethod) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	if a.running {
+		return
+	}
+	a.running, a.authErr = true, nil
+
+	go func() {
+		err := a.authFunc(context.Background(), methodID(method))
+		a.mu.Lock()
+		a.running, a.authErr, a.authSuccess = false, err, err == nil
+		a.mu.Unlock()
+		a.invalidate()
+	}()
 }
 
 func (a *AuthenticationView) Layout(gtx C, th *theme.Theme) D {
 	for idx, clk := range a.authMethodClick {
 		if clk.Clicked(gtx) {
-			a.authErr = a.authFunc(context.Background(), methodID(a.authMethods[idx]))
-			a.authSuccess = a.authErr == nil
+			a.authenticate(a.authMethods[idx])
 		}
 	}
+
+	a.mu.Lock()
+	running, authErr := a.running, a.authErr
+	a.mu.Unlock()
 
 	return layout.Center.Layout(gtx, func(gtx C) D {
 		return layout.Flex{
@@ -59,12 +85,19 @@ func (a *AuthenticationView) Layout(gtx C, th *theme.Theme) D {
 				if a.agentInfo.Title != nil {
 					agentName = *a.agentInfo.Title
 				}
-				title := material.H5(th.Theme, strings.ToTitle(agentName))
-				title.Font.Weight = font.Bold
+				title := material.Label(th.Theme, th.TextSize*1.2, i18n.Translate("Sign in to %s", agentName))
+				title.Font.Weight = font.SemiBold
 				return title.Layout(gtx)
 			}),
 			layout.Rigid(func(gtx C) D {
 				lb := material.Label(th.Theme, th.TextSize, i18n.Translate("Please choose a method to authenticate the agent:"))
+				lb.Color = widgets.MutedColor(th)
+				if running {
+					lb.Text = i18n.Translate("Waiting for the authentication to finish...")
+				} else if authErr != nil {
+					lb.Text = authErr.Error()
+					lb.Color = widgets.DangerColor
+				}
 				return lb.Layout(gtx)
 			}),
 			layout.Rigid(layout.Spacer{Height: unit.Dp(12)}.Layout),
@@ -90,9 +123,9 @@ func (a *AuthenticationView) Layout(gtx C, th *theme.Theme) D {
 
 func (a *AuthenticationView) layoutAuthMethod(gtx C, th *theme.Theme, m acp.AuthMethod) D {
 	return widget.Border{
-		Color:        th.Fg,
-		Width:        unit.Dp(0.5),
-		CornerRadius: unit.Dp(6),
+		Color:        widgets.LineColor(th),
+		Width:        unit.Dp(1),
+		CornerRadius: widgets.Radius,
 	}.Layout(gtx, func(gtx C) D {
 		return layout.UniformInset(unit.Dp(12)).Layout(gtx, func(gtx C) D {
 			return layout.Flex{Axis: layout.Vertical}.Layout(gtx,

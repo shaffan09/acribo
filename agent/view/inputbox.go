@@ -16,7 +16,6 @@ import (
 	"gioui.org/unit"
 	"gioui.org/widget/material"
 	"github.com/coder/acp-go-sdk"
-	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gvcode"
 	"github.com/oligo/gvcode/addons/completion"
@@ -26,15 +25,16 @@ import (
 
 	"looz.ws/typstify/agent"
 	"looz.ws/typstify/i18n"
+	"looz.ws/typstify/widgets"
 )
 
 type InputBox struct {
 	rootDir string
 	*gvcode.Editor
-	colorScheme *syntax.ColorScheme
-	cmdPopup    *completion.CompletionPopup
-	rsPopup     *completion.CompletionPopup
-	submit      bool
+	completion gvcode.Completion
+	cmdPopup   *completion.CompletionPopup
+	rsPopup    *completion.CompletionPopup
+	submit     bool
 }
 
 func newInputBox(session *agent.ACPSession) *InputBox {
@@ -59,25 +59,26 @@ func newInputBox(session *agent.ACPSession) *InputBox {
 	ed.WithOptions(gvcode.WithAutoCompletion(cm))
 
 	b := &InputBox{
-		rootDir:  session.Cwd,
-		Editor:   ed,
-		cmdPopup: cmdPopup,
-		rsPopup:  rsPopup,
+		rootDir:    session.Cwd,
+		Editor:     ed,
+		completion: cm,
+		cmdPopup:   cmdPopup,
+		rsPopup:    rsPopup,
 	}
 
-	ed.RegisterCommand("input-box",
-		key.Filter{Name: key.NameEnter, Required: key.ModShift},
-		func(gtx layout.Context, evt key.Event) gvcode.EditorEvent {
-			b.submit = true
-			return nil
-		})
-
-	ed.RegisterCommand("input-box",
-		key.Filter{Name: key.NameReturn, Required: key.ModShift},
-		func(gtx layout.Context, evt key.Event) gvcode.EditorEvent {
-			b.submit = true
-			return nil
-		})
+	// Enter sends the message, and Shift+Enter starts a new line. While the completion popup
+	// is visible, it registers its own handlers which take precedence.
+	for _, name := range []key.Name{key.NameReturn, key.NameEnter} {
+		ed.RegisterCommand(b, key.Filter{Name: name, Optional: key.ModShift},
+			func(gtx layout.Context, evt key.Event) gvcode.EditorEvent {
+				if evt.Modifiers.Contain(key.ModShift) {
+					ed.Insert("\n")
+					return gvcode.ChangeEvent{}
+				}
+				b.submit = true
+				return nil
+			})
+	}
 
 	return b
 }
@@ -108,11 +109,19 @@ func (b *InputBox) Layout(gtx C, th *theme.Theme) D {
 		gvcode.WithColorScheme(cs),
 	)
 
-	gtx.Constraints.Max.Y = min(gtx.Dp(unit.Dp(120)), gtx.Constraints.Max.Y)
-	popupSize := image.Point{
-		X: int(float32(gtx.Constraints.Max.X) * 0.8),
-		Y: int(float32(gtx.Constraints.Max.Y) * 0.9),
+	// The box grows with the text. The popup is drawn inside of it, so it needs space too.
+	lineHeight := int(float32(gtx.Sp(th.TextSize)) * 1.5)
+	height := max(b.Editor.TextView().FullDimensions().Size.Y+lineHeight/4, 2*lineHeight)
+	height = min(height, 10*lineHeight)
+	if b.completion.IsActive() {
+		height = max(height, gtx.Dp(unit.Dp(240)))
 	}
+	inset := gtx.Dp(unit.Dp(6))
+	gtx.Constraints.Max.Y = min(height+2*inset, gtx.Constraints.Max.Y)
+	popupSize := image.Pt(
+		min(gtx.Constraints.Max.X-2*inset, gtx.Dp(unit.Dp(420))),
+		max(gtx.Constraints.Max.Y-2*inset-2*lineHeight, lineHeight),
+	)
 	b.cmdPopup.Theme = th.Theme
 	b.cmdPopup.Size = popupSize
 	b.cmdPopup.TextSize = th.TextSize
@@ -122,21 +131,42 @@ func (b *InputBox) Layout(gtx C, th *theme.Theme) D {
 
 	return layout.UniformInset(unit.Dp(6)).Layout(gtx, func(gtx C) D {
 		macro := op.Record(gtx.Ops)
-		label := material.Label(th.Theme, th.TextSize, i18n.Translate("Type @ to include resource, and / to use skills."))
-		label.Color = misc.WithAlpha(th.Fg, 0xb0)
+		label := material.Label(th.Theme, th.TextSize, i18n.Translate("Ask anything about your document"))
+		label.Color = widgets.FaintColor(th)
+		label.MaxLines = 1
+		label.LineHeightScale = 1.5
 		_ = label.Layout(gtx)
 		call := macro.Stop()
 
 		editorDims := b.Editor.Layout(gtx, th.Shaper)
-
-		if b.Editor.Text() == "" {
+		if b.Editor.Len() == 0 {
 			call.Add(gtx.Ops)
 		}
-
 		return editorDims
 	})
-
 }
+
+// CanMention reports whether a file can be added to the message.
+func (b *InputBox) CanMention(path string) bool {
+	return mentionablePath.MatchString(path) && !strings.Contains(b.Text(), "@"+path)
+}
+
+// Mention adds a file to the message.
+func (b *InputBox) Mention(path string) {
+	if !b.CanMention(path) {
+		return
+	}
+	text := b.Text()
+	if text != "" && !strings.HasSuffix(text, " ") && !strings.HasSuffix(text, "\n") {
+		text += " "
+	}
+	b.SetText(text + "@" + path + " ")
+	end := b.Len()
+	b.SetCaret(end, end)
+}
+
+// mentionablePath matches the paths which are recognized by resourceMentionPattern.
+var mentionablePath = regexp.MustCompile(`^[\w\.\-\/]+$`)
 
 var resourceMentionPattern = regexp.MustCompile(`(?:^|\s)@([\w\.\-\/]+)(?:\s|$)`)
 

@@ -136,7 +136,7 @@ func (ui *UI) registerViews() {
 	vm.Register(dialog.PublishPkgDialogViewID, func() view.View { return dialog.NewPublishPkgDialog(ui.srv) })
 	vm.Register(dialog.SyncBibDialogViewID, func() view.View { return dialog.NewSyncBibDialog(ui.srv) })
 	vm.Register(dialog.ViewBibInfoDialogViewID, func() view.View { return dialog.NewBibInfoDialog(ui.srv) })
-	vm.Register(assistant.AgentChatViewID, func() view.View { return assistant.NewAgentChatView(ui.srv) })
+	vm.Register(assistant.AgentChatViewID, func() view.View { return assistant.NewAgentChatView(vm.assistant) })
 
 	ui.vm = vm
 	ui.srv.SetViewManager(vm.ViewManager)

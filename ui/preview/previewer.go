@@ -251,11 +251,10 @@ func (p *Previewer) Layout(gtx layout.Context, th *theme.Theme) layout.Dimension
 	}
 
 	// Left inset so the native webview doesn't cover the resize drag handle.
-	return layout.Inset{Left: unit.Dp(6)}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
-		absOffset := f32.Point{
-			X: float32(p.srv.WindowContentWidth - gtx.Constraints.Max.X),
-			Y: float32(p.srv.ViewAreaTopOffset),
-		}
+	inset := unit.Dp(6)
+	return layout.Inset{Left: inset}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+		origin := p.srv.PreviewOrigin
+		absOffset := f32.Point{X: float32(origin.X + gtx.Dp(inset)), Y: float32(origin.Y)}
 		return p.webview.Layout(gtx, th, absOffset)
 	})
 }

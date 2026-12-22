@@ -1,28 +1,32 @@
 package ui
 
 import (
+	"image"
 	"log"
 	"path/filepath"
 	"slices"
+	"sync/atomic"
 
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
 	"looz.ws/typstify/i18n"
+	"looz.ws/typstify/keymap"
 	"looz.ws/typstify/lsp"
 	"looz.ws/typstify/service"
+	"looz.ws/typstify/service/settings"
 	"looz.ws/typstify/ui/assistant"
-	"looz.ws/typstify/ui/dialog"
-	"looz.ws/typstify/ui/editors"
 	"looz.ws/typstify/ui/navpanel"
 	"looz.ws/typstify/ui/preview"
-	"looz.ws/typstify/ui/settings"
+	"looz.ws/typstify/ui/search"
+	st "looz.ws/typstify/ui/settings"
 	"looz.ws/typstify/ui/statusbar"
+	"looz.ws/typstify/utils"
 	"looz.ws/typstify/widgets"
 	"looz.ws/typstify/widgets/console"
-	appIcons "looz.ws/typstify/widgets/icons"
+	"looz.ws/typstify/widgets/icons"
 
 	"gioui.org/app"
-	"gioui.org/io/key"
+	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/op/clip"
@@ -33,13 +37,25 @@ import (
 )
 
 var (
-	previewIcon = appIcons.NewSvgIcon(appIcons.Columns2)
-	exportIcon  = appIcons.NewSvgIcon(appIcons.FileDown)
+	previewIcon   = icons.NewSvgIcon(icons.Columns2)
+	exportIcon    = icons.NewSvgIcon(icons.FileDown)
+	assistantIcon = icons.NewSvgIcon(icons.Sparkles)
+	slidesIcon    = icons.NewSvgIcon(icons.Presentation)
+	reloadIcon    = icons.NewSvgIcon(icons.RefreshCcw)
+	closeIcon     = icons.NewSvgIcon(icons.X)
+)
+
+// Sizes of the panels.
+const (
+	minMainWidth      = unit.Dp(320)
+	minExplorerWidth  = unit.Dp(180)
+	maxExplorerWidth  = unit.Dp(560)
+	minAssistantWidth = unit.Dp(280)
+	maxAssistantWidth = unit.Dp(900)
 )
 
 // previewable is implemented by views that render preview related controls in
-// their own chrome, e.g. the preview mode toggle in the status bar. The preview
-// panel itself is project level and drawn by the home view.
+// their own chrome. The preview panel itself is project level and drawn by the home view.
 type previewable interface {
 	SetPreviewer(previewer *preview.Previewer)
 }
@@ -50,78 +66,86 @@ type sourceNavigator interface {
 	GoTo(resolve func(text string) (line, col int))
 }
 
+// focuser is implemented by views which can take the keyboard focus.
+type focuser interface {
+	Focus(gtx C)
+}
+
+// HomeView is the content of the window. The activity rail and the explorer are at one
+// side, the assistant can be docked at any side, and the remaining space is used by the
+// tabs with the preview and the console.
 type HomeView struct {
 	view.ViewManager
-	window       *app.Window
-	srv          *service.ServiceFacade
-	sidebar      *navpanel.NavDrawer
-	tabbar       *navpanel.Tabbar
-	statusBar    *statusbar.StatusBar
-	consolePanel *console.Console
-	menuPanel    *navpanel.MenuPanel
+	window *app.Window
+	srv    *service.ServiceFacade
+	queue  utils.UIQueue
 
-	// horizontal resizer
-	resizer         widgets.Resize
-	lastResizeWidth int
-	lastResizeRatio float32
-	bar             *widgets.ResizeBar
+	rail      *navpanel.Rail
+	sidebar   *navpanel.NavDrawer
+	tabbar    *navpanel.Tabbar
+	statusBar *statusbar.StatusBar
+	assistant *assistant.Panel
+	palette   *search.Palette
+	welcome   *WelcomeView
 
-	// console and main view resizer
-	yresizer   *widgets.Resize
-	lastYRatio float32
-	hbar       *widgets.ResizeBar
+	explorerDock  widgets.Dock
+	assistantDock widgets.Dock
+	// assistantOpen is set if the assistant is shown at a side. It is not saved, as showing
+	// it starts the agent.
+	assistantOpen bool
 
-	// preview resizer (view | preview split)
-	previewResizer *widgets.Resize
-	previewBar     *widgets.ResizeBar
+	consolePanel   *console.Console
+	consoleResizer widgets.Resize
+	consoleBar     *widgets.ResizeBar
+
 	previewer      *preview.Previewer
+	previewResizer widgets.Resize
+	previewBar     *widgets.ResizeBar
 
-	// project level actions rendered in the tab line.
-	previewBtn widget.Clickable
-	exportBtn  widget.Clickable
+	searchBtn, previewBtn, exportBtn, assistantBtn widgets.IconButton
+	slidesBtn, reloadBtn, hidePreviewBtn           widgets.IconButton
 
-	welcome      WelcomeView
-	accountClick widget.Clickable
+	// focusEditor requests the keyboard focus for the current view.
+	focusEditor bool
+	choosing    atomic.Bool
+	hasModal    bool
+	metric      unit.Metric
 }
 
 func (hv *HomeView) ID() string {
 	return "Home"
 }
 
-func (hv *HomeView) toggleConsole() {
-	hv.consolePanel.ShowConsole = !hv.consolePanel.ShowConsole
-
-	if !hv.consolePanel.ShowConsole {
-		hv.lastYRatio = hv.yresizer.Ratio
-		hv.yresizer.Ratio = 1.0
-	} else {
-		hv.yresizer.Ratio = hv.lastYRatio
-
-	}
-}
-
-func (hv *HomeView) toggleChat() {
-	projectDir := hv.srv.CurrentProjectDir()
-	if projectDir == "" {
-		return
-	}
-
-	intent := view.Intent{
-		Target:      assistant.AgentChatViewID,
-		ShowAsModal: false,
-		RequireNew:  false,
-	}
-	hv.srv.RequestSwitch(intent)
-}
-
 func (hv *HomeView) update(gtx C) {
-	// handle events and states update
-	showConsoleClicked, showChatClicked := hv.statusBar.Update(gtx)
-	if showConsoleClicked {
-		hv.toggleConsole()
+	hv.queue.Run()
+	hv.sidebar.Explorer().Update(gtx)
+	hv.assistant.Update()
+
+	hv.hasModal = false
+	for range hv.ModalViews() {
+		hv.hasModal = true
 	}
-	if showChatClicked {
-		hv.toggleChat()
+
+	// A key is delivered to the first one asking for it, so this has to be done before any
+	// widget is updated.
+	if !hv.hasModal {
+		for _, id := range hv.srv.Keymap().Pressed(gtx, keymap.Global, nil) {
+			if hv.palette.IsVisible() && id != keymap.SearchFiles && id != keymap.SearchText && id != keymap.CommandPalette {
+				hv.closePalette()
+			}
+			hv.Run(id)
+		}
+	}
+	wasVisible := hv.palette.IsVisible()
+	hv.palette.Update(gtx)
+	if wasVisible && !hv.palette.IsVisible() && !hv.assistantVisible() {
+		hv.focusEditor = true
+	}
+
+	if console, chat := hv.statusBar.Update(gtx); console {
+		hv.Run(keymap.ToggleConsole)
+	} else if chat {
+		hv.Run(keymap.ToggleAssistant)
 	}
 
 	hv.previewer.Update(gtx)
@@ -129,238 +153,202 @@ func (hv *HomeView) update(gtx C) {
 		hv.openSource(gtx, *jump)
 	}
 
-	// global key handler, without a focused target.
-	for {
-		e, ok := gtx.Event(
-			key.Filter{Name: "D", Required: key.ModShortcut}, // toggle hide/show of drawer.
-			key.Filter{Name: "K", Required: key.ModShortcut}, // toggle hide/show of console.
-			key.Filter{Name: "L", Required: key.ModShortcut}, // toggle hide/show of chat.
-		)
-		if !ok {
-			break
-		}
-
-		switch event := e.(type) {
-		case key.Event:
-			if event.State != key.Press {
-				continue
-			}
-
-			if event.Name == "D" && event.Modifiers.Contain(key.ModShortcut) {
-				hv.menuPanel.IsDrawerHidden = !hv.menuPanel.IsDrawerHidden
-			}
-
-			if event.Name == "K" && event.Modifiers.Contain(key.ModShortcut) {
-				hv.toggleConsole()
-			}
-
-			if event.Name == "L" && event.Modifiers.Contain(key.ModShortcut) {
-				hv.toggleChat()
-			}
+	for btn, id := range map[*widgets.IconButton]keymap.ID{
+		&hv.searchBtn:      keymap.SearchFiles,
+		&hv.previewBtn:     keymap.TogglePreview,
+		&hv.exportBtn:      keymap.Export,
+		&hv.assistantBtn:   keymap.ToggleAssistant,
+		&hv.hidePreviewBtn: keymap.TogglePreview,
+	} {
+		if btn.Clicked(gtx) {
+			hv.Run(id)
 		}
 	}
-
-	if hv.accountClick.Clicked(gtx) {
-		hv.RequestSwitch(view.Intent{
-			Target: settings.SettingViewID,
-			Params: map[string]any{
-				"tabIdx": 4, // hardcoded tpix tab index in setting page.
-			},
-		})
+	if hv.slidesBtn.Clicked(gtx) {
+		hv.previewer.ToggleMode()
+	}
+	if hv.reloadBtn.Clicked(gtx) {
+		hv.previewer.Restart()
 	}
 }
 
 func (hv *HomeView) Layout(gtx C, th *theme.Theme, deco *widget.Decorations, title string) layout.Dimensions {
+	hv.metric = gtx.Metric
 	hv.update(gtx)
+	widgets.FillBackground(gtx, th.Bg)
 
-	dims := layout.Flex{
-		Axis:      layout.Vertical,
-		Alignment: layout.Start,
-	}.Layout(gtx,
-		// layout.Rigid(func(gtx C) D {
-		// 	d := decoration.Decorations(th, deco, ^system.Action(0), title)
-		// 	d.Background = th.Bg2
-		// 	d.Foreground = th.Fg
-		// 	d.Title.Color = th.Fg
-		// 	return d.Layout(gtx)
-		// }),
-		layout.Flexed(1, func(gtx C) D {
-			// Store window layout metrics for native webview positioning.
-			hv.srv.WindowContentWidth = gtx.Constraints.Max.X
-
-			if hv.resizer == (widgets.Resize{}) {
-				hv.resizer.Axis = layout.Horizontal
-				hv.resizer.Ratio = float32(gtx.Dp(unit.Dp(280))) / float32(gtx.Constraints.Max.X)
-				hv.lastResizeWidth = gtx.Constraints.Max.X
-				hv.lastResizeRatio = hv.resizer.Ratio
-			}
-
-			if hv.lastResizeWidth != gtx.Constraints.Max.X {
-				hv.resizer.Ratio = (float32(hv.lastResizeWidth) * hv.lastResizeRatio) / float32(gtx.Constraints.Max.X)
-				hv.lastResizeWidth = gtx.Constraints.Max.X
-				hv.lastResizeRatio = hv.resizer.Ratio
-			} else if hv.lastResizeRatio != hv.resizer.Ratio {
-				hv.lastResizeWidth = gtx.Constraints.Max.X
-				hv.lastResizeRatio = hv.resizer.Ratio
-			}
-
-			if hv.menuPanel.IsDrawerHidden {
-				return hv.layoutMain(gtx, th)
-			}
-
-			return hv.resizer.Layout(gtx,
-				// navdrawer
-				func(gtx C) D {
-					return navpanel.NaviDrawerStyle{
-						NavDrawer: hv.sidebar,
-						Bg:        th.Bg2,
-					}.Layout(gtx, th)
-
-				},
-				// switchable view
-				func(gtx C) D {
-					return hv.layoutMain(gtx, th)
-				},
-
-				func(gtx C) D {
-					if hv.bar == nil {
-						hv.bar = widgets.NewResizeBar(layout.Vertical)
-					}
-
-					return hv.bar.Layout(gtx, th)
-				},
-			)
-		}),
-		layout.Rigid(func(gtx C) D {
-			rect := clip.Rect{Max: gtx.Constraints.Max}
-			paint.FillShape(gtx.Ops, th.Bg2, rect.Op())
-			return layout.Flex{
-				Gap:     gtx.Dp(unit.Dp(4)),
-				Spacing: layout.SpaceBetween,
-			}.Layout(gtx,
-				layout.Rigid(func(gtx C) D {
-					return hv.menuPanel.Layout(gtx, th)
-				}),
-				layout.Flexed(1, func(gtx C) D {
-					return hv.statusBar.Layout(gtx, th)
-
-				}),
-			)
-		}),
+	dims := layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+		layout.Flexed(1, func(gtx C) D { return hv.layoutPanels(gtx, th) }),
+		layout.Rigid(func(gtx C) D { return hv.statusBar.Layout(gtx, th) }),
 	)
 
-	modalIter := hv.ModalViews()
+	hv.palette.Layout(gtx, th)
+	hv.layoutModals(gtx, th)
 
-	var allModals []*view.ModalView
-	for modal := range modalIter {
+	if hv.focusEditor {
+		hv.focusEditor = false
+		if vw, ok := hv.CurrentView().(focuser); ok && !hv.palette.IsVisible() {
+			vw.Focus(gtx)
+		}
+	}
+	return dims
+}
+
+func (hv *HomeView) layoutModals(gtx C, th *theme.Theme) {
+	var modals []*view.ModalView
+	for modal := range hv.ModalViews() {
 		modal.Halted = true
 		modal.MaxWidth = unit.Dp(960)
 		modal.MaxHeight = 0.8
-		modal.Radius = unit.Dp(8)
-		modal.Padding = layout.Inset{
-			Top:    unit.Dp(24),
-			Bottom: unit.Dp(24),
-			Left:   unit.Dp(20),
-			Right:  unit.Dp(20),
-		}
-
-		allModals = append(allModals, modal)
-
+		modal.Radius = widgets.RadiusLarge
+		modal.Padding = layout.Inset{Top: unit.Dp(24), Bottom: unit.Dp(24), Left: unit.Dp(20), Right: unit.Dp(20)}
+		modals = append(modals, modal)
 	}
 
-	for i, modal := range allModals {
+	for i, modal := range modals {
 		modal.ShowUp(gtx)
-
-		if i == len(allModals)-1 {
+		if i == len(modals)-1 {
 			modal.Halted = false
 		}
 
-		// closing modal view
 		if modal.IsClosed(gtx) {
-			// should be the top most view.
+			// It is the top most view.
 			hv.FinishModalView()
 			gtx.Execute(op.InvalidateCmd{})
 		} else {
 			modal.Layout(gtx, th)
 		}
-
 	}
-
-	return dims
 }
 
-func (hv *HomeView) layoutMain(gtx C, th *theme.Theme) D {
-	// draw the background
+// layoutPanels arranges the rail, the explorer, the assistant and the main area.
+func (hv *HomeView) layoutPanels(gtx C, th *theme.Theme) D {
+	size := gtx.Constraints.Max
+	places := hv.layoutSettings()
+	explorerRight := places.ExplorerSide == settings.PlaceRight
+	assistantRight := places.AssistantPlace != settings.PlaceLeft
+	showExplorer, showAssistant := hv.sidebarVisible(), hv.assistantDocked()
+
+	// The panels shrink before the main area gets too small.
+	available := size.X - gtx.Dp(navpanel.RailWidth) - gtx.Dp(minMainWidth)
+	explorerWidth, assistantWidth := 0, 0
+	if showExplorer {
+		reserved := 0
+		if showAssistant {
+			reserved = gtx.Dp(minAssistantWidth)
+		}
+		explorerWidth = hv.explorerDock.Update(gtx, explorerRight, available-reserved)
+		if hv.explorerDock.Resized() {
+			hv.saveLayout(func(l *settings.LayoutSettings) { l.ExplorerWidth = float32(hv.explorerDock.Width) })
+		}
+	}
+	if showAssistant {
+		assistantWidth = hv.assistantDock.Update(gtx, assistantRight, available-explorerWidth)
+		if hv.assistantDock.Resized() {
+			hv.saveLayout(func(l *settings.LayoutSettings) { l.AssistantWidth = float32(hv.assistantDock.Width) })
+		}
+	}
+
+	rail := func(gtx C) D {
+		return hv.rail.Layout(gtx, th, explorerRight, showExplorer, hv.sidebar.Current())
+	}
+	explorer := func(gtx C) D {
+		if !showExplorer {
+			return D{}
+		}
+		return hv.explorerDock.Layout(gtx, th, explorerRight, explorerWidth, th.Bg2, func(gtx C) D { return hv.sidebar.Layout(gtx, th) })
+	}
+	chat := func(gtx C) D {
+		if !showAssistant {
+			return D{}
+		}
+		return hv.assistantDock.Layout(gtx, th, assistantRight, assistantWidth, th.Bg, func(gtx C) D { return hv.assistant.Layout(gtx, th, true) })
+	}
+
+	mainX := 0
+	if !explorerRight {
+		mainX += gtx.Dp(navpanel.RailWidth) + explorerWidth
+	}
+	if !assistantRight {
+		mainX += assistantWidth
+	}
+	mainArea := layout.Flexed(1, func(gtx C) D { return hv.layoutMain(gtx, th, mainX) })
+
+	// The explorer is at the edge of the window.
+	var children []layout.FlexChild
+	if !explorerRight {
+		children = append(children, layout.Rigid(rail), layout.Rigid(explorer))
+	}
+	if !assistantRight {
+		children = append(children, layout.Rigid(chat))
+	}
+	children = append(children, mainArea)
+	if assistantRight {
+		children = append(children, layout.Rigid(chat))
+	}
+	if explorerRight {
+		children = append(children, layout.Rigid(explorer), layout.Rigid(rail))
+	}
+	layout.Flex{}.Layout(gtx, children...)
+	return D{Size: size}
+}
+
+// layoutMain lays out the tabs and the current view. originX is the position of the area
+// in the window.
+func (hv *HomeView) layoutMain(gtx C, th *theme.Theme, originX int) D {
 	gtx.Constraints.Min = gtx.Constraints.Max
-	rect := clip.Rect{Max: gtx.Constraints.Max}
-	paint.FillShape(gtx.Ops, th.Bg, rect.Op())
+	defer clip.Rect{Max: gtx.Constraints.Max}.Push(gtx.Ops).Pop()
 
-	rightPanelH := gtx.Constraints.Max.Y
-
-	return layout.Flex{
-		Axis:      layout.Vertical,
-		Alignment: layout.Middle,
-	}.Layout(gtx,
-		// horizontal navbar
-		layout.Rigid(func(gtx C) D {
-			return layout.Flex{
-				Axis:      layout.Horizontal,
-				Spacing:   layout.SpaceBetween,
-				Alignment: layout.Middle,
-				Gap:       gtx.Dp(unit.Dp(4)),
-			}.Layout(gtx,
-				layout.Flexed(1, func(gtx C) D {
-					return hv.tabbar.Layout(gtx, th)
-				}),
-
-				// The project actions are grouped with the account button so that
-				// they stay next to it instead of spreading across the spare space
-				// of the tab line.
-				layout.Rigid(func(gtx C) D {
-					return layout.Flex{
-						Axis:      layout.Horizontal,
-						Alignment: layout.Middle,
-						Gap:       gtx.Dp(unit.Dp(6)),
-					}.Layout(gtx,
-						layout.Rigid(func(gtx C) D {
-							return hv.layoutTopActions(gtx, th)
-						}),
-						layout.Rigid(func(gtx C) D {
-							return hv.layoutAccountInfo(gtx, th)
-						}),
-					)
-				}),
-			)
-		}),
-		layout.Rigid(func(gtx C) D {
-			return layout.Spacer{Height: unit.Dp(1)}.Layout(gtx)
-		}),
-
+	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+		layout.Rigid(func(gtx C) D { return hv.layoutTabStrip(gtx, th) }),
 		layout.Flexed(1, func(gtx C) D {
-			// Top offset = tabbar + spacer = rightPanelH - this child's height.
-			hv.srv.ViewAreaTopOffset = rightPanelH - gtx.Constraints.Max.Y
+			origin := image.Pt(originX, gtx.Dp(widgets.HeaderHeight))
 			if !hv.consolePanel.ShowConsole {
-				return hv.layoutView(gtx, th)
+				return hv.layoutView(gtx, th, origin)
 			}
-
-			return hv.yresizer.Layout(gtx,
-				func(gtx C) D {
-					return hv.layoutView(gtx, th)
-				},
-				func(gtx C) D {
-					return hv.consolePanel.Layout(gtx, th)
-				},
-				func(gtx C) D {
-					if hv.hbar == nil {
-						hv.hbar = widgets.NewResizeBar(layout.Horizontal)
-					}
-
-					return hv.hbar.Layout(gtx, th)
-				},
+			return hv.consoleResizer.Layout(gtx,
+				func(gtx C) D { return hv.layoutView(gtx, th, origin) },
+				func(gtx C) D { return hv.consolePanel.Layout(gtx, th) },
+				func(gtx C) D { return hv.consoleBar.Layout(gtx, th) },
 			)
 		}),
 	)
+}
 
+// layoutTabStrip lays out the tabs, and the actions of the project next to them.
+func (hv *HomeView) layoutTabStrip(gtx C, th *theme.Theme) D {
+	size := image.Pt(gtx.Constraints.Max.X, gtx.Dp(widgets.HeaderHeight))
+	paint.FillShape(gtx.Ops, th.Bg2, clip.Rect{Max: size}.Op())
+	line := max(1, gtx.Dp(unit.Dp(1)))
+	paint.FillShape(gtx.Ops, widgets.LineColor(th), clip.Rect{Min: image.Pt(0, size.Y-line), Max: size}.Op())
+	gtx.Constraints = layout.Exact(size)
+
+	km := hv.srv.Keymap()
+	action := func(btn *widgets.IconButton, icon *icons.SvgIcon, tip string, id keymap.ID, active, enabled bool) layout.FlexChild {
+		return layout.Rigid(func(gtx C) D {
+			if !enabled {
+				gtx = gtx.Disabled()
+			}
+			// The preview covers everything below the tabs, so the tips are at the side.
+			return btn.Layout(gtx, th, widgets.IconButtonStyle{Icon: icon, Tip: tip, Shortcut: km.Label(id), TipSide: layout.W, Active: active})
+		})
+	}
+	hasProject := hv.srv.CurrentProjectDir() != ""
+
+	return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+		layout.Flexed(1, func(gtx C) D { return hv.tabbar.Layout(gtx, th) }),
+		layout.Rigid(func(gtx C) D {
+			gtx.Constraints.Min = image.Point{}
+			return layout.Inset{Left: unit.Dp(8), Right: unit.Dp(8)}.Layout(gtx, func(gtx C) D {
+				return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(4))}.Layout(gtx,
+					action(&hv.searchBtn, searchIcon, i18n.Translate("Search"), keymap.SearchFiles, false, true),
+					action(&hv.previewBtn, previewIcon, i18n.Translate("Preview"), keymap.TogglePreview, hv.previewer.IsVisible(), hasProject),
+					action(&hv.exportBtn, exportIcon, i18n.Translate("Export"), keymap.Export, false, hasProject),
+					action(&hv.assistantBtn, assistantIcon, i18n.Translate("AI Assistant"), keymap.ToggleAssistant, hv.assistantVisible(), true),
+				)
+			})
+		}),
+	)
 }
 
 // openSource moves the caret to the source of an element clicked in the preview.
@@ -373,164 +361,96 @@ func (hv *HomeView) openSource(gtx C, jump lsp.SourceJump) {
 		return
 	}
 
-	isTarget := func(v view.View) bool {
-		nav, ok := v.(sourceNavigator)
-		return ok && filepath.Clean(nav.File()) == filepath.Clean(jump.File)
-	}
-
-	if !isTarget(hv.CurrentView()) {
-		if idx := slices.IndexFunc(hv.OpenedViews(), isTarget); idx >= 0 {
-			hv.previewer.KeepPage = true
-			hv.SwitchTab(idx)
-			hv.previewer.KeepPage = false
-		} else {
-			err := hv.RequestSwitch(view.Intent{
-				Target:     editors.TypstEditorViewID,
-				RequireNew: true,
-				Params:     map[string]interface{}{"path": jump.File},
-			})
-			if err != nil {
-				log.Println("open source file failed: ", err)
-				return
-			}
-		}
-	}
-
-	if nav, ok := hv.CurrentView().(sourceNavigator); ok {
+	hv.previewer.KeepPage = true
+	nav := hv.navigateTo(jump.File)
+	hv.previewer.KeepPage = false
+	if nav != nil {
 		nav.GoTo(resolve)
 		// The webview has the keyboard focus after it is clicked.
 		go hv.window.Run(preview.FocusWindow)
 	}
 }
 
-func (hv *HomeView) layoutView(gtx C, th *theme.Theme) D {
-	cv := hv.CurrentView()
-	if cv == nil {
-		return hv.welcome.Layout(gtx, th)
+// navigateTo shows a file and returns its view, or nil if it has no source text.
+func (hv *HomeView) navigateTo(file string) sourceNavigator {
+	isTarget := func(v view.View) bool {
+		nav, ok := v.(sourceNavigator)
+		return ok && filepath.Clean(nav.File()) == filepath.Clean(file)
 	}
 
-	if pv, ok := cv.(previewable); ok {
-		pv.SetPreviewer(hv.previewer)
+	if !isTarget(hv.CurrentView()) {
+		if idx := slices.IndexFunc(hv.OpenedViews(), isTarget); idx >= 0 {
+			hv.SwitchTab(idx)
+		} else if err := hv.sidebar.Explorer().OpenFile(file); err != nil {
+			log.Println("open source file failed: ", err)
+			return nil
+		}
 	}
+	if cv := hv.CurrentView(); isTarget(cv) {
+		return cv.(sourceNavigator)
+	}
+	return nil
+}
 
-	// The preview panel belongs to the project instead of the active view, so it
-	// stays visible while switching tabs.
-	if !hv.previewer.IsVisible() {
+// layoutView lays out the current view and the preview next to it.
+func (hv *HomeView) layoutView(gtx C, th *theme.Theme, origin image.Point) D {
+	current := func(gtx C) D {
+		cv := hv.CurrentView()
+		if cv == nil {
+			return hv.welcome.Layout(gtx, th)
+		}
+		if pv, ok := cv.(previewable); ok {
+			pv.SetPreviewer(hv.previewer)
+		}
 		return cv.Layout(gtx, th)
 	}
 
-	if hv.previewResizer == nil {
-		hv.previewResizer = &widgets.Resize{Axis: layout.Horizontal, Ratio: 0.7}
+	// The preview belongs to the project instead of the active view, so it stays visible
+	// while switching tabs.
+	if !hv.previewer.IsVisible() || hv.srv.CurrentProjectDir() == "" {
+		return current(gtx)
 	}
 
-	return hv.previewResizer.Layout(gtx,
-		func(gtx C) D {
-			return cv.Layout(gtx, th)
-		},
-		func(gtx C) D {
-			return hv.previewer.Layout(gtx, th)
-		},
-		func(gtx C) D {
-			if hv.previewBar == nil {
-				hv.previewBar = widgets.NewResizeBar(layout.Vertical)
-			}
-			return hv.previewBar.Layout(gtx, th)
-		},
+	width := gtx.Constraints.Max.X
+	return hv.previewResizer.Layout(gtx, current,
+		func(gtx C) D { return hv.layoutPreview(gtx, th, origin.Add(image.Pt(width-gtx.Constraints.Max.X, 0))) },
+		func(gtx C) D { return hv.previewBar.Layout(gtx, th) },
 	)
 }
 
-// layoutTopActions renders the project level actions, e.g. the preview toggle
-// and the export dialog. They live in the tab line because they do not belong
-// to any particular editor.
-func (hv *HomeView) layoutTopActions(gtx C, th *theme.Theme) D {
-	previewVisible := hv.previewer.IsVisible()
-
-	return layout.Flex{
-		Axis:      layout.Horizontal,
-		Alignment: layout.Middle,
-		Gap:       gtx.Dp(unit.Dp(8)),
-	}.Layout(gtx,
-		layout.Rigid(func(gtx C) D {
-			if hv.previewBtn.Clicked(gtx) {
-				hv.previewer.Toggle()
-				gtx.Execute(op.InvalidateCmd{})
-			}
-
-			return layoutActionIcon(gtx, th, &hv.previewBtn, previewIcon, previewVisible)
-		}),
-		layout.Rigid(func(gtx C) D {
-			if hv.exportBtn.Clicked(gtx) {
-				if previewVisible {
-					hv.previewer.Toggle()
-				}
-				// The export dialog resolves the pinned entry file or the active
-				// document by itself.
-				hv.RequestSwitch(view.Intent{
-					Target:      dialog.ExportDialogViewID,
-					ShowAsModal: true,
-				})
-			}
-
-			return layoutActionIcon(gtx, th, &hv.exportBtn, exportIcon, false)
-		}),
-	)
-}
-
-// layoutActionIcon renders an icon button used in the tab line. An active
-// button is drawn with the accent color to reflect a toggled state.
-func layoutActionIcon(gtx C, th *theme.Theme, btn *widget.Clickable, icon *appIcons.SvgIcon, active bool) D {
-	return layout.UniformInset(unit.Dp(2)).Layout(gtx, func(gtx C) D {
-		return btn.Layout(gtx, func(gtx C) D {
-			iconColor := th.Fg
-			if btn.Hovered() || active {
-				iconColor = th.ContrastBg
-			}
-
-			return icon.Layout(gtx, iconColor, th.TextSize)
+func (hv *HomeView) layoutPreview(gtx C, th *theme.Theme, origin image.Point) D {
+	button := func(btn *widgets.IconButton, icon *icons.SvgIcon, tip string, active bool) layout.FlexChild {
+		return layout.Rigid(func(gtx C) D {
+			return btn.Layout(gtx, th, widgets.IconButtonStyle{Icon: icon, Tip: tip, TipSide: layout.W, Active: active, Size: unit.Dp(24)})
 		})
-	})
-}
+	}
 
-func (hv *HomeView) layoutAccountInfo(gtx C, th *theme.Theme) D {
-	userAuthed := hv.srv.Authenticated()
-	username := hv.srv.Settings().Tpix().Username
-
-	return hv.accountClick.Layout(gtx, func(gtx C) D {
-		paintColor := th.Fg
-		if hv.accountClick.Hovered() {
-			paintColor = th.ContrastBg
-		}
-
-		return layout.Inset{
-			Top:    unit.Dp(2),
-			Bottom: unit.Dp(2),
-			Left:   unit.Dp(4),
-			Right:  unit.Dp(12),
-		}.Layout(gtx, func(gtx C) D {
-			return layout.Flex{
-				Axis:      layout.Horizontal,
-				Alignment: layout.Middle,
-				Gap:       gtx.Dp(unit.Dp(4)),
-			}.Layout(gtx,
-				layout.Rigid(func(gtx C) D {
-					return userIcon.Layout(gtx, paintColor, th.TextSize*0.8)
-				}),
-				layout.Rigid(func(gtx C) D {
-					if userAuthed {
-						lb := material.Label(th.Theme, th.TextSize, username)
-						lb.Color = paintColor
+	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+		layout.Rigid(func(gtx C) D {
+			return widgets.PanelHeader(gtx, th, th.Bg, layout.Inset{Left: unit.Dp(14), Right: unit.Dp(8)}, func(gtx C) D {
+				return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(2))}.Layout(gtx,
+					layout.Flexed(1, func(gtx C) D {
+						lb := material.Label(th.Theme, th.TextSize, i18n.Translate("Preview"))
+						lb.Font.Weight = font.SemiBold
+						lb.MaxLines = 1
 						return lb.Layout(gtx)
-					}
-
-					lb := material.Label(th.Theme, th.TextSize, i18n.Translate("Sign In"))
-					lb.Color = paintColor
-					return lb.Layout(gtx)
-
-				}),
-			)
-		})
-	})
-
+					}),
+					button(&hv.slidesBtn, slidesIcon, i18n.Translate("Show as Slides"), hv.previewer.Mode() == lsp.SlidePreviewMode),
+					button(&hv.reloadBtn, reloadIcon, i18n.Translate("Reload"), false),
+					button(&hv.hidePreviewBtn, closeIcon, i18n.Translate("Close"), false),
+				)
+			})
+		}),
+		layout.Flexed(1, func(gtx C) D {
+			// The native webview covers everything, so it is hidden below other layers.
+			if hv.hasModal || hv.palette.IsVisible() {
+				widgets.FillBackground(gtx, th.Bg2)
+				return D{Size: gtx.Constraints.Max}
+			}
+			hv.srv.PreviewOrigin = origin.Add(image.Pt(0, gtx.Dp(widgets.HeaderHeight)))
+			return hv.previewer.Layout(gtx, th)
+		}),
+	)
 }
 
 func (hv *HomeView) OnClose() {
@@ -540,21 +460,53 @@ func (hv *HomeView) OnClose() {
 	}
 }
 
+// paletteHost connects the search palette with the window.
+type paletteHost struct{ *HomeView }
+
+func (h paletteHost) ProjectDir() string { return h.srv.CurrentProjectDir() }
+
+func (h paletteHost) OpenedFiles() []string {
+	var files []string
+	for _, vw := range h.OpenedViews() {
+		if nav, ok := vw.(sourceNavigator); ok {
+			files = append(files, nav.File())
+		}
+	}
+	return files
+}
+
+func (h paletteHost) OpenFile(path string, line, col int) {
+	h.focusEditor = true
+	if nav := h.navigateTo(path); nav != nil && line >= 0 {
+		nav.GoTo(func(string) (int, int) { return line, col })
+	}
+}
+
 func newHome(window *app.Window, srv *service.ServiceFacade) *HomeView {
 	vm := view.DefaultViewManager(window)
+	places := srv.Settings().Layout()
 
-	return &HomeView{
-		ViewManager:  vm,
-		window:       window,
-		srv:          srv,
-		tabbar:       navpanel.NewTabbar(vm, nil),
-		sidebar:      navpanel.NewNavDrawer(vm, srv),
-		statusBar:    statusbar.NewStatusBar(srv, vm),
-		consolePanel: console.NewConsolePanel(srv.Console()),
-		menuPanel:    navpanel.NewMenuPanel(vm, srv),
-		yresizer:     &widgets.Resize{Axis: layout.Vertical, Ratio: 1.0},
-		lastYRatio:   0.7,
-		welcome:      WelcomeView{vm: vm, srv: srv},
-		previewer:    preview.NewPreviewer(srv),
+	hv := &HomeView{
+		ViewManager:    vm,
+		window:         window,
+		srv:            srv,
+		tabbar:         navpanel.NewTabbar(vm),
+		statusBar:      statusbar.NewStatusBar(srv, vm),
+		previewer:      preview.NewPreviewer(srv),
+		consolePanel:   console.NewConsolePanel(srv.Console()),
+		consoleResizer: widgets.Resize{Axis: layout.Vertical, Ratio: 0.7},
+		consoleBar:     widgets.NewResizeBar(layout.Horizontal),
+		previewResizer: widgets.Resize{Axis: layout.Horizontal, Ratio: 0.5},
+		previewBar:     widgets.NewResizeBar(layout.Vertical),
+		explorerDock:   widgets.Dock{Width: unit.Dp(places.ExplorerWidth), MinWidth: minExplorerWidth, MaxWidth: maxExplorerWidth},
+		assistantDock:  widgets.Dock{Width: unit.Dp(places.AssistantWidth), MinWidth: minAssistantWidth, MaxWidth: maxAssistantWidth},
 	}
+	hv.queue.Invalidate = vm.Invalidate
+	hv.sidebar = navpanel.NewNavDrawer(vm, srv, hv.Run)
+	hv.rail = navpanel.NewRail(srv, hv.Run, func() { hv.request(st.Intent(st.TpixTab)) })
+	hv.assistant = assistant.NewPanel(srv, hv.previewer, hv.Run, vm.Invalidate)
+	hv.assistant.OpenSettings = func() { hv.request(st.Intent(st.AgentTab)) }
+	hv.palette = search.NewPalette(paletteHost{hv}, srv.Keymap(), vm.Invalidate)
+	hv.welcome = &WelcomeView{srv: srv, run: hv.Run}
+	return hv
 }

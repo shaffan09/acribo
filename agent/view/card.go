@@ -2,15 +2,17 @@ package view
 
 import (
 	"image"
+	"image/color"
 
 	"gioui.org/gesture"
+	"gioui.org/io/pointer"
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/op/clip"
 	"gioui.org/op/paint"
 	"gioui.org/unit"
-	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
+	"looz.ws/typstify/widgets"
 	"looz.ws/typstify/widgets/icons"
 )
 
@@ -19,110 +21,104 @@ var (
 	chevronRightIcon = icons.NewSvgIcon(icons.ChevronRight)
 )
 
+// CardStyle is a header which can be expanded to show details.
 type CardStyle struct {
-	click    gesture.Click
-	Icon     *icons.SvgIcon
-	Expanded bool
+	click gesture.Click
+	hover gesture.Hover
+
+	Icon      *icons.SvgIcon
+	IconColor color.NRGBA
+	Expanded  bool
+	// Plain draws a line next to the details instead of a border around everything.
+	Plain bool
 }
 
-func (t *CardStyle) Layout(gtx C, th *theme.Theme, header, body layout.Widget) D {
+func (c *CardStyle) Layout(gtx C, th *theme.Theme, header, body layout.Widget) D {
 	for {
-		e, ok := t.click.Update(gtx.Source)
+		e, ok := c.click.Update(gtx.Source)
 		if !ok {
 			break
 		}
 		if e.Kind == gesture.KindClick {
-			t.Expanded = !t.Expanded
+			c.Expanded = !c.Expanded
 		}
 	}
-	return layout.Inset{
-		Top: unit.Dp(4), Bottom: unit.Dp(4),
-	}.Layout(gtx, func(gtx C) D {
-		macro := op.Record(gtx.Ops)
-		dims := layout.Flex{
-			Axis: layout.Vertical,
-		}.Layout(gtx,
-			layout.Rigid(func(gtx C) D {
-				return t.layoutHeader(gtx, th, header)
-			}),
-			layout.Rigid(func(gtx C) D {
-				if !t.Expanded {
-					return D{}
-				}
-				return layout.Inset{
-					Top: unit.Dp(8), Bottom: unit.Dp(8),
-					Left: unit.Dp(12), Right: unit.Dp(12),
-				}.Layout(gtx, body)
-			}),
-		)
 
-		call := macro.Stop()
+	return layout.Inset{Top: unit.Dp(3), Bottom: unit.Dp(3)}.Layout(gtx, func(gtx C) D {
+		gtx.Constraints.Min = image.Pt(gtx.Constraints.Max.X, 0)
+		if c.Plain {
+			return c.layoutContent(gtx, th, header, func(gtx C) D { return c.layoutQuote(gtx, th, body) })
+		}
 
-		// Draw card background and border.
-		rr := gtx.Dp(unit.Dp(6))
-
-		borderRect := image.Rectangle{Max: dims.Size}
-		stack := clip.UniformRRect(borderRect, rr).Push(gtx.Ops)
-		paint.ColorOp{Color: th.Bg}.Add(gtx.Ops)
-		paint.PaintOp{}.Add(gtx.Ops)
-		call.Add(gtx.Ops)
-		stack.Pop()
-
-		// Border stroke.
-		paint.FillShape(gtx.Ops, misc.WithAlpha(th.Fg, 0x12),
-			clip.Stroke{
-				Path:  clip.UniformRRect(borderRect, rr).Path(gtx.Ops),
-				Width: float32(gtx.Dp(unit.Dp(1))),
-			}.Op(),
-		)
-
-		return dims
+		card := widgets.CardStyle{Border: widgets.LineColor(th), Radius: widgets.Radius}
+		return card.Layout(gtx, func(gtx C) D {
+			return c.layoutContent(gtx, th, header, func(gtx C) D {
+				inset := layout.Inset{Top: unit.Dp(4), Bottom: unit.Dp(10), Left: unit.Dp(10), Right: unit.Dp(10)}
+				return inset.Layout(gtx, body)
+			})
+		})
 	})
 }
 
+func (c *CardStyle) layoutContent(gtx C, th *theme.Theme, header, body layout.Widget) D {
+	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+		layout.Rigid(func(gtx C) D { return c.layoutHeader(gtx, th, header) }),
+		layout.Rigid(func(gtx C) D {
+			if !c.Expanded {
+				return D{}
+			}
+			return body(gtx)
+		}),
+	)
+}
+
+// layoutQuote draws a line at the left side of w.
+func (c *CardStyle) layoutQuote(gtx C, th *theme.Theme, w layout.Widget) D {
+	dims := layout.Inset{Left: unit.Dp(18), Top: unit.Dp(2), Bottom: unit.Dp(4)}.Layout(gtx, w)
+	line := image.Rect(gtx.Dp(unit.Dp(7)), 0, gtx.Dp(unit.Dp(7))+max(1, gtx.Dp(unit.Dp(2))), dims.Size.Y)
+	paint.FillShape(gtx.Ops, widgets.LineColor(th), clip.Rect(line).Op())
+	return dims
+}
+
 func (c *CardStyle) layoutHeader(gtx C, th *theme.Theme, header layout.Widget) D {
+	inset := layout.Inset{Top: unit.Dp(6), Bottom: unit.Dp(6), Left: unit.Dp(10), Right: unit.Dp(8)}
+	if c.Plain {
+		inset.Left, inset.Right = 0, 0
+	}
+
 	macro := op.Record(gtx.Ops)
-	dims := layout.Inset{
-		Top: unit.Dp(6), Bottom: unit.Dp(6),
-		Left: unit.Dp(8), Right: unit.Dp(8),
-	}.Layout(gtx, func(gtx C) D {
-		return layout.Flex{
-			Axis:      layout.Horizontal,
-			Alignment: layout.Middle,
-			Spacing:   layout.SpaceBetween,
-		}.Layout(gtx,
-			layout.Flexed(1, func(gtx C) D {
-				return layout.Flex{
-					Axis:      layout.Horizontal,
-					Alignment: layout.Middle,
-				}.Layout(gtx,
-					layout.Rigid(func(gtx C) D {
-						if c.Icon == nil {
-							return D{}
-						}
-						return c.Icon.Layout(gtx, th.Fg, th.TextSize)
-					}),
-					layout.Rigid(layout.Spacer{Width: unit.Dp(4)}.Layout),
-					layout.Rigid(header),
-				)
-			}),
-
+	dims := inset.Layout(gtx, func(gtx C) D {
+		gtx.Constraints.Min.X = gtx.Constraints.Max.X
+		return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(8))}.Layout(gtx,
 			layout.Rigid(func(gtx C) D {
-				if !c.Expanded {
-					return chevronRightIcon.Layout(gtx, misc.WithAlpha(th.Fg, 0xb0), th.TextSize)
+				if c.Icon == nil {
+					return D{}
 				}
-
-				return chevronDownIcon.Layout(gtx, misc.WithAlpha(th.Fg, 0xb0), th.TextSize)
+				fg := c.IconColor
+				if fg == (color.NRGBA{}) {
+					fg = widgets.MutedColor(th)
+				}
+				return c.Icon.Layout(gtx, fg, th.TextSize*1.1)
+			}),
+			layout.Flexed(1, header),
+			layout.Rigid(func(gtx C) D {
+				icon := chevronRightIcon
+				if c.Expanded {
+					icon = chevronDownIcon
+				}
+				return icon.Layout(gtx, widgets.FaintColor(th), th.TextSize)
 			}),
 		)
 	})
 	call := macro.Stop()
 
 	defer clip.Rect{Max: dims.Size}.Push(gtx.Ops).Pop()
-	paint.ColorOp{Color: th.Bg2}.Add(gtx.Ops)
-	paint.PaintOp{}.Add(gtx.Ops)
+	if c.hover.Update(gtx.Source) && !c.Plain {
+		paint.Fill(gtx.Ops, widgets.HoverColor(th))
+	}
+	pointer.CursorPointer.Add(gtx.Ops)
 	c.click.Add(gtx.Ops)
-
+	c.hover.Add(gtx.Ops)
 	call.Add(gtx.Ops)
 	return dims
 }

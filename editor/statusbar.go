@@ -2,10 +2,8 @@ package editor
 
 import (
 	"image"
-	"image/color"
 
 	"gioui.org/layout"
-	"gioui.org/text"
 	"gioui.org/unit"
 	"gioui.org/widget"
 	"gioui.org/widget/material"
@@ -16,6 +14,7 @@ import (
 	"looz.ws/typstify/i18n"
 	"looz.ws/typstify/service"
 	"looz.ws/typstify/ui/dialog"
+	"looz.ws/typstify/widgets"
 	"looz.ws/typstify/widgets/icons"
 )
 
@@ -71,80 +70,56 @@ func (s *EditorStatus) Layout(gtx C, th *theme.Theme, ed *TextEditor, srv *servi
 		})
 	}
 
-	return layout.Flex{
-		Axis:      layout.Horizontal,
-		Alignment: layout.Middle,
-		Spacing:   layout.SpaceBetween,
-	}.Layout(gtx,
+	label := func(text string) layout.FlexChild {
+		return layout.Rigid(func(gtx C) D {
+			if text == "" {
+				return D{}
+			}
+			return layout.Inset{Right: unit.Dp(12)}.Layout(gtx, func(gtx C) D { return statusLabel(gtx, th, text) })
+		})
+	}
+
+	lineCol := i18n.Translate("Ln %d, Col %d", s.Pos.Y+1, s.Pos.X+1)
+	if s.SelectedChars > 0 {
+		lineCol += i18n.Translate(" (%d selected)", s.SelectedChars)
+	}
+
+	return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
 		layout.Rigid(func(gtx C) D {
 			if s.SaveErr == nil {
 				return D{}
 			}
-
-			return layout.Inset{
-				Left:  unit.Dp(4),
-				Right: unit.Dp(12),
-			}.Layout(gtx, func(gtx C) D {
-				label := material.Label(th.Theme, th.TextSize*0.9, "Error: "+s.SaveErr.Error())
-				label.Color = color.NRGBA{R: 255, A: 255}
-				label.Alignment = text.Middle
+			return layout.Inset{Left: unit.Dp(4), Right: unit.Dp(12)}.Layout(gtx, func(gtx C) D {
+				label := material.Label(th.Theme, th.TextSize*0.9, i18n.Translate("Error: %s", s.SaveErr.Error()))
+				label.Color = widgets.DangerColor
+				label.MaxLines = 1
 				return label.Layout(gtx)
 			})
-
 		}),
-
+		label(lineCol),
 		layout.Rigid(func(gtx C) D {
-			lineCol := i18n.Translate("Ln %d, Col %d", s.Pos.Y+1, s.Pos.X+1)
-			if s.SelectedChars > 0 {
-				lineCol += i18n.Translate(" (%d selected)", s.SelectedChars)
-			}
-
-			return layout.E.Layout(gtx, material.Label(th.Theme, th.TextSize*0.9, lineCol).Layout)
-		}),
-		layout.Rigid(layout.Spacer{Width: unit.Dp(12)}.Layout),
-
-		layout.Rigid(func(gtx C) D {
-			return material.Clickable(gtx, &s.indentClick, func(gtx C) D {
-				return layout.Inset{
-					Left:   unit.Dp(2),
-					Right:  unit.Dp(2),
-					Top:    unit.Dp(1),
-					Bottom: unit.Dp(1),
-				}.Layout(gtx, func(gtx C) D {
-					return material.Label(th.Theme, th.TextSize*0.9, s.Indentation).Layout(gtx)
-				})
+			return layout.Inset{Right: unit.Dp(12)}.Layout(gtx, func(gtx C) D {
+				return material.Clickable(gtx, &s.indentClick, func(gtx C) D { return statusLabel(gtx, th, s.Indentation) })
 			})
 		}),
-		layout.Rigid(layout.Spacer{Width: unit.Dp(12)}.Layout),
-
+		label(s.Encoding),
+		label(s.EndOfLine),
+		label(s.Language),
+		label(s.CompilerVer),
 		layout.Rigid(func(gtx C) D {
-			return material.Label(th.Theme, th.TextSize*0.9, s.Encoding).Layout(gtx)
-		}),
-		layout.Rigid(layout.Spacer{Width: unit.Dp(12)}.Layout),
-
-		layout.Rigid(func(gtx C) D {
-			return material.Label(th.Theme, th.TextSize*0.9, s.EndOfLine).Layout(gtx)
-		}),
-		layout.Rigid(layout.Spacer{Width: unit.Dp(12)}.Layout),
-
-		layout.Rigid(func(gtx C) D {
-			return material.Label(th.Theme, th.TextSize*0.9, s.Language).Layout(gtx)
-		}),
-		layout.Rigid(layout.Spacer{Width: unit.Dp(12)}.Layout),
-
-		layout.Rigid(func(gtx C) D {
-			return material.Label(th.Theme, th.TextSize*0.9, s.CompilerVer).Layout(gtx)
-		}),
-
-		layout.Rigid(layout.Spacer{Width: unit.Dp(12)}.Layout),
-		layout.Rigid(func(gtx C) D {
-			var icon = unlockedIcon
 			if s.ReadOnly {
-				icon = lockedIcon
+				return lockedIcon.Layout(gtx, th.ContrastBg, th.TextSize)
 			}
-			return icon.Layout(gtx, th.Fg, th.TextSize)
+			return unlockedIcon.Layout(gtx, widgets.MutedColor(th), th.TextSize)
 		}),
 	)
+}
+
+func statusLabel(gtx C, th *theme.Theme, text string) D {
+	label := material.Label(th.Theme, th.TextSize*0.9, text)
+	label.Color = widgets.MutedColor(th)
+	label.MaxLines = 1
+	return label.Layout(gtx)
 }
 
 func countWords(txt string) int {

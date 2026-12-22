@@ -19,6 +19,7 @@ import (
 	"looz.ws/typstify/typst"
 	"looz.ws/typstify/ui/palette"
 	"looz.ws/typstify/ui/settings/form"
+	"looz.ws/typstify/widgets"
 )
 
 type SubSettingView interface {
@@ -32,6 +33,9 @@ type settingItem struct {
 
 type GeneralView struct {
 	setting       *settings.GeneralSettings
+	layout        *settings.LayoutSettings
+	explorerSide  widget.Enum
+	chatPlace     widget.Enum
 	langPref      widget.Enum
 	textSizeInput *form.FloatBinder
 	typeface      gvwidget.TextField
@@ -86,7 +90,7 @@ func (item settingItem) Layout(gtx C, th *theme.Theme, title, labelDesc string, 
 			Alignment: item.alignment,
 		}.Layout(gtx,
 			layout.Rigid(func(gtx C) D {
-				lb := material.Subtitle2(th.Theme, title)
+				lb := material.Label(th.Theme, th.TextSize, title)
 				lb.Font.Weight = font.SemiBold
 				return lb.Layout(gtx)
 			}),
@@ -94,7 +98,7 @@ func (item settingItem) Layout(gtx C, th *theme.Theme, title, labelDesc string, 
 				if labelDesc == "" {
 					return D{}
 				}
-				return layout.Spacer{Height: unit.Dp(8)}.Layout(gtx)
+				return layout.Spacer{Height: unit.Dp(4)}.Layout(gtx)
 			}),
 			layout.Rigid(func(gtx C) D {
 				if labelDesc == "" {
@@ -102,7 +106,7 @@ func (item settingItem) Layout(gtx C, th *theme.Theme, title, labelDesc string, 
 				}
 
 				lb := material.Label(th.Theme, th.TextSize, labelDesc)
-				// lb.Color = misc.WithAlpha(th.Fg, 0xb6)
+				lb.Color = widgets.MutedColor(th)
 				return lb.Layout(gtx)
 			}),
 
@@ -113,6 +117,16 @@ func (item settingItem) Layout(gtx C, th *theme.Theme, title, labelDesc string, 
 		)
 	})
 
+}
+
+type choice struct{ value, label string }
+
+func layoutChoices(gtx C, th *theme.Theme, enum *widget.Enum, choices ...choice) D {
+	children := make([]layout.FlexChild, 0, len(choices))
+	for _, c := range choices {
+		children = append(children, layout.Rigid(material.RadioButton(th.Theme, enum, c.value, c.label).Layout))
+	}
+	return layout.Flex{Gap: gtx.Dp(unit.Dp(12))}.Layout(gtx, children...)
 }
 
 func (g *GeneralView) Layout(gtx C, th *theme.Theme) D {
@@ -172,7 +186,19 @@ func (g *GeneralView) Layout(gtx C, th *theme.Theme) D {
 		if doUpdate {
 			g.lastErr = g.setting.Save()
 		}
+
+		// The layout is changed by other parts of the window too.
+		if g.explorerSide.Update(gtx) {
+			g.layout.ExplorerSide = g.explorerSide.Value
+			g.lastErr = g.layout.Save()
+		}
+		if g.chatPlace.Update(gtx) {
+			g.layout.AssistantPlace = g.chatPlace.Value
+			g.lastErr = g.layout.Save()
+		}
 	}
+	g.explorerSide.Value = g.layout.ExplorerSide
+	g.chatPlace.Value = g.layout.AssistantPlace
 
 	flexChidren := make([]layout.FlexChild, 0)
 	for _, locale := range i18n.Locales {
@@ -260,6 +286,29 @@ func (g *GeneralView) Layout(gtx C, th *theme.Theme) D {
 					}.Layout(gtx, choices...)
 				})
 
+		}),
+
+		layout.Rigid(func(gtx C) D {
+			return settingItem{}.Layout(gtx, th, i18n.Translate("File Explorer Position"),
+				i18n.Translate("The side of the window where the file explorer is shown."),
+				func(gtx C) D {
+					return layoutChoices(gtx, th, &g.explorerSide,
+						choice{settings.PlaceLeft, i18n.Translate("Left")},
+						choice{settings.PlaceRight, i18n.Translate("Right")},
+					)
+				})
+		}),
+
+		layout.Rigid(func(gtx C) D {
+			return settingItem{}.Layout(gtx, th, i18n.Translate("AI Assistant Position"),
+				i18n.Translate("The assistant can be docked at a side of the window, or opened in a tab."),
+				func(gtx C) D {
+					return layoutChoices(gtx, th, &g.chatPlace,
+						choice{settings.PlaceLeft, i18n.Translate("Left")},
+						choice{settings.PlaceRight, i18n.Translate("Right")},
+						choice{settings.PlaceTab, i18n.Translate("Tab")},
+					)
+				})
 		}),
 
 		layout.Rigid(func(gtx C) D {

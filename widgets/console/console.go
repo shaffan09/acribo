@@ -3,9 +3,6 @@ package console
 import (
 	"gioui.org/font"
 	"gioui.org/layout"
-	"gioui.org/op"
-	"gioui.org/op/clip"
-	"gioui.org/op/paint"
 	"gioui.org/unit"
 	"gioui.org/widget"
 	"gioui.org/widget/material"
@@ -16,6 +13,7 @@ import (
 	"github.com/oligo/gvcode/textstyle/syntax"
 	"looz.ws/typstify/i18n"
 	"looz.ws/typstify/utils"
+	"looz.ws/typstify/widgets"
 	"looz.ws/typstify/widgets/icons"
 )
 
@@ -32,8 +30,8 @@ var (
 type Console struct {
 	state           *ConsoleState
 	colorScheme     syntax.ColorScheme
-	closeConsoleBtn widget.Clickable
-	clearConsoleBtn widget.Clickable
+	closeConsoleBtn widgets.IconButton
+	clearConsoleBtn widgets.IconButton
 	yScroll         widget.Scrollbar
 
 	ShowConsole bool
@@ -96,13 +94,12 @@ func (c *Console) Layout(gtx C, th *theme.Theme) D {
 		Axis: layout.Vertical,
 	}.Layout(gtx,
 		layout.Rigid(func(gtx C) D {
-			return c.layoutBorder(gtx, th)
+			return c.layoutHeader(gtx, th)
 		}),
 		layout.Rigid(func(gtx C) D {
 			return layout.Inset{
-				Top:   unit.Dp(4),
-				Left:  unit.Dp(24),
-				Right: unit.Dp(0),
+				Top:  unit.Dp(4),
+				Left: unit.Dp(14),
 			}.Layout(gtx, func(gtx C) D {
 				return c.layoutBody(gtx, th)
 			})
@@ -136,42 +133,21 @@ func (c *Console) layoutBody(gtx C, th *theme.Theme) D {
 
 }
 
-func (c *Console) layoutBorder(gtx C, th *theme.Theme) D {
-	macro := op.Record(gtx.Ops)
-	dims := layout.Inset{
-		Top:    unit.Dp(4),
-		Bottom: unit.Dp(4),
-		Left:   unit.Dp(12),
-		Right:  unit.Dp(12),
-	}.Layout(gtx, func(gtx C) D {
-		return layout.Flex{
-			Axis:      layout.Horizontal,
-			Alignment: layout.Middle,
-			Spacing:   layout.SpaceBetween,
-		}.Layout(gtx,
+func (c *Console) layoutHeader(gtx C, th *theme.Theme) D {
+	button := func(btn *widgets.IconButton, icon *icons.SvgIcon, tip string) layout.FlexChild {
+		return layout.Rigid(func(gtx C) D {
+			return btn.Layout(gtx, th, widgets.IconButtonStyle{Icon: icon, Tip: tip, TipSide: layout.W, Size: unit.Dp(24)})
+		})
+	}
+	return widgets.PanelHeader(gtx, th, th.Bg2, layout.Inset{Left: unit.Dp(14), Right: unit.Dp(8)}, func(gtx C) D {
+		return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(2))}.Layout(gtx,
 			layout.Flexed(1, func(gtx C) D {
-				cap := material.Caption(th.Theme, "Output")
-				cap.Color = th.Fg
-				return cap.Layout(gtx)
+				lb := material.Label(th.Theme, th.TextSize, i18n.Translate("Console"))
+				lb.Font.Weight = font.SemiBold
+				return lb.Layout(gtx)
 			}),
-			layout.Rigid(func(gtx C) D {
-				return material.Clickable(gtx, &c.clearConsoleBtn, func(gtx C) D {
-					return clearIcon.Layout(gtx, th.Fg, th.TextSize)
-				})
-			}),
-			layout.Rigid(layout.Spacer{Width: 4}.Layout),
-			layout.Rigid(func(gtx C) D {
-				return material.Clickable(gtx, &c.closeConsoleBtn, func(gtx C) D {
-					return closeIcon.Layout(gtx, th.Fg, th.TextSize)
-				})
-			}),
+			button(&c.clearConsoleBtn, clearIcon, i18n.Translate("Clear")),
+			button(&c.closeConsoleBtn, closeIcon, i18n.Translate("Close")),
 		)
 	})
-	callOp := macro.Stop()
-
-	defer clip.Rect{Max: dims.Size}.Push(gtx.Ops).Pop()
-	paint.Fill(gtx.Ops, misc.WithAlpha(th.Bg2, 0xb6))
-	callOp.Add(gtx.Ops)
-
-	return dims
 }

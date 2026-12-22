@@ -20,6 +20,7 @@ import (
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
+	"looz.ws/typstify/widgets"
 )
 
 const (
@@ -39,23 +40,29 @@ func detectDragByOffset(offset f32.Point) bool {
 	return int(math.Round(distance)) > dragThresholdPixel
 }
 
+// rowMargin is the space between the highlight of a row and the edges of the tree.
+const rowMargin = unit.Dp(6)
+
 func (fn *FlatNode) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
 	inset := layout.Inset{
 		Top:    fn.VerticalPadding,
 		Bottom: fn.VerticalPadding,
 		Left:   unit.Dp(4) + unit.Dp(fn.Depth*int(fn.IndentUnit)),
+		Right:  unit.Dp(4),
 	}
 
+	fn.State.Label.Radius = widgets.Radius
+
 	macro := op.Record(gtx.Ops)
-	//dims := fn.layout(gtx, th, textColor)
-	dims := fn.State.Label.Layout(gtx, th, func(gtx layout.Context, color color.NRGBA) layout.Dimensions {
-		return inset.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
-			return layout.W.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
-				return fn.layout(gtx, th)
+	dims := layout.Inset{Left: rowMargin, Right: rowMargin}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+		return fn.State.Label.Layout(gtx, th, func(gtx layout.Context, color color.NRGBA) layout.Dimensions {
+			return inset.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+				return layout.W.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+					return fn.layout(gtx, th)
+				})
 			})
 		})
 	})
-
 	call := macro.Stop()
 
 	defer clip.Rect(image.Rectangle{Max: dims.Size}).Push(gtx.Ops).Pop()
@@ -65,8 +72,19 @@ func (fn *FlatNode) Layout(gtx layout.Context, th *theme.Theme) layout.Dimension
 
 	event.Op(gtx.Ops, fn.Node)
 	call.Add(gtx.Ops)
+	fn.layoutGuides(gtx, th, dims.Size.Y)
 
 	return dims
+}
+
+// layoutGuides draws a line below the chevron of each parent folder.
+func (fn *FlatNode) layoutGuides(gtx layout.Context, th *theme.Theme, height int) {
+	chevron := gtx.Sp(th.TextSize)
+	for depth := range fn.Depth {
+		x := gtx.Dp(rowMargin+unit.Dp(4)) + depth*gtx.Dp(fn.IndentUnit) + chevron/2
+		line := clip.Rect{Min: image.Pt(x, 0), Max: image.Pt(x+max(1, gtx.Dp(unit.Dp(1))), height)}
+		paint.FillShape(gtx.Ops, misc.WithAlpha(th.Fg, 0x16), line.Op())
+	}
 }
 
 func (fn *FlatNode) layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
@@ -74,26 +92,35 @@ func (fn *FlatNode) layout(gtx layout.Context, th *theme.Theme) layout.Dimension
 		func(gtx layout.Context) layout.Dimensions {
 			return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
 				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
-					if fn.Icon == nil && !fn.Node.IsDir() {
-						return layout.Dimensions{}
+					// Files are aligned with the icons of folders.
+					if !fn.Node.IsDir() {
+						return layout.Dimensions{Size: image.Pt(gtx.Sp(th.TextSize), 0)}
 					}
-
-					icon := fn.Icon
+					chevron := collapsedIcon
+					if fn.State.Expanded {
+						chevron = expandedIcon
+					}
+					return chevron.Layout(gtx, widgets.FaintColor(th), th.TextSize)
+				}),
+				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+					icon, iconColor := fn.Icon, widgets.MutedColor(th)
 					if fn.Node.IsDir() {
+						icon = FolderIcon
 						if fn.State.Expanded {
 							icon = FolderOpenIcon
-						} else {
-							icon = FolderIcon
 						}
+					} else {
+						iconColor = FileIconColor(th, fn.Node.Name())
 					}
-
-					iconColor := th.ContrastBg
+					if icon == nil {
+						return layout.Dimensions{}
+					}
 					if fn.State.Marker != nil && fn.State.Marker.Color != nil {
 						iconColor = fn.State.Marker.Color(iconColor)
 					}
 
-					return layout.Inset{Right: unit.Dp(6)}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
-						return icon.Layout(gtx, iconColor, th.TextSize*1.1)
+					return layout.Inset{Left: unit.Dp(2), Right: unit.Dp(6)}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+						return icon.Layout(gtx, iconColor, th.TextSize*1.15)
 					})
 				}),
 				layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {

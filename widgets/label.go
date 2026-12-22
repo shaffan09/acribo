@@ -13,7 +13,6 @@ import (
 	"gioui.org/op/paint"
 	"gioui.org/unit"
 	"gioui.org/widget"
-	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 )
 
@@ -87,17 +86,17 @@ func (l *InteractiveLabel) layoutBackground(gtx layout.Context, th *theme.Theme)
 	var border widget.Border
 	if l.activated {
 		border = widget.Border{
-			Color:        th.ContrastBg,
+			Color:        LineColor(th),
 			CornerRadius: l.Radius,
 			Width:        unit.Dp(1),
 		}
 	}
 
 	var fill color.NRGBA
-	if l.hovering {
-		fill = misc.WithAlpha(th.Palette.Fg, th.HoverAlpha)
-	} else if l.isSelected {
-		fill = misc.WithAlpha(th.Palette.Fg, th.SelectedAlpha)
+	if l.isSelected {
+		fill = ActiveColor(th)
+	} else if l.hovering {
+		fill = HoverColor(th)
 	}
 
 	rr := gtx.Dp(l.Radius)
@@ -128,11 +127,6 @@ func (l *InteractiveLabel) Layout(gtx C, th *theme.Theme, w func(gtx C, textColo
 	l.Update(gtx)
 
 	contentColor := th.Palette.Fg
-	if l.hovering {
-		contentColor = th.Palette.Fg
-	} else if l.isSelected {
-		contentColor = th.Palette.Fg
-	}
 
 	macro := op.Record(gtx.Ops)
 	dims := layout.Background{}.Layout(gtx,

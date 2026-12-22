@@ -2,13 +2,14 @@ package navpanel
 
 import (
 	"image"
+	"path/filepath"
 
-	"github.com/oligo/gioview/misc"
-	"github.com/oligo/gioview/navi"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
+	"looz.ws/typstify/widgets"
+	"looz.ws/typstify/widgets/filetree"
+	"looz.ws/typstify/widgets/icons"
 
-	"gioui.org/f32"
 	"gioui.org/gesture"
 	"gioui.org/io/event"
 	"gioui.org/io/pointer"
@@ -19,304 +20,232 @@ import (
 	"gioui.org/unit"
 	"gioui.org/widget"
 	"gioui.org/widget/material"
-	"golang.org/x/exp/shiny/materialdesign/icons"
 )
 
-type TabEvent string
+var closeIcon = icons.NewSvgIcon(icons.X)
 
-var (
-	closeIcon, _ = widget.NewIcon(icons.NavigationClose)
-)
+const maxTabWidth = unit.Dp(200)
 
-const (
-	TabSelectedEvent = TabEvent("TabSelected")
-	TabClosedEvent   = TabEvent("TabClosed")
-)
-
-type TabbarOptions struct {
-	MaxTabWidth unit.Dp
-	Height      unit.Dp
+// IconProvider is implemented by views with an own icon for their tab.
+type IconProvider interface {
+	TabIcon() *icons.SvgIcon
 }
 
+// Tabbar shows a tab for each of the opened views.
 type Tabbar struct {
-	vm      view.ViewManager
-	list    *layout.List
-	tabs    []*Tab
-	options *TabbarOptions
-	// calculated tab width
-	tabWidth int
+	vm   view.ViewManager
+	list layout.List
+	tabs map[view.View]*tab
+	// current is the view that was selected in the last frame.
+	current view.View
 }
 
-type Tab struct {
-	vw         view.View
-	tabClick   gesture.Click
-	closeBtn   widget.Clickable
-	isSelected bool
-	hovering   bool
-	events     []TabEvent
-
-	// action bar for the current view.
-	actionBar *navi.ActionBar
+type tab struct {
+	click    gesture.Click
+	closeBtn widget.Clickable
+	hovering bool
+	middle   bool // the middle button is pressed
 }
 
-func (tb *Tabbar) Layout(gtx C, th *theme.Theme) D {
-	tabViews := tb.vm.OpenedViews()
-	if len(tb.tabs) != len(tabViews) {
-		// rebuilding tabs
-		if len(tb.tabs) > 0 {
-			tb.tabs = tb.tabs[:0]
-		}
-		for _, v := range tabViews {
-			tb.tabs = append(tb.tabs, newTab(v))
-		}
-	}
-
-	var currentTab *Tab
-
-	for idx, v := range tabViews {
-		tab := tb.tabs[idx]
-		for _, evt := range tab.Update(gtx) {
-			switch evt {
-			case TabSelectedEvent:
-				tb.vm.SwitchTab(idx)
-			case TabClosedEvent:
-				// wait for the next frame to rebuild tabs
-				tb.vm.CloseTab(idx)
-			}
-		}
-		// sync tab state
-		tab.isSelected = tb.vm.CurrentViewIndex() == idx
-		if tab.IsSelected() {
-			currentTab = tab
-			// The top most view in the stack may have changed, rebind to it if necessary.
-			currentTab.bindToView(v)
-		}
-	}
-
-	if len(tb.tabs) <= 0 {
-		return D{}
-	}
-
-	gtx.Constraints.Max.Y = gtx.Dp(tb.options.Height)
-	gtx.Constraints.Min = gtx.Constraints.Max
-	rect := clip.Rect(image.Rectangle{Max: gtx.Constraints.Max})
-	paint.FillShape(gtx.Ops, th.Bg, rect.Op())
-
-	return tb.layoutTabs(gtx, th)
-
-}
-
-func (tb *Tabbar) layoutTabs(gtx C, th *theme.Theme) D {
-	// calculate tab width
-	tb.tabWidth = gtx.Dp(tb.options.MaxTabWidth)
-	if len(tb.tabs) > 0 {
-		tb.tabWidth = min(gtx.Constraints.Max.X/len(tb.tabs), tb.tabWidth)
-	}
-
-	return tb.list.Layout(gtx, len(tb.tabs), func(gtx C, index int) D {
-		//gtx.Constraints.Min.X = tb.tabWidth
-
-		dims := tb.tabs[index].Layout(gtx, th)
-
-		// draw a vertical divider bar
-		var path clip.Path
-		path.Begin(gtx.Ops)
-		delta := float32(dims.Size.Y) * 0.2
-		path.MoveTo(f32.Pt(float32(dims.Size.X), delta))
-		path.Line(f32.Pt(0, float32(dims.Size.Y)-2*delta))
-
-		paint.FillShape(gtx.Ops, misc.WithAlpha(th.Fg, 0xb6),
-			clip.Stroke{
-				Path:  path.End(),
-				Width: 1,
-			}.Op(),
-		)
-		return dims
-	})
-
-}
-
-func NewTabbar(vm view.ViewManager, options *TabbarOptions) *Tabbar {
-	tb := &Tabbar{
-		vm:      vm,
-		list:    &layout.List{Axis: layout.Horizontal, Alignment: layout.Middle},
-		options: options,
-	}
-	//So we can use mouse wheel to scroll horizontally, without needing to press Shift
+func NewTabbar(vm view.ViewManager) *Tabbar {
+	tb := &Tabbar{vm: vm, tabs: make(map[view.View]*tab)}
+	tb.list.Alignment = layout.Middle
+	// Scroll with the mouse wheel without pressing Shift.
 	tb.list.ScrollAnyAxis = true
-
-	if options == nil {
-		tb.options = &TabbarOptions{
-			Height:      unit.Dp(28),
-			MaxTabWidth: unit.Dp(150),
-		}
-	}
-	if tb.options.Height == 0 {
-		tb.options.Height = unit.Dp(28)
-	}
-
-	if tb.options.MaxTabWidth <= 0 {
-		tb.options.MaxTabWidth = unit.Dp(150)
-	}
-
 	return tb
 }
 
-func newTab(vw view.View) *Tab {
-	tab := &Tab{}
-	tab.bindToView(vw)
-	return tab
+// CloseTab closes a tab and resumes the view which is visible afterwards.
+func CloseTab(vm view.ViewManager, idx int) {
+	vm.CloseTab(idx)
+	vm.SwitchTab(vm.CurrentViewIndex())
+	vm.Invalidate()
 }
 
-func (tab *Tab) bindToView(vw view.View) {
-	if tab.vw == vw {
-		return
+func (t *tab) update(gtx C) (selected, closed bool) {
+	for {
+		e, ok := gtx.Event(pointer.Filter{
+			Target: t, Kinds: pointer.Enter | pointer.Leave | pointer.Press | pointer.Release | pointer.Cancel,
+		})
+		if !ok {
+			break
+		}
+		pe, ok := e.(pointer.Event)
+		if !ok {
+			continue
+		}
+		switch pe.Kind {
+		case pointer.Enter:
+			t.hovering = true
+		case pointer.Leave, pointer.Cancel:
+			t.hovering, t.middle = false, false
+		case pointer.Press:
+			t.middle = pe.Buttons.Contain(pointer.ButtonTertiary)
+		case pointer.Release:
+			closed = closed || t.middle && t.hovering
+			t.middle = false
+		}
 	}
 
-	tab.vw = vw
+	for {
+		e, ok := t.click.Update(gtx.Source)
+		if !ok {
+			break
+		}
+		// Select the tab when it is pressed, like other editors.
+		if e.Kind == gesture.KindPress {
+			selected = true
+		}
+	}
+	return selected, closed || t.closeBtn.Clicked(gtx)
 }
 
-func (tab *Tab) IsSelected() bool {
-	return tab.isSelected
+// Layout lays out the tabs in the available space.
+func (tb *Tabbar) Layout(gtx C, th *theme.Theme) D {
+	size := gtx.Constraints.Max
+
+	views := tb.vm.OpenedViews()
+	for i, vw := range views {
+		t := tb.tabs[vw]
+		if t == nil {
+			t = &tab{}
+			tb.tabs[vw] = t
+		}
+		selected, closed := t.update(gtx)
+		if closed {
+			CloseTab(tb.vm, i)
+			break
+		}
+		if selected && tb.vm.CurrentViewIndex() != i {
+			tb.vm.SwitchTab(i)
+			tb.vm.Invalidate()
+		}
+	}
+
+	// The views may have changed.
+	views = tb.vm.OpenedViews()
+	if len(tb.tabs) > len(views) {
+		tabs := make(map[view.View]*tab, len(views))
+		for _, vw := range views {
+			if t := tb.tabs[vw]; t != nil {
+				tabs[vw] = t
+			}
+		}
+		tb.tabs = tabs
+	}
+	if len(views) == 0 {
+		tb.current = nil
+		return D{Size: size}
+	}
+
+	current := tb.vm.CurrentViewIndex()
+	if views[current] != tb.current {
+		tb.current = views[current]
+		if pos := tb.list.Position; current <= pos.First || current >= pos.First+pos.Count-1 {
+			tb.list.ScrollTo(current)
+		}
+	}
+
+	names := make(map[string]int)
+	for _, vw := range views {
+		names[vw.Title()]++
+	}
+	gtx.Constraints.Min = image.Pt(0, size.Y)
+	tb.list.Layout(gtx, len(views), func(gtx C, i int) D {
+		t := tb.tabs[views[i]]
+		if t == nil {
+			t = &tab{}
+			tb.tabs[views[i]] = t
+		}
+		return t.layout(gtx, th, views[i], i == current, names[views[i].Title()] > 1)
+	})
+	return D{Size: size}
 }
 
-func (tab *Tab) Layout(gtx C, th *theme.Theme) D {
-	tab.Update(gtx)
+func (t *tab) layout(gtx C, th *theme.Theme, vw view.View, selected, ambiguous bool) D {
+	height := gtx.Constraints.Max.Y
+	title := vw.Title()
+	icon, iconColor := filetree.ChooseFileIcon(title), filetree.FileIconColor(th, title)
+	location := vw.Location()
+	path := location.Query().Get("path")
+	if provider, ok := vw.(IconProvider); ok {
+		icon, iconColor = provider.TabIcon(), widgets.MutedColor(th)
+	} else if path == "" {
+		icon = nil
+	}
+
+	fg := widgets.MutedColor(th)
+	if selected || t.hovering {
+		fg = th.Fg
+	}
 
 	macro := op.Record(gtx.Ops)
-	dims := layout.Background{}.Layout(gtx,
-		func(gtx C) D {
-			return layout.Inset{
-				Left:   unit.Dp(2),
-				Right:  unit.Dp(2),
-				Top:    unit.Dp(0),
-				Bottom: unit.Dp(0),
-			}.Layout(gtx, func(gtx C) D {
-				return tab.layoutBackground(gtx, th)
-			})
-		},
-		func(gtx C) D {
-			gtx.Constraints.Min.Y = gtx.Constraints.Max.Y
-			color := th.Fg
-			// if tab.isSelected {
-			// 	color = th.ContrastFg
-			// }
-			return layout.Inset{
-				Left:  unit.Dp(18),
-				Right: unit.Dp(4),
-			}.Layout(gtx, func(gtx C) D {
-				return layout.Flex{
-					Axis:      layout.Horizontal,
-					Alignment: layout.Middle,
-					Spacing:   layout.SpaceBetween,
-				}.Layout(gtx,
+	gtx.Constraints = layout.Constraints{Min: image.Pt(0, height), Max: image.Pt(gtx.Dp(maxTabWidth), height)}
+	dims := layout.Inset{Left: unit.Dp(12), Right: unit.Dp(6)}.Layout(gtx, func(gtx C) D {
+		return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(6))}.Layout(gtx,
+			layout.Rigid(func(gtx C) D {
+				if icon == nil {
+					return D{}
+				}
+				return icon.Layout(gtx, iconColor, th.TextSize*1.05)
+			}),
+			layout.Rigid(func(gtx C) D {
+				gtx.Constraints.Min = image.Point{}
+				// Leave space for the button.
+				gtx.Constraints.Max.X = max(gtx.Constraints.Max.X-gtx.Dp(unit.Dp(26)), 0)
+				return layout.Flex{Alignment: layout.Baseline, Gap: gtx.Dp(unit.Dp(5))}.Layout(gtx,
 					layout.Rigid(func(gtx C) D {
-						return layout.Center.Layout(gtx, func(gtx C) D {
-							label := material.Label(th.Theme, th.TextSize, tab.vw.Title())
-							label.Color = color
-							label.MaxLines = 1
-							return label.Layout(gtx)
-						})
+						lb := material.Label(th.Theme, th.TextSize, title)
+						lb.Color = fg
+						lb.MaxLines = 1
+						return lb.Layout(gtx)
 					}),
 					layout.Rigid(func(gtx C) D {
-						iconAlpha := uint8(1)
-						if tab.hovering {
-							iconAlpha = uint8(255)
+						if !ambiguous || path == "" {
+							return D{}
 						}
-						return layout.Inset{Left: unit.Dp(4)}.Layout(gtx, func(gtx C) D {
-							return material.Clickable(gtx, &tab.closeBtn, func(gtx C) D {
-								return misc.Icon{Icon: closeIcon,
-									Color: misc.WithAlpha(color, iconAlpha),
-									Size:  max(16, unit.Dp(16*th.TextSize/14)),
-								}.Layout(gtx, th)
-							})
-						})
-
+						lb := material.Label(th.Theme, th.TextSize*0.85, filepath.Base(filepath.Dir(path)))
+						lb.Color = widgets.FaintColor(th)
+						lb.MaxLines = 1
+						return lb.Layout(gtx)
 					}),
 				)
+			}),
+			layout.Rigid(func(gtx C) D { return t.layoutClose(gtx, th, selected || t.hovering) }),
+		)
+	})
+	call := macro.Stop()
 
-			})
-		},
-	)
+	defer clip.Rect{Max: dims.Size}.Push(gtx.Ops).Pop()
+	line := max(1, gtx.Dp(unit.Dp(1)))
+	switch {
+	case selected:
+		// The selected tab is connected with the content below.
+		paint.Fill(gtx.Ops, th.Bg)
+		paint.FillShape(gtx.Ops, th.ContrastBg, clip.Rect{Max: image.Pt(dims.Size.X, gtx.Dp(unit.Dp(2)))}.Op())
+	case t.hovering:
+		paint.FillShape(gtx.Ops, widgets.HoverColor(th), clip.Rect{Max: image.Pt(dims.Size.X, dims.Size.Y-line)}.Op())
+	}
+	paint.FillShape(gtx.Ops, widgets.LineColor(th), clip.Rect{Min: image.Pt(dims.Size.X-line, 0), Max: dims.Size}.Op())
 
-	tabOps := macro.Stop()
-
-	defer clip.Rect(image.Rectangle{
-		Max: dims.Size,
-	}).Push(gtx.Ops).Pop()
-
-	tab.tabClick.Add(gtx.Ops)
-	// register event tag
-	event.Op(gtx.Ops, tab)
-	tabOps.Add(gtx.Ops)
+	t.click.Add(gtx.Ops)
+	event.Op(gtx.Ops, t)
+	call.Add(gtx.Ops)
 	return dims
 }
 
-func (tab *Tab) layoutBackground(gtx C, th *theme.Theme) D {
-
-	if tab.hovering {
-		rect := clip.Rect{Max: image.Point{X: gtx.Constraints.Min.X, Y: gtx.Constraints.Min.Y}}
-		fill := misc.WithAlpha(th.Palette.ContrastBg, th.HoverAlpha)
-		paint.FillShape(gtx.Ops, fill, rect.Op())
+func (t *tab) layoutClose(gtx C, th *theme.Theme, visible bool) D {
+	size := image.Pt(gtx.Dp(unit.Dp(18)), gtx.Dp(unit.Dp(18)))
+	if !visible {
+		return D{Size: size}
 	}
-
-	if tab.isSelected {
-		// draw a horizontal bar
-		width := gtx.Dp(unit.Dp(2))
-		var path clip.Path
-		path.Begin(gtx.Ops)
-		path.Move(f32.Pt(0, float32(gtx.Constraints.Min.Y-width/2)))
-		path.Line(f32.Pt(float32(gtx.Constraints.Min.X), 0))
-
-		paint.FillShape(gtx.Ops, th.ContrastBg,
-			clip.Stroke{
-				Path:  path.End(),
-				Width: float32(width),
-			}.Op(),
-		)
-	}
-
-	return layout.Dimensions{Size: gtx.Constraints.Min}
-}
-
-func (tab *Tab) Update(gtx C) []TabEvent {
-	for {
-		event, ok := gtx.Event(
-			pointer.Filter{Target: tab, Kinds: pointer.Enter | pointer.Leave},
-		)
-		if !ok {
-			break
+	gtx.Constraints = layout.Exact(size)
+	return t.closeBtn.Layout(gtx, func(gtx C) D {
+		fg := widgets.MutedColor(th)
+		if t.closeBtn.Hovered() {
+			fg = th.Fg
+			widgets.FillRounded(gtx, size, unit.Dp(4), widgets.HoverColor(th))
 		}
-
-		switch event := event.(type) {
-		case pointer.Event:
-			switch event.Kind {
-			case pointer.Enter:
-				tab.hovering = true
-			case pointer.Leave:
-				tab.hovering = false
-			case pointer.Cancel:
-				tab.hovering = false
-			}
-		}
-	}
-
-	tab.events = tab.events[:0]
-	for {
-		e, ok := tab.tabClick.Update(gtx.Source)
-		if !ok {
-			break
-		}
-
-		if e.Kind == gesture.KindClick {
-			tab.isSelected = true
-			tab.events = append(tab.events, TabSelectedEvent)
-		}
-	}
-
-	if tab.closeBtn.Clicked(gtx) {
-		tab.events = append(tab.events, TabClosedEvent)
-	}
-
-	return tab.events
+		return layout.Center.Layout(gtx, func(gtx C) D { return closeIcon.Layout(gtx, fg, th.TextSize) })
+	})
 }

@@ -11,6 +11,7 @@ import (
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/op/clip"
+	"gioui.org/op/paint"
 	"gioui.org/unit"
 	"gioui.org/widget"
 	"gioui.org/widget/material"
@@ -19,6 +20,7 @@ import (
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
 	"looz.ws/typstify/i18n"
+	"looz.ws/typstify/keymap"
 	"looz.ws/typstify/service"
 	"looz.ws/typstify/service/bus"
 	"looz.ws/typstify/utils"
@@ -65,8 +67,9 @@ type StatusBar struct {
 	vm                 view.ViewManager
 	notification       *NotificationBar
 	gitStatusIndicator *GitStatusIndicator
-	showConsoleBtn     widget.Clickable
-	showChatBtn        widget.Clickable
+	showConsoleBtn     widgets.IconButton
+	showChatBtn        widgets.IconButton
+	keymap             *keymap.Keymap
 }
 
 func (n *NotificationBar) Layout(gtx C, th *theme.Theme) D {
@@ -103,99 +106,68 @@ func (n *NotificationBar) Layout(gtx C, th *theme.Theme) D {
 				icon = errorIcon
 			}
 
-			return icon.Layout(gtx, th.Fg, th.TextSize)
+			fg := widgets.MutedColor(th)
+			if n.lastMessage.Level > 0 {
+				fg = widgets.DangerColor
+			}
+			return icon.Layout(gtx, fg, th.TextSize)
 		}),
 
 		layout.Rigid(layout.Spacer{Width: unit.Dp(4)}.Layout),
-		layout.Rigid(func(gtx C) D {
-			return material.Label(th.Theme, th.TextSize*0.9, n.lastMessage.Content).Layout(gtx)
+		layout.Flexed(1, func(gtx C) D {
+			lb := material.Label(th.Theme, th.TextSize*0.9, n.lastMessage.Content)
+			lb.MaxLines = 1
+			return lb.Layout(gtx)
 		}),
 	)
 }
 
 func (s *StatusBar) Update(gtx C) (consoleClicked, chatClicked bool) {
-	if s.showConsoleBtn.Clicked(gtx) {
-		consoleClicked = true
-	}
-	if s.showChatBtn.Clicked(gtx) {
-		chatClicked = true
-	}
-	return
+	return s.showConsoleBtn.Clicked(gtx), s.showChatBtn.Clicked(gtx)
 }
 
 func (s *StatusBar) Layout(gtx C, th *theme.Theme) D {
-	s.Update(gtx)
+	size := image.Pt(gtx.Constraints.Max.X, gtx.Dp(unit.Dp(26)))
+	paint.FillShape(gtx.Ops, th.Bg2, clip.Rect{Max: size}.Op())
+	widgets.HLine(gtx, th)
+	gtx.Constraints = layout.Exact(size)
 
-	return layout.Inset{
-		Top:    unit.Dp(4),
-		Bottom: unit.Dp(4),
-		Left:   unit.Dp(12),
-		Right:  unit.Dp(12),
-	}.Layout(gtx, func(gtx C) D {
-		return layout.Flex{
-			Axis:      layout.Horizontal,
-			Alignment: layout.Middle,
-			Spacing:   layout.SpaceBetween,
-		}.Layout(gtx,
+	button := func(btn *widgets.IconButton, icon *icons.SvgIcon, tip string, id keymap.ID) layout.FlexChild {
+		return layout.Rigid(func(gtx C) D {
+			return btn.Layout(gtx, th, widgets.IconButtonStyle{
+				Icon: icon, Tip: tip, Shortcut: s.keymap.Label(id), TipSide: layout.W, Size: unit.Dp(22),
+			})
+		})
+	}
+
+	layout.Inset{Left: unit.Dp(12), Right: unit.Dp(8)}.Layout(gtx, func(gtx C) D {
+		return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(8))}.Layout(gtx,
 			layout.Rigid(func(gtx C) D {
+				gtx.Constraints.Min = image.Point{}
 				return s.gitStatusIndicator.Layout(gtx, th)
 			}),
-			layout.Rigid(layout.Spacer{Width: unit.Dp(32)}.Layout),
 			layout.Flexed(1, func(gtx C) D {
-				return layout.Flex{
-					Axis:      layout.Horizontal,
-					Alignment: layout.Middle,
-					Spacing:   layout.SpaceStart,
-				}.Layout(gtx,
-
-					layout.Flexed(1, func(gtx C) D {
-						return s.notification.Layout(gtx, th)
-					}),
-
-					layout.Rigid(func(gtx C) D {
-						vw := s.vm.CurrentView()
-						if vw == nil {
-							return D{}
-						}
-
-						status, ok := vw.(StatusIndicator)
-						if !ok {
-							return D{}
-						}
-
-						return status.LayoutStatus(gtx, th)
-					}),
-					layout.Rigid(layout.Spacer{Width: unit.Dp(12)}.Layout),
-					layout.Rigid(func(gtx C) D {
-						return material.Clickable(gtx, &s.showChatBtn, func(gtx C) D {
-							fillColor := th.Fg
-							if s.showChatBtn.Hovered() {
-								fillColor = th.ContrastBg
-							}
-							return layout.UniformInset(unit.Dp(2)).Layout(gtx, func(gtx C) D {
-								return chatIcon.Layout(gtx, fillColor, th.TextSize)
-							})
-						})
-					}),
-					layout.Rigid(layout.Spacer{Width: unit.Dp(12)}.Layout),
-					layout.Rigid(func(gtx C) D {
-						return material.Clickable(gtx, &s.showConsoleBtn, func(gtx C) D {
-							return layout.UniformInset(unit.Dp(2)).Layout(gtx, func(gtx C) D {
-								return consoleIcon.Layout(gtx, th.Fg, th.TextSize)
-							})
-						})
-					}),
-				)
+				gtx.Constraints.Min.Y = 0
+				return s.notification.Layout(gtx, th)
 			}),
+			layout.Rigid(func(gtx C) D {
+				gtx.Constraints.Min = image.Point{}
+				if status, ok := s.vm.CurrentView().(StatusIndicator); ok {
+					return status.LayoutStatus(gtx, th)
+				}
+				return D{}
+			}),
+			button(&s.showChatBtn, chatIcon, i18n.Translate("AI Assistant"), keymap.ToggleAssistant),
+			button(&s.showConsoleBtn, consoleIcon, i18n.Translate("Console"), keymap.ToggleConsole),
 		)
-
 	})
-
+	return D{Size: size}
 }
 
 func NewStatusBar(srv *service.ServiceFacade, vm view.ViewManager) *StatusBar {
 	sb := &StatusBar{
 		vm:           vm,
+		keymap:       srv.Keymap(),
 		notification: &NotificationBar{},
 		gitStatusIndicator: &GitStatusIndicator{
 			workspaceSrv:   srv.Workspace(),
@@ -308,8 +280,9 @@ func (gs *GitStatusIndicator) layoutButton(gtx C, th *theme.Theme, fill color.NR
 				}),
 				layout.Rigid(layout.Spacer{Width: unit.Dp(2)}.Layout),
 				layout.Rigid(func(gtx C) D {
-					label := material.Label(th.Theme, th.TextSize, labelText)
+					label := material.Label(th.Theme, th.TextSize*0.9, labelText)
 					label.Color = fill
+					label.MaxLines = 1
 					return label.Layout(gtx)
 				}),
 			)
@@ -337,7 +310,7 @@ func (gs *GitStatusIndicator) layoutBranchPopup(gtx C, th *theme.Theme) D {
 
 	surface := component.Surface(th.Theme)
 	surface.Fill = misc.WithAlpha(th.Bg, 0xff)
-	surface.CornerRadius = unit.Dp(4)
+	surface.CornerRadius = unit.Dp(8)
 
 	gs.branchList.Axis = layout.Vertical
 	return surface.Layout(gtx, func(gtx C) D {

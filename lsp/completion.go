@@ -20,6 +20,11 @@ type LspAutoCompletor struct {
 	editor     *gvcode.Editor
 	candicates []gvcode.CompletionCandidate
 	resultBuf  []gvcode.CompletionCandidate
+
+	// key and modifiers trigger the completion, see WithKey.
+	key       key.Name
+	modifiers key.Modifiers
+	keyOnly   bool
 }
 
 func NewLspAutoCompletor(client *Client, filePath string, editor *gvcode.Editor) *LspAutoCompletor {
@@ -35,17 +40,21 @@ func NewLspAutoCompletor(client *Client, filePath string, editor *gvcode.Editor)
 	}
 }
 
-func (c *LspAutoCompletor) Trigger() gvcode.Trigger {
-	trigger := gvcode.Trigger{
-		Characters: []string{},
-		KeyBinding: struct {
-			Name      key.Name
-			Modifiers key.Modifiers
-		}{
-			Name: "P", Modifiers: key.ModShortcut,
-		}}
+// WithKey returns a copy which is triggered by a key. If keyOnly is set, it is not triggered
+// by typing.
+func (c *LspAutoCompletor) WithKey(name key.Name, modifiers key.Modifiers, keyOnly bool) *LspAutoCompletor {
+	return &LspAutoCompletor{
+		client: c.client, filePath: c.filePath, editor: c.editor,
+		key: name, modifiers: modifiers, keyOnly: keyOnly,
+	}
+}
 
-	if c.client.ServerCapabilities() != nil {
+func (c *LspAutoCompletor) Trigger() gvcode.Trigger {
+	trigger := gvcode.Trigger{Characters: []string{}}
+	trigger.KeyBinding.Name = c.key
+	trigger.KeyBinding.Modifiers = c.modifiers
+
+	if !c.keyOnly && c.client.ServerCapabilities() != nil {
 		trigger.Characters = c.client.ServerCapabilities().CompletionProvider.TriggerCharacters
 	}
 	return trigger

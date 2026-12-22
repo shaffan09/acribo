@@ -11,18 +11,19 @@ import (
 	"sync"
 
 	"gioui.org/font"
+	"gioui.org/io/key"
 	"gioui.org/layout"
 	"gioui.org/op"
-	"gioui.org/op/clip"
-	"gioui.org/op/paint"
+	"gioui.org/text"
 	"gioui.org/unit"
 	"gioui.org/widget"
 	"gioui.org/widget/material"
 	"github.com/coder/acp-go-sdk"
-	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 	"looz.ws/typstify/agent"
 	"looz.ws/typstify/i18n"
+	"looz.ws/typstify/widgets"
+	"looz.ws/typstify/widgets/icons"
 )
 
 type (
@@ -30,13 +31,20 @@ type (
 	D = layout.Dimensions
 )
 
+var (
+	sparklesIcon = icons.NewSvgIcon(icons.Sparkles)
+	sendIcon     = icons.NewSvgIcon(icons.ArrowUp)
+	stopIcon     = icons.NewSvgIcon(icons.Square)
+	toEndIcon    = icons.NewSvgIcon(icons.ArrowDown)
+	plusIcon     = icons.NewSvgIcon(icons.Plus)
+)
+
 var _ agent.SessionUpdateSubsciber = (*AgentChat)(nil)
 
 // permissionState tracks a pending permission request with clickable option buttons.
 type permissionState struct {
-	request  agent.PermissionGrantRequest
-	buttons  []widget.Clickable
-	resolved bool
+	request agent.PermissionGrantRequest
+	buttons []widget.Clickable
 }
 
 type messageStyle interface {
@@ -48,402 +56,415 @@ type AgentChat struct {
 	session   *agent.ACPSession
 	ctxCancel context.CancelFunc
 
-	messages      []chatMessage
+	// mu guards messages and pendingPerm, which are updated by the agent.
 	mu            sync.Mutex
+	messages      []chatMessage
+	pendingPerm   *permissionState
 	invalidate    func()
 	messageStyles []messageStyle
 
-	list        widget.List
-	scroll      bool
-	inputEditor *InputBox
-	sendBtn     widget.Clickable
+	list widget.List
+	// short is set if all messages are visible, so that they are aligned to the top.
+	short bool
+	// toEnd requests to scroll to the last message.
+	toEnd    bool
+	toEndBtn widget.Clickable
 
-	pendingPerm *permissionState
+	inputEditor *InputBox
+	sendBtn     widgets.IconButton
+	contextBtn  widget.Clickable
+	suggestions [3]widget.Clickable
 	configStyle SessionConfigStyle
 
-	MaxWidth unit.Dp
+	// ActiveFile returns the path of the edited file relative to the project, which can be
+	// added to the message. It is empty if there is none.
+	ActiveFile func() string
+	MaxWidth   unit.Dp
 }
 
-func (v *AgentChat) SetInvalidator(fn func()) {
-	v.invalidate = fn
-}
-
-func (v *AgentChat) Layout(gtx C, th *theme.Theme) D {
-	// Handle submit events from the input editor.
-	if ok := v.inputEditor.Update(gtx); ok {
+func (v *AgentChat) update(gtx C) {
+	if v.inputEditor.Update(gtx) {
 		v.doSend()
 	}
-
 	if v.sendBtn.Clicked(gtx) {
 		if v.isPromptRunning() {
-			go v.session.Cancel(context.Background())
+			v.stop()
 		} else {
 			v.doSend()
 		}
 	}
+	if v.toEndBtn.Clicked(gtx) {
+		v.toEnd = true
+	}
+	if v.contextBtn.Clicked(gtx) {
+		v.inputEditor.Mention(v.activeFile())
+		v.Focus(gtx)
+	}
+	for i := range v.suggestions {
+		if v.suggestions[i].Clicked(gtx) {
+			v.inputEditor.SetText(suggestionTexts()[i])
+			end := v.inputEditor.Len()
+			v.inputEditor.SetCaret(end, end)
+			v.Focus(gtx)
+		}
+	}
+}
+
+// stop cancels the running turn, including a pending question.
+func (v *AgentChat) stop() {
+	v.mu.Lock()
+	v.pendingPerm = nil
+	v.mu.Unlock()
+
+	go func() {
+		if err := v.session.Cancel(context.Background()); err != nil {
+			log.Println("chat: cancel failed: ", err)
+		}
+		v.invalidate()
+	}()
+}
+
+func (v *AgentChat) activeFile() string {
+	if v.ActiveFile == nil {
+		return ""
+	}
+	return v.ActiveFile()
+}
+
+// Focus moves the keyboard focus to the message box.
+func (v *AgentChat) Focus(gtx C) {
+	gtx.Execute(key.FocusCmd{Tag: v.inputEditor.Editor})
+}
+
+func (v *AgentChat) Layout(gtx C, th *theme.Theme) D {
+	v.update(gtx)
 
 	width := gtx.Constraints.Max.X
 	padding := unit.Dp(12)
-
 	if width-2*gtx.Dp(padding) > gtx.Dp(v.MaxWidth) {
-		paddingVal := float32(width-gtx.Dp(v.MaxWidth)) / 2.0
-		padding = unit.Dp(paddingVal / gtx.Metric.PxPerDp)
+		padding = gtx.Metric.PxToDp((width - gtx.Dp(v.MaxWidth)) / 2)
 	}
+	inset := layout.Inset{Left: padding, Right: padding}
 
-	defer clip.Rect{Max: gtx.Constraints.Max}.Push(gtx.Ops).Pop()
-	paint.FillShape(gtx.Ops, th.Bg, clip.Rect{Max: gtx.Constraints.Max}.Op())
-
-	return layout.Flex{
-		Axis: layout.Vertical,
-	}.Layout(gtx,
+	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+		layout.Flexed(1, func(gtx C) D { return v.layoutMessages(gtx, th, inset) }),
 		layout.Rigid(func(gtx C) D {
-			return v.layoutHeader(gtx, th)
-		}),
-		layout.Rigid(layout.Spacer{Height: unit.Dp(4)}.Layout),
-		layout.Flexed(1, func(gtx C) D {
-			return v.layoutMessages(gtx, th, padding)
-		}),
-		layout.Rigid(layout.Spacer{Height: unit.Dp(16)}.Layout),
-		layout.Rigid(func(gtx C) D {
-			return layout.Inset{
-				Left:  padding,
-				Right: padding,
-			}.Layout(gtx, func(gtx C) D {
-				return layout.Flex{
-					Axis: layout.Vertical,
-				}.Layout(gtx,
-					layout.Rigid(func(gtx C) D {
-						return v.layoutPermission(gtx, th)
-					}),
-					layout.Rigid(func(gtx C) D {
-						return v.layoutInput(gtx, th)
-					}),
+			inset.Top, inset.Bottom = unit.Dp(8), unit.Dp(12)
+			return inset.Layout(gtx, func(gtx C) D {
+				return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+					layout.Rigid(func(gtx C) D { return v.layoutPermission(gtx, th) }),
+					layout.Rigid(func(gtx C) D { return v.layoutInput(gtx, th) }),
 				)
 			})
 		}),
 	)
-
 }
 
-func (v *AgentChat) layoutHeader(gtx C, th *theme.Theme) D {
-	agentName := v.agentDisplayName()
-	sessionTitle := v.session.Title()
-
-	return widget.Border{
-		Color: misc.WithAlpha(th.Fg, 0x30),
-		Width: unit.Dp(0.5),
-	}.Layout(gtx, func(gtx C) D {
-		return layout.Inset{
-			Left:   unit.Dp(8),
-			Right:  unit.Dp(8),
-			Top:    unit.Dp(6),
-			Bottom: unit.Dp(6),
-		}.Layout(gtx, func(gtx C) D {
-			return layout.Flex{
-				Axis:      layout.Horizontal,
-				Alignment: layout.Baseline,
-			}.Layout(gtx,
-				layout.Rigid(func(gtx C) D {
-					label := material.Label(th.Theme, th.TextSize, agentName)
-					label.Color = th.Fg
-					label.Font.Weight = font.Black
-					return label.Layout(gtx)
-				}),
-				layout.Rigid(layout.Spacer{Width: unit.Dp(8)}.Layout),
-				layout.Flexed(1, func(gtx C) D {
-					return layout.Center.Layout(gtx, func(gtx C) D {
-						if sessionTitle == "" {
-							return D{}
-						}
-						st := material.Label(th.Theme, th.TextSize*0.9, sessionTitle)
-						return st.Layout(gtx)
-					})
-				}),
-			)
-		})
-	})
-}
-
-func (v *AgentChat) agentDisplayName() string {
+// AgentName returns the name of the agent to display.
+func (v *AgentChat) AgentName() string {
 	if !v.session.Active() {
-		return "Agent"
+		return ""
 	}
-
 	info := v.session.Conn().AgentInfo
 	if info.Title != nil && *info.Title != "" {
 		return *info.Title
 	}
-	if info.Name != "" {
-		return fmt.Sprintf("%s/%s", info.Name, info.Version)
-	}
-
-	return "Agent"
+	return info.Name
 }
 
-func (v *AgentChat) layoutMessages(gtx C, th *theme.Theme, padding unit.Dp) D {
+func (v *AgentChat) layoutMessages(gtx C, th *theme.Theme, inset layout.Inset) D {
 	v.mu.Lock()
-	msgs := v.messages
-	scroll := v.scroll
-	v.scroll = false
-	v.mu.Unlock()
+	defer v.mu.Unlock()
 
-	if len(msgs) == 0 {
-		return layout.Center.Layout(gtx, func(gtx C) D {
-			label := material.Label(th.Theme, th.TextSize, i18n.Translate("Type to start a conversation, press Shift+Enter to send"))
-			label.Color = misc.WithAlpha(th.Fg, 0xb0)
-			return label.Layout(gtx)
+	if len(v.messages) == 0 {
+		return v.layoutEmpty(gtx, th, inset)
+	}
+
+	count := len(v.messages)
+	if v.isPromptRunning() && v.pendingPerm == nil {
+		count++
+	}
+
+	// The list follows new messages unless the user has scrolled up.
+	if v.toEnd {
+		v.toEnd = false
+		v.list.Position.BeforeEnd = false
+	}
+	v.list.ScrollToEnd = !v.short
+
+	size := gtx.Constraints.Max
+	gtx.Constraints.Min = size
+	list := material.List(th.Theme, &v.list)
+	list.AnchorStrategy = material.Overlay
+	list.Track.MajorPadding, list.Track.MinorPadding = unit.Dp(2), unit.Dp(2)
+	list.Indicator.MinorWidth = unit.Dp(6)
+	list.Indicator.Color = widgets.LineColor(th)
+	list.Indicator.HoverColor = widgets.FaintColor(th)
+	list.Layout(gtx, count, func(gtx C, index int) D {
+		return inset.Layout(gtx, func(gtx C) D {
+			if index == len(v.messages) {
+				return v.layoutWorking(gtx, th)
+			}
+			return v.layoutMessage(gtx, th, index)
 		})
-	}
+	})
 
-	// recorded normal layout first, checks Position.OffsetLast, and only enables
-	// ScrollToEnd when the content actually overflows the viewport. If the content
-	// fits, it keeps the list top-aligned.
-	if scroll {
-		return v.layoutMessagesWithScroll(gtx, th, padding, msgs)
-	}
-	if v.list.ScrollToEnd {
-		return v.layoutMessagesResetShortList(gtx, th, padding, msgs)
-	}
-
-	return v.layoutMessageList(gtx, th, padding, msgs)
-}
-
-func (v *AgentChat) layoutMessagesWithScroll(gtx C, th *theme.Theme, padding unit.Dp, msgs []chatMessage) D {
-	v.list.ScrollToEnd = false
-
-	macro := op.Record(gtx.Ops)
-	dims := v.layoutMessageList(gtx, th, padding, msgs)
-	call := macro.Stop()
-
-	if !v.messagesOverflow() {
-		call.Add(gtx.Ops)
-		return dims
-	}
-
-	v.list.ScrollToEnd = true
-	v.list.Position.BeforeEnd = false
-	return v.layoutMessageList(gtx, th, padding, msgs)
-}
-
-func (v *AgentChat) layoutMessagesResetShortList(gtx C, th *theme.Theme, padding unit.Dp, msgs []chatMessage) D {
-	macro := op.Record(gtx.Ops)
-	dims := v.layoutMessageList(gtx, th, padding, msgs)
-	call := macro.Stop()
-
-	if v.list.Position.OffsetLast <= 0 {
-		call.Add(gtx.Ops)
-		return dims
-	}
-
-	v.list.ScrollToEnd = false
-	return v.layoutMessageList(gtx, th, padding, msgs)
-}
-
-func (v *AgentChat) messagesOverflow() bool {
 	pos := v.list.Position
-	return pos.First > 0 || pos.BeforeEnd || pos.OffsetLast < 0
+	short := pos.First == 0 && pos.Count == count && pos.OffsetLast > 0
+	if short != v.short {
+		// The alignment has to change, starting with the next frame.
+		v.short = short
+		v.toEnd = true
+		v.list.Position = layout.Position{}
+		gtx.Execute(op.InvalidateCmd{})
+	} else if !short && pos.BeforeEnd {
+		v.layoutToEnd(gtx, th)
+	}
+	return D{Size: size}
 }
 
-func (v *AgentChat) layoutMessageList(gtx C, th *theme.Theme, padding unit.Dp, msgs []chatMessage) D {
-	return v.list.Layout(gtx, len(msgs), func(gtx C, index int) D {
-		return layout.Inset{
-			Left:  padding,
-			Right: padding,
-		}.Layout(gtx, func(gtx C) D {
-			return v.layoutMessage(gtx, th, msgs, index)
+// layoutToEnd shows a button to scroll to the last message.
+func (v *AgentChat) layoutToEnd(gtx C, th *theme.Theme) {
+	layout.S.Layout(gtx, func(gtx C) D {
+		return layout.Inset{Bottom: unit.Dp(6)}.Layout(gtx, func(gtx C) D {
+			return v.toEndBtn.Layout(gtx, func(gtx C) D {
+				size := image.Pt(gtx.Dp(unit.Dp(28)), gtx.Dp(unit.Dp(28)))
+				widgets.FillRounded(gtx, size, unit.Dp(14), th.Bg)
+				if v.toEndBtn.Hovered() {
+					widgets.FillRounded(gtx, size, unit.Dp(14), widgets.HoverColor(th))
+				}
+				widgets.StrokeRounded(gtx, size, unit.Dp(14), unit.Dp(1), widgets.LineColor(th))
+				gtx.Constraints = layout.Exact(size)
+				return layout.Center.Layout(gtx, func(gtx C) D { return toEndIcon.Layout(gtx, th.Fg, th.TextSize*1.1) })
+			})
 		})
-
 	})
 }
 
-func (v *AgentChat) layoutMessage(gtx C, th *theme.Theme, msgs []chatMessage, index int) D {
-	// Because of auto-scrolling to the end when list overflows, the index may not start from 0,
-	// so we need to use a loop to append to messageStyles to catch up with the index.
-	for len(v.messageStyles) <= index {
-		idx := len(v.messageStyles)
-		msgKind := msgs[idx].Kind
-
-		switch msgKind {
-		case msgUser:
-			v.messageStyles = append(v.messageStyles, &UserMsgStyle{})
-		case msgAgent:
-			v.messageStyles = append(v.messageStyles, &AgentMsgStyle{})
-		case msgThought:
-			v.messageStyles = append(v.messageStyles, &ThoughtMsgStyle{})
-		case msgToolCall:
-			v.messageStyles = append(v.messageStyles, &ToolCallStyle{session: v.session})
-		case msgPlan:
-			v.messageStyles = append(v.messageStyles, &PlanMsgStyle{})
-		default:
-			log.Panicf("unknown message: %v", msgKind)
-		}
-	}
-
-	msg := msgs[index]
-	return v.messageStyles[index].Layout(gtx, th, msg)
+func (v *AgentChat) layoutWorking(gtx C, th *theme.Theme) D {
+	return layout.Inset{Top: unit.Dp(8), Bottom: unit.Dp(8)}.Layout(gtx, func(gtx C) D {
+		return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(8))}.Layout(gtx,
+			layout.Rigid(func(gtx C) D { return toolcallStatusWidget(gtx, th, acp.ToolCallStatusInProgress) }),
+			layout.Rigid(func(gtx C) D {
+				lb := material.Label(th.Theme, th.TextSize, i18n.Translate("Working..."))
+				lb.Color = widgets.MutedColor(th)
+				return lb.Layout(gtx)
+			}),
+		)
+	})
 }
 
-func (v *AgentChat) layoutInput(gtx C, th *theme.Theme) D {
-	return layout.Stack{}.Layout(gtx,
-		layout.Expanded(func(gtx C) D {
-			rr := gtx.Dp(unit.Dp(6))
-			borderRect := image.Rectangle{Max: gtx.Constraints.Min}
-			defer clip.UniformRRect(borderRect, rr).Push(gtx.Ops).Pop()
-			paint.Fill(gtx.Ops, th.Bg)
-			// Border stroke.
-			defer clip.Stroke{
-				Path:  clip.UniformRRect(borderRect, rr).Path(gtx.Ops),
-				Width: float32(gtx.Dp(unit.Dp(1))),
-			}.Op().Push(gtx.Ops).Pop()
-			paint.Fill(gtx.Ops, misc.WithAlpha(th.Fg, 0x36))
-			return D{Size: borderRect.Max}
-		}),
-		layout.Stacked(func(gtx C) D {
-			return layout.Flex{
-				Axis: layout.Vertical,
-			}.Layout(gtx,
-				layout.Flexed(1, func(gtx C) D {
-					return layout.UniformInset(unit.Dp(6)).Layout(gtx, func(gtx C) D {
-						return v.inputEditor.Layout(gtx, th)
-					})
+func suggestionTexts() [3]string {
+	return [3]string{
+		i18n.Translate("Summarize this document"),
+		i18n.Translate("Improve the writing of the current section"),
+		i18n.Translate("Find and fix the compile errors"),
+	}
+}
+
+// layoutEmpty shows what the assistant can be used for.
+func (v *AgentChat) layoutEmpty(gtx C, th *theme.Theme, inset layout.Inset) D {
+	gtx.Constraints.Min = gtx.Constraints.Max
+	return layout.Center.Layout(gtx, func(gtx C) D {
+		return inset.Layout(gtx, func(gtx C) D {
+			gtx.Constraints.Min = image.Point{}
+			gtx.Constraints.Max.X = min(gtx.Constraints.Max.X, gtx.Dp(unit.Dp(360)))
+			children := []layout.FlexChild{
+				layout.Rigid(func(gtx C) D { return sparklesIcon.Layout(gtx, th.ContrastBg, th.TextSize*2) }),
+				layout.Rigid(func(gtx C) D {
+					lb := material.Label(th.Theme, th.TextSize*1.2, i18n.Translate("What should we work on?"))
+					lb.Font.Weight = font.SemiBold
+					lb.Alignment = text.Middle
+					return lb.Layout(gtx)
 				}),
 				layout.Rigid(func(gtx C) D {
-					return layout.UniformInset(unit.Dp(4)).Layout(gtx, func(gtx C) D {
-						// if no options, the status bar still occupies the entire width.
-						gtx.Constraints.Min.X = gtx.Constraints.Max.X
-						return layout.Flex{
-							Axis:      layout.Horizontal,
-							Spacing:   layout.SpaceBetween,
-							Alignment: layout.Middle,
-						}.Layout(gtx,
-							layout.Flexed(1, func(gtx C) D {
-								return v.configStyle.Layout(gtx, th)
-							}),
-
-							layout.Rigid(func(gtx C) D {
-								return layout.Flex{
-									Axis:      layout.Horizontal,
-									Alignment: layout.Middle,
-								}.Layout(gtx,
-									layout.Rigid(func(gtx C) D {
-										usage := v.session.Usage()
-										if usage.Size == 0 {
-											return D{}
-										}
-										label := material.Label(th.Theme, th.TextSize*0.8, fmt.Sprintf("Tokens: %d/%d", usage.Used, usage.Size))
-										label.Color = misc.WithAlpha(th.Fg, 0x60)
-										return label.Layout(gtx)
-									}),
-									layout.Rigid(layout.Spacer{Width: unit.Dp(8)}.Layout),
-									layout.Rigid(func(gtx C) D {
-										if !v.canSend() && !v.isPromptRunning() {
-											gtx = gtx.Disabled()
-										}
-
-										label := i18n.Translate("Send")
-										var bgColor = misc.WithAlpha(th.ContrastBg, 0xb6)
-										if v.isPromptRunning() {
-											bgColor = th.ContrastBg
-											label = i18n.Translate("Stop")
-										}
-										btn := material.Button(th.Theme, &v.sendBtn, label)
-										btn.Background = bgColor
-										btn.Color = th.Fg
-										btn.Inset = layout.UniformInset(unit.Dp(2))
-										return btn.Layout(gtx)
-									}),
-								)
-							}),
-						)
-					})
+					lb := material.Label(th.Theme, th.TextSize*0.95, i18n.Translate("Type @ to mention a file and / to use a command."))
+					lb.Color = widgets.MutedColor(th)
+					lb.Alignment = text.Middle
+					return lb.Layout(gtx)
 				}),
-			)
+				layout.Rigid(layout.Spacer{Height: unit.Dp(4)}.Layout),
+			}
+			for i, suggestion := range suggestionTexts() {
+				children = append(children, layout.Rigid(func(gtx C) D {
+					return widgets.ButtonStyle{Text: suggestion}.Layout(gtx, th, &v.suggestions[i])
+				}))
+			}
+			return layout.Flex{Axis: layout.Vertical, Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(8))}.Layout(gtx, children...)
+		})
+	})
+}
 
-		}),
-	)
+func (v *AgentChat) layoutMessage(gtx C, th *theme.Theme, index int) D {
+	// The list may start with a later message, so the styles of the previous ones have to
+	// be created too.
+	for len(v.messageStyles) <= index {
+		v.messageStyles = append(v.messageStyles, v.newStyle(v.messages[len(v.messageStyles)].Kind))
+	}
+	return v.messageStyles[index].Layout(gtx, th, v.messages[index])
+}
+
+func (v *AgentChat) newStyle(kind msgKind) messageStyle {
+	switch kind {
+	case msgUser:
+		return &UserMsgStyle{}
+	case msgAgent:
+		return &AgentMsgStyle{}
+	case msgThought:
+		return &ThoughtMsgStyle{}
+	case msgToolCall:
+		return &ToolCallStyle{session: v.session}
+	case msgPlan:
+		return &PlanMsgStyle{}
+	case msgError:
+		return &ErrorMsgStyle{}
+	default:
+		panic(fmt.Sprintf("unknown message: %v", kind))
+	}
+}
+
+// layoutInput lays out the message box with the options of the agent below.
+func (v *AgentChat) layoutInput(gtx C, th *theme.Theme) D {
+	border := widgets.LineColor(th)
+	if gtx.Focused(v.inputEditor.Editor) {
+		border = th.ContrastBg
+	}
+
+	card := widgets.CardStyle{Fill: th.Bg, Border: border, Radius: widgets.RadiusLarge, Inset: layout.UniformInset(unit.Dp(6))}
+	return card.Layout(gtx, func(gtx C) D {
+		gtx.Constraints.Min.X = gtx.Constraints.Max.X
+		return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+			layout.Rigid(func(gtx C) D { return v.inputEditor.Layout(gtx, th) }),
+			layout.Rigid(func(gtx C) D { return v.layoutContext(gtx, th) }),
+			layout.Rigid(func(gtx C) D {
+				return layout.Flex{Alignment: layout.End, Gap: gtx.Dp(unit.Dp(6))}.Layout(gtx,
+					layout.Flexed(1, func(gtx C) D { return v.configStyle.Layout(gtx, th) }),
+					layout.Rigid(func(gtx C) D { return v.layoutUsage(gtx, th) }),
+					layout.Rigid(func(gtx C) D { return v.layoutSend(gtx, th) }),
+				)
+			}),
+		)
+	})
+}
+
+// layoutContext offers to mention the edited file.
+func (v *AgentChat) layoutContext(gtx C, th *theme.Theme) D {
+	file := v.activeFile()
+	if !v.inputEditor.CanMention(file) {
+		return D{}
+	}
+	return layout.Inset{Left: unit.Dp(4), Bottom: unit.Dp(4)}.Layout(gtx, func(gtx C) D {
+		gtx.Constraints.Min.X = 0
+		return v.contextBtn.Layout(gtx, func(gtx C) D {
+			card := widgets.CardStyle{
+				Border: widgets.LineColor(th), Radius: widgets.Radius,
+				Inset: layout.Inset{Top: unit.Dp(2), Bottom: unit.Dp(2), Left: unit.Dp(6), Right: unit.Dp(8)},
+			}
+			if v.contextBtn.Hovered() {
+				card.Fill = widgets.HoverColor(th)
+			}
+			return card.Layout(gtx, func(gtx C) D {
+				return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(4))}.Layout(gtx,
+					layout.Rigid(func(gtx C) D { return plusIcon.Layout(gtx, widgets.MutedColor(th), th.TextSize*0.9) }),
+					layout.Rigid(func(gtx C) D {
+						lb := material.Label(th.Theme, th.TextSize*0.9, file)
+						lb.Color = widgets.MutedColor(th)
+						lb.MaxLines = 1
+						return lb.Layout(gtx)
+					}),
+				)
+			})
+		})
+	})
+}
+
+// layoutUsage shows how much of the context window is used.
+func (v *AgentChat) layoutUsage(gtx C, th *theme.Theme) D {
+	usage := v.session.Usage()
+	if usage.Size <= 0 {
+		return D{}
+	}
+	return layout.Inset{Bottom: unit.Dp(6)}.Layout(gtx, func(gtx C) D {
+		percent := float64(usage.Used) * 100 / float64(usage.Size)
+		label := material.Label(th.Theme, th.TextSize*0.85, i18n.Translate("%.0f%% used", percent))
+		label.Color = widgets.FaintColor(th)
+		label.MaxLines = 1
+		return label.Layout(gtx)
+	})
+}
+
+func (v *AgentChat) layoutSend(gtx C, th *theme.Theme) D {
+	icon, tip, enabled := sendIcon, i18n.Translate("Send"), v.canSend()
+	if v.isPromptRunning() {
+		icon, tip, enabled = stopIcon, i18n.Translate("Stop"), true
+	}
+
+	size := image.Pt(gtx.Dp(unit.Dp(28)), gtx.Dp(unit.Dp(28)))
+	fill, fg := th.ContrastBg, th.ContrastFg
+	if !enabled {
+		gtx = gtx.Disabled()
+		fill, fg = widgets.HoverColor(th), widgets.FaintColor(th)
+	}
+	widgets.FillRounded(gtx, size, unit.Dp(14), fill)
+	return v.sendBtn.Layout(gtx, th, widgets.IconButtonStyle{Icon: icon, Tip: tip, TipSide: layout.W, Size: unit.Dp(28), Color: fg})
 }
 
 func (v *AgentChat) layoutPermission(gtx C, th *theme.Theme) D {
 	v.mu.Lock()
+	defer v.mu.Unlock()
 	perm := v.pendingPerm
-	v.mu.Unlock()
-
-	if perm == nil || perm.resolved {
+	if perm == nil {
 		return D{}
 	}
 
-	// Check for button clicks and respond.
 	for i := range perm.buttons {
 		if perm.buttons[i].Clicked(gtx) {
-			perm.resolved = true
 			optionID := perm.request.Req.Options[i].OptionId
-			go func() {
-				perm.request.ResponseChan <- optionID
-			}()
-			// Clear pending permission after resolution.
-			v.mu.Lock()
+			go func() { perm.request.ResponseChan <- optionID }()
 			v.pendingPerm = nil
-			v.mu.Unlock()
-			v.invalidate()
+			gtx.Execute(op.InvalidateCmd{})
 			return D{}
 		}
 	}
-
 	return PermissionGrantPopup{Perm: perm}.Layout(gtx, th)
 }
 
-func (v *AgentChat) scrollToEnd() {
-	v.mu.Lock()
-	defer v.mu.Unlock()
-	v.scroll = true
-}
+func (v *AgentChat) isPromptRunning() bool { return v.session.HasOngoingTurn() }
 
-func (v *AgentChat) isPromptRunning() bool {
-	return v.session.HasOngoingTurn()
-}
-
-func (v *AgentChat) canSend() bool {
-	return len(v.inputEditor.Text()) > 0
-}
+func (v *AgentChat) canSend() bool { return strings.TrimSpace(v.inputEditor.Text()) != "" }
 
 func (v *AgentChat) doSend() {
-	text := strings.TrimSpace(v.inputEditor.Text())
-	if text == "" {
+	blocks := v.inputEditor.Blocks()
+	idx := slices.IndexFunc(blocks, func(blk acp.ContentBlock) bool { return blk.Text != nil })
+	if idx < 0 {
 		return
 	}
-
-	blocks := v.inputEditor.Blocks()
 	v.inputEditor.SetText("")
 
-	textBlkIdx := slices.IndexFunc(blocks, func(blk acp.ContentBlock) bool { return blk.Text != nil })
-	if textBlkIdx < 0 {
-		panic("expects at least one text block")
-	}
-
 	// Echo the user message locally so it appears immediately.
-	v.mu.Lock()
-	v.messages = append(v.messages, chatMessage{
-		Kind:    msgUser,
-		Content: blocks[textBlkIdx].Text.Text,
-	})
-	v.mu.Unlock()
-
-	v.scrollToEnd()
+	v.append(chatMessage{Kind: msgUser, Content: blocks[idx].Text.Text})
+	v.toEnd = true
 	v.invalidate()
 
 	go func() {
 		resp, err := v.session.Prompt(context.Background(), blocks...)
-		if err != nil && !errors.Is(err, agent.ErrPromptBuffered) {
-			v.mu.Lock()
-			v.messages = append(v.messages, chatMessage{Kind: msgAgent, Content: fmt.Sprintf("[System Error] %s", err.Error())})
-			v.mu.Unlock()
-			log.Printf("chat: prompt error: %v", err)
-		} else if errors.Is(err, agent.ErrPromptBuffered) {
+		switch {
+		case errors.Is(err, agent.ErrPromptBuffered):
 			log.Printf("prompt buffered")
-		} else {
+		case err != nil:
+			v.append(chatMessage{Kind: msgError, Content: err.Error()})
+			log.Printf("chat: prompt error: %v", err)
+		default:
 			log.Printf("prompt turn finished, reason: %s", resp.StopReason)
 		}
+		v.invalidate()
 	}()
+}
+
+func (v *AgentChat) append(msg chatMessage) {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	v.messages = append(v.messages, msg)
 }
 
 func (v *AgentChat) Session() *agent.ACPSession {
@@ -457,25 +478,23 @@ func (v *AgentChat) Close() {
 	}
 }
 
-// NewAgentChat creates a chat view and subscribes to session updates.
-func NewAgentChat(session *agent.ACPSession) *AgentChat {
+// NewAgentChat creates a chat view and subscribes to session updates. After an update,
+// invalidate is called to request a new frame.
+func NewAgentChat(session *agent.ACPSession, invalidate func()) *AgentChat {
 	ctx, cancel := context.WithCancel(context.Background())
 
 	chat := &AgentChat{
-		session:   session,
-		ctxCancel: cancel,
-		list: widget.List{
-			List: layout.List{
-				Axis: layout.Vertical,
-			},
-		},
+		session:     session,
+		ctxCancel:   cancel,
+		invalidate:  invalidate,
+		short:       true,
+		list:        widget.List{List: layout.List{Axis: layout.Vertical}},
 		MaxWidth:    unit.Dp(760),
-		configStyle: SessionConfigStyle{Session: session},
+		configStyle: SessionConfigStyle{Session: session, Invalidate: invalidate},
 		inputEditor: newInputBox(session),
 	}
-
-	// Start with a no-op invalidator; callers should set a real one.
-	chat.invalidate = func() {}
 	session.SubscribeUpdates(ctx, chat)
 	return chat
 }
+
+func itoa(n int) string { return fmt.Sprint(n) }

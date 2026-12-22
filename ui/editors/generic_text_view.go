@@ -5,14 +5,14 @@ import (
 	"path/filepath"
 
 	"gioui.org/layout"
-	"gioui.org/unit"
+	"gioui.org/op"
 	"looz.ws/typstify/editor"
+	"looz.ws/typstify/i18n"
+	"looz.ws/typstify/keymap"
 	"looz.ws/typstify/service"
 
-	"github.com/oligo/gioview/page"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
-	//"image"
 )
 
 var (
@@ -21,12 +21,15 @@ var (
 
 type GenericTextEditor struct {
 	*view.BaseView
-	page.PageStyle
 	srv *service.ServiceFacade
 
 	srcEditor   *editor.TextEditor
 	header      *editorHeader
 	currentFile string
+
+	// laidOut and pendingGoTo are used like in TypstEditor.
+	laidOut     bool
+	pendingGoTo func(text string) (line, col int)
 }
 
 func (te *GenericTextEditor) ID() view.ViewID {
@@ -63,6 +66,7 @@ func (te *GenericTextEditor) OnNavTo(intent view.Intent) error {
 	}
 
 	te.srcEditor = srcEditor
+	te.laidOut = false
 	te.srcEditor.SetupGrammar(te.srv.Grammar(), te.srv.RefreshWindow)
 	te.header = newEditorHeader(rootDir, te.currentFile, te.headerActions())
 	return nil
@@ -71,8 +75,9 @@ func (te *GenericTextEditor) OnNavTo(intent view.Intent) error {
 func (te *GenericTextEditor) headerActions() []editorHeaderAction {
 	return []editorHeaderAction{
 		{
-			Name: "Search & Replace",
-			Icon: searchIcon,
+			Name:     i18n.Translate("Find & Replace"),
+			Shortcut: func() string { return te.srv.Keymap().Label(keymap.Find) },
+			Icon:     searchIcon,
 			OnClicked: func(gtx C) {
 				te.srcEditor.ToggleSearchBar(gtx)
 			},
@@ -81,29 +86,36 @@ func (te *GenericTextEditor) headerActions() []editorHeaderAction {
 }
 
 func (te *GenericTextEditor) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
-	return te.layoutEditor(gtx, th)
+	if te.pendingGoTo != nil && te.laidOut {
+		line, col := te.pendingGoTo(te.srcEditor.Text())
+		te.pendingGoTo = nil
+		te.srcEditor.RevealLine(line, col)
+		te.srcEditor.Focus(gtx)
+	}
+	defer func() {
+		te.laidOut = true
+		if te.pendingGoTo != nil {
+			gtx.Execute(op.InvalidateCmd{})
+		}
+	}()
+
+	te.header.SetCurrentPath(te.currentFile)
+	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+		layout.Rigid(func(gtx C) D { return te.header.Layout(gtx, th) }),
+		layout.Flexed(1, func(gtx C) D { return te.srcEditor.Layout(gtx, th, te.srv.Settings().Editor()) }),
+	)
 }
 
-func (te *GenericTextEditor) layoutEditor(gtx C, th *theme.Theme) D {
+// Focus moves the keyboard focus to the text.
+func (te *GenericTextEditor) Focus(gtx C) { te.srcEditor.Focus(gtx) }
 
-	return layout.Inset{
-		Left:  unit.Dp(1),
-		Right: unit.Dp(0),
-		Top:   unit.Dp(1),
-	}.Layout(gtx, func(gtx C) D {
-		return layout.Flex{
-			Axis: layout.Vertical,
-		}.Layout(gtx,
-			layout.Rigid(func(gtx C) D {
-				te.header.SetCurrentPath(te.currentFile)
-				return te.header.Layout(gtx, th)
-			}),
-			layout.Rigid(layout.Spacer{Height: unit.Dp(2)}.Layout),
-			layout.Rigid(func(gtx C) D {
-				return te.srcEditor.Layout(gtx, th, te.srv.Settings().Editor())
-			}),
-		)
-	})
+// File returns the path of the edited file.
+func (te *GenericTextEditor) File() string { return te.currentFile }
+
+// GoTo moves the caret to the position returned by resolve, and focuses the editor.
+func (te *GenericTextEditor) GoTo(resolve func(text string) (line, col int)) {
+	te.pendingGoTo = resolve
+	te.srv.RefreshWindow()
 }
 
 // Implements StatusIndicator to let statusbar render it.

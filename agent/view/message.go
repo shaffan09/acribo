@@ -1,9 +1,6 @@
 package view
 
 import (
-	"fmt"
-	"strings"
-
 	"gioui.org/widget"
 	"github.com/coder/acp-go-sdk"
 	"looz.ws/typstify/agent"
@@ -17,7 +14,7 @@ const (
 	msgThought
 	msgToolCall
 	msgPlan
-	msgPermission
+	msgError
 )
 
 type chatMessage struct {
@@ -51,24 +48,6 @@ func derefStr(s *string) string {
 	return *s
 }
 
-func formatPlan(plan *agent.Plan) string {
-	if plan == nil {
-		return ""
-	}
-	result := strings.Builder{}
-	for i, entry := range plan.Entries {
-		statusIcon := "[ ]"
-		switch entry.Status {
-		case "in_progress":
-			statusIcon = "[>]"
-		case "completed":
-			statusIcon = "[x]"
-		}
-		result.WriteString(fmt.Sprintf("%d. %s %s\n", i+1, statusIcon, entry.Content))
-	}
-	return result.String()
-}
-
 // --- SessionUpdateSubsciber ---
 
 func (v *AgentChat) OnUserMessage(chunk agent.UserMessageChunk) {
@@ -95,7 +74,6 @@ func (v *AgentChat) OnUserMessage(chunk agent.UserMessageChunk) {
 				})
 			}
 			v.mu.Unlock()
-			v.scrollToEnd()
 			v.invalidate()
 			return
 		}
@@ -106,7 +84,6 @@ func (v *AgentChat) OnUserMessage(chunk agent.UserMessageChunk) {
 		MessageID: derefStr(chunk.MessageId),
 	})
 	v.mu.Unlock()
-	v.scrollToEnd()
 	v.invalidate()
 }
 
@@ -118,7 +95,6 @@ func (v *AgentChat) OnAgentMessage(chunk agent.AgentMessageChunk) {
 		if last.Kind == msgAgent && sameID(last.MessageID, chunk.MessageId) {
 			last.Content += text
 			v.mu.Unlock()
-			v.scrollToEnd()
 			v.invalidate()
 			return
 		}
@@ -129,7 +105,6 @@ func (v *AgentChat) OnAgentMessage(chunk agent.AgentMessageChunk) {
 		MessageID: derefStr(chunk.MessageId),
 	})
 	v.mu.Unlock()
-	v.scrollToEnd()
 	v.invalidate()
 }
 
@@ -141,7 +116,6 @@ func (v *AgentChat) OnAgentThought(chunk agent.AgentThoughtChunk) {
 		if last.Kind == msgThought && sameID(last.MessageID, chunk.MessageId) {
 			last.Content += text
 			v.mu.Unlock()
-			v.scrollToEnd()
 			v.invalidate()
 			return
 		}
@@ -152,7 +126,6 @@ func (v *AgentChat) OnAgentThought(chunk agent.AgentThoughtChunk) {
 		MessageID: derefStr(chunk.MessageId),
 	})
 	v.mu.Unlock()
-	v.scrollToEnd()
 	v.invalidate()
 }
 
@@ -174,7 +147,6 @@ func (v *AgentChat) OnToolCallInit(toolCall agent.ToolCall) {
 		ToolCall:  &tc,
 	})
 	v.mu.Unlock()
-	v.scrollToEnd()
 	v.invalidate()
 }
 
@@ -204,7 +176,6 @@ func (v *AgentChat) OnToolCallUpdate(update agent.ToolCallUpdate) {
 				tc.RawOutput = update.RawOutput
 			}
 			v.mu.Unlock()
-			v.scrollToEnd()
 			v.invalidate()
 			return
 		}
@@ -219,21 +190,17 @@ func (v *AgentChat) OnPlan(plan agent.Plan) {
 		if v.messages[i].Kind == msgPlan {
 			p := plan
 			v.messages[i].Plan = &p
-			v.messages[i].Content = formatPlan(&p)
 			v.mu.Unlock()
-			v.scrollToEnd()
 			v.invalidate()
 			return
 		}
 	}
 	p := plan
 	v.messages = append(v.messages, chatMessage{
-		Kind:    msgPlan,
-		Content: formatPlan(&p),
-		Plan:    &p,
+		Kind: msgPlan,
+		Plan: &p,
 	})
 	v.mu.Unlock()
-	v.scrollToEnd()
 	v.invalidate()
 }
 
@@ -241,9 +208,8 @@ func (v *AgentChat) OnRequestPermission(params agent.PermissionGrantRequest) {
 	v.mu.Lock()
 	buttons := make([]widget.Clickable, len(params.Req.Options))
 	v.pendingPerm = &permissionState{
-		request:  params,
-		buttons:  buttons,
-		resolved: false,
+		request: params,
+		buttons: buttons,
 	}
 	v.mu.Unlock()
 	v.invalidate()
