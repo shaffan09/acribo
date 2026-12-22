@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const mod = { exports: {} };
-new Function("module", fs.readFileSync(path.join(__dirname, "..", "sync.js"), "utf8"))(mod);
+new Function("module", fs.readFileSync(path.join(__dirname, "..", "..", "sync.js"), "utf8"))(mod);
 const { toLetters, caretTarget, findCandidates, isLiteral, glyphChars } = mod.exports;
 
 // match returns the rendered text with | at the found position. The caret in source is |.

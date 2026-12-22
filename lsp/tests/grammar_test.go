@@ -1,4 +1,4 @@
-package lsp
+package tests
 
 import (
 	"context"
@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"golang.org/x/exp/jsonrpc2"
+	"looz.ws/typstify/lsp"
 	"looz.ws/typstify/lsp/protocol"
 	"looz.ws/typstify/service/settings"
 	"looz.ws/typstify/utils"
@@ -175,15 +176,15 @@ func testGrammarSettings() *settings.GrammarSettings {
 	return &settings.GrammarSettings{Enabled: "true", Dialect: "American", SpellCheck: "true", OnlyCheckEnglish: "false"}
 }
 
-func newFakeGrammarService(t *testing.T) *GrammarService {
+func newFakeGrammarService(t *testing.T) lsp.GrammarServiceForTest {
 	t.Helper()
 	t.Setenv(fakeHarperEnv, "1")
 	exe, err := os.Executable()
 	if err != nil {
 		t.Fatal(err)
 	}
-	g := NewGrammarService(nil)
-	g.buildCmd = func(string) *utils.CmdBuilder { return &utils.CmdBuilder{Path: exe} }
+	g := lsp.GrammarServiceForTest{GrammarService: lsp.NewGrammarService(nil)}
+	g.SetBuildCmd(func(string) *utils.CmdBuilder { return &utils.CmdBuilder{Path: exe} })
 	t.Cleanup(g.Stop)
 	return g
 }
@@ -199,9 +200,9 @@ func waitFor(t *testing.T, what string, cond func() bool) {
 	}
 }
 
-func waitResult(t *testing.T, g *GrammarService, file string, version uint64) *GrammarResult {
+func waitResult(t *testing.T, g lsp.GrammarServiceForTest, file string, version uint64) *lsp.GrammarResult {
 	t.Helper()
-	var result *GrammarResult
+	var result *lsp.GrammarResult
 	waitFor(t, "the result", func() bool {
 		result = g.Result(file)
 		return result != nil && result.Version == version
@@ -209,7 +210,7 @@ func waitResult(t *testing.T, g *GrammarService, file string, version uint64) *G
 	return result
 }
 
-func messages(r *GrammarResult) []string {
+func messages(r *lsp.GrammarResult) []string {
 	msgs := make([]string, 0)
 	for _, issue := range r.Issues {
 		msgs = append(msgs, issue.Message)
@@ -226,7 +227,7 @@ func TestGrammarServiceLifecycle(t *testing.T) {
 	g.Open(file, 1, "ok\n a bad word")
 	g.Start(dir, testGrammarSettings())
 	result := waitResult(t, g, file, 1)
-	want := []GrammarIssue{{Start: 6, End: 9, Line: 1, Message: "bad word", Text: "bad"}}
+	want := []lsp.GrammarIssue{{Start: 6, End: 9, Line: 1, Message: "bad word", Text: "bad"}}
 	if !reflect.DeepEqual(result.Issues, want) {
 		t.Fatalf("got %+v, want %+v", result.Issues, want)
 	}
@@ -261,16 +262,14 @@ func TestGrammarServiceLifecycle(t *testing.T) {
 	// The document is forgotten after it is closed.
 	g.Close(file)
 	waitFor(t, "the document to be closed", func() bool {
-		g.mu.Lock()
-		defer g.mu.Unlock()
-		return len(g.docs) == 0
+		return g.Documents() == 0
 	})
 
 	st.Enabled = "false"
 	g.Configure(st)
 	waitFor(t, "the service to be disabled", func() bool {
 		status, _ := g.Status()
-		return status == GrammarDisabled
+		return status == lsp.GrammarDisabled
 	})
 }
 
@@ -290,13 +289,13 @@ func TestGrammarServiceRunCommand(t *testing.T) {
 	uri := string(protocol.URIFromPath(file))
 
 	// A failed command must not block the following checks.
-	g.Run(file, GrammarAction{Kind: GrammarIgnore, commands: []grammarCommand{{"fail", []json.RawMessage{arg("bad"), arg(uri)}}}})
+	g.Run(file, lsp.NewGrammarActionForTest(lsp.GrammarIgnore, "fail", arg("bad"), arg(uri)))
 	g.Update(file, 2, "still bad")
 	if got := messages(waitResult(t, g, file, 2)); !slices.Equal(got, []string{"bad word"}) {
 		t.Fatalf("unexpected issues: %v", got)
 	}
 
-	g.Run(file, GrammarAction{Kind: GrammarAddToUserDict, commands: []grammarCommand{{"HarperAddToUserDict", []json.RawMessage{arg("bad"), arg(uri)}}}})
+	g.Run(file, lsp.NewGrammarActionForTest(lsp.GrammarAddToUserDict, "HarperAddToUserDict", arg("bad"), arg(uri)))
 	waitFor(t, "the issue to be resolved", func() bool {
 		r := g.Result(file)
 		return r.Version == 2 && len(r.Issues) == 0
@@ -315,7 +314,7 @@ func TestGrammarServiceCrash(t *testing.T) {
 	g.Update(file, 2, "crash")
 	waitFor(t, "the failure", func() bool {
 		status, err := g.Status()
-		return status == GrammarFailed && err != nil
+		return status == lsp.GrammarFailed && err != nil
 	})
 	if g.Result(file) != nil {
 		t.Fatal("expected no result after the crash")
@@ -327,35 +326,32 @@ func TestGrammarServiceCrash(t *testing.T) {
 	waitResult(t, g, file, 3)
 
 	// A server that worked for a while is restarted automatically.
-	g.mu.Lock()
-	g.session.readyAt = time.Now().Add(-time.Hour)
-	server := g.session.client.server
-	g.mu.Unlock()
+	g.SetReadyAt(time.Now().Add(-time.Hour))
+	server := g.ServerProcess()
 	g.Update(file, 4, "bad again")
 	waitResult(t, g, file, 4)
-	server.serverCmd.Process.Kill()
+	server.Kill()
 	waitFor(t, "the restart", func() bool {
-		g.mu.Lock()
-		defer g.mu.Unlock()
-		return g.session != nil && g.session.client.server != server
+		current := g.ServerProcess()
+		return current != nil && current != server
 	})
 	waitResult(t, g, file, 4)
 }
 
 func TestGrammarServiceNotInstalled(t *testing.T) {
-	g := NewGrammarService(nil)
-	g.buildCmd = func(string) *utils.CmdBuilder { return nil }
+	g := lsp.GrammarServiceForTest{GrammarService: lsp.NewGrammarService(nil)}
+	g.SetBuildCmd(func(string) *utils.CmdBuilder { return nil })
 	g.Open("/a.typ", 1, "bad")
 	g.Start(t.TempDir(), testGrammarSettings())
 	waitFor(t, "the status", func() bool {
 		status, _ := g.Status()
-		return status == GrammarNotInstalled
+		return status == lsp.GrammarNotInstalled
 	})
-	if _, err := g.Details(context.Background(), "/a.typ", 1, GrammarIssue{}, 0); err == nil {
+	if _, err := g.Details(context.Background(), "/a.typ", 1, lsp.GrammarIssue{}, 0); err == nil {
 		t.Fatal("expected an error")
 	}
 	g.Close("/a.typ")
-	if len(g.docs) != 0 {
+	if g.Documents() != 0 {
 		t.Fatal("expected the document to be removed")
 	}
 }
@@ -366,7 +362,7 @@ func TestGrammarServiceTooLargeAndStale(t *testing.T) {
 	file := filepath.Join(dir, "a.typ")
 	g.Start(dir, testGrammarSettings())
 
-	g.Open(file, 1, strings.Repeat("bad\n", maxGrammarFileSize))
+	g.Open(file, 1, strings.Repeat("bad\n", lsp.MaxGrammarFileSizeForTest))
 	if r := waitResult(t, g, file, 1); !r.TooLarge || len(r.Issues) != 0 {
 		t.Fatalf("expected the document to be too large, got %+v", r)
 	}
@@ -376,14 +372,14 @@ func TestGrammarServiceTooLargeAndStale(t *testing.T) {
 	if result.TooLarge || len(result.Issues) != 1 {
 		t.Fatalf("unexpected result %+v", result)
 	}
-	if _, err := g.Details(context.Background(), file, 1, result.Issues[0], 0); !errors.Is(err, ErrGrammarStale) {
-		t.Fatalf("got %v, want %v", err, ErrGrammarStale)
+	if _, err := g.Details(context.Background(), file, 1, result.Issues[0], 0); !errors.Is(err, lsp.ErrGrammarStale) {
+		t.Fatalf("got %v, want %v", err, lsp.ErrGrammarStale)
 	}
 }
 
 func TestTextIndex(t *testing.T) {
 	// U+1D465 and the emoji take two UTF-16 code units, é and 中 one.
-	index := newTextIndex("é中𝑥 bad\n😀😀 bad\n")
+	index := lsp.NewTextIndexForTest("é中𝑥 bad\n😀😀 bad\n")
 	for _, tt := range []struct {
 		line, utf16 uint32
 		offset      int
@@ -393,14 +389,14 @@ func TestTextIndex(t *testing.T) {
 		{1, 0, 8}, {1, 5, 11}, {1, 8, 14},
 		{2, 0, 15}, {9, 0, 15},
 	} {
-		if got := index.offset(protocol.Position{Line: tt.line, Character: tt.utf16}); got != tt.offset {
+		if got := index.Offset(protocol.Position{Line: tt.line, Character: tt.utf16}); got != tt.offset {
 			t.Errorf("offset(%d:%d) = %d, want %d", tt.line, tt.utf16, got, tt.offset)
 		}
 	}
 	for offset, want := range map[int]protocol.Position{
 		0: {}, 4: {Character: 4}, 7: {Character: 7}, 8: {Line: 1}, 11: {Line: 1, Character: 3}, 15: {Line: 2},
 	} {
-		if got := index.harperPosition(offset); got != want {
+		if got := index.HarperPosition(offset); got != want {
 			t.Errorf("harperPosition(%d) = %v, want %v", offset, got, want)
 		}
 	}
@@ -438,27 +434,26 @@ func TestParseGrammarIssues(t *testing.T) {
 		raw = append(raw, json.RawMessage(item))
 	}
 
-	index := newTextIndex("😀 thiz thiz")
-	found := parseGrammarIssues(raw, index)
+	found := lsp.ParseGrammarIssuesForTest(raw, "😀 thiz thiz")
 	if len(found) != 3 {
 		t.Fatalf("got %+v", found)
 	}
 	// The same word elsewhere is not repeated.
-	found = append(found, GrammarIssue{Start: 7, End: 11, Text: "thiz", Message: "typo"})
+	found = append(found, lsp.GrammarIssue{Start: 7, End: 11, Text: "thiz", Message: "typo"})
 
-	describe := func(issues []GrammarIssue) (result []string) {
+	describe := func(issues []lsp.GrammarIssue) (result []string) {
 		for _, issue := range issues {
 			s := fmt.Sprintf("%d-%d %s:", issue.Start, issue.End, issue.Message)
 			for _, action := range issue.Actions {
-				s += fmt.Sprintf(" %d%s/%d", action.Kind, action.NewText, len(action.commands))
+				s += fmt.Sprintf(" %d%s/%d", action.Kind, action.NewText, action.CommandsForTest())
 			}
 			result = append(result, s)
 		}
 		return result
 	}
-	reported := GrammarIssue{Start: 2, End: 11, Text: "thiz thiz", Message: "repeated"}
+	reported := lsp.GrammarIssue{Start: 2, End: 11, Text: "thiz thiz", Message: "repeated"}
 	want := []string{"2-11 repeated: 0thiz/0 1/1", "2-6 typo: 0this/0 0thin/0 1/2 2/1 3/1 4/1"}
-	if got := describe(mergeGrammarIssues(reported, found)); !slices.Equal(got, want) {
+	if got := describe(lsp.MergeGrammarIssuesForTest(reported, found)); !slices.Equal(got, want) {
 		t.Fatalf("got  %q\nwant %q", got, want)
 	}
 
@@ -473,7 +468,7 @@ func TestParseGrammarIssues(t *testing.T) {
 		{"teh", 99, []int{2}},
 		{"a b c d e f", 0, []int{0, 2, 4, 6}},
 	} {
-		if got := detailPositions([]rune(tt.text), GrammarIssue{End: len(tt.text)}, tt.offset); !slices.Equal(got, tt.want) {
+		if got := lsp.DetailPositionsForTest([]rune(tt.text), lsp.GrammarIssue{End: len(tt.text)}, tt.offset); !slices.Equal(got, tt.want) {
 			t.Errorf("%q at %d: got %v, want %v", tt.text, tt.offset, got, tt.want)
 		}
 	}
@@ -491,9 +486,9 @@ func TestRealHarper(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, "config"))
 	t.Setenv("XDG_DATA_HOME", filepath.Join(home, "data"))
 
-	newService := func() *GrammarService {
-		g := NewGrammarService(nil)
-		g.buildCmd = func(string) *utils.CmdBuilder { return &utils.CmdBuilder{Path: exe} }
+	newService := func() lsp.GrammarServiceForTest {
+		g := lsp.GrammarServiceForTest{GrammarService: lsp.NewGrammarService(nil)}
+		g.SetBuildCmd(func(string) *utils.CmdBuilder { return &utils.CmdBuilder{Path: exe} })
 		return g
 	}
 	dir := t.TempDir()
@@ -510,12 +505,12 @@ func TestRealHarper(t *testing.T) {
 		g.Open(file, 1, text)
 		result := waitResult(t, g, file, 1)
 		t.Logf("%s: %+v", name, result.Issues)
-		i := slices.IndexFunc(result.Issues, func(issue GrammarIssue) bool { return issue.Text == "an" })
+		i := slices.IndexFunc(result.Issues, func(issue lsp.GrammarIssue) bool { return issue.Text == "an" })
 		if i < 0 {
 			t.Errorf("%s: issue not found", name)
 			continue
 		}
-		if slices.ContainsFunc(result.Issues, func(issue GrammarIssue) bool { return issue.Text == "wrngcode" }) {
+		if slices.ContainsFunc(result.Issues, func(issue lsp.GrammarIssue) bool { return issue.Text == "wrngcode" }) {
 			t.Errorf("%s: code must not be checked", name)
 		}
 		details, err := g.Details(context.Background(), file, 1, result.Issues[i], result.Issues[i].Start)
@@ -524,13 +519,13 @@ func TestRealHarper(t *testing.T) {
 			continue
 		}
 		actions := details[0].Actions
-		if len(actions) < 2 || actions[0].Kind != GrammarReplace || actions[0].NewText != "a" {
+		if len(actions) < 2 || actions[0].Kind != lsp.GrammarReplace || actions[0].NewText != "a" {
 			t.Errorf("%s: unexpected actions %+v, %v", name, actions, err)
 		}
 		g.Close(file)
 	}
 
-	find := func(r *GrammarResult, text string) *GrammarIssue {
+	find := func(r *lsp.GrammarResult, text string) *lsp.GrammarIssue {
 		if r != nil {
 			for i := range r.Issues {
 				if r.Issues[i].Text == text {
@@ -550,7 +545,7 @@ func TestRealHarper(t *testing.T) {
 	}
 	for _, offset := range []int{r.Issues[0].Start, r.Issues[0].Start + 5} {
 		details, err := g.Details(context.Background(), repeated, 1, r.Issues[0], offset)
-		if err != nil || len(details) != 2 || !slices.ContainsFunc(details, func(d GrammarIssue) bool {
+		if err != nil || len(details) != 2 || !slices.ContainsFunc(details, func(d lsp.GrammarIssue) bool {
 			return d.Text == "teh" && d.Start <= offset && offset < d.End && d.Actions[0].NewText == "the" && d.Actions[1].NewText != "the"
 		}) {
 			t.Fatalf("offset %d: unexpected details %+v, %v", offset, details, err)
@@ -564,7 +559,7 @@ func TestRealHarper(t *testing.T) {
 	text := "The typstify and gvcoder tools. This is an test.\n"
 	g.Open(file, 1, text)
 	waitResult(t, g, file, 1)
-	run := func(word string, kind GrammarActionKind) {
+	run := func(word string, kind lsp.GrammarActionKind) {
 		t.Helper()
 		issue := find(g.Result(file), word)
 		if issue == nil {
@@ -575,22 +570,19 @@ func TestRealHarper(t *testing.T) {
 			t.Fatalf("unexpected details %+v, %v", details, err)
 		}
 		actions := details[0].Actions
-		i := slices.IndexFunc(actions, func(a GrammarAction) bool { return a.Kind == kind })
+		i := slices.IndexFunc(actions, func(a lsp.GrammarAction) bool { return a.Kind == kind })
 		if i < 0 {
 			t.Fatalf("no action of kind %d for %q: %+v", kind, word, actions)
 		}
 		g.Run(file, actions[i])
 		waitFor(t, word+" to be resolved", func() bool { return find(g.Result(file), word) == nil })
 		waitFor(t, "the document to be checked again", func() bool {
-			g.mu.Lock()
-			defer g.mu.Unlock()
-			doc := g.docs[file]
-			return doc.op == nil && !doc.dirty && len(doc.commands) == 0
+			return g.Idle(file)
 		})
 	}
-	run("gvcoder", GrammarAddToWorkspaceDict)
-	run("typstify", GrammarAddToFileDict)
-	run("an", GrammarIgnore)
+	run("gvcoder", lsp.GrammarAddToWorkspaceDict)
+	run("typstify", lsp.GrammarAddToFileDict)
+	run("an", lsp.GrammarIgnore)
 	if r := g.Result(file); len(r.Issues) != 0 {
 		t.Fatalf("unexpected issues: %+v", r.Issues)
 	}
@@ -625,37 +617,40 @@ func TestRealHarper(t *testing.T) {
 
 	// Time of checking a document of the max size.
 	paragraph := "This is an ordinary paragraph that explains the results of the experiment in some detail.\n\n"
-	g.Update(file, 3, strings.Repeat(paragraph, maxGrammarFileSize/len(paragraph)))
+	g.Update(file, 3, strings.Repeat(paragraph, lsp.MaxGrammarFileSizeForTest/len(paragraph)))
 	start := time.Now()
 	waitResult(t, g, file, 3)
-	t.Logf("checking %d bytes took %s", maxGrammarFileSize, time.Since(start))
+	t.Logf("checking %d bytes took %s", lsp.MaxGrammarFileSizeForTest, time.Since(start))
 }
 
 func TestGrammarServiceInstall(t *testing.T) {
 	g := newFakeGrammarService(t)
-	installed := g.buildCmd
-	g.buildCmd = func(string) *utils.CmdBuilder { return nil }
+	exe, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	g.SetBuildCmd(func(string) *utils.CmdBuilder { return nil })
 
-	status := func(want GrammarStatus) func() bool {
+	status := func(want lsp.GrammarStatus) func() bool {
 		return func() bool { got, _ := g.Status(); return got == want }
 	}
 	idle := func() bool { return !g.InstallState().Running }
 
 	g.Start(t.TempDir(), testGrammarSettings())
-	waitFor(t, "the status", status(GrammarNotInstalled))
+	waitFor(t, "the status", status(lsp.GrammarNotInstalled))
 
-	g.installHarper = func(context.Context, func(float32)) error { return errors.New("offline") }
+	g.SetInstallHarper(func(context.Context, func(float32)) error { return errors.New("offline") })
 	g.Install()
 	waitFor(t, "the failure", idle)
 	if err := g.InstallState().Err; err == nil || err.Error() != "offline" {
 		t.Fatalf("unexpected error: %v", err)
 	}
 
-	g.installHarper = func(ctx context.Context, onProgress func(float32)) error {
+	g.SetInstallHarper(func(ctx context.Context, onProgress func(float32)) error {
 		onProgress(0.5)
 		<-ctx.Done()
 		return ctx.Err()
-	}
+	})
 	g.Install()
 	waitFor(t, "the progress", func() bool { return g.InstallState().Progress == 0.5 })
 	g.CancelInstall()
@@ -665,14 +660,12 @@ func TestGrammarServiceInstall(t *testing.T) {
 	}
 
 	// It is started after the installation.
-	g.installHarper = func(context.Context, func(float32)) error {
-		g.mu.Lock()
-		defer g.mu.Unlock()
-		g.buildCmd = installed
+	g.SetInstallHarper(func(context.Context, func(float32)) error {
+		g.SetBuildCmd(func(string) *utils.CmdBuilder { return &utils.CmdBuilder{Path: exe} })
 		return nil
-	}
+	})
 	g.Install()
-	waitFor(t, "the start", status(GrammarReady))
+	waitFor(t, "the start", status(lsp.GrammarReady))
 }
 
 // Stopping must not wait for a server that does not respond.
@@ -686,12 +679,12 @@ func TestGrammarServiceStopWhileStarting(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	g := NewGrammarService(nil)
-	g.buildCmd = func(string) *utils.CmdBuilder { return &utils.CmdBuilder{Path: script} }
+	g := lsp.GrammarServiceForTest{GrammarService: lsp.NewGrammarService(nil)}
+	g.SetBuildCmd(func(string) *utils.CmdBuilder { return &utils.CmdBuilder{Path: script} })
 	g.Start(t.TempDir(), testGrammarSettings())
 	waitFor(t, "the start", func() bool {
 		status, _ := g.Status()
-		return status == GrammarStarting
+		return status == lsp.GrammarStarting
 	})
 	time.Sleep(200 * time.Millisecond)
 
@@ -700,7 +693,7 @@ func TestGrammarServiceStopWhileStarting(t *testing.T) {
 	if elapsed := time.Since(start); elapsed > 3*time.Second {
 		t.Fatalf("stopping took %s", elapsed)
 	}
-	if status, _ := g.Status(); status != GrammarStopped {
+	if status, _ := g.Status(); status != lsp.GrammarStopped {
 		t.Fatalf("unexpected status %d", status)
 	}
 }

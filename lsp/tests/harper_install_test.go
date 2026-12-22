@@ -1,4 +1,4 @@
-package lsp
+package tests
 
 import (
 	"archive/tar"
@@ -14,6 +14,8 @@ import (
 	"path/filepath"
 	"strconv"
 	"testing"
+
+	"looz.ws/typstify/lsp"
 )
 
 type archiveEntry struct{ name, content string }
@@ -24,7 +26,7 @@ func newTarGz(t *testing.T, entries ...archiveEntry) []byte {
 	gz := gzip.NewWriter(&buf)
 	tw := tar.NewWriter(gz)
 	// A link with the expected name must be skipped.
-	if err := tw.WriteHeader(&tar.Header{Name: harperExeName(), Typeflag: tar.TypeSymlink, Linkname: "/etc/passwd"}); err != nil {
+	if err := tw.WriteHeader(&tar.Header{Name: lsp.HarperExeNameForTest(), Typeflag: tar.TypeSymlink, Linkname: "/etc/passwd"}); err != nil {
 		t.Fatal(err)
 	}
 	for _, e := range entries {
@@ -59,7 +61,7 @@ func checksum(b []byte) string {
 }
 
 func TestInstallHarper(t *testing.T) {
-	exe := harperExeName()
+	exe := lsp.HarperExeNameForTest()
 	good := newTarGz(t, archiveEntry{"README", "docs"}, archiveEntry{"../../" + exe, "binary"})
 	withoutExe := newTarGz(t, archiveEntry{"README", "docs"})
 	zipped := newZip(t, archiveEntry{"docs/README", "docs"}, archiveEntry{exe, "binary"})
@@ -104,7 +106,7 @@ func TestInstallHarper(t *testing.T) {
 			root := t.TempDir()
 			dest := filepath.Join(root, "bin", "harper", "1.0", exe)
 			var progress float32
-			err := installHarper(tt.ctx, server.Client(), server.URL+"/"+tt.file, harperAsset{tt.file, tt.sha256}, dest,
+			err := lsp.InstallHarperForTest(tt.ctx, server.Client(), server.URL+"/"+tt.file, tt.file, tt.sha256, dest,
 				func(ratio float32) { progress = ratio })
 			if (err == nil) != tt.ok {
 				t.Fatalf("unexpected error: %v", err)

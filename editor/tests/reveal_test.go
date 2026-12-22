@@ -1,4 +1,4 @@
-package editor
+package tests
 
 import (
 	"strings"
@@ -10,7 +10,7 @@ func TestRevealLine(t *testing.T) {
 	ui := newEditorUI(t, "main.typ", strings.Repeat("some text\n", lines))
 	defer ui.ed.Close()
 
-	view := ui.ed.state.TextView()
+	view := ui.ed.State().TextView()
 	height := view.Viewport().Dy()
 	third := height / 3
 
@@ -19,10 +19,10 @@ func TestRevealLine(t *testing.T) {
 		t.Helper()
 		ui.ed.RevealLine(line, 3)
 		ui.frame()
-		if l, c := ui.ed.state.CaretPos(); l != line || c != 3 {
+		if l, c := ui.ed.State().CaretPos(); l != line || c != 3 {
 			t.Fatalf("caret at %d:%d, want %d:3", l, c, line)
 		}
-		return view.ScrollOff().Y, int(ui.ed.state.CaretCoords().Y)
+		return view.ScrollOff().Y, int(ui.ed.State().CaretCoords().Y)
 	}
 
 	if scroll, _ := reveal(2); scroll != 0 {

@@ -1,4 +1,4 @@
-package filetree
+package tests
 
 import (
 	"image"
@@ -14,13 +14,14 @@ import (
 	"github.com/oligo/gioview/theme"
 	"looz.ws/typstify/fonts"
 	"looz.ws/typstify/widgets"
+	"looz.ws/typstify/widgets/filetree"
 )
 
 func testTheme() *theme.Theme {
 	return theme.NewTheme("", [][]byte{fonts.HackRegular}, true)
 }
 
-func testNode(t *testing.T, name string) *FileNode {
+func testNode(t *testing.T, name string) *filetree.FileNode {
 	t.Helper()
 
 	path := filepath.Join(t.TempDir(), name)
@@ -32,7 +33,7 @@ func testNode(t *testing.T, name string) *FileNode {
 		t.Fatal(err)
 	}
 
-	return &FileNode{Path: path, FileInfo: info}
+	return &filetree.FileNode{Path: path, FileInfo: info}
 }
 
 func testContext(width int) layout.Context {
@@ -46,13 +47,13 @@ func testContext(width int) layout.Context {
 
 // layoutNode lays out a node row and returns the resulting dimensions together
 // with the editable label state the row ended up with.
-func layoutNode(t *testing.T, th *theme.Theme, gtx layout.Context, name string, marker *NodeMarker) (image.Point, *widgets.Editable) {
+func layoutNode(t *testing.T, th *theme.Theme, gtx layout.Context, name string, marker *filetree.NodeMarker) (image.Point, *widgets.Editable) {
 	t.Helper()
 
 	editable := widgets.EditableLabel(name)
-	fn := &FlatNode{
+	fn := &filetree.FlatNode{
 		Node: testNode(t, name),
-		State: &NodeState{
+		State: &filetree.NodeState{
 			Editable: editable,
 			Marker:   marker,
 		},
@@ -74,7 +75,7 @@ func TestNodeRowSpansFullWidth(t *testing.T) {
 		t.Fatalf("expected a row spanning 300px, got %d", plain.X)
 	}
 
-	marked, _ := layoutNode(t, th, testContext(300), "chapter.typ", &NodeMarker{Emphasize: true})
+	marked, _ := layoutNode(t, th, testContext(300), "chapter.typ", &filetree.NodeMarker{Emphasize: true})
 	if marked.X != 300 {
 		t.Fatalf("expected a marked row spanning 300px, got %d", marked.X)
 	}
@@ -93,7 +94,7 @@ func TestNodeMarkerEmphasizesName(t *testing.T) {
 	}
 
 	markerColor := color.NRGBA{R: 0x11, G: 0x22, B: 0x33, A: 0xff}
-	_, marked := layoutNode(t, th, testContext(300), "chapter.typ", &NodeMarker{
+	_, marked := layoutNode(t, th, testContext(300), "chapter.typ", &filetree.NodeMarker{
 		Emphasize: true,
 		Color:     func(color.NRGBA) color.NRGBA { return markerColor },
 	})
@@ -111,11 +112,11 @@ func TestNodeMarkerEmphasisIsNotSticky(t *testing.T) {
 	th := testTheme()
 
 	editable := widgets.EditableLabel("chapter.typ")
-	fn := &FlatNode{
+	fn := &filetree.FlatNode{
 		Node: testNode(t, "chapter.typ"),
-		State: &NodeState{
+		State: &filetree.NodeState{
 			Editable: editable,
-			Marker:   &NodeMarker{Emphasize: true},
+			Marker:   &filetree.NodeMarker{Emphasize: true},
 		},
 		IndentUnit: unit.Dp(12),
 	}

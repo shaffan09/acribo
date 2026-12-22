@@ -1,4 +1,4 @@
-package editor
+package tests
 
 import (
 	"image"
@@ -15,7 +15,7 @@ import (
 func TestSwipe(t *testing.T) {
 	ui := newEditorUI(t, "main.typ", strings.Repeat(strings.Repeat("some long text ", 12)+"\n", 40))
 	defer ui.ed.Close()
-	view := ui.ed.state.TextView()
+	view := ui.ed.State().TextView()
 
 	// swipe sends the distance in n steps after a pause, and returns the scroll offset.
 	swipe := func(x, y float32, n int, mods key.Modifiers) image.Point {
@@ -50,14 +50,14 @@ func TestSwipe(t *testing.T) {
 	// The other events still reach the editor.
 	swipe(-5000, 0, 3, 0)
 	ui.click(f32.Pt(300, 200), pointer.ButtonPrimary)
-	if line, col := ui.ed.state.CaretPos(); line == 0 || col == 0 {
+	if line, col := ui.ed.State().CaretPos(); line == 0 || col == 0 {
 		t.Errorf("click: caret at %d:%d", line, col)
 	}
 	if c := ui.router.Cursor(); c != pointer.CursorText {
 		t.Errorf("cursor: %v", c)
 	}
 
-	ui.ed.state.WithOptions(gvcode.WrapLine(true))
+	ui.ed.State().WithOptions(gvcode.WrapLine(true))
 	ui.frame()
 	check("wrapped lines", swipe(20, 0, 3, 0), image.Pt(0, view.ScrollOff().Y))
 }

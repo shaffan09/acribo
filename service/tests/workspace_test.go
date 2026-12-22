@@ -1,4 +1,4 @@
-package service
+package tests
 
 import (
 	"context"
@@ -6,13 +6,14 @@ import (
 	"path/filepath"
 	"testing"
 
+	"looz.ws/typstify/service"
 	"looz.ws/typstify/service/bus"
 )
 
-func newTestWorkspace(t *testing.T) *WorkspaceService {
+func newTestWorkspace(t *testing.T) *service.WorkspaceService {
 	t.Helper()
 
-	ws := NewWorkspaceService(t.TempDir(), bus.NewEventBus(context.Background(), true))
+	ws := service.NewWorkspaceService(t.TempDir(), bus.NewEventBus(context.Background(), true))
 	t.Cleanup(ws.Close)
 
 	return ws

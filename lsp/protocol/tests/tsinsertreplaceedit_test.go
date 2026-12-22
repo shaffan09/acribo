@@ -2,13 +2,14 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package protocol
+package tests
 
 import (
 	"encoding/json"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"looz.ws/typstify/lsp/protocol"
 )
 
 func TestInsertReplaceEdit_UnmarshalJSON(t *testing.T) {
@@ -19,20 +20,20 @@ func TestInsertReplaceEdit_UnmarshalJSON(t *testing.T) {
 	}{
 		{
 			name: "TextEdit",
-			in:   TextEdit{NewText: "new text", Range: Range{Start: Position{Line: 1}}},
+			in:   protocol.TextEdit{NewText: "new text", Range: protocol.Range{Start: protocol.Position{Line: 1}}},
 		},
 		{
 			name: "InsertReplaceEdit",
-			in:   InsertReplaceEdit{NewText: "new text", Insert: Range{Start: Position{Line: 100}}, Replace: Range{End: Position{Line: 200}}},
+			in:   protocol.InsertReplaceEdit{NewText: "new text", Insert: protocol.Range{Start: protocol.Position{Line: 100}}, Replace: protocol.Range{End: protocol.Position{Line: 200}}},
 		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			data, err := json.MarshalIndent(Or_CompletionItem_textEdit{Value: tt.in}, "", " ")
+			data, err := json.MarshalIndent(protocol.Or_CompletionItem_textEdit{Value: tt.in}, "", " ")
 			if err != nil {
 				t.Fatalf("failed to marshal: %v", err)
 			}
-			var decoded Or_CompletionItem_textEdit
+			var decoded protocol.Or_CompletionItem_textEdit
 			if err := json.Unmarshal(data, &decoded); err != nil {
 				t.Fatalf("failed to unmarshal: %v", err)
 			}

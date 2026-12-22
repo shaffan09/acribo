@@ -1,15 +1,17 @@
-package settings
+package tests
 
 import (
 	"encoding/json"
 	"os"
 	"path/filepath"
 	"testing"
+
+	"looz.ws/typstify/service/settings"
 )
 
 func TestModelSave(t *testing.T) {
 	root := t.TempDir()
-	db := newSettings(root, nil)
+	db := settings.NewSettingsForTest(root)
 	general := db.General()
 
 	t.Log("general: ", general)
@@ -34,7 +36,7 @@ func TestModelSave(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	var persisted GeneralSettings
+	var persisted settings.GeneralSettings
 	if err := json.Unmarshal(doc["general"], &persisted); err != nil {
 		t.Fatal(err)
 	}
@@ -42,7 +44,7 @@ func TestModelSave(t *testing.T) {
 		t.Fatalf("Language = %q, want %q", persisted.Language, "cn/zh")
 	}
 
-	reloaded := newSettings(root, nil)
+	reloaded := settings.NewSettingsForTest(root)
 	if got := reloaded.General().Language; got != "cn/zh" {
 		t.Fatalf("reloaded Language = %q, want %q", got, "cn/zh")
 	}
@@ -50,7 +52,7 @@ func TestModelSave(t *testing.T) {
 }
 
 func TestModelGetDefault(t *testing.T) {
-	db := newSettings(t.TempDir(), nil)
+	db := settings.NewSettingsForTest(t.TempDir())
 	general := db.General()
 	typst := db.Typst()
 
@@ -66,7 +68,7 @@ func TestModelGetDefault(t *testing.T) {
 
 func TestGrammarSettings(t *testing.T) {
 	root := t.TempDir()
-	grammar := newSettings(root, nil).Grammar()
+	grammar := settings.NewSettingsForTest(root).Grammar()
 	if grammar.Enabled != "true" || grammar.SpellCheck != "true" || grammar.Dialect != "American" {
 		t.Fatalf("unexpected defaults: %+v", grammar)
 	}
@@ -78,7 +80,7 @@ func TestGrammarSettings(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	reloaded := newSettings(root, nil).Grammar()
+	reloaded := settings.NewSettingsForTest(root).Grammar()
 	if reloaded.Enabled != "false" || reloaded.SpellCheck != "false" || reloaded.Dialect != "British" {
 		t.Fatalf("settings are not kept: %+v", reloaded)
 	}

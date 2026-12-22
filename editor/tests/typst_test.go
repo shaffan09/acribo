@@ -1,4 +1,4 @@
-package editor
+package tests
 
 import (
 	"image"
@@ -10,9 +10,10 @@ import (
 	"gioui.org/text"
 	"github.com/oligo/gvcode"
 	"github.com/oligo/gvcode/textstyle/syntax"
+	"looz.ws/typstify/editor"
 )
 
-func newMathDelimiters(t *testing.T, content string, caret int) *mathDelimiters {
+func newMathDelimiters(t *testing.T, content string, caret int) *editor.MathDelimitersForTest {
 	t.Helper()
 
 	state := &gvcode.Editor{}
@@ -22,29 +23,29 @@ func newMathDelimiters(t *testing.T, content string, caret int) *mathDelimiters 
 	state.Layout(layout.Context{Ops: &ops, Constraints: layout.Exact(image.Pt(100, 100))}, text.NewShaper())
 	state.SetCaret(caret, caret)
 
-	return &mathDelimiters{state: state}
+	return editor.NewMathDelimitersForTest(state)
 }
 
 // typeText feeds every rune to the input hook, falling back to a plain insertion
 // like the default handler does when the hook passes on the input.
-func typeText(t *testing.T, md *mathDelimiters, input string) {
+func typeText(t *testing.T, md *editor.MathDelimitersForTest, input string) {
 	t.Helper()
 
 	for _, r := range input {
-		start, end := md.state.Selection()
-		if !md.onTextInput(md.state, key.EditEvent{Range: key.Range{Start: start, End: end}, Text: string(r)}) {
-			md.state.Insert(string(r))
+		start, end := md.State.Selection()
+		if !md.OnTextInput(key.EditEvent{Range: key.Range{Start: start, End: end}, Text: string(r)}) {
+			md.State.Insert(string(r))
 		}
 	}
 }
 
-func checkEditor(t *testing.T, md *mathDelimiters, wantText string, wantCaret int) {
+func checkEditor(t *testing.T, md *editor.MathDelimitersForTest, wantText string, wantCaret int) {
 	t.Helper()
 
-	if got := md.state.Text(); got != wantText {
+	if got := md.State.Text(); got != wantText {
 		t.Errorf("text = %q, want %q", got, wantText)
 	}
-	if start, end := md.state.Selection(); start != wantCaret || end != wantCaret {
+	if start, end := md.State.Selection(); start != wantCaret || end != wantCaret {
 		t.Errorf("caret = (%d, %d), want (%d, %d)", start, end, wantCaret, wantCaret)
 	}
 }
@@ -95,7 +96,7 @@ func TestDeleteMathDelimiters(t *testing.T) {
 			md := newMathDelimiters(t, "", 0)
 			typeText(t, md, tc.input)
 			for range tc.backspaces {
-				if evt := md.onDeleteBackward(layout.Context{}, key.Event{}); evt == nil {
+				if evt := md.OnDeleteBackward(layout.Context{}, key.Event{}); evt == nil {
 					t.Fatal("expected a change event from backspace")
 				}
 			}
@@ -109,7 +110,7 @@ func TestDeleteMathDelimitersKeepsNeighbours(t *testing.T) {
 	typeText(t, md, " $")
 	checkEditor(t, md, "$a$ $$", 5)
 
-	if evt := md.onDeleteBackward(layout.Context{}, key.Event{}); evt == nil {
+	if evt := md.OnDeleteBackward(layout.Context{}, key.Event{}); evt == nil {
 		t.Fatal("expected a change event from backspace")
 	}
 	checkEditor(t, md, "$a$ ", 4)
@@ -118,17 +119,17 @@ func TestDeleteMathDelimitersKeepsNeighbours(t *testing.T) {
 func TestDeleteBackwardOutsideMathPair(t *testing.T) {
 	md := newMathDelimiters(t, "note", 4)
 
-	if evt := md.onDeleteBackward(layout.Context{}, key.Event{}); evt == nil {
+	if evt := md.OnDeleteBackward(layout.Context{}, key.Event{}); evt == nil {
 		t.Fatal("expected a change event from backspace")
 	}
 	checkEditor(t, md, "not", 3)
 }
 
 func TestTypstLanguageExtension(t *testing.T) {
-	if len(langExtRegistry.optionsFor("notes.typ")) == 0 {
+	if len(editor.LanguageOptionsForTest("notes.typ")) == 0 {
 		t.Error("expected the Typst extension to be registered for .typ files")
 	}
-	if opts := langExtRegistry.optionsFor("notes.md"); len(opts) != 0 {
+	if opts := editor.LanguageOptionsForTest("notes.md"); len(opts) != 0 {
 		t.Errorf("got %d options for .md files, want none", len(opts))
 	}
 }

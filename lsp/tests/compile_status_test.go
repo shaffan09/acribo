@@ -1,4 +1,4 @@
-package lsp
+package tests
 
 import (
 	"context"
@@ -6,12 +6,13 @@ import (
 	"testing"
 
 	"golang.org/x/exp/jsonrpc2"
+	"looz.ws/typstify/lsp"
 )
 
-func sendCompileStatus(t *testing.T, c *Client, params string) {
+func sendCompileStatus(t *testing.T, c *lsp.Client, params string) {
 	t.Helper()
 
-	req, err := jsonrpc2.NewNotification(rpcMethodCompileStatus, json.RawMessage(params))
+	req, err := jsonrpc2.NewNotification(lsp.RPCMethodCompileStatusForTest, json.RawMessage(params))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -22,7 +23,7 @@ func sendCompileStatus(t *testing.T, c *Client, params string) {
 }
 
 func TestHandleCompileStatus(t *testing.T) {
-	c := newClient(nil)
+	c := lsp.NewClientForTest()
 	notified := 0
 	c.OnCompileStatusChanged(func() { notified++ })
 
@@ -32,18 +33,18 @@ func TestHandleCompileStatus(t *testing.T) {
 
 	sendCompileStatus(t, c, `{"status":"compileSuccess","path":"/main.typ","pageCount":3,"wordsCount":null}`)
 	status := c.CompileStatus()
-	if status == nil || status.Status != CompileStateSuccess || status.Path != "/main.typ" || status.PageCount != 3 {
+	if status == nil || status.Status != lsp.CompileStateSuccess || status.Path != "/main.typ" || status.PageCount != 3 {
 		t.Fatalf("unexpected compile status: %+v", status)
 	}
 
 	// A compilation in progress keeps last finished result.
 	sendCompileStatus(t, c, `{"status":"compiling","path":"/main.typ","pageCount":3}`)
-	if status := c.CompileStatus(); status.Status != CompileStateSuccess {
+	if status := c.CompileStatus(); status.Status != lsp.CompileStateSuccess {
 		t.Fatalf("expected last finished status to be kept, got %+v", status)
 	}
 
 	sendCompileStatus(t, c, `{"status":"compileError","path":"/main.typ","pageCount":0}`)
-	if status := c.CompileStatus(); status.Status != CompileStateError || status.PageCount != 0 {
+	if status := c.CompileStatus(); status.Status != lsp.CompileStateError || status.PageCount != 0 {
 		t.Fatalf("unexpected compile status: %+v", status)
 	}
 

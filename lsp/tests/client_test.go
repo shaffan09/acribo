@@ -1,4 +1,4 @@
-package lsp
+package tests
 
 import (
 	"context"
@@ -6,10 +6,11 @@ import (
 	"testing"
 
 	"golang.org/x/exp/jsonrpc2"
+	"looz.ws/typstify/lsp"
 	"looz.ws/typstify/lsp/protocol"
 )
 
-func publish(t *testing.T, c *Client, params string) {
+func publish(t *testing.T, c *lsp.Client, params string) {
 	t.Helper()
 	req, err := jsonrpc2.NewNotification(protocol.RPCMethodPublishDiagnostics, json.RawMessage(params))
 	if err != nil {
@@ -21,7 +22,7 @@ func publish(t *testing.T, c *Client, params string) {
 }
 
 func TestPublishDiagnostics(t *testing.T) {
-	c := newClient(nil)
+	c := lsp.NewClientForTest()
 	diag := `{"range":{"start":{"line":0,"character":0},"end":{"line":0,"character":1}},"message":"m"}`
 
 	// The first diagnostics of a document may be empty.
@@ -49,13 +50,14 @@ func TestHandleConfiguration(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	c := newClient(nil)
+	c := lsp.NewClientForTest()
 	if got, err := c.Handle(context.Background(), req); got != nil || err != nil {
 		t.Fatalf("Tinymist client: got %v, %v, want no result", got, err)
 	}
 
-	config := grammarConfig{dialect: "British", spellCheck: false, onlyCheckEnglish: true}
-	c.configuration = func(protocol.ConfigurationItem) any { return config.lspConfig() }
+	c.SetConfigurationForTest(func(protocol.ConfigurationItem) any {
+		return lsp.HarperConfigForTest("British", false, true)
+	})
 	got, err := c.Handle(context.Background(), req)
 	if err != nil {
 		t.Fatal(err)

@@ -1,4 +1,4 @@
-package editor
+package tests
 
 import (
 	"strings"
@@ -6,6 +6,7 @@ import (
 
 	"github.com/oligo/gvcode/gutter/providers"
 	"github.com/rogpeppe/go-internal/diff"
+	"looz.ws/typstify/editor"
 )
 
 // diffLines joins lines with newlines and appends a trailing newline.
@@ -52,7 +53,7 @@ func TestParseDiffOutput_NoChanges(t *testing.T) {
 	old := diffLines("line1", "line2", "line3")
 	new := diffLines("line1", "line2", "line3")
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 	if len(hunks) != 0 {
 		t.Errorf("expected 0 hunks for identical content, got %d", len(hunks))
 	}
@@ -63,7 +64,7 @@ func TestParseDiffOutput_AddSingleLine(t *testing.T) {
 	new := diffLines("line1", "line2", "line3", "line4")
 
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 
 	if len(hunks) != 1 {
 		t.Fatalf("expected 1 hunk, got %d", len(hunks))
@@ -76,7 +77,7 @@ func TestParseDiffOutput_AddMultipleLines(t *testing.T) {
 	new := diffLines("line1", "line2", "line3", "line4", "line5")
 
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 
 	if len(hunks) != 1 {
 		t.Fatalf("expected 1 hunk, got %d", len(hunks))
@@ -89,7 +90,7 @@ func TestParseDiffOutput_DeleteSingleLine(t *testing.T) {
 	new := diffLines("line1", "line3")
 
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 
 	if len(hunks) != 1 {
 		t.Fatalf("expected 1 hunk, got %d", len(hunks))
@@ -102,7 +103,7 @@ func TestParseDiffOutput_DeleteMultipleLines(t *testing.T) {
 	new := diffLines("line1", "line5")
 
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 
 	if len(hunks) != 1 {
 		t.Fatalf("expected 1 hunk, got %d", len(hunks))
@@ -116,7 +117,7 @@ func TestParseDiffOutput_ModifyLine(t *testing.T) {
 	new := diffLines("line1", "line2-modified", "line3")
 
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 
 	if len(hunks) != 1 {
 		t.Fatalf("expected 1 hunk, got %d", len(hunks))
@@ -141,7 +142,7 @@ func TestParseDiffOutput_MultipleHunks(t *testing.T) {
 	new := []byte(strings.Join(newLines, "\n") + "\n")
 
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 
 	if len(hunks) != 2 {
 		t.Fatalf("expected 2 hunks, got %d", len(hunks))
@@ -159,7 +160,7 @@ func TestParseDiffOutput_StartOfFile(t *testing.T) {
 	new := diffLines("line0", "line1", "line2")
 
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 
 	if len(hunks) != 1 {
 		t.Fatalf("expected 1 hunk, got %d", len(hunks))
@@ -172,7 +173,7 @@ func TestParseDiffOutput_DeleteAtStart(t *testing.T) {
 	new := diffLines("line1", "line2")
 
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 
 	if len(hunks) != 1 {
 		t.Fatalf("expected 1 hunk, got %d", len(hunks))
@@ -185,7 +186,7 @@ func TestParseDiffOutput_EmptyOldFile(t *testing.T) {
 	new := diffLines("line1", "line2", "line3")
 
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 
 	if len(hunks) != 1 {
 		t.Fatalf("expected 1 hunk, got %d", len(hunks))
@@ -198,7 +199,7 @@ func TestParseDiffOutput_EmptyNewFile(t *testing.T) {
 	new := []byte("")
 
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 
 	if len(hunks) != 1 {
 		t.Fatalf("expected 1 hunk, got %d", len(hunks))
@@ -211,7 +212,7 @@ func TestParseDiffOutput_NoTrailingNewline(t *testing.T) {
 	new := append(diffLines("line1", "line2"), []byte("line3")...) // no trailing \n
 
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 
 	if len(hunks) != 1 {
 		t.Fatalf("expected 1 hunk, got %d", len(hunks))
@@ -224,7 +225,7 @@ func TestParseDiffOutput_MixedAddDelete(t *testing.T) {
 	new := diffLines("line1", "line2-new", "line3-new", "line4")
 
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 
 	if len(hunks) != 1 {
 		t.Fatalf("expected 1 hunk, got %d", len(hunks))
@@ -238,7 +239,7 @@ func TestParseDiffOutput_ReplaceWithMoreLines(t *testing.T) {
 	new := diffLines("line1", "line2a", "line2b", "line2c", "line3")
 
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 
 	if len(hunks) != 1 {
 		t.Fatalf("expected 1 hunk, got %d", len(hunks))
@@ -252,7 +253,7 @@ func TestParseDiffOutput_ReplaceWithFewerLines(t *testing.T) {
 	new := diffLines("line1", "line2-replacement", "line4")
 
 	output := diff.Diff("HEAD", old, "buffer", new)
-	hunks := parseDiffOutput(output)
+	hunks := editor.ParseDiffOutputForTest(output)
 
 	if len(hunks) != 1 {
 		t.Fatalf("expected 1 hunk, got %d", len(hunks))
@@ -270,7 +271,7 @@ func TestFinalizeHunkType_Added(t *testing.T) {
 		Type:     providers.DiffModified,
 		NewLines: []string{"new"},
 	}
-	finalizeHunkType(h)
+	editor.FinalizeHunkTypeForTest(h)
 	if h.Type != providers.DiffAdded {
 		t.Errorf("Type: got %v, want DiffAdded", h.Type)
 	}
@@ -283,7 +284,7 @@ func TestFinalizeHunkType_Deleted(t *testing.T) {
 		EndLine:   7,
 		OldLines:  []string{"old"},
 	}
-	finalizeHunkType(h)
+	editor.FinalizeHunkTypeForTest(h)
 	if h.Type != providers.DiffDeleted {
 		t.Errorf("Type: got %v, want DiffDeleted", h.Type)
 	}
@@ -298,7 +299,7 @@ func TestFinalizeHunkType_Modified(t *testing.T) {
 		OldLines: []string{"old"},
 		NewLines: []string{"new"},
 	}
-	finalizeHunkType(h)
+	editor.FinalizeHunkTypeForTest(h)
 	if h.Type != providers.DiffModified {
 		t.Errorf("Type: got %v, want DiffModified", h.Type)
 	}
@@ -334,8 +335,7 @@ func BenchmarkParseDiffOutput(b *testing.B) {
 
 	output := diff.Diff("HEAD", old, "buffer", new)
 
-	
 	for b.Loop() {
-		parseDiffOutput(output)
+		editor.ParseDiffOutputForTest(output)
 	}
 }

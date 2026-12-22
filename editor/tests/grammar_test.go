@@ -1,4 +1,4 @@
-package editor
+package tests
 
 import (
 	"context"
@@ -23,6 +23,7 @@ import (
 	"gioui.org/x/component"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gvcode"
+	"looz.ws/typstify/editor"
 	"looz.ws/typstify/lsp"
 	"looz.ws/typstify/service/settings"
 	"looz.ws/typstify/typst"
@@ -124,7 +125,7 @@ func (f *fakeGrammar) Status() (lsp.GrammarStatus, error) { return f.status, nil
 // editorUI runs an editor without a window.
 type editorUI struct {
 	t       *testing.T
-	ed      *TextEditor
+	ed      editor.EditorForTest
 	grammar *fakeGrammar
 	th      *theme.Theme
 	conf    *settings.EditorSettings
@@ -140,10 +141,11 @@ func newEditorUI(t *testing.T, name, content string) *editorUI {
 		t.Fatal(err)
 	}
 	conf := &settings.EditorSettings{TypeFace: "Go Mono", TextSize: 14, Weight: 400, LineHeightScale: 1.6, UseSoftTab: "true", TabSize: 4, AutoSaveInterval: 60}
-	ed, err := NewTextEditor(file, false, conf)
+	textEditor, err := editor.NewTextEditor(file, false, conf)
 	if err != nil {
 		t.Fatal(err)
 	}
+	ed := editor.EditorForTest{TextEditor: textEditor}
 
 	typst.SetupCmdBuilder("") // the status bar shows its version
 	th := theme.NewTheme("", nil, false)
@@ -153,7 +155,7 @@ func newEditorUI(t *testing.T, name, content string) *editorUI {
 	ui := &editorUI{t: t, ed: ed, grammar: &fakeGrammar{status: lsp.GrammarReady}, th: th, conf: conf, now: time.Now()}
 	ed.SetupGrammar(ui.grammar, func() {})
 	ui.frame()
-	ui.router.Source().Execute(key.FocusCmd{Tag: ed.state})
+	ui.router.Source().Execute(key.FocusCmd{Tag: ed.State()})
 	ui.frame()
 	return ui
 }
@@ -208,33 +210,33 @@ func (ui *editorUI) wait(what string, cond func() bool) {
 
 func (ui *editorUI) waitMenu(open bool) {
 	ui.t.Helper()
-	ui.wait("the menu", func() bool { return ui.ed.grammar.menuActive == open })
+	ui.wait("the menu", func() bool { return ui.ed.GrammarMenuActive() == open })
 }
 
 // posOf returns the position of the rune in the window.
 func (ui *editorUI) posOf(offset int) f32.Point {
-	pos := ui.ed.state.TextView().RuneCoords(offset)
-	return pos.Add(f32.Pt(float32(ui.ed.state.GutterWidth())+2, float32(ui.ed.searchbarHeight)-4))
+	pos := ui.ed.State().TextView().RuneCoords(offset)
+	return pos.Add(f32.Pt(float32(ui.ed.State().GutterWidth())+2, float32(ui.ed.SearchBarHeight())-4))
 }
 
 func (ui *editorUI) hover(pos gvcode.Position) (string, f32.Point) {
-	return ui.ed.grammarHoverAt(pos)(pos)
+	return ui.ed.GrammarHoverAt(pos)(pos)
 }
 
 func (ui *editorUI) checkText(want string) {
 	ui.t.Helper()
-	if got := ui.ed.state.Text(); got != want {
+	if got := ui.ed.State().Text(); got != want {
 		ui.t.Fatalf("got text %q, want %q", got, want)
 	}
 }
 
 func TestGrammarQuickFixByKeyboard(t *testing.T) {
 	ui := newEditorUI(t, "a.typ", "a bad word\nbad")
-	if g := ui.ed.grammar; len(g.issues) != 2 {
+	if len(ui.ed.GrammarIssues()) != 2 {
 		t.Fatal("expected two issues to be shown")
 	}
 
-	ui.ed.state.SetCaret(3, 3)
+	ui.ed.State().SetCaret(3, 3)
 	ui.press(";", key.ModShortcut)
 	ui.waitMenu(true)
 	ui.press(key.NameDownArrow, 0)
@@ -244,7 +246,7 @@ func TestGrammarQuickFixByKeyboard(t *testing.T) {
 
 	// The heading is skipped when moving up from the first option as well.
 	ui.press("Z", key.ModShortcut)
-	ui.ed.state.SetCaret(3, 3)
+	ui.ed.State().SetCaret(3, 3)
 	ui.press(";", key.ModShortcut)
 	ui.waitMenu(true)
 	for _, name := range []key.Name{key.NameDownArrow, key.NameUpArrow, key.NameUpArrow, key.NameReturn} {
@@ -258,18 +260,18 @@ func TestGrammarQuickFixByKeyboard(t *testing.T) {
 	ui.checkText("a bad word\nbad")
 
 	// Escape closes the menu, without changes.
-	ui.ed.state.SetCaret(3, 3)
+	ui.ed.State().SetCaret(3, 3)
 	ui.press(";", key.ModShortcut)
 	ui.waitMenu(true)
 	ui.press(key.NameEscape, 0)
 	ui.waitMenu(false)
 	ui.checkText("a bad word\nbad")
-	if !ui.router.Source().Focused(ui.ed.state) {
+	if !ui.router.Source().Focused(ui.ed.State()) {
 		t.Fatal("expected the editor to be focused")
 	}
 
 	// There is nothing to fix here, the only option does nothing.
-	ui.ed.state.SetCaret(8, 8)
+	ui.ed.State().SetCaret(8, 8)
 	ui.press(";", key.ModShortcut)
 	ui.waitMenu(true)
 	ui.press(key.NameDownArrow, 0)
@@ -280,23 +282,23 @@ func TestGrammarQuickFixByKeyboard(t *testing.T) {
 
 func TestGrammarQuickFixByRightClick(t *testing.T) {
 	ui := newEditorUI(t, "a.md", "a bad word\nbad")
-	ui.ed.searchbar.Show(ui.context()) // moves the editor down
+	ui.ed.SearchBar().Show(ui.context()) // moves the editor down
 	ui.frame()
-	ui.ed.state.SetCaret(2, 0)
+	ui.ed.State().SetCaret(2, 0)
 
 	for _, offset := range []int{3, 12} {
 		pos := ui.posOf(offset)
 		ui.click(pos, pointer.ButtonSecondary)
-		if got := ui.ed.offsetAt(ui.ed.contextClickPos); got != offset {
+		if got := ui.ed.ContextClickOffset(); got != offset {
 			t.Fatalf("right click at offset %d, want %d", got, offset)
 		}
 		ui.click(f32.Pt(790, 390), pointer.ButtonPrimary) // dismiss the context menu
 	}
-	if start, end := ui.ed.state.Selection(); start != 2 || end != 0 {
+	if start, end := ui.ed.State().Selection(); start != 2 || end != 0 {
 		t.Fatalf("the selection is changed to %d, %d", start, end)
 	}
 
-	options := EditorMenuOptions(ui.context(), ui.ed)[0]
+	options := editor.EditorMenuOptions(ui.context(), ui.ed.TextEditor)[0]
 	options[len(options)-1].OnClicked()
 	ui.waitMenu(true)
 	ui.press(key.NameDownArrow, 0)
@@ -322,38 +324,38 @@ func TestGrammarHover(t *testing.T) {
 
 	// Hover for real, and click the link in the tip.
 	ui.router.Queue(pointer.Event{Kind: pointer.Move, Source: pointer.Mouse, Position: ui.posOf(3)})
-	ui.wait("the tip", func() bool { return ui.ed.hoverTips.anim.Visible() && len(ui.ed.hoverTips.spanStyles) > 1 })
+	ui.wait("the tip", func() bool { return ui.ed.HoverTips().Visible() && len(ui.ed.HoverTips().SpanStyles()) > 1 })
 	ui.now = ui.now.Add(time.Second)
 	ui.frame()
-	tip := ui.ed.hoverTips
+	tip := ui.ed.HoverTips()
 	var content strings.Builder
-	for _, span := range tip.spanStyles {
+	for _, span := range tip.SpanStyles() {
 		content.WriteString(span.Content)
 	}
 	if !strings.Contains(content.String(), "\n\nReplace with:\n • “good”\n • “[fine]”\n") {
 		t.Fatalf("unexpected content of the tip: %q", content.String())
 	}
-	for _, span := range tip.spanStyles {
+	for _, span := range tip.SpanStyles() {
 		if span.Interactive && strings.Contains(span.Content, "\n") {
 			t.Fatalf("unexpected line break in the link %q", span.Content)
 		}
 	}
-	origin := f32.Pt(float32(tip.Pos().X+ui.ed.state.GutterWidth()), float32(tip.Pos().Y))
-	for y := float32(16); y < float32(tip.tipBounds.Dy()) && ui.ed.state.Text() == "a bad word"; y += 8 {
+	origin := f32.Pt(float32(tip.Pos().X+ui.ed.State().GutterWidth()), float32(tip.Pos().Y))
+	for y := float32(16); y < float32(tip.Bounds().Dy()) && ui.ed.State().Text() == "a bad word"; y += 8 {
 		ui.click(origin.Add(f32.Pt(30, y)), pointer.ButtonPrimary)
 	}
 	ui.checkText("a good word")
 
 	// An outdated action must not change the text.
-	ui.ed.onGrammarLink(ui.context(), "command:harper?0")
+	ui.ed.OnGrammarLink(ui.context(), "command:harper?0")
 	ui.checkText("a good word")
 }
 
 // squiggles returns the ranges of the displayed issues.
 func (ui *editorUI) squiggles() string {
 	var sb strings.Builder
-	for _, issue := range ui.ed.grammar.issues {
-		fmt.Fprintf(&sb, "%d-%d ", issue.start, issue.end)
+	for _, issue := range ui.ed.GrammarIssues() {
+		fmt.Fprintf(&sb, "%d-%d ", issue[0], issue[1])
 	}
 	return strings.TrimSpace(sb.String())
 }
@@ -373,16 +375,16 @@ func (ui *editorUI) rest(offset int) {
 
 func (ui *editorUI) waitTip() {
 	ui.t.Helper()
-	ui.wait("the tip", func() bool { return ui.ed.hoverTips.Shows(grammarLinkPrefix) })
+	ui.wait("the tip", func() bool { return ui.ed.HoverTips().Shows(editor.GrammarLinkPrefixForTest) })
 }
 
 // clickTip clicks the first link of the displayed tip.
 func (ui *editorUI) clickTip() {
 	ui.t.Helper()
-	tip, before := ui.ed.hoverTips, ui.ed.state.Text()
+	tip, before := ui.ed.HoverTips(), ui.ed.State().Text()
 	ui.frame()
-	origin := f32.Pt(float32(tip.Pos().X+ui.ed.state.GutterWidth()), float32(tip.Pos().Y))
-	for y := float32(16); y < 200 && ui.ed.state.Text() == before; y += 8 {
+	origin := f32.Pt(float32(tip.Pos().X+ui.ed.State().GutterWidth()), float32(tip.Pos().Y))
+	for y := float32(16); y < 200 && ui.ed.State().Text() == before; y += 8 {
 		ui.click(origin.Add(f32.Pt(30, y)), pointer.ButtonPrimary)
 	}
 }
@@ -398,7 +400,7 @@ func TestGrammarFixSeveral(t *testing.T) {
 	ui.clickTip()
 	ui.checkText("a good word and bad text, bad end")
 	ui.checkSquiggles("16-19 26-29") // the resolved one disappears at once
-	if ui.ed.hoverTips.anim.Visible() {
+	if ui.ed.HoverTips().Visible() {
 		t.Fatal("the tip must be closed")
 	}
 
@@ -409,7 +411,7 @@ func TestGrammarFixSeveral(t *testing.T) {
 		ui.frame()
 		time.Sleep(5 * time.Millisecond)
 	}
-	if ui.ed.hoverTips.anim.Visible() {
+	if ui.ed.HoverTips().Visible() {
 		t.Fatal("unexpected tip")
 	}
 	ui.grammar.pause(false)
@@ -421,18 +423,18 @@ func TestGrammarFixSeveral(t *testing.T) {
 	// Issues can be fixed while typing somewhere else.
 	ui.rest(28)
 	ui.waitTip()
-	fix := ui.ed.grammar.hoverFix.Load()
-	ui.ed.state.SetCaret(0, 0)
-	ui.ed.state.Insert("So ")
+	fix := ui.ed.GrammarHoverFix()
+	ui.ed.State().SetCaret(0, 0)
+	ui.ed.State().Insert("So ")
 	ui.frame()
 	ui.checkSquiggles("30-33")
-	issue, action, _ := fix.action(0)
-	if !ui.ed.applyGrammarAction(fix, issue, action) {
+	issue, action, _ := fix.Action(0)
+	if !ui.ed.ApplyGrammarAction(fix, issue, action) {
 		t.Fatal("expected the action to be applied")
 	}
 	ui.checkText("So a good word and good text, good end")
 	ui.checkSquiggles("")
-	if ui.ed.applyGrammarAction(fix, issue, action) {
+	if ui.ed.ApplyGrammarAction(fix, issue, action) {
 		t.Fatal("the action must not be applied twice")
 	}
 }
@@ -440,11 +442,11 @@ func TestGrammarFixSeveral(t *testing.T) {
 func TestGrammarQuickFixWhileChecking(t *testing.T) {
 	ui := newEditorUI(t, "a.typ", "a word")
 	ui.grammar.pause(true)
-	ui.ed.state.SetCaret(6, 6)
-	ui.ed.state.Insert(" bad")
+	ui.ed.State().SetCaret(6, 6)
+	ui.ed.State().Insert(" bad")
 	ui.frame()
 	ui.press(";", key.ModShortcut)
-	if ui.ed.grammar.menuActive {
+	if ui.ed.GrammarMenuActive() {
 		t.Fatal("unexpected menu")
 	}
 	ui.grammar.pause(false)
@@ -467,7 +469,7 @@ func TestGrammarOverlappingIssues(t *testing.T) {
 	ui.rest(7)
 	ui.waitTip()
 	var tip strings.Builder
-	for _, span := range ui.ed.hoverTips.spanStyles {
+	for _, span := range ui.ed.HoverTips().SpanStyles() {
 		tip.WriteString(span.Content)
 	}
 	want = "Repeated.\nRemove duplicate word\n\nBad word.\nReplace with:\n • “good”\n • “[fine]”\nIgnore"
@@ -476,19 +478,19 @@ func TestGrammarOverlappingIssues(t *testing.T) {
 	}
 
 	// The word under the mouse is replaced.
-	fix := ui.ed.grammar.hoverFix.Load()
-	issue, action, _ := fix.action(1)
-	ui.ed.applyGrammarAction(fix, issue, action)
+	fix := ui.ed.GrammarHoverFix()
+	issue, action, _ := fix.Action(1)
+	ui.ed.ApplyGrammarAction(fix, issue, action)
 	ui.checkText("a bad good word")
 	ui.frame()
 	ui.checkSquiggles("2-5")
 
 	// The menu has the same actions. Move past the headings to the second issue.
-	ui.ed.state.SetCaret(9, 9)
+	ui.ed.State().SetCaret(9, 9)
 	ui.press("Z", key.ModShortcut)
 	ui.checkText("a bad bad word")
 	ui.wait("the text to be checked", func() bool { return ui.squiggles() == "2-9" })
-	ui.ed.state.SetCaret(3, 3)
+	ui.ed.State().SetCaret(3, 3)
 	ui.press(";", key.ModShortcut)
 	ui.waitMenu(true)
 	ui.press(key.NameDownArrow, 0)
@@ -500,35 +502,35 @@ func TestGrammarOverlappingIssues(t *testing.T) {
 
 func TestGrammarTipStaysUsable(t *testing.T) {
 	ui := newEditorUI(t, "a.txt", "a bad word, then bad")
-	tip := ui.ed.hoverTips
+	tip := ui.ed.HoverTips()
 	ui.rest(3)
 	ui.waitTip()
 
 	// Moving to another issue while the tip fades out shows the new tip.
 	ui.rest(12)
-	if tip.anim.State != component.Disappearing {
-		t.Fatalf("got state %v, want the tip to fade out", tip.anim.State)
+	if tip.State() != component.Disappearing {
+		t.Fatalf("got state %v, want the tip to fade out", tip.State())
 	}
 	first := tip.Pos()
 	ui.rest(18)
-	ui.wait("the other tip", func() bool { return tip.Pos() != first && tip.Shows(grammarLinkPrefix) })
+	ui.wait("the other tip", func() bool { return tip.Pos() != first && tip.Shows(editor.GrammarLinkPrefixForTest) })
 	ui.now = ui.now.Add(time.Second)
 	ui.frame()
-	if !tip.Shows(grammarLinkPrefix) {
+	if !tip.Shows(editor.GrammarLinkPrefixForTest) {
 		t.Fatal("the new tip has disappeared")
 	}
 
 	// The tip stays if the mouse enters it while it fades out.
 	ui.rest(12)
-	if tip.anim.State != component.Disappearing {
-		t.Fatalf("got state %v, want the tip to fade out", tip.anim.State)
+	if tip.State() != component.Disappearing {
+		t.Fatalf("got state %v, want the tip to fade out", tip.State())
 	}
-	inside := f32.Pt(float32(tip.Pos().X+ui.ed.state.GutterWidth())+20, float32(tip.Pos().Y)+20)
+	inside := f32.Pt(float32(tip.Pos().X+ui.ed.State().GutterWidth())+20, float32(tip.Pos().Y)+20)
 	ui.router.Queue(pointer.Event{Kind: pointer.Move, Source: pointer.Mouse, Position: inside})
 	ui.frame()
 	ui.now = ui.now.Add(time.Second)
 	ui.frame()
-	if !tip.Shows(grammarLinkPrefix) {
+	if !tip.Shows(editor.GrammarLinkPrefixForTest) {
 		t.Fatal("the tip has disappeared under the mouse")
 	}
 	ui.clickTip()
@@ -542,7 +544,7 @@ func TestGrammarTipStaysUsable(t *testing.T) {
 		ui.frame()
 		time.Sleep(5 * time.Millisecond)
 	}
-	if tip.anim.Visible() {
+	if tip.Visible() {
 		t.Fatal("an outdated tip is displayed")
 	}
 }
@@ -550,8 +552,8 @@ func TestGrammarTipStaysUsable(t *testing.T) {
 func TestGrammarTipRequestsFrame(t *testing.T) {
 	ui := newEditorUI(t, "a.txt", "a bad word")
 	refreshed := make(chan struct{}, 100)
-	ui.ed.hoverTips.refresh = func() { refreshed <- struct{}{} }
-	ui.ed.onHover(ui.context(), gvcode.HoverEvent{Pos: gvcode.Position{Column: 3, Runes: 3}})
+	ui.ed.HoverTips().SetRefresh(func() { refreshed <- struct{}{} })
+	ui.ed.OnHover(ui.context(), gvcode.HoverEvent{Pos: gvcode.Position{Column: 3, Runes: 3}})
 	select {
 	case <-refreshed:
 	case <-time.After(5 * time.Second):
@@ -562,51 +564,52 @@ func TestGrammarTipRequestsFrame(t *testing.T) {
 func TestGrammarFollowsText(t *testing.T) {
 	ui := newEditorUI(t, "a.typ", "a bad word")
 
-	ui.ed.state.SetCaret(0, 0)
-	ui.ed.state.Insert("bad ")
+	ui.ed.State().SetCaret(0, 0)
+	ui.ed.State().Insert("bad ")
 	ui.frame()
 	ui.checkSquiggles("6-9")
 	ui.wait("the text to be checked", func() bool { return ui.squiggles() == "0-3 6-9" })
 	ui.checkText("bad a bad word")
 
 	// An issue disappears when its word is changed, but not when text is added next to it.
-	ui.ed.state.SetCaret(3, 3)
-	ui.ed.state.Insert(",")
+	ui.ed.State().SetCaret(3, 3)
+	ui.ed.State().Insert(",")
 	ui.frame()
 	ui.checkSquiggles("0-3 7-10")
-	ui.ed.state.SetCaret(10, 10)
-	ui.ed.state.Insert("ly")
+	ui.ed.State().SetCaret(10, 10)
+	ui.ed.State().Insert("ly")
 	ui.frame()
 	ui.checkSquiggles("0-3")
 	ui.press("Z", key.ModShortcut)
 	ui.press("Z", key.ModShortcut)
 	ui.wait("the text to be checked", func() bool { return ui.squiggles() == "0-3 6-9" })
 
-	g := ui.ed.grammar
-	fix := &quickFix{version: g.result.Version, issues: []lsp.GrammarIssue{g.result.Issues[0]}}
+	result := ui.ed.GrammarResult()
+	first := result.Issues[0]
+	fix := editor.NewQuickFixForTest(result.Version, first)
 
 	// A locked document can not be changed.
-	ui.ed.state.WithOptions(gvcode.ReadOnlyMode(true))
-	if ui.ed.applyGrammarAction(fix, fix.issues[0], lsp.GrammarAction{Kind: lsp.GrammarReplace, NewText: "x"}) {
+	ui.ed.State().WithOptions(gvcode.ReadOnlyMode(true))
+	if ui.ed.ApplyGrammarAction(fix, first, lsp.GrammarAction{Kind: lsp.GrammarReplace, NewText: "x"}) {
 		t.Fatal("a read only document is changed")
 	}
 	ui.checkText("bad a bad word")
-	ui.ed.state.WithOptions(gvcode.ReadOnlyMode(false))
+	ui.ed.State().WithOptions(gvcode.ReadOnlyMode(false))
 
 	// Go to the next issue, and start over at the end.
 	for _, want := range []int{6, 0, 6} {
-		ui.ed.gotoNextIssue(ui.context())
-		if caret, _ := ui.ed.state.Selection(); caret != want {
+		ui.ed.GotoNextIssue(ui.context())
+		if caret, _ := ui.ed.State().Selection(); caret != want {
 			t.Fatalf("caret at %d, want %d", caret, want)
 		}
 	}
 
 	// Ignored issues, and all occurrences of accepted words, disappear at once.
-	if !ui.ed.applyGrammarAction(fix, fix.issues[0], lsp.GrammarAction{Kind: lsp.GrammarIgnore}) || len(ui.grammar.ran) != 1 {
+	if !ui.ed.ApplyGrammarAction(fix, first, lsp.GrammarAction{Kind: lsp.GrammarIgnore}) || len(ui.grammar.ran) != 1 {
 		t.Fatal("expected the command to be run")
 	}
 	ui.checkSquiggles("6-9")
-	ui.ed.applyGrammarAction(fix, fix.issues[0], lsp.GrammarAction{Kind: lsp.GrammarAddToUserDict})
+	ui.ed.ApplyGrammarAction(fix, first, lsp.GrammarAction{Kind: lsp.GrammarAddToUserDict})
 	ui.checkSquiggles("")
 
 	// The issues disappear when the checker is stopped.
@@ -646,13 +649,12 @@ func TestGrammarTracker(t *testing.T) {
 		{"a é b", "a è b", 2, 3, ""}, // only a part of the bytes is different
 		{"a b", "a b", 2, 3, "b"},
 	} {
-		tracker := newGrammarTracker(tt.before, 1)
-		if changed := tracker.update(tt.after); changed != (tt.before != tt.after) {
+		tracker := editor.NewGrammarTrackerForTest(tt.before, 1)
+		if changed := tracker.Update(tt.after); changed != (tt.before != tt.after) {
 			t.Errorf("%q to %q: changed is %v", tt.before, tt.after, changed)
 		}
-		edits, _ := tracker.since(1)
 		got := ""
-		if start, end, ok := rebase(edits, tt.start, tt.end); ok {
+		if start, end, ok := tracker.Rebase(1, tt.start, tt.end); ok {
 			got = string([]rune(tt.after)[start:end])
 		}
 		if got != tt.want {
@@ -661,25 +663,25 @@ func TestGrammarTracker(t *testing.T) {
 	}
 
 	// Versions which are too old are unknown.
-	tracker := newGrammarTracker("", 0)
-	for i := range maxGrammarEdits + 10 {
-		tracker.update(strings.Repeat("x ", i+1))
+	tracker := editor.NewGrammarTrackerForTest("", 0)
+	for i := range editor.MaxGrammarEditsForTest + 10 {
+		tracker.Update(strings.Repeat("x ", i+1))
 	}
-	if _, ok := tracker.since(0); ok || len(tracker.edits) != maxGrammarEdits {
+	if _, ok := tracker.Since(0); ok || tracker.Edits() != editor.MaxGrammarEditsForTest {
 		t.Fatal("expected old edits to be dropped")
 	}
-	if edits, ok := tracker.since(tracker.base); !ok || len(edits) != maxGrammarEdits {
+	if edits, ok := tracker.Since(tracker.Base()); !ok || edits != editor.MaxGrammarEditsForTest {
 		t.Fatal("the oldest version must be known")
 	}
 }
 
 func TestGrammarUnsupportedFile(t *testing.T) {
 	ui := newEditorUI(t, "refs.bib", "bad")
-	if ui.ed.grammar != nil || ui.grammar.open != 0 {
+	if ui.ed.HasGrammar() || ui.grammar.open != 0 {
 		t.Fatal("grammar checking must not be enabled")
 	}
-	base := editorMenuOptions(ui.context(), ui.ed)
-	if got := EditorMenuOptions(ui.context(), ui.ed); len(got[0]) != len(base[0]) {
+	base := editor.CommonMenuOptionsForTest(ui.context(), ui.ed.TextEditor)
+	if got := editor.EditorMenuOptions(ui.context(), ui.ed.TextEditor); len(got[0]) != len(base[0]) {
 		t.Fatal("the menu must not be changed")
 	}
 	ui.press(";", key.ModShortcut)
@@ -703,8 +705,8 @@ func TestGrammarTipRemovals(t *testing.T) {
 		{"the a", []lsp.GrammarAction{replace("the")}, "Replace with:\n\n- [“the”](command:harper?0)"},
 		{"The", []lsp.GrammarAction{replace("the")}, "Replace with:\n\n- [“the”](command:harper?0)"},
 	} {
-		fix := &quickFix{issues: []lsp.GrammarIssue{{Message: "Issue.", Text: test.text, Actions: test.actions}}}
-		if got := grammarTip(fix, false); got != "Issue.\n\n"+test.want {
+		fix := editor.NewQuickFixForTest(0, lsp.GrammarIssue{Message: "Issue.", Text: test.text, Actions: test.actions})
+		if got := fix.Tip(false); got != "Issue.\n\n"+test.want {
 			t.Errorf("%q: got %q, want %q", test.text, got, test.want)
 		}
 	}

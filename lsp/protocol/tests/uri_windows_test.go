@@ -1,13 +1,14 @@
-// Copyright 2019 The Go Authors. All rights reserved.
+// Copyright 2020 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-//go:build !windows
-// +build !windows
+//go:build windows
+// +build windows
 
-package protocol_test
+package tests
 
 import (
+	"path/filepath"
 	"testing"
 
 	"github.com/apstndb/go-lsp-export/protocol"
@@ -18,6 +19,15 @@ import (
 // tests by using only forward slashes, assuming that the standard library
 // functions filepath.ToSlash and filepath.FromSlash do not need testing.
 func TestURIFromPath(t *testing.T) {
+	rootPath, err := filepath.Abs("/")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(rootPath) < 2 || rootPath[1] != ':' {
+		t.Fatalf("malformed root path %q", rootPath)
+	}
+	driveLetter := string(rootPath[0])
+
 	for _, test := range []struct {
 		path, wantFile string
 		wantURI        protocol.DocumentURI
@@ -28,33 +38,33 @@ func TestURIFromPath(t *testing.T) {
 			wantURI:  protocol.DocumentURI(""),
 		},
 		{
-			path:     `C:/Windows/System32`,
-			wantFile: `C:/Windows/System32`,
+			path:     `C:\Windows\System32`,
+			wantFile: `C:\Windows\System32`,
 			wantURI:  protocol.DocumentURI("file:///C:/Windows/System32"),
 		},
 		{
-			path:     `C:/Go/src/bob.go`,
-			wantFile: `C:/Go/src/bob.go`,
+			path:     `C:\Go\src\bob.go`,
+			wantFile: `C:\Go\src\bob.go`,
 			wantURI:  protocol.DocumentURI("file:///C:/Go/src/bob.go"),
 		},
 		{
-			path:     `c:/Go/src/bob.go`,
-			wantFile: `C:/Go/src/bob.go`,
+			path:     `c:\Go\src\bob.go`,
+			wantFile: `C:\Go\src\bob.go`,
 			wantURI:  protocol.DocumentURI("file:///C:/Go/src/bob.go"),
 		},
 		{
-			path:     `/path/to/dir`,
-			wantFile: `/path/to/dir`,
-			wantURI:  protocol.DocumentURI("file:///path/to/dir"),
+			path:     `\path\to\dir`,
+			wantFile: driveLetter + `:\path\to\dir`,
+			wantURI:  protocol.DocumentURI("file:///" + driveLetter + ":/path/to/dir"),
 		},
 		{
-			path:     `/a/b/c/src/bob.go`,
-			wantFile: `/a/b/c/src/bob.go`,
-			wantURI:  protocol.DocumentURI("file:///a/b/c/src/bob.go"),
+			path:     `\a\b\c\src\bob.go`,
+			wantFile: driveLetter + `:\a\b\c\src\bob.go`,
+			wantURI:  protocol.DocumentURI("file:///" + driveLetter + ":/a/b/c/src/bob.go"),
 		},
 		{
-			path:     `c:/Go/src/bob george/george/george.go`,
-			wantFile: `C:/Go/src/bob george/george/george.go`,
+			path:     `c:\Go\src\bob george\george\george.go`,
+			wantFile: `C:\Go\src\bob george\george\george.go`,
 			wantURI:  protocol.DocumentURI("file:///C:/Go/src/bob%20george/george/george.go"),
 		},
 	} {
@@ -78,32 +88,27 @@ func TestParseDocumentURI(t *testing.T) {
 		{
 			input:    `file:///c:/Go/src/bob%20george/george/george.go`,
 			want:     "file:///C:/Go/src/bob%20george/george/george.go",
-			wantPath: `C:/Go/src/bob george/george/george.go`,
+			wantPath: `C:\Go\src\bob george\george\george.go`,
 		},
 		{
 			input:    `file:///C%3A/Go/src/bob%20george/george/george.go`,
 			want:     "file:///C:/Go/src/bob%20george/george/george.go",
-			wantPath: `C:/Go/src/bob george/george/george.go`,
+			wantPath: `C:\Go\src\bob george\george\george.go`,
 		},
 		{
-			input:    `file:///path/to/%25p%25ercent%25/per%25cent.go`,
-			want:     `file:///path/to/%25p%25ercent%25/per%25cent.go`,
-			wantPath: `/path/to/%p%ercent%/per%cent.go`,
+			input:    `file:///c:/path/to/%25p%25ercent%25/per%25cent.go`,
+			want:     `file:///C:/path/to/%25p%25ercent%25/per%25cent.go`,
+			wantPath: `C:\path\to\%p%ercent%\per%cent.go`,
 		},
 		{
 			input:    `file:///C%3A/`,
 			want:     `file:///C:/`,
-			wantPath: `C:/`,
+			wantPath: `C:\`,
 		},
 		{
 			input:    `file:///`,
 			want:     `file:///`,
-			wantPath: `/`,
-		},
-		{
-			input:    `file://wsl%24/Ubuntu/home/wdcui/repo/VMEnclaves/cvm-runtime`,
-			want:     `file:///wsl$/Ubuntu/home/wdcui/repo/VMEnclaves/cvm-runtime`,
-			wantPath: `/wsl$/Ubuntu/home/wdcui/repo/VMEnclaves/cvm-runtime`,
+			wantPath: `\`,
 		},
 		{
 			input:    "",
