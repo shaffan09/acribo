@@ -2,9 +2,29 @@
     "language": "zh-CN",
     "messages": [
         {
+            "id": "Sign in to {AgentName}",
+            "message": "Sign in to {AgentName}",
+            "translation": "登录 {AgentName}",
+            "placeholders": [
+                {
+                    "id": "AgentName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "agentName"
+                }
+            ]
+        },
+        {
             "id": "Please choose a method to authenticate the agent:",
             "message": "Please choose a method to authenticate the agent:",
             "translation": "请选择一种方式验证代理："
+        },
+        {
+            "id": "Waiting for the authentication to finish...",
+            "message": "Waiting for the authentication to finish...",
+            "translation": "正在等待验证完成..."
         },
         {
             "id": "ID",
@@ -42,9 +62,49 @@
             "translation": "环境变量"
         },
         {
-            "id": "Type to start a conversation, press Shift+Enter to send",
-            "message": "Type to start a conversation, press Shift+Enter to send",
-            "translation": "输入以开始对话，按 Shift+Enter 发送"
+            "id": "Working...",
+            "message": "Working...",
+            "translation": "正在处理..."
+        },
+        {
+            "id": "Summarize this document",
+            "message": "Summarize this document",
+            "translation": "总结此文档"
+        },
+        {
+            "id": "Improve the writing of the current section",
+            "message": "Improve the writing of the current section",
+            "translation": "改进当前章节的表达"
+        },
+        {
+            "id": "Find and fix the compile errors",
+            "message": "Find and fix the compile errors",
+            "translation": "查找并修复编译错误"
+        },
+        {
+            "id": "What should we work on?",
+            "message": "What should we work on?",
+            "translation": "我们从哪里开始？"
+        },
+        {
+            "id": "Type @ to mention a file and / to use a command.",
+            "message": "Type @ to mention a file and / to use a command.",
+            "translation": "输入 @ 提及文件，输入 / 使用命令。"
+        },
+        {
+            "id": "{Percent}% used",
+            "message": "{Percent}% used",
+            "translation": "已使用 {Percent}%",
+            "placeholders": [
+                {
+                    "id": "Percent",
+                    "string": "%.0[1]f",
+                    "type": "float64",
+                    "underlyingType": "float64",
+                    "argNum": 1,
+                    "expr": "percent"
+                }
+            ]
         },
         {
             "id": "Send",
@@ -67,14 +127,34 @@
             "translation": "开"
         },
         {
-            "id": "Options",
-            "message": "Options",
-            "translation": "选项"
+            "id": "Ask anything about your document",
+            "message": "Ask anything about your document",
+            "translation": "询问有关文档的任何问题"
         },
         {
-            "id": "Type @ to include resource, and / to use skills.",
-            "message": "Type @ to include resource, and / to use skills.",
-            "translation": "输入 @ 引用资源，输入 / 使用技能"
+            "id": "The assistant asks for permission",
+            "message": "The assistant asks for permission",
+            "translation": "助手请求许可"
+        },
+        {
+            "id": "Allow Once",
+            "message": "Allow Once",
+            "translation": "允许一次"
+        },
+        {
+            "id": "Allow Always",
+            "message": "Allow Always",
+            "translation": "始终允许"
+        },
+        {
+            "id": "Reject",
+            "message": "Reject",
+            "translation": "拒绝"
+        },
+        {
+            "id": "Reject Always",
+            "message": "Reject Always",
+            "translation": "始终拒绝"
         },
         {
             "id": "No messages.",
@@ -87,39 +167,42 @@
             "translation": "思考中"
         },
         {
-            "id": "Plan",
-            "message": "Plan",
-            "translation": "计划"
+            "id": "Plan ({Done} of {Entries} done)",
+            "message": "Plan ({Done} of {Entries} done)",
+            "translation": "计划（已完成 {Done} / {Entries}）",
+            "placeholders": [
+                {
+                    "id": "Done",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "done"
+                },
+                {
+                    "id": "Entries",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "len(msg.Plan.Entries)"
+                }
+            ]
         },
         {
             "id": "Raw Input",
             "message": "Raw Input",
-            "translation": "原始输入",
-            "placeholders": [
-                {
-                    "id": "RawInput",
-                    "string": "%[1]v",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "rawInput"
-                }
-            ]
+            "translation": "原始输入"
         },
         {
             "id": "Raw Output",
             "message": "Raw Output",
-            "translation": "原始输出",
-            "placeholders": [
-                {
-                    "id": "RawOutput",
-                    "string": "%[1]v",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "rawOutput"
-                }
-            ]
+            "translation": "原始输出"
+        },
+        {
+            "id": "No details.",
+            "message": "No details.",
+            "translation": "没有详细信息。"
         },
         {
             "id": "Terminal: {TerminalId}",
@@ -137,6 +220,101 @@
             ]
         },
         {
+            "id": "Replace with:",
+            "message": "Replace with:",
+            "translation": "替换为："
+        },
+        {
+            "id": "Remove “{Text}”",
+            "message": "Remove “{Text}”",
+            "translation": "移除“{Text}”",
+            "placeholders": [
+                {
+                    "id": "Text",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "issue.Text"
+                }
+            ]
+        },
+        {
+            "id": "Remove duplicate word",
+            "message": "Remove duplicate word",
+            "translation": "移除重复的词"
+        },
+        {
+            "id": "Ignore",
+            "message": "Ignore",
+            "translation": "忽略"
+        },
+        {
+            "id": "Add to user dictionary",
+            "message": "Add to user dictionary",
+            "translation": "添加到用户词典"
+        },
+        {
+            "id": "Add to project dictionary",
+            "message": "Add to project dictionary",
+            "translation": "添加到项目词典"
+        },
+        {
+            "id": "Add to file dictionary",
+            "message": "Add to file dictionary",
+            "translation": "添加到文件词典"
+        },
+        {
+            "id": "Grammar checker is not running",
+            "message": "Grammar checker is not running",
+            "translation": "语法检查器未运行"
+        },
+        {
+            "id": "No quick fixes available",
+            "message": "No quick fixes available",
+            "translation": "没有可用的快速修复"
+        },
+        {
+            "id": "The text has not been checked yet, please try again",
+            "message": "The text has not been checked yet, please try again",
+            "translation": "文本尚未检查完成，请重试"
+        },
+        {
+            "id": "Grammar checker failed",
+            "message": "Grammar checker failed",
+            "translation": "语法检查器出错"
+        },
+        {
+            "id": "Too large for grammar check",
+            "message": "Too large for grammar check",
+            "translation": "文件过大，无法检查语法"
+        },
+        {
+            "id": "1 writing issue",
+            "message": "1 writing issue",
+            "translation": "1 个写作问题"
+        },
+        {
+            "id": "{Issues} writing issues",
+            "message": "{Issues} writing issues",
+            "translation": "{Issues} 个写作问题",
+            "placeholders": [
+                {
+                    "id": "Issues",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(g.issues)"
+                }
+            ]
+        },
+        {
+            "id": "Quick Fix",
+            "message": "Quick Fix",
+            "translation": "快速修复"
+        },
+        {
             "id": "Copy",
             "message": "Copy",
             "translation": "复制"
@@ -152,8 +330,8 @@
             "translation": "粘贴"
         },
         {
-            "id": "Find \u0026 Replace",
-            "message": "Find \u0026 Replace",
+            "id": "Find & Replace",
+            "message": "Find & Replace",
             "translation": "查找与替换"
         },
         {
@@ -268,19 +446,114 @@
             ]
         },
         {
+            "id": "Error: {Error}",
+            "message": "Error: {Error}",
+            "translation": "错误: {Error}",
+            "placeholders": [
+                {
+                    "id": "Error",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "s.SaveErr.Error()"
+                }
+            ]
+        },
+        {
             "id": "Exit",
             "message": "Exit",
             "translation": "退出"
         },
         {
-            "id": "Sign In",
-            "message": "Sign In",
-            "translation": "登陆"
+            "id": "Search",
+            "message": "Search",
+            "translation": "搜索"
         },
         {
-            "id": "Start",
-            "message": "Start",
-            "translation": "开始"
+            "id": "Preview",
+            "message": "Preview",
+            "translation": "预览"
+        },
+        {
+            "id": "Export",
+            "message": "Export",
+            "translation": "导出"
+        },
+        {
+            "id": "AI Assistant",
+            "message": "AI Assistant",
+            "translation": "AI助手"
+        },
+        {
+            "id": "Show as Slides",
+            "message": "Show as Slides",
+            "translation": "显示为幻灯片"
+        },
+        {
+            "id": "Reload",
+            "message": "Reload",
+            "translation": "重新加载"
+        },
+        {
+            "id": "Close",
+            "message": "Close",
+            "translation": "关闭"
+        },
+        {
+            "id": "Search files and text",
+            "message": "Search files and text",
+            "translation": "搜索文件和文本"
+        },
+        {
+            "id": "New file",
+            "message": "New file",
+            "translation": "新建文件"
+        },
+        {
+            "id": "Ask the AI assistant",
+            "message": "Ask the AI assistant",
+            "translation": "询问 AI 助手"
+        },
+        {
+            "id": "Show the preview",
+            "message": "Show the preview",
+            "translation": "显示预览"
+        },
+        {
+            "id": "Open a file or folder",
+            "message": "Open a file or folder",
+            "translation": "打开文件或文件夹"
+        },
+        {
+            "id": "Show all commands",
+            "message": "Show all commands",
+            "translation": "显示所有命令"
+        },
+        {
+            "id": "New project",
+            "message": "New project",
+            "translation": "新建项目"
+        },
+        {
+            "id": "Browse packages and templates",
+            "message": "Browse packages and templates",
+            "translation": "浏览包和模板"
+        },
+        {
+            "id": "Recent Projects",
+            "message": "Recent Projects",
+            "translation": "最近的项目"
+        },
+        {
+            "id": "About Typstify",
+            "message": "About Typstify",
+            "translation": "关于 Typstify"
+        },
+        {
+            "id": "About TPIX",
+            "message": "About TPIX",
+            "translation": "关于 TPIX"
         },
         {
             "id": "Typstify",
@@ -293,124 +566,139 @@
             "translation": "以思维的速度编写 Typst 文档。"
         },
         {
-            "id": "Welcome, {Username}!",
-            "message": "Welcome, {Username}!",
-            "translation": "欢迎, {Username}!",
+            "id": "Welcome, {Name}!",
+            "message": "Welcome, {Name}!",
+            "translation": "欢迎, {Name}!",
             "placeholders": [
                 {
-                    "id": "Username",
+                    "id": "Name",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "vw.srv.Settings().Tpix().Username"
+                    "expr": "name"
                 }
             ]
         },
         {
-            "id": "Getting Started",
-            "message": "Getting Started",
-            "translation": "开始使用"
+            "id": "The assistant is not available.",
+            "message": "The assistant is not available.",
+            "translation": "助手不可用。"
         },
         {
-            "id": "New project...",
-            "message": "New project...",
-            "translation": "新建项目..."
+            "id": "Search conversations",
+            "message": "Search conversations",
+            "translation": "搜索对话"
         },
         {
-            "id": "Open existing project...",
-            "message": "Open existing project...",
-            "translation": "打开已有项目..."
+            "id": "Loading conversations...",
+            "message": "Loading conversations...",
+            "translation": "正在加载对话..."
         },
         {
-            "id": "Browse Packages/Templates...",
-            "message": "Browse Packages/Templates...",
-            "translation": "浏览包/模板..."
+            "id": "No conversations found.",
+            "message": "No conversations found.",
+            "translation": "未找到对话。"
         },
         {
-            "id": "Learn more",
-            "message": "Learn more",
-            "translation": "了解更多"
+            "id": "Just now",
+            "message": "Just now",
+            "translation": "刚刚"
         },
         {
-            "id": "To learn more about Typstify, go to",
-            "message": "To learn more about Typstify, go to",
-            "translation": "了解更多 Typstify 信息，请访问"
-        },
-        {
-            "id": "To learn more about TPIX, click",
-            "message": "To learn more about TPIX, click",
-            "translation": "了解更多 TPIX 信息，请访问"
-        },
-        {
-            "id": "Open/Hide File Explorer: {String} + D",
-            "message": "Open/Hide File Explorer: {String} + D",
-            "translation": "打开/隐藏文件管理器: {String} + D",
+            "id": "{Minutes} min ago",
+            "message": "{Minutes} min ago",
+            "translation": "{Minutes} 分钟前",
             "placeholders": [
                 {
-                    "id": "String",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
+                    "id": "Minutes",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
                     "argNum": 1,
-                    "expr": "key.ModShortcut.String()"
+                    "expr": "int(age.Minutes())"
                 }
             ]
         },
         {
-            "id": "Open/Hide Console: {String} + K",
-            "message": "Open/Hide Console: {String} + K",
-            "translation": "打开/隐藏控制台: {String} + K",
+            "id": "{Hours} h ago",
+            "message": "{Hours} h ago",
+            "translation": "{Hours} 小时前",
             "placeholders": [
                 {
-                    "id": "String",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
+                    "id": "Hours",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
                     "argNum": 1,
-                    "expr": "key.ModShortcut.String()"
+                    "expr": "int(age.Hours())"
                 }
             ]
         },
         {
-            "id": "Open/Hide Previewer: {String} + P",
-            "message": "Open/Hide Previewer: {String} + P",
-            "translation": "打开/隐藏预览器: {String} + P",
-            "placeholders": [
-                {
-                    "id": "String",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "key.ModShortcut.String()"
-                }
-            ]
+            "id": "Conversations",
+            "message": "Conversations",
+            "translation": "对话"
         },
         {
-            "id": "Open AI Assistant: {String} + L",
-            "message": "Open AI Assistant: {String} + L",
-            "translation": "打开 AI 助手: {String} + L",
-            "placeholders": [
-                {
-                    "id": "String",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "key.ModShortcut.String()"
-                }
-            ]
+            "id": "New Chat",
+            "message": "New Chat",
+            "translation": "新对话"
+        },
+        {
+            "id": "More Actions",
+            "message": "More Actions",
+            "translation": "更多操作"
+        },
+        {
+            "id": "Position",
+            "message": "Position",
+            "translation": "位置"
+        },
+        {
+            "id": "Dock Left",
+            "message": "Dock Left",
+            "translation": "停靠在左侧"
+        },
+        {
+            "id": "Dock Right",
+            "message": "Dock Right",
+            "translation": "停靠在右侧"
+        },
+        {
+            "id": "Open as Tab",
+            "message": "Open as Tab",
+            "translation": "在标签页中打开"
+        },
+        {
+            "id": "Agent Settings",
+            "message": "Agent Settings",
+            "translation": "代理设置"
+        },
+        {
+            "id": "Open a project to use the assistant.",
+            "message": "Open a project to use the assistant.",
+            "translation": "打开项目以使用助手。"
+        },
+        {
+            "id": "Open",
+            "message": "Open",
+            "translation": "打开"
+        },
+        {
+            "id": "The assistant could not be started.",
+            "message": "The assistant could not be started.",
+            "translation": "无法启动助手。"
+        },
+        {
+            "id": "Try Again",
+            "message": "Try Again",
+            "translation": "重试"
         },
         {
             "id": "Starting AI Assistant...",
             "message": "Starting AI Assistant...",
             "translation": "正在启动 AI 助手..."
-        },
-        {
-            "id": "Sessions",
-            "message": "Sessions",
-            "translation": "会话"
         },
         {
             "id": "Sync Bibliography",
@@ -588,7 +876,7 @@
                 "Find the desired template in Typst Packages explorer. Both local and remote templates can be used. \nA template name should have the form @namespace/package-name:version, for example: '@preview/aero-check:0.1.1'.\nIf you want to create project without template, just leave it empty."
             ],
             "message": "Find the desired template in Typst Packages explorer. Both local and remote templates can be used. \nA template name should have the form @namespace/package-name:version, for example: '@preview/aero-check:0.1.1'.\nIf you want to create project without template, just leave it empty.",
-            "translation": "在 Typst 包资源管理器中找到所需的模板。本地和远程模板均可使用。\n模板名称格式应为 @namespace/package-name:version，例如: '@preview/aero-check:0.1.1'。\n如果要创建不使用模板的项目，请留空。"
+            "translation": "在 Typst 包文件管理器中找到所需的模板。本地和远程模板均可使用。\n模板名称格式应为 @namespace/package-name:version，例如: '@preview/aero-check:0.1.1'。\n如果要创建不使用模板的项目，请留空。"
         },
         {
             "id": "Create New Project",
@@ -747,14 +1035,24 @@
             "translation": "构建并导出"
         },
         {
-            "id": "Export",
-            "message": "Export",
-            "translation": "导出"
+            "id": "No document to export.",
+            "message": "No document to export.",
+            "translation": "没有可导出的文档。"
         },
         {
             "id": "Exporting file...",
             "message": "Exporting file...",
             "translation": "正在导出文件..."
+        },
+        {
+            "id": "Entry File",
+            "message": "Entry File",
+            "translation": "入口文件"
+        },
+        {
+            "id": "The file to be exported. When an entry file is pinned in the file tree, the pinned file is used no matter which document is open.",
+            "message": "The file to be exported. When an entry file is pinned in the file tree, the pinned file is used no matter which document is open.",
+            "translation": "要导出的文件。如果在文件树中固定了入口文件，则无论打开哪个文档，都会使用固定的文件。"
         },
         {
             "id": "Exported File Format",
@@ -967,14 +1265,69 @@
             "translation": "没有可写的命名空间"
         },
         {
-            "id": "No project",
-            "message": "No project",
-            "translation": "无项目"
+            "id": "1 page",
+            "message": "1 page",
+            "translation": "1 页"
         },
         {
-            "id": "No open project.",
-            "message": "No open project.",
-            "translation": "没有打开的项目。"
+            "id": "{PageCount} pages",
+            "message": "{PageCount} pages",
+            "translation": "{PageCount} 页",
+            "placeholders": [
+                {
+                    "id": "PageCount",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "status.PageCount"
+                }
+            ]
+        },
+        {
+            "id": "Compile error",
+            "message": "Compile error",
+            "translation": "编译错误"
+        },
+        {
+            "id": "Explorer",
+            "message": "Explorer",
+            "translation": "文件管理器"
+        },
+        {
+            "id": "Open File or Folder",
+            "message": "Open File or Folder",
+            "translation": "打开文件或文件夹"
+        },
+        {
+            "id": "New Project",
+            "message": "New Project",
+            "translation": "新建项目"
+        },
+        {
+            "id": "Move Explorer to the Other Side",
+            "message": "Move Explorer to the Other Side",
+            "translation": "将文件管理器移到另一侧"
+        },
+        {
+            "id": "New File",
+            "message": "New File",
+            "translation": "新建文件"
+        },
+        {
+            "id": "New Folder",
+            "message": "New Folder",
+            "translation": "新建文件夹"
+        },
+        {
+            "id": "Collapse Folders",
+            "message": "Collapse Folders",
+            "translation": "折叠文件夹"
+        },
+        {
+            "id": "Open a folder to see its files here.",
+            "message": "Open a folder to see its files here.",
+            "translation": "打开文件夹以在此处查看其文件。"
         },
         {
             "id": "pull dependencies error: {Error}",
@@ -1012,19 +1365,74 @@
             "translation": "查看参考文献信息"
         },
         {
-            "id": "Hide Explorer",
-            "message": "Hide Explorer",
-            "translation": "隐藏资源管理器"
+            "id": "Set entry file failed: {Error}",
+            "message": "Set entry file failed: {Error}",
+            "translation": "设置入口文件失败: {Error}",
+            "placeholders": [
+                {
+                    "id": "Error",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "err.Error()"
+                }
+            ]
         },
         {
-            "id": "Open Folder",
-            "message": "Open Folder",
-            "translation": "打开文件夹"
+            "id": "Entry file unpinned, preview and export follow the focused document.",
+            "message": "Entry file unpinned, preview and export follow the focused document.",
+            "translation": "已取消固定入口文件，预览和导出将跟随当前文档。"
         },
         {
-            "id": "New Project",
-            "message": "New Project",
-            "translation": "新建项目"
+            "id": "Entry file pinned to {RelPath}",
+            "message": "Entry file pinned to {RelPath}",
+            "translation": "入口文件已固定为 {RelPath}",
+            "placeholders": [
+                {
+                    "id": "RelPath",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "relPath"
+                }
+            ]
+        },
+        {
+            "id": "Pin as Entry File",
+            "message": "Pin as Entry File",
+            "translation": "固定为入口文件"
+        },
+        {
+            "id": "Unpin Entry File",
+            "message": "Unpin Entry File",
+            "translation": "取消固定入口文件"
+        },
+        {
+            "id": "The folder does not exist anymore:",
+            "message": "The folder does not exist anymore:",
+            "translation": "该文件夹已不存在:"
+        },
+        {
+            "id": "File Explorer",
+            "message": "File Explorer",
+            "translation": "文件文件管理器"
+        },
+        {
+            "id": "Outline",
+            "message": "Outline",
+            "translation": "大纲"
+        },
+        {
+            "id": "The headings of the open Typst document are shown here.",
+            "message": "The headings of the open Typst document are shown here.",
+            "translation": "此处显示已打开的 Typst 文档的标题。"
+        },
+        {
+            "id": "Sign In",
+            "message": "Sign In",
+            "translation": "登陆"
         },
         {
             "id": "Typst Package Center",
@@ -1035,16 +1443,6 @@
             "id": "Settings",
             "message": "Settings",
             "translation": "设置"
-        },
-        {
-            "id": "File Explorer",
-            "message": "File Explorer",
-            "translation": "文件资源管理器"
-        },
-        {
-            "id": "Outline",
-            "message": "Outline",
-            "translation": "大纲"
         },
         {
             "id": "A new version is avaliable: {LatestVersion}",
@@ -1190,9 +1588,189 @@
             ]
         },
         {
-            "id": "AI Assistant",
-            "message": "AI Assistant",
-            "translation": "AI助手"
+            "id": "Search Files",
+            "message": "Search Files",
+            "translation": "搜索文件"
+        },
+        {
+            "id": "Search Text in Project",
+            "message": "Search Text in Project",
+            "translation": "在项目中搜索文本"
+        },
+        {
+            "id": "Show All Commands",
+            "message": "Show All Commands",
+            "translation": "显示所有命令"
+        },
+        {
+            "id": "File",
+            "message": "File",
+            "translation": "文件"
+        },
+        {
+            "id": "Close Tab",
+            "message": "Close Tab",
+            "translation": "关闭标签页"
+        },
+        {
+            "id": "Next Tab",
+            "message": "Next Tab",
+            "translation": "下一个标签页"
+        },
+        {
+            "id": "Previous Tab",
+            "message": "Previous Tab",
+            "translation": "上一个标签页"
+        },
+        {
+            "id": "Export Document",
+            "message": "Export Document",
+            "translation": "导出文档"
+        },
+        {
+            "id": "View",
+            "message": "View",
+            "translation": "视图"
+        },
+        {
+            "id": "Toggle File Explorer",
+            "message": "Toggle File Explorer",
+            "translation": "切换文件管理器"
+        },
+        {
+            "id": "Toggle Outline",
+            "message": "Toggle Outline",
+            "translation": "切换大纲"
+        },
+        {
+            "id": "Toggle Sidebar",
+            "message": "Toggle Sidebar",
+            "translation": "切换侧边栏"
+        },
+        {
+            "id": "Toggle AI Assistant",
+            "message": "Toggle AI Assistant",
+            "translation": "切换 AI 助手"
+        },
+        {
+            "id": "Toggle Preview",
+            "message": "Toggle Preview",
+            "translation": "切换预览"
+        },
+        {
+            "id": "Toggle Console",
+            "message": "Toggle Console",
+            "translation": "切换控制台"
+        },
+        {
+            "id": "Open Package Center",
+            "message": "Open Package Center",
+            "translation": "打开包中心"
+        },
+        {
+            "id": "Open Settings",
+            "message": "Open Settings",
+            "translation": "打开设置"
+        },
+        {
+            "id": "Open Keyboard Shortcuts",
+            "message": "Open Keyboard Shortcuts",
+            "translation": "打开键盘快捷键"
+        },
+        {
+            "id": "Layout",
+            "message": "Layout",
+            "translation": "布局"
+        },
+        {
+            "id": "Dock AI Assistant Left",
+            "message": "Dock AI Assistant Left",
+            "translation": "将 AI 助手停靠在左侧"
+        },
+        {
+            "id": "Dock AI Assistant Right",
+            "message": "Dock AI Assistant Right",
+            "translation": "将 AI 助手停靠在右侧"
+        },
+        {
+            "id": "Open AI Assistant as Tab",
+            "message": "Open AI Assistant as Tab",
+            "translation": "在标签页中打开 AI 助手"
+        },
+        {
+            "id": "New AI Assistant Chat",
+            "message": "New AI Assistant Chat",
+            "translation": "新建 AI 助手对话"
+        },
+        {
+            "id": "Editor",
+            "message": "Editor",
+            "translation": "编辑器"
+        },
+        {
+            "id": "Save",
+            "message": "Save",
+            "translation": "保存"
+        },
+        {
+            "id": "Find and Replace",
+            "message": "Find and Replace",
+            "translation": "查找和替换"
+        },
+        {
+            "id": "Trigger Suggestions",
+            "message": "Trigger Suggestions",
+            "translation": "触发建议"
+        },
+        {
+            "id": "Toggle Line Wrap",
+            "message": "Toggle Line Wrap",
+            "translation": "切换自动换行"
+        },
+        {
+            "id": "Toggle Read-Only",
+            "message": "Toggle Read-Only",
+            "translation": "切换只读"
+        },
+        {
+            "id": "Files",
+            "message": "Files",
+            "translation": "文件"
+        },
+        {
+            "id": "Text in Files",
+            "message": "Text in Files",
+            "translation": "文件中的文本"
+        },
+        {
+            "id": "Open a project to search its files.",
+            "message": "Open a project to search its files.",
+            "translation": "打开项目以搜索其文件。"
+        },
+        {
+            "id": "Searching...",
+            "message": "Searching...",
+            "translation": "正在搜索..."
+        },
+        {
+            "id": "Type the text to look for.",
+            "message": "Type the text to look for.",
+            "translation": "输入要查找的文本。"
+        },
+        {
+            "id": "Select",
+            "message": "Select",
+            "translation": "选择"
+        },
+        {
+            "id": "Commands",
+            "message": "Commands",
+            "translation": "命令"
+        },
+        {
+            "id": "Only text",
+            "message": "Only text",
+            "translation": "仅文本"
         },
         {
             "id": "Agent",
@@ -1385,497 +1963,6 @@
             "translation": "FOO=bar BAZ=qux"
         },
         {
-            "id": "Language",
-            "message": "Language",
-            "translation": "语言"
-        },
-        {
-            "id": "Set the displaying language of the user interface.",
-            "message": "Set the displaying language of the user interface.",
-            "translation": "设置用户界面的显示语言。"
-        },
-        {
-            "id": "UI Text Size",
-            "message": "UI Text Size",
-            "translation": "UI 文字大小"
-        },
-        {
-            "id": "Set font size for the user interface. The unit is in scale-independent pixel (sp).",
-            "message": "Set font size for the user interface. The unit is in scale-independent pixel (sp).",
-            "translation": "设置用户界面的字体大小。单位为缩放无关像素 (sp)。"
-        },
-        {
-            "id": "UI Font Family",
-            "message": "UI Font Family",
-            "translation": "UI 字体"
-        },
-        {
-            "id": "Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
-            "message": "Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
-            "translation": "设置 UI 所需的字体。使用 CSS 样式的字体族语法，即以逗号分隔的名称列表。您也可以留空让应用程序选择后备字体。"
-        },
-        {
-            "id": "Font Family",
-            "message": "Font Family",
-            "translation": "字体"
-        },
-        {
-            "id": "Theme",
-            "message": "Theme",
-            "translation": "主题"
-        },
-        {
-            "id": "Choose your favorite color theme for the user interface.",
-            "message": "Choose your favorite color theme for the user interface.",
-            "translation": "选择您喜欢的用户界面颜色主题。"
-        },
-        {
-            "id": "Preview",
-            "message": "Preview",
-            "translation": "预览"
-        },
-        {
-            "id": "When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.",
-            "message": "When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.",
-            "translation": "勾选后，文档预览将在默认浏览器中打开。否则预览将使用内置预览器。"
-        },
-        {
-            "id": "Debug Log",
-            "message": "Debug Log",
-            "translation": "调试日志"
-        },
-        {
-            "id": "When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.",
-            "message": "When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.",
-            "translation": "勾选后，内置 LSP（语言服务器协议）服务器的日志将写入控制台面板。需要重启或重新加载才能生效。"
-        },
-        {
-            "id": "Power Saving",
-            "message": "Power Saving",
-            "translation": "省电模式"
-        },
-        {
-            "id": "When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.",
-            "message": "When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.",
-            "translation": "勾选后，LSP 服务器将运行在省电模式，仅提供基本语法检查和代码补全功能，诊断和预览将无法使用。需要重启或重新加载才能生效。"
-        },
-        {
-            "id": "External Typst Compiler Path",
-            "message": "External Typst Compiler Path",
-            "translation": "外部 Typst 编译器路径"
-        },
-        {
-            "id": "Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
-            "message": "Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
-            "translation": "指定您自己的 Typst 编译器版本路径。留空则使用内置版本。切换前请检查兼容性。需要重启才能生效。"
-        },
-        {
-            "id": "External LSP Server(Tinymist) Path",
-            "message": "External LSP Server(Tinymist) Path",
-            "translation": "外部 LSP 服务器(Tinymist) 路径"
-        },
-        {
-            "id": "Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
-            "message": "Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
-            "translation": "指定您自己的 Tinymist 版本路径。留空则使用内置版本。切换前请检查兼容性。需要重启才能生效。"
-        },
-        {
-            "id": "Check Update",
-            "message": "Check Update",
-            "translation": "检查更新"
-        },
-        {
-            "id": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
-            "message": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
-            "translation": "应用启动时检查更新。请启用以保持获取最新功能和错误修复。"
-        },
-        {
-            "id": "General",
-            "message": "General",
-            "translation": "通用"
-        },
-        {
-            "id": "Auto Save Interval",
-            "message": "Auto Save Interval",
-            "translation": "自动保存间隔"
-        },
-        {
-            "id": "Set the auto save delay (in seconds), cannot be completely disabled.",
-            "message": "Set the auto save delay (in seconds), cannot be completely disabled.",
-            "translation": "设置自动保存延迟（秒），无法完全禁用。"
-        },
-        {
-            "id": "Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
-            "message": "Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
-            "translation": "设置编辑器所需的字体。使用 CSS 样式的字体族语法，即以逗号分隔的名称列表。您也可以留空让应用程序选择后备字体。"
-        },
-        {
-            "id": "Text Size",
-            "message": "Text Size",
-            "translation": "文字大小"
-        },
-        {
-            "id": "Set font size for the editor. The unit is in scale-independent pixel (sp).",
-            "message": "Set font size for the editor. The unit is in scale-independent pixel (sp).",
-            "translation": "设置编辑器的字体大小。单位为缩放无关像素 (sp)。"
-        },
-        {
-            "id": "Font Weight",
-            "message": "Font Weight",
-            "translation": "字体粗细"
-        },
-        {
-            "id": "Set the expected weight (or boldness) of the text. This is for variable fonts only.",
-            "message": "Set the expected weight (or boldness) of the text. This is for variable fonts only.",
-            "translation": "设置文本的预期粗细（或加粗程度）。仅适用于可变字体。"
-        },
-        {
-            "id": "Line Height Scale",
-            "message": "Line Height Scale",
-            "translation": "行高倍率"
-        },
-        {
-            "id": "Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.",
-            "message": "Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.",
-            "translation": "设置编辑器中行的行高倍率。行高倍率乘以行高以确定行与行之间的最终间距。"
-        },
-        {
-            "id": "Indentation",
-            "message": "Indentation",
-            "translation": "缩进"
-        },
-        {
-            "id": "Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
-            "message": "Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
-            "translation": "设置按 Tab 键时要使用的字符。请注意，这仅适用于空文件。非空文件的缩进将自动检测。"
-        },
-        {
-            "id": "Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
-            "message": "Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
-            "translation": "设置 Tab 等于多少个空格。请注意，这仅适用于空文件。非空文件的缩进将自动检测。"
-        },
-        {
-            "id": "Editor",
-            "message": "Editor",
-            "translation": "编辑器"
-        },
-        {
-            "id": "Typst",
-            "message": "Typst",
-            "translation": "Typst"
-        },
-        {
-            "id": "Versions",
-            "message": "Versions",
-            "translation": "版本"
-        },
-        {
-            "id": "Package Dir",
-            "message": "Package Dir",
-            "translation": "包目录"
-        },
-        {
-            "id": "Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.",
-            "message": "Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.",
-            "translation": "指定存储本地 Typst 包/模板的位置。留空则使用默认目录。"
-        },
-        {
-            "id": "Package Cache Dir",
-            "message": "Package Cache Dir",
-            "translation": "包缓存目录"
-        },
-        {
-            "id": "Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.",
-            "message": "Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.",
-            "translation": "指定存储从网络获取的已缓存 Typst 包/模板的位置。留空则使用默认目录。"
-        },
-        {
-            "id": "Extra Font Path",
-            "message": "Extra Font Path",
-            "translation": "额外字体路径"
-        },
-        {
-            "id": "The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.",
-            "message": "The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.",
-            "translation": "导出、预览和自动补全时搜索字体的目录。请注意，当前项目根目录始终会被搜索。需要重启或重新加载才能生效。"
-        },
-        {
-            "id": "Export Dir",
-            "message": "Export Dir",
-            "translation": "导出目录"
-        },
-        {
-            "id": "The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.",
-            "message": "The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.",
-            "translation": "保存导出文件的目录，包括 deps.json。如果未设置，导出文件将保存到源文件旁边的 'output' 文件夹中。"
-        },
-        {
-            "id": "Load External Inputs",
-            "message": "Load External Inputs",
-            "translation": "加载外部输入"
-        },
-        {
-            "id": "Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.",
-            "message": "Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.",
-            "translation": "从名为 sys-inputs.json 的文件加载外部输入作为 sys.inputs。如果没有此文件，将在根目录创建。\nsys-inputs.json 文件包含用户定义的键值对，可通过 Typst 的 sys.inputs 访问。值应始终为字符串编码数据。\n更改后需要重启或重新加载才能对代码检查器、自动补全和预览生效。"
-        },
-        {
-            "id": "Ignore System Fonts",
-            "message": "Ignore System Fonts",
-            "translation": "忽略系统字体"
-        },
-        {
-            "id": "Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.",
-            "message": "Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.",
-            "translation": "是否忽略系统字体。对于代码检查、自动补全和预览，需要重启或重新加载才能生效。"
-        },
-        {
-            "id": "Ignore Compiler Embedded Fonts",
-            "message": "Ignore Compiler Embedded Fonts",
-            "translation": "忽略编译器嵌入字体"
-        },
-        {
-            "id": "Ignore embedded Fonts or not. This only works when exporting files.",
-            "message": "Ignore embedded Fonts or not. This only works when exporting files.",
-            "translation": "是否忽略嵌入字体。仅在导出文件时生效。"
-        },
-        {
-            "id": "Generate Dependencies file",
-            "message": "Generate Dependencies file",
-            "translation": "生成依赖文件"
-        },
-        {
-            "id": "Write dependencies of the file compiled to a file named deps.json in your project directory.",
-            "message": "Write dependencies of the file compiled to a file named deps.json in your project directory.",
-            "translation": "将编译文件的依赖写入项目目录中名为 deps.json 的文件。"
-        },
-        {
-            "id": "TPIX",
-            "message": "TPIX",
-            "translation": "TPIX"
-        },
-        {
-            "id": "Loading...",
-            "message": "Loading...",
-            "translation": "加载中..."
-        },
-        {
-            "id": "You have an active TPIX session",
-            "message": "You have an active TPIX session",
-            "translation": "您有一个活跃的 TPIX 会话"
-        },
-        {
-            "id": "Logout TPIX",
-            "message": "Logout TPIX",
-            "translation": "登出 TPIX"
-        },
-        {
-            "id": "Login TPIX to access all the features of Typstify, including package management, Zotero sync, MCP tools for AI assistant etc. Some features may need a subscription.",
-            "message": "Login TPIX to access all the features of Typstify, including package management, Zotero sync, MCP tools for AI assistant etc. Some features may need a subscription.",
-            "translation": "登录 TPIX 以访问 Typstify 的所有功能，包括包管理、Zotero 同步、AI 助手的 MCP 工具等。部分功能可能需要订阅。"
-        },
-        {
-            "id": "Login TPIX",
-            "message": "Login TPIX",
-            "translation": "登录 TPIX"
-        },
-        {
-            "id": "To learn more about TPIX, go to",
-            "message": "To learn more about TPIX, go to",
-            "translation": "了解更多 TPIX 信息，请访问"
-        },
-        {
-            "id": "To get a subscription of TPIX, click",
-            "message": "To get a subscription of TPIX, click",
-            "translation": "获取 TPIX 订阅，请点击"
-        },
-        {
-            "id": "Check new version",
-            "message": "Check new version",
-            "translation": "检查新版本"
-        },
-        {
-            "id": "Version",
-            "message": "Version",
-            "translation": "版本"
-        },
-        {
-            "id": "Changelog",
-            "message": "Changelog",
-            "translation": "更新日志"
-        },
-        {
-            "id": "Release Time",
-            "message": "Release Time",
-            "translation": "发布时间"
-        },
-        {
-            "id": "Go to download",
-            "message": "Go to download",
-            "translation": "前往下载"
-        },
-        {
-            "id": "About",
-            "message": "About",
-            "translation": "关于"
-        },
-        {
-            "id": "git checkout {Name} failed: {Err}",
-            "message": "git checkout {Name} failed: {Err}",
-            "translation": "git checkout {Name} 失败: {Err}",
-            "placeholders": [
-                {
-                    "id": "Name",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "info.Name"
-                },
-                {
-                    "id": "Err",
-                    "string": "%[2]v",
-                    "type": "error",
-                    "underlyingType": "interface{Error() string}",
-                    "argNum": 2,
-                    "expr": "err"
-                }
-            ]
-        },
-        {
-            "id": "Width: {X}, Height: {Y}",
-            "message": "Width: {X}, Height: {Y}",
-            "translation": "宽度: {X}, 高度: {Y}",
-            "placeholders": [
-                {
-                    "id": "X",
-                    "string": "%[1]d",
-                    "type": "int",
-                    "underlyingType": "int",
-                    "argNum": 1,
-                    "expr": "src.Size().X"
-                },
-                {
-                    "id": "Y",
-                    "string": "%[2]d",
-                    "type": "int",
-                    "underlyingType": "int",
-                    "argNum": 2,
-                    "expr": "src.Size().Y"
-                }
-            ]
-        },
-        {
-            "id": "popup and display the preview in a dedicated window",
-            "message": "popup and display the preview in a dedicated window",
-            "translation": "弹出并在独立窗口中显示预览"
-        },
-        {
-            "id": "Open File Location",
-            "message": "Open File Location",
-            "translation": "打开文件所在位置"
-        },
-        {
-            "id": "Open Folder Location",
-            "message": "Open Folder Location",
-            "translation": "打开文件夹所在位置"
-        },
-        {
-            "id": "Remove “{Text}”",
-            "message": "Remove “{Text}”",
-            "translation": "移除“{Text}”",
-            "placeholders": [
-                {
-                    "id": "Text",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "issue.Text"
-                }
-            ]
-        },
-        {
-            "id": "Remove duplicate word",
-            "message": "Remove duplicate word",
-            "translation": "移除重复的词"
-        },
-        {
-            "id": "Replace with:",
-            "message": "Replace with:",
-            "translation": "替换为："
-        },
-        {
-            "id": "Ignore",
-            "message": "Ignore",
-            "translation": "忽略"
-        },
-        {
-            "id": "Add to user dictionary",
-            "message": "Add to user dictionary",
-            "translation": "添加到用户词典"
-        },
-        {
-            "id": "Add to project dictionary",
-            "message": "Add to project dictionary",
-            "translation": "添加到项目词典"
-        },
-        {
-            "id": "Add to file dictionary",
-            "message": "Add to file dictionary",
-            "translation": "添加到文件词典"
-        },
-        {
-            "id": "Grammar checker is not running",
-            "message": "Grammar checker is not running",
-            "translation": "语法检查器未运行"
-        },
-        {
-            "id": "No quick fixes available",
-            "message": "No quick fixes available",
-            "translation": "没有可用的快速修复"
-        },
-        {
-            "id": "The text has not been checked yet, please try again",
-            "message": "The text has not been checked yet, please try again",
-            "translation": "文本尚未检查完成，请重试"
-        },
-        {
-            "id": "Grammar checker failed",
-            "message": "Grammar checker failed",
-            "translation": "语法检查器出错"
-        },
-        {
-            "id": "Too large for grammar check",
-            "message": "Too large for grammar check",
-            "translation": "文件过大，无法检查语法"
-        },
-        {
-            "id": "1 writing issue",
-            "message": "1 writing issue",
-            "translation": "1 个写作问题"
-        },
-        {
-            "id": "{Issues} writing issues",
-            "message": "{Issues} writing issues",
-            "translation": "{Issues} 个写作问题",
-            "placeholders": [
-                {
-                    "id": "Issues",
-                    "string": "%[1]d",
-                    "type": "int",
-                    "underlyingType": "int",
-                    "argNum": 1,
-                    "expr": "len(g.shown.Issues)"
-                }
-            ]
-        },
-        {
-            "id": "Quick Fix",
-            "message": "Quick Fix",
-            "translation": "快速修复"
-        },
-        {
             "id": "Grammar",
             "message": "Grammar",
             "translation": "语法"
@@ -1979,6 +2066,477 @@
             "id": "There is no Harper download for this platform. Please set the path of the harper-ls executable below.",
             "message": "There is no Harper download for this platform. Please set the path of the harper-ls executable below.",
             "translation": "此平台没有可下载的 Harper。请在下方设置 harper-ls 可执行文件的路径。"
+        },
+        {
+            "id": "Version",
+            "message": "Version",
+            "translation": "版本"
+        },
+        {
+            "id": "Preview In Browser",
+            "message": "Preview In Browser",
+            "translation": "在浏览器中预览"
+        },
+        {
+            "id": "When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.",
+            "message": "When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.",
+            "translation": "勾选后，文档预览将在默认浏览器中打开。否则预览将使用内置预览器。"
+        },
+        {
+            "id": "Enable Partial Preview",
+            "message": "Enable Partial Preview",
+            "translation": "启用部分预览"
+        },
+        {
+            "id": "The previewer will only render pages inside the viewport if enabled. This improves performance especially for large document.",
+            "message": "The previewer will only render pages inside the viewport if enabled. This improves performance especially for large document.",
+            "translation": "启用后，预览器仅渲染可见区域内的页面。这可以提升性能，尤其是对于大型文档。"
+        },
+        {
+            "id": "Debug Log",
+            "message": "Debug Log",
+            "translation": "调试日志"
+        },
+        {
+            "id": "When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.",
+            "message": "When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.",
+            "translation": "勾选后，内置 LSP（语言服务器协议）服务器的日志将写入控制台面板。需要重启或重新加载才能生效。"
+        },
+        {
+            "id": "Power Saving",
+            "message": "Power Saving",
+            "translation": "省电模式"
+        },
+        {
+            "id": "When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.",
+            "message": "When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.",
+            "translation": "勾选后，LSP 服务器将运行在省电模式，仅提供基本语法检查和代码补全功能，诊断和预览将无法使用。需要重启或重新加载才能生效。"
+        },
+        {
+            "id": "Language Server",
+            "message": "Language Server",
+            "translation": "语言服务器"
+        },
+        {
+            "id": "Keyboard Shortcuts",
+            "message": "Keyboard Shortcuts",
+            "translation": "键盘快捷键"
+        },
+        {
+            "id": "Search by name or shortcut",
+            "message": "Search by name or shortcut",
+            "translation": "按名称或快捷键搜索"
+        },
+        {
+            "id": "Reset All",
+            "message": "Reset All",
+            "translation": "全部重置"
+        },
+        {
+            "id": "Add Shortcut",
+            "message": "Add Shortcut",
+            "translation": "添加快捷键"
+        },
+        {
+            "id": "Reset to Default",
+            "message": "Reset to Default",
+            "translation": "恢复默认"
+        },
+        {
+            "id": "Press the new shortcut, or Esc to cancel",
+            "message": "Press the new shortcut, or Esc to cancel",
+            "translation": "按下新的快捷键，或按 Esc 取消"
+        },
+        {
+            "id": "Already used by: {Jointitles__}",
+            "message": "Already used by: {Jointitles__}",
+            "translation": "已被使用: {Jointitles__}",
+            "placeholders": [
+                {
+                    "id": "Jointitles__",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strings.Join(titles, \", \")"
+                }
+            ]
+        },
+        {
+            "id": "Language",
+            "message": "Language",
+            "translation": "语言"
+        },
+        {
+            "id": "Set the displaying language of the user interface.",
+            "message": "Set the displaying language of the user interface.",
+            "translation": "设置用户界面的显示语言。"
+        },
+        {
+            "id": "UI Text Size",
+            "message": "UI Text Size",
+            "translation": "UI 文字大小"
+        },
+        {
+            "id": "Set font size for the user interface. The unit is in scale-independent pixel (sp).",
+            "message": "Set font size for the user interface. The unit is in scale-independent pixel (sp).",
+            "translation": "设置用户界面的字体大小。单位为缩放无关像素 (sp)。"
+        },
+        {
+            "id": "UI Font Family",
+            "message": "UI Font Family",
+            "translation": "UI 字体"
+        },
+        {
+            "id": "Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
+            "message": "Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
+            "translation": "设置 UI 所需的字体。使用 CSS 样式的字体族语法，即以逗号分隔的名称列表。您也可以留空让应用程序选择后备字体。"
+        },
+        {
+            "id": "Font Family",
+            "message": "Font Family",
+            "translation": "字体"
+        },
+        {
+            "id": "Theme",
+            "message": "Theme",
+            "translation": "主题"
+        },
+        {
+            "id": "Choose your favorite color theme for the user interface.",
+            "message": "Choose your favorite color theme for the user interface.",
+            "translation": "选择您喜欢的用户界面颜色主题。"
+        },
+        {
+            "id": "File Explorer Position",
+            "message": "File Explorer Position",
+            "translation": "文件管理器位置"
+        },
+        {
+            "id": "The side of the window where the file explorer is shown.",
+            "message": "The side of the window where the file explorer is shown.",
+            "translation": "文件管理器显示在窗口的哪一侧。"
+        },
+        {
+            "id": "Left",
+            "message": "Left",
+            "translation": "左侧"
+        },
+        {
+            "id": "Right",
+            "message": "Right",
+            "translation": "右侧"
+        },
+        {
+            "id": "AI Assistant Position",
+            "message": "AI Assistant Position",
+            "translation": "AI 助手位置"
+        },
+        {
+            "id": "The assistant can be docked at a side of the window, or opened in a tab.",
+            "message": "The assistant can be docked at a side of the window, or opened in a tab.",
+            "translation": "助手可以停靠在窗口的一侧，或在标签页中打开。"
+        },
+        {
+            "id": "Tab",
+            "message": "Tab",
+            "translation": "标签页"
+        },
+        {
+            "id": "External Typst Compiler Path",
+            "message": "External Typst Compiler Path",
+            "translation": "外部 Typst 编译器路径"
+        },
+        {
+            "id": "Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
+            "message": "Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
+            "translation": "指定您自己的 Typst 编译器版本路径。留空则使用内置版本。切换前请检查兼容性。需要重启才能生效。"
+        },
+        {
+            "id": "External LSP Server(Tinymist) Path",
+            "message": "External LSP Server(Tinymist) Path",
+            "translation": "外部 LSP 服务器(Tinymist) 路径"
+        },
+        {
+            "id": "Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
+            "message": "Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
+            "translation": "指定您自己的 Tinymist 版本路径。留空则使用内置版本。切换前请检查兼容性。需要重启才能生效。"
+        },
+        {
+            "id": "Check Update",
+            "message": "Check Update",
+            "translation": "检查更新"
+        },
+        {
+            "id": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
+            "message": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
+            "translation": "应用启动时检查更新。请启用以保持获取最新功能和错误修复。"
+        },
+        {
+            "id": "General",
+            "message": "General",
+            "translation": "通用"
+        },
+        {
+            "id": "Auto Save Interval",
+            "message": "Auto Save Interval",
+            "translation": "自动保存间隔"
+        },
+        {
+            "id": "Set the auto save delay (in seconds), cannot be completely disabled.",
+            "message": "Set the auto save delay (in seconds), cannot be completely disabled.",
+            "translation": "设置自动保存延迟（秒），无法完全禁用。"
+        },
+        {
+            "id": "Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
+            "message": "Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
+            "translation": "设置编辑器所需的字体。使用 CSS 样式的字体族语法，即以逗号分隔的名称列表。您也可以留空让应用程序选择后备字体。"
+        },
+        {
+            "id": "Text Size",
+            "message": "Text Size",
+            "translation": "文字大小"
+        },
+        {
+            "id": "Set font size for the editor. The unit is in scale-independent pixel (sp).",
+            "message": "Set font size for the editor. The unit is in scale-independent pixel (sp).",
+            "translation": "设置编辑器的字体大小。单位为缩放无关像素 (sp)。"
+        },
+        {
+            "id": "Font Weight",
+            "message": "Font Weight",
+            "translation": "字体粗细"
+        },
+        {
+            "id": "Set the expected weight (or boldness) of the text. This is for variable fonts only.",
+            "message": "Set the expected weight (or boldness) of the text. This is for variable fonts only.",
+            "translation": "设置文本的预期粗细（或加粗程度）。仅适用于可变字体。"
+        },
+        {
+            "id": "Line Height Scale",
+            "message": "Line Height Scale",
+            "translation": "行高倍率"
+        },
+        {
+            "id": "Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.",
+            "message": "Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.",
+            "translation": "设置编辑器中行的行高倍率。行高倍率乘以行高以确定行与行之间的最终间距。"
+        },
+        {
+            "id": "Indentation",
+            "message": "Indentation",
+            "translation": "缩进"
+        },
+        {
+            "id": "Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
+            "message": "Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
+            "translation": "设置按 Tab 键时要使用的字符。请注意，这仅适用于空文件。非空文件的缩进将自动检测。"
+        },
+        {
+            "id": "Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
+            "message": "Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
+            "translation": "设置 Tab 等于多少个空格。请注意，这仅适用于空文件。非空文件的缩进将自动检测。"
+        },
+        {
+            "id": "Typst",
+            "message": "Typst",
+            "translation": "Typst"
+        },
+        {
+            "id": "Package Dir",
+            "message": "Package Dir",
+            "translation": "包目录"
+        },
+        {
+            "id": "Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.",
+            "message": "Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.",
+            "translation": "指定存储本地 Typst 包/模板的位置。留空则使用默认目录。"
+        },
+        {
+            "id": "Package Cache Dir",
+            "message": "Package Cache Dir",
+            "translation": "包缓存目录"
+        },
+        {
+            "id": "Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.",
+            "message": "Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.",
+            "translation": "指定存储从网络获取的已缓存 Typst 包/模板的位置。留空则使用默认目录。"
+        },
+        {
+            "id": "Extra Font Path",
+            "message": "Extra Font Path",
+            "translation": "额外字体路径"
+        },
+        {
+            "id": "The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.",
+            "message": "The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.",
+            "translation": "导出、预览和自动补全时搜索字体的目录。请注意，当前项目根目录始终会被搜索。需要重启或重新加载才能生效。"
+        },
+        {
+            "id": "Export Dir",
+            "message": "Export Dir",
+            "translation": "导出目录"
+        },
+        {
+            "id": "The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.",
+            "message": "The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.",
+            "translation": "保存导出文件的目录，包括 deps.json。如果未设置，导出文件将保存到源文件旁边的 'output' 文件夹中。"
+        },
+        {
+            "id": "Load External Inputs",
+            "message": "Load External Inputs",
+            "translation": "加载外部输入"
+        },
+        {
+            "id": "Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.",
+            "message": "Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.",
+            "translation": "从名为 sys-inputs.json 的文件加载外部输入作为 sys.inputs。如果没有此文件，将在根目录创建。\nsys-inputs.json 文件包含用户定义的键值对，可通过 Typst 的 sys.inputs 访问。值应始终为字符串编码数据。\n更改后需要重启或重新加载才能对代码检查器、自动补全和预览生效。"
+        },
+        {
+            "id": "Ignore System Fonts",
+            "message": "Ignore System Fonts",
+            "translation": "忽略系统字体"
+        },
+        {
+            "id": "Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.",
+            "message": "Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.",
+            "translation": "是否忽略系统字体。对于代码检查、自动补全和预览，需要重启或重新加载才能生效。"
+        },
+        {
+            "id": "Ignore Compiler Embedded Fonts",
+            "message": "Ignore Compiler Embedded Fonts",
+            "translation": "忽略编译器嵌入字体"
+        },
+        {
+            "id": "Ignore embedded Fonts or not. This only works when exporting files.",
+            "message": "Ignore embedded Fonts or not. This only works when exporting files.",
+            "translation": "是否忽略嵌入字体。仅在导出文件时生效。"
+        },
+        {
+            "id": "Generate Dependencies file",
+            "message": "Generate Dependencies file",
+            "translation": "生成依赖文件"
+        },
+        {
+            "id": "Write dependencies of the file compiled to a file named deps.json in your project directory.",
+            "message": "Write dependencies of the file compiled to a file named deps.json in your project directory.",
+            "translation": "将编译文件的依赖写入项目目录中名为 deps.json 的文件。"
+        },
+        {
+            "id": "TPIX",
+            "message": "TPIX",
+            "translation": "TPIX"
+        },
+        {
+            "id": "API Key:",
+            "message": "API Key:",
+            "translation": "API 密钥:"
+        },
+        {
+            "id": "Paste your API Key issued from TPIX server to start using TPIX service.",
+            "message": "Paste your API Key issued from TPIX server to start using TPIX service.",
+            "translation": "粘贴 TPIX 服务器签发的 API 密钥以开始使用 TPIX 服务。"
+        },
+        {
+            "id": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
+            "message": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
+            "translation": "TPIX 是一项云服务，可用于查找和管理个人或团队的包，甚至参考文献。"
+        },
+        {
+            "id": "To learn more about TPIX, go to",
+            "message": "To learn more about TPIX, go to",
+            "translation": "了解更多 TPIX 信息，请访问"
+        },
+        {
+            "id": "Check new version",
+            "message": "Check new version",
+            "translation": "检查新版本"
+        },
+        {
+            "id": "Changelog",
+            "message": "Changelog",
+            "translation": "更新日志"
+        },
+        {
+            "id": "Release Time",
+            "message": "Release Time",
+            "translation": "发布时间"
+        },
+        {
+            "id": "Go to download",
+            "message": "Go to download",
+            "translation": "前往下载"
+        },
+        {
+            "id": "About",
+            "message": "About",
+            "translation": "关于"
+        },
+        {
+            "id": "Console",
+            "message": "Console",
+            "translation": "控制台"
+        },
+        {
+            "id": "git checkout {Name} failed: {Err}",
+            "message": "git checkout {Name} failed: {Err}",
+            "translation": "git checkout {Name} 失败: {Err}",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "info.Name"
+                },
+                {
+                    "id": "Err",
+                    "string": "%[2]v",
+                    "type": "error",
+                    "underlyingType": "interface{Error() string}",
+                    "argNum": 2,
+                    "expr": "err"
+                }
+            ]
+        },
+        {
+            "id": "Width: {X}, Height: {Y}",
+            "message": "Width: {X}, Height: {Y}",
+            "translation": "宽度: {X}, 高度: {Y}",
+            "placeholders": [
+                {
+                    "id": "X",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "src.Size().X"
+                },
+                {
+                    "id": "Y",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "src.Size().Y"
+                }
+            ]
+        },
+        {
+            "id": "popup and display the preview in a dedicated window",
+            "message": "popup and display the preview in a dedicated window",
+            "translation": "弹出并在独立窗口中显示预览"
+        },
+        {
+            "id": "Open File Location",
+            "message": "Open File Location",
+            "translation": "打开文件所在位置"
+        },
+        {
+            "id": "Open Folder Location",
+            "message": "Open Folder Location",
+            "translation": "打开文件夹所在位置"
         }
     ]
 }

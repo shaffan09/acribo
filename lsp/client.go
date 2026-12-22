@@ -125,6 +125,7 @@ func (c *Client) Connect(ctx context.Context, setting *settings.Settings) {
 				c.logger.Error("failed to connect to LSP server", "error", err)
 			} else {
 				c.logger.Info("connected to server")
+				c.syncOpenDocuments(ctx)
 				return
 			}
 		}
@@ -459,6 +460,19 @@ func (c *Client) OnEditorUpdated(filePath string, state io.ReadSeeker) {
 	err := c.notifyDidOpenOrChange(ctx, filePath)
 	if err != nil {
 		c.logger.Info("notifyDidOpenOrChange failed", "error", err)
+	}
+}
+
+// syncOpenDocuments sends the documents which were opened before the server was ready. The
+// server previews the last opened one, so the last updated document is sent at the end.
+func (c *Client) syncOpenDocuments(ctx context.Context) {
+	ctx, cancel := context.WithTimeout(ctx, CommunicationTimeout)
+	defer cancel()
+
+	for _, filePath := range c.docCache.Paths() {
+		if err := c.notifyDidOpenOrChange(ctx, filePath); err != nil {
+			c.logger.Info("sync open document failed", "error", err)
+		}
 	}
 }
 

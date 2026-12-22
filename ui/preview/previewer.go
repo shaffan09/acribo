@@ -173,20 +173,22 @@ func (p *Previewer) Show() {
 	}
 
 	serverAddr := previewSrv.Address()
-	if serverAddr == "" {
-		log.Println("preview ERR: no preview server address")
-		return
-	}
-
 	openInBrowser := p.srv.Settings().Lsp().OpenPreviewInBrowser != 0
 	if openInBrowser || runtime.GOOS == "linux" {
+		if serverAddr == "" {
+			log.Println("preview ERR: no preview server address")
+			return
+		}
 		utils.OpenInExternalApp(serverAddr)
 		p.visible = false
 		return
 	}
 
 	p.visible = true
-	p.Navigate(serverAddr)
+	// If the server is still starting, Layout loads the page as soon as it is available.
+	if serverAddr != "" {
+		p.Navigate(serverAddr)
+	}
 }
 
 func (p *Previewer) Mode() lsp.PreviewMode {

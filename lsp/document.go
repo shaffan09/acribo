@@ -3,6 +3,7 @@ package lsp
 import (
 	"errors"
 	"io"
+	"slices"
 	"sync"
 
 	"looz.ws/typstify/lsp/protocol"
@@ -27,6 +28,8 @@ type document struct {
 // documentCache holds cached data of the document.
 type documentCache struct {
 	docs map[string]*document
+	// last is the path of the last updated document.
+	last string
 	mu   sync.Mutex
 }
 
@@ -87,9 +90,28 @@ func (c *documentCache) add(filePath string, reader io.ReadSeeker) {
 	c.docs[filePath] = doc
 }
 
+// Paths returns the paths of the open documents. The last updated one is at the end.
+func (c *documentCache) Paths() []string {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+
+	paths := make([]string, 0, len(c.docs))
+	for path, doc := range c.docs {
+		if path != c.last && !doc.Removed {
+			paths = append(paths, path)
+		}
+	}
+	slices.Sort(paths)
+	if doc := c.docs[c.last]; doc != nil && !doc.Removed {
+		paths = append(paths, c.last)
+	}
+	return paths
+}
+
 func (c *documentCache) Update(filePath string, reader io.ReadSeeker) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
+	c.last = filePath
 
 	doc, exists := c.docs[filePath]
 	if !exists {

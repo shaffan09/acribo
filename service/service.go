@@ -284,6 +284,10 @@ func (s *ServiceFacade) SetProjectDir(dir string) {
 				InvertColor:   "never",
 				PartialRender: s.settings.Lsp().EnablePartialRenderPreview,
 			}, nil)
+		// The preview may already be waiting for the server.
+		if s.vm != nil {
+			s.RefreshWindow()
+		}
 	}()
 
 	// stop the last acpSessionManager

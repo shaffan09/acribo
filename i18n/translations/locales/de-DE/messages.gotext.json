@@ -2,9 +2,29 @@
     "language": "de-DE",
     "messages": [
         {
+            "id": "Sign in to {AgentName}",
+            "message": "Sign in to {AgentName}",
+            "translation": "Bei {AgentName} anmelden",
+            "placeholders": [
+                {
+                    "id": "AgentName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "agentName"
+                }
+            ]
+        },
+        {
             "id": "Please choose a method to authenticate the agent:",
             "message": "Please choose a method to authenticate the agent:",
             "translation": "Bitte wählen Sie eine Methode zur Authentifizierung des Agenten:"
+        },
+        {
+            "id": "Waiting for the authentication to finish...",
+            "message": "Waiting for the authentication to finish...",
+            "translation": "Warten auf den Abschluss der Authentifizierung..."
         },
         {
             "id": "ID",
@@ -42,9 +62,49 @@
             "translation": "Umgebung"
         },
         {
-            "id": "Type to start a conversation, press Shift+Enter to send",
-            "message": "Type to start a conversation, press Shift+Enter to send",
-            "translation": "Tippen Sie, um ein Gespräch zu beginnen. Mit Shift+Enter senden"
+            "id": "Working...",
+            "message": "Working...",
+            "translation": "Wird bearbeitet..."
+        },
+        {
+            "id": "Summarize this document",
+            "message": "Summarize this document",
+            "translation": "Dieses Dokument zusammenfassen"
+        },
+        {
+            "id": "Improve the writing of the current section",
+            "message": "Improve the writing of the current section",
+            "translation": "Den aktuellen Abschnitt sprachlich verbessern"
+        },
+        {
+            "id": "Find and fix the compile errors",
+            "message": "Find and fix the compile errors",
+            "translation": "Kompilierungsfehler finden und beheben"
+        },
+        {
+            "id": "What should we work on?",
+            "message": "What should we work on?",
+            "translation": "Woran möchten Sie arbeiten?"
+        },
+        {
+            "id": "Type @ to mention a file and / to use a command.",
+            "message": "Type @ to mention a file and / to use a command.",
+            "translation": "Mit @ erwähnen Sie eine Datei, mit / verwenden Sie einen Befehl."
+        },
+        {
+            "id": "{Percent}% used",
+            "message": "{Percent}% used",
+            "translation": "{Percent}% belegt",
+            "placeholders": [
+                {
+                    "id": "Percent",
+                    "string": "%.0[1]f",
+                    "type": "float64",
+                    "underlyingType": "float64",
+                    "argNum": 1,
+                    "expr": "percent"
+                }
+            ]
         },
         {
             "id": "Send",
@@ -67,14 +127,34 @@
             "translation": "An"
         },
         {
-            "id": "Options",
-            "message": "Options",
-            "translation": "Optionen"
+            "id": "Ask anything about your document",
+            "message": "Ask anything about your document",
+            "translation": "Fragen Sie etwas zu Ihrem Dokument"
         },
         {
-            "id": "Type @ to include resource, and / to use skills.",
-            "message": "Type @ to include resource, and / to use skills.",
-            "translation": "@ eingeben, um Ressourcen einzubinden, / um Skills zu nutzen"
+            "id": "The assistant asks for permission",
+            "message": "The assistant asks for permission",
+            "translation": "Der Assistent bittet um Erlaubnis"
+        },
+        {
+            "id": "Allow Once",
+            "message": "Allow Once",
+            "translation": "Einmal erlauben"
+        },
+        {
+            "id": "Allow Always",
+            "message": "Allow Always",
+            "translation": "Immer erlauben"
+        },
+        {
+            "id": "Reject",
+            "message": "Reject",
+            "translation": "Ablehnen"
+        },
+        {
+            "id": "Reject Always",
+            "message": "Reject Always",
+            "translation": "Immer ablehnen"
         },
         {
             "id": "No messages.",
@@ -87,39 +167,42 @@
             "translation": "Denkt nach"
         },
         {
-            "id": "Plan",
-            "message": "Plan",
-            "translation": "Plan"
+            "id": "Plan ({Done} of {Entries} done)",
+            "message": "Plan ({Done} of {Entries} done)",
+            "translation": "Plan ({Done} von {Entries} erledigt)",
+            "placeholders": [
+                {
+                    "id": "Done",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "done"
+                },
+                {
+                    "id": "Entries",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "len(msg.Plan.Entries)"
+                }
+            ]
         },
         {
             "id": "Raw Input",
             "message": "Raw Input",
-            "translation": "Roheingabe",
-            "placeholders": [
-                {
-                    "id": "RawInput",
-                    "string": "%[1]v",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "rawInput"
-                }
-            ]
+            "translation": "Roheingabe"
         },
         {
             "id": "Raw Output",
             "message": "Raw Output",
-            "translation": "Rohausgabe",
-            "placeholders": [
-                {
-                    "id": "RawOutput",
-                    "string": "%[1]v",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "rawOutput"
-                }
-            ]
+            "translation": "Rohausgabe"
+        },
+        {
+            "id": "No details.",
+            "message": "No details.",
+            "translation": "Keine Details."
         },
         {
             "id": "Terminal: {TerminalId}",
@@ -137,6 +220,101 @@
             ]
         },
         {
+            "id": "Replace with:",
+            "message": "Replace with:",
+            "translation": "Ersetzen durch:"
+        },
+        {
+            "id": "Remove “{Text}”",
+            "message": "Remove “{Text}”",
+            "translation": "„{Text}“ entfernen",
+            "placeholders": [
+                {
+                    "id": "Text",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "issue.Text"
+                }
+            ]
+        },
+        {
+            "id": "Remove duplicate word",
+            "message": "Remove duplicate word",
+            "translation": "Doppeltes Wort entfernen"
+        },
+        {
+            "id": "Ignore",
+            "message": "Ignore",
+            "translation": "Ignorieren"
+        },
+        {
+            "id": "Add to user dictionary",
+            "message": "Add to user dictionary",
+            "translation": "Zum Benutzerwörterbuch hinzufügen"
+        },
+        {
+            "id": "Add to project dictionary",
+            "message": "Add to project dictionary",
+            "translation": "Zum Projektwörterbuch hinzufügen"
+        },
+        {
+            "id": "Add to file dictionary",
+            "message": "Add to file dictionary",
+            "translation": "Zum Dateiwörterbuch hinzufügen"
+        },
+        {
+            "id": "Grammar checker is not running",
+            "message": "Grammar checker is not running",
+            "translation": "Die Grammatikprüfung läuft nicht"
+        },
+        {
+            "id": "No quick fixes available",
+            "message": "No quick fixes available",
+            "translation": "Keine Schnellkorrekturen verfügbar"
+        },
+        {
+            "id": "The text has not been checked yet, please try again",
+            "message": "The text has not been checked yet, please try again",
+            "translation": "Der Text wurde noch nicht geprüft, bitte versuchen Sie es erneut"
+        },
+        {
+            "id": "Grammar checker failed",
+            "message": "Grammar checker failed",
+            "translation": "Grammatikprüfung fehlgeschlagen"
+        },
+        {
+            "id": "Too large for grammar check",
+            "message": "Too large for grammar check",
+            "translation": "Zu groß für die Grammatikprüfung"
+        },
+        {
+            "id": "1 writing issue",
+            "message": "1 writing issue",
+            "translation": "1 Schreibproblem"
+        },
+        {
+            "id": "{Issues} writing issues",
+            "message": "{Issues} writing issues",
+            "translation": "{Issues} Schreibprobleme",
+            "placeholders": [
+                {
+                    "id": "Issues",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(g.issues)"
+                }
+            ]
+        },
+        {
+            "id": "Quick Fix",
+            "message": "Quick Fix",
+            "translation": "Schnellkorrektur"
+        },
+        {
             "id": "Copy",
             "message": "Copy",
             "translation": "Kopieren"
@@ -152,9 +330,9 @@
             "translation": "Einfügen"
         },
         {
-            "id": "Find \u0026 Replace",
-            "message": "Find \u0026 Replace",
-            "translation": "Suchen \u0026 Ersetzen"
+            "id": "Find & Replace",
+            "message": "Find & Replace",
+            "translation": "Suchen & Ersetzen"
         },
         {
             "id": "Lock",
@@ -268,19 +446,114 @@
             ]
         },
         {
+            "id": "Error: {Error}",
+            "message": "Error: {Error}",
+            "translation": "Fehler: {Error}",
+            "placeholders": [
+                {
+                    "id": "Error",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "s.SaveErr.Error()"
+                }
+            ]
+        },
+        {
             "id": "Exit",
             "message": "Exit",
             "translation": "Beenden"
         },
         {
-            "id": "Sign In",
-            "message": "Sign In",
-            "translation": "Anmelden"
+            "id": "Search",
+            "message": "Search",
+            "translation": "Suche"
         },
         {
-            "id": "Start",
-            "message": "Start",
-            "translation": "Start"
+            "id": "Preview",
+            "message": "Preview",
+            "translation": "Vorschau"
+        },
+        {
+            "id": "Export",
+            "message": "Export",
+            "translation": "Exportieren"
+        },
+        {
+            "id": "AI Assistant",
+            "message": "AI Assistant",
+            "translation": "KI-Assistent"
+        },
+        {
+            "id": "Show as Slides",
+            "message": "Show as Slides",
+            "translation": "Als Folien anzeigen"
+        },
+        {
+            "id": "Reload",
+            "message": "Reload",
+            "translation": "Neu laden"
+        },
+        {
+            "id": "Close",
+            "message": "Close",
+            "translation": "Schließen"
+        },
+        {
+            "id": "Search files and text",
+            "message": "Search files and text",
+            "translation": "Dateien und Text suchen"
+        },
+        {
+            "id": "New file",
+            "message": "New file",
+            "translation": "Neue Datei"
+        },
+        {
+            "id": "Ask the AI assistant",
+            "message": "Ask the AI assistant",
+            "translation": "Den KI-Assistenten fragen"
+        },
+        {
+            "id": "Show the preview",
+            "message": "Show the preview",
+            "translation": "Vorschau anzeigen"
+        },
+        {
+            "id": "Open a file or folder",
+            "message": "Open a file or folder",
+            "translation": "Datei oder Ordner öffnen"
+        },
+        {
+            "id": "Show all commands",
+            "message": "Show all commands",
+            "translation": "Alle Befehle anzeigen"
+        },
+        {
+            "id": "New project",
+            "message": "New project",
+            "translation": "Neues Projekt"
+        },
+        {
+            "id": "Browse packages and templates",
+            "message": "Browse packages and templates",
+            "translation": "Pakete und Vorlagen durchsuchen"
+        },
+        {
+            "id": "Recent Projects",
+            "message": "Recent Projects",
+            "translation": "Letzte Projekte"
+        },
+        {
+            "id": "About Typstify",
+            "message": "About Typstify",
+            "translation": "Über Typstify"
+        },
+        {
+            "id": "About TPIX",
+            "message": "About TPIX",
+            "translation": "Über TPIX"
         },
         {
             "id": "Typstify",
@@ -293,124 +566,139 @@
             "translation": "Typst-Dokumente in Gedankenschnelle erstellen."
         },
         {
-            "id": "Welcome, {Username}!",
-            "message": "Welcome, {Username}!",
-            "translation": "Willkommen, {Username}!",
+            "id": "Welcome, {Name}!",
+            "message": "Welcome, {Name}!",
+            "translation": "Willkommen, {Name}!",
             "placeholders": [
                 {
-                    "id": "Username",
+                    "id": "Name",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "vw.srv.Settings().Tpix().Username"
+                    "expr": "name"
                 }
             ]
         },
         {
-            "id": "Getting Started",
-            "message": "Getting Started",
-            "translation": "Erste Schritte"
+            "id": "The assistant is not available.",
+            "message": "The assistant is not available.",
+            "translation": "Der Assistent ist nicht verfügbar."
         },
         {
-            "id": "New project...",
-            "message": "New project...",
-            "translation": "Neues Projekt..."
+            "id": "Search conversations",
+            "message": "Search conversations",
+            "translation": "Unterhaltungen suchen"
         },
         {
-            "id": "Open existing project...",
-            "message": "Open existing project...",
-            "translation": "Bestehendes Projekt öffnen..."
+            "id": "Loading conversations...",
+            "message": "Loading conversations...",
+            "translation": "Unterhaltungen werden geladen..."
         },
         {
-            "id": "Browse Packages/Templates...",
-            "message": "Browse Packages/Templates...",
-            "translation": "Pakete/Vorlagen durchsuchen..."
+            "id": "No conversations found.",
+            "message": "No conversations found.",
+            "translation": "Keine Unterhaltungen gefunden."
         },
         {
-            "id": "Learn more",
-            "message": "Learn more",
-            "translation": "Mehr erfahren"
+            "id": "Just now",
+            "message": "Just now",
+            "translation": "Gerade eben"
         },
         {
-            "id": "To learn more about Typstify, go to",
-            "message": "To learn more about Typstify, go to",
-            "translation": "Um mehr über Typstify zu erfahren, besuchen Sie"
-        },
-        {
-            "id": "To learn more about TPIX, click",
-            "message": "To learn more about TPIX, click",
-            "translation": "Um mehr über TPIX zu erfahren, klicken Sie"
-        },
-        {
-            "id": "Open/Hide File Explorer: {String} + D",
-            "message": "Open/Hide File Explorer: {String} + D",
-            "translation": "Datei-Explorer öffnen/ausblenden: {String} + D",
+            "id": "{Minutes} min ago",
+            "message": "{Minutes} min ago",
+            "translation": "vor {Minutes} Min.",
             "placeholders": [
                 {
-                    "id": "String",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
+                    "id": "Minutes",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
                     "argNum": 1,
-                    "expr": "key.ModShortcut.String()"
+                    "expr": "int(age.Minutes())"
                 }
             ]
         },
         {
-            "id": "Open/Hide Console: {String} + K",
-            "message": "Open/Hide Console: {String} + K",
-            "translation": "Konsole öffnen/ausblenden: {String} + K",
+            "id": "{Hours} h ago",
+            "message": "{Hours} h ago",
+            "translation": "vor {Hours} Std.",
             "placeholders": [
                 {
-                    "id": "String",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
+                    "id": "Hours",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
                     "argNum": 1,
-                    "expr": "key.ModShortcut.String()"
+                    "expr": "int(age.Hours())"
                 }
             ]
         },
         {
-            "id": "Open/Hide Previewer: {String} + P",
-            "message": "Open/Hide Previewer: {String} + P",
-            "translation": "Vorschau öffnen/ausblenden: {String} + P",
-            "placeholders": [
-                {
-                    "id": "String",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "key.ModShortcut.String()"
-                }
-            ]
+            "id": "Conversations",
+            "message": "Conversations",
+            "translation": "Unterhaltungen"
         },
         {
-            "id": "Open AI Assistant: {String} + L",
-            "message": "Open AI Assistant: {String} + L",
-            "translation": "KI-Assistent öffnen: {String} + L",
-            "placeholders": [
-                {
-                    "id": "String",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "key.ModShortcut.String()"
-                }
-            ]
+            "id": "New Chat",
+            "message": "New Chat",
+            "translation": "Neue Unterhaltung"
+        },
+        {
+            "id": "More Actions",
+            "message": "More Actions",
+            "translation": "Weitere Aktionen"
+        },
+        {
+            "id": "Position",
+            "message": "Position",
+            "translation": "Position"
+        },
+        {
+            "id": "Dock Left",
+            "message": "Dock Left",
+            "translation": "Links andocken"
+        },
+        {
+            "id": "Dock Right",
+            "message": "Dock Right",
+            "translation": "Rechts andocken"
+        },
+        {
+            "id": "Open as Tab",
+            "message": "Open as Tab",
+            "translation": "Als Tab öffnen"
+        },
+        {
+            "id": "Agent Settings",
+            "message": "Agent Settings",
+            "translation": "Agent-Einstellungen"
+        },
+        {
+            "id": "Open a project to use the assistant.",
+            "message": "Open a project to use the assistant.",
+            "translation": "Öffnen Sie ein Projekt, um den Assistenten zu verwenden."
+        },
+        {
+            "id": "Open",
+            "message": "Open",
+            "translation": "Öffnen"
+        },
+        {
+            "id": "The assistant could not be started.",
+            "message": "The assistant could not be started.",
+            "translation": "Der Assistent konnte nicht gestartet werden."
+        },
+        {
+            "id": "Try Again",
+            "message": "Try Again",
+            "translation": "Erneut versuchen"
         },
         {
             "id": "Starting AI Assistant...",
             "message": "Starting AI Assistant...",
             "translation": "KI-Assistent wird gestartet..."
-        },
-        {
-            "id": "Sessions",
-            "message": "Sessions",
-            "translation": "Sitzungen"
         },
         {
             "id": "Sync Bibliography",
@@ -747,14 +1035,24 @@
             "translation": "Erstellen und Exportieren"
         },
         {
-            "id": "Export",
-            "message": "Export",
-            "translation": "Exportieren"
+            "id": "No document to export.",
+            "message": "No document to export.",
+            "translation": "Kein Dokument zum Exportieren."
         },
         {
             "id": "Exporting file...",
             "message": "Exporting file...",
             "translation": "Datei wird exportiert..."
+        },
+        {
+            "id": "Entry File",
+            "message": "Entry File",
+            "translation": "Hauptdatei"
+        },
+        {
+            "id": "The file to be exported. When an entry file is pinned in the file tree, the pinned file is used no matter which document is open.",
+            "message": "The file to be exported. When an entry file is pinned in the file tree, the pinned file is used no matter which document is open.",
+            "translation": "Die zu exportierende Datei. Wenn im Dateibaum eine Hauptdatei angeheftet ist, wird sie unabhängig vom geöffneten Dokument verwendet."
         },
         {
             "id": "Exported File Format",
@@ -967,14 +1265,69 @@
             "translation": "Keine beschreibbaren Namespaces"
         },
         {
-            "id": "No project",
-            "message": "No project",
-            "translation": "Kein Projekt"
+            "id": "1 page",
+            "message": "1 page",
+            "translation": "1 Seite"
         },
         {
-            "id": "No open project.",
-            "message": "No open project.",
-            "translation": "Kein Projekt geöffnet."
+            "id": "{PageCount} pages",
+            "message": "{PageCount} pages",
+            "translation": "{PageCount} Seiten",
+            "placeholders": [
+                {
+                    "id": "PageCount",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "status.PageCount"
+                }
+            ]
+        },
+        {
+            "id": "Compile error",
+            "message": "Compile error",
+            "translation": "Kompilierungsfehler"
+        },
+        {
+            "id": "Explorer",
+            "message": "Explorer",
+            "translation": "Explorer"
+        },
+        {
+            "id": "Open File or Folder",
+            "message": "Open File or Folder",
+            "translation": "Datei oder Ordner öffnen"
+        },
+        {
+            "id": "New Project",
+            "message": "New Project",
+            "translation": "Neues Projekt"
+        },
+        {
+            "id": "Move Explorer to the Other Side",
+            "message": "Move Explorer to the Other Side",
+            "translation": "Explorer auf die andere Seite verschieben"
+        },
+        {
+            "id": "New File",
+            "message": "New File",
+            "translation": "Neue Datei"
+        },
+        {
+            "id": "New Folder",
+            "message": "New Folder",
+            "translation": "Neuer Ordner"
+        },
+        {
+            "id": "Collapse Folders",
+            "message": "Collapse Folders",
+            "translation": "Ordner einklappen"
+        },
+        {
+            "id": "Open a folder to see its files here.",
+            "message": "Open a folder to see its files here.",
+            "translation": "Öffnen Sie einen Ordner, um hier seine Dateien zu sehen."
         },
         {
             "id": "pull dependencies error: {Error}",
@@ -1012,29 +1365,54 @@
             "translation": "Bibliografie-Info anzeigen"
         },
         {
-            "id": "Hide Explorer",
-            "message": "Hide Explorer",
-            "translation": "Explorer ausblenden"
+            "id": "Set entry file failed: {Error}",
+            "message": "Set entry file failed: {Error}",
+            "translation": "Festlegen der Hauptdatei fehlgeschlagen: {Error}",
+            "placeholders": [
+                {
+                    "id": "Error",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "err.Error()"
+                }
+            ]
         },
         {
-            "id": "Open Folder",
-            "message": "Open Folder",
-            "translation": "Ordner öffnen"
+            "id": "Entry file unpinned, preview and export follow the focused document.",
+            "message": "Entry file unpinned, preview and export follow the focused document.",
+            "translation": "Hauptdatei gelöst, Vorschau und Export folgen dem aktiven Dokument."
         },
         {
-            "id": "New Project",
-            "message": "New Project",
-            "translation": "Neues Projekt"
+            "id": "Entry file pinned to {RelPath}",
+            "message": "Entry file pinned to {RelPath}",
+            "translation": "Hauptdatei auf {RelPath} festgelegt",
+            "placeholders": [
+                {
+                    "id": "RelPath",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "relPath"
+                }
+            ]
         },
         {
-            "id": "Typst Package Center",
-            "message": "Typst Package Center",
-            "translation": "Typst-Paketzentrum"
+            "id": "Pin as Entry File",
+            "message": "Pin as Entry File",
+            "translation": "Als Hauptdatei anheften"
         },
         {
-            "id": "Settings",
-            "message": "Settings",
-            "translation": "Einstellungen"
+            "id": "Unpin Entry File",
+            "message": "Unpin Entry File",
+            "translation": "Hauptdatei lösen"
+        },
+        {
+            "id": "The folder does not exist anymore:",
+            "message": "The folder does not exist anymore:",
+            "translation": "Der Ordner existiert nicht mehr:"
         },
         {
             "id": "File Explorer",
@@ -1045,6 +1423,26 @@
             "id": "Outline",
             "message": "Outline",
             "translation": "Gliederung"
+        },
+        {
+            "id": "The headings of the open Typst document are shown here.",
+            "message": "The headings of the open Typst document are shown here.",
+            "translation": "Hier werden die Überschriften des geöffneten Typst-Dokuments angezeigt."
+        },
+        {
+            "id": "Sign In",
+            "message": "Sign In",
+            "translation": "Anmelden"
+        },
+        {
+            "id": "Typst Package Center",
+            "message": "Typst Package Center",
+            "translation": "Typst-Paketzentrum"
+        },
+        {
+            "id": "Settings",
+            "message": "Settings",
+            "translation": "Einstellungen"
         },
         {
             "id": "A new version is avaliable: {LatestVersion}",
@@ -1190,9 +1588,189 @@
             ]
         },
         {
-            "id": "AI Assistant",
-            "message": "AI Assistant",
-            "translation": "KI-Assistent"
+            "id": "Search Files",
+            "message": "Search Files",
+            "translation": "Dateien suchen"
+        },
+        {
+            "id": "Search Text in Project",
+            "message": "Search Text in Project",
+            "translation": "Text im Projekt suchen"
+        },
+        {
+            "id": "Show All Commands",
+            "message": "Show All Commands",
+            "translation": "Alle Befehle anzeigen"
+        },
+        {
+            "id": "File",
+            "message": "File",
+            "translation": "Datei"
+        },
+        {
+            "id": "Close Tab",
+            "message": "Close Tab",
+            "translation": "Tab schließen"
+        },
+        {
+            "id": "Next Tab",
+            "message": "Next Tab",
+            "translation": "Nächster Tab"
+        },
+        {
+            "id": "Previous Tab",
+            "message": "Previous Tab",
+            "translation": "Vorheriger Tab"
+        },
+        {
+            "id": "Export Document",
+            "message": "Export Document",
+            "translation": "Dokument exportieren"
+        },
+        {
+            "id": "View",
+            "message": "View",
+            "translation": "Ansicht"
+        },
+        {
+            "id": "Toggle File Explorer",
+            "message": "Toggle File Explorer",
+            "translation": "Datei-Explorer ein-/ausblenden"
+        },
+        {
+            "id": "Toggle Outline",
+            "message": "Toggle Outline",
+            "translation": "Gliederung ein-/ausblenden"
+        },
+        {
+            "id": "Toggle Sidebar",
+            "message": "Toggle Sidebar",
+            "translation": "Seitenleiste ein-/ausblenden"
+        },
+        {
+            "id": "Toggle AI Assistant",
+            "message": "Toggle AI Assistant",
+            "translation": "KI-Assistent ein-/ausblenden"
+        },
+        {
+            "id": "Toggle Preview",
+            "message": "Toggle Preview",
+            "translation": "Vorschau ein-/ausblenden"
+        },
+        {
+            "id": "Toggle Console",
+            "message": "Toggle Console",
+            "translation": "Konsole ein-/ausblenden"
+        },
+        {
+            "id": "Open Package Center",
+            "message": "Open Package Center",
+            "translation": "Paketzentrum öffnen"
+        },
+        {
+            "id": "Open Settings",
+            "message": "Open Settings",
+            "translation": "Einstellungen öffnen"
+        },
+        {
+            "id": "Open Keyboard Shortcuts",
+            "message": "Open Keyboard Shortcuts",
+            "translation": "Tastenkürzel öffnen"
+        },
+        {
+            "id": "Layout",
+            "message": "Layout",
+            "translation": "Layout"
+        },
+        {
+            "id": "Dock AI Assistant Left",
+            "message": "Dock AI Assistant Left",
+            "translation": "KI-Assistent links andocken"
+        },
+        {
+            "id": "Dock AI Assistant Right",
+            "message": "Dock AI Assistant Right",
+            "translation": "KI-Assistent rechts andocken"
+        },
+        {
+            "id": "Open AI Assistant as Tab",
+            "message": "Open AI Assistant as Tab",
+            "translation": "KI-Assistent als Tab öffnen"
+        },
+        {
+            "id": "New AI Assistant Chat",
+            "message": "New AI Assistant Chat",
+            "translation": "Neue Unterhaltung mit dem KI-Assistenten"
+        },
+        {
+            "id": "Editor",
+            "message": "Editor",
+            "translation": "Editor"
+        },
+        {
+            "id": "Save",
+            "message": "Save",
+            "translation": "Speichern"
+        },
+        {
+            "id": "Find and Replace",
+            "message": "Find and Replace",
+            "translation": "Suchen und Ersetzen"
+        },
+        {
+            "id": "Trigger Suggestions",
+            "message": "Trigger Suggestions",
+            "translation": "Vorschläge anzeigen"
+        },
+        {
+            "id": "Toggle Line Wrap",
+            "message": "Toggle Line Wrap",
+            "translation": "Zeilenumbruch umschalten"
+        },
+        {
+            "id": "Toggle Read-Only",
+            "message": "Toggle Read-Only",
+            "translation": "Schreibschutz umschalten"
+        },
+        {
+            "id": "Files",
+            "message": "Files",
+            "translation": "Dateien"
+        },
+        {
+            "id": "Text in Files",
+            "message": "Text in Files",
+            "translation": "Text in Dateien"
+        },
+        {
+            "id": "Open a project to search its files.",
+            "message": "Open a project to search its files.",
+            "translation": "Öffnen Sie ein Projekt, um seine Dateien zu durchsuchen."
+        },
+        {
+            "id": "Searching...",
+            "message": "Searching...",
+            "translation": "Suche läuft..."
+        },
+        {
+            "id": "Type the text to look for.",
+            "message": "Type the text to look for.",
+            "translation": "Geben Sie den gesuchten Text ein."
+        },
+        {
+            "id": "Select",
+            "message": "Select",
+            "translation": "Auswählen"
+        },
+        {
+            "id": "Commands",
+            "message": "Commands",
+            "translation": "Befehle"
+        },
+        {
+            "id": "Only text",
+            "message": "Only text",
+            "translation": "Nur Text"
         },
         {
             "id": "Agent",
@@ -1385,497 +1963,6 @@
             "translation": "FOO=bar BAZ=qux"
         },
         {
-            "id": "Language",
-            "message": "Language",
-            "translation": "Sprache"
-        },
-        {
-            "id": "Set the displaying language of the user interface.",
-            "message": "Set the displaying language of the user interface.",
-            "translation": "Legen Sie die Anzeigesprache der Benutzeroberfläche fest."
-        },
-        {
-            "id": "UI Text Size",
-            "message": "UI Text Size",
-            "translation": "UI-Schriftgröße"
-        },
-        {
-            "id": "Set font size for the user interface. The unit is in scale-independent pixel (sp).",
-            "message": "Set font size for the user interface. The unit is in scale-independent pixel (sp).",
-            "translation": "Legen Sie die Schriftgröße für die Benutzeroberfläche fest. Die Einheit ist skalierungsunabhängige Pixel (sp)."
-        },
-        {
-            "id": "UI Font Family",
-            "message": "UI Font Family",
-            "translation": "UI-Schriftfamilie"
-        },
-        {
-            "id": "Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
-            "message": "Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
-            "translation": "Legen Sie die gewünschten Schriftarten für die UI fest. Verwenden Sie die CSS-Schriftfamilien-Syntax als kommagetrennte Liste. Sie können das Feld auch leer lassen, damit die Anwendung eine Fallback-Schriftart wählt."
-        },
-        {
-            "id": "Font Family",
-            "message": "Font Family",
-            "translation": "Schriftfamilie"
-        },
-        {
-            "id": "Theme",
-            "message": "Theme",
-            "translation": "Design"
-        },
-        {
-            "id": "Choose your favorite color theme for the user interface.",
-            "message": "Choose your favorite color theme for the user interface.",
-            "translation": "Wählen Sie Ihr bevorzugtes Farbdesign für die Benutzeroberfläche."
-        },
-        {
-            "id": "Preview",
-            "message": "Preview",
-            "translation": "Vorschau"
-        },
-        {
-            "id": "When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.",
-            "message": "When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.",
-            "translation": "Wenn aktiviert, wird die Dokumentvorschau in Ihrem Standardbrowser geöffnet. Andernfalls wird die integrierte Vorschau verwendet."
-        },
-        {
-            "id": "Debug Log",
-            "message": "Debug Log",
-            "translation": "Debug-Protokoll"
-        },
-        {
-            "id": "When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.",
-            "message": "When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.",
-            "translation": "Wenn aktiviert, werden Protokolle des integrierten LSP-Servers (Language Server Protocol) im Konsolenbereich ausgegeben. Ein Neustart oder Neuladen ist erforderlich."
-        },
-        {
-            "id": "Power Saving",
-            "message": "Power Saving",
-            "translation": "Energiesparmodus"
-        },
-        {
-            "id": "When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.",
-            "message": "When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.",
-            "translation": "Wenn aktiviert, läuft der LSP-Server im Energiesparmodus. Nur grundlegende Syntaxprüfung und Codevervollständigung sind verfügbar, Diagnose und Vorschau funktionieren nicht. Ein Neustart oder Neuladen ist erforderlich."
-        },
-        {
-            "id": "External Typst Compiler Path",
-            "message": "External Typst Compiler Path",
-            "translation": "Externer Typst-Compiler-Pfad"
-        },
-        {
-            "id": "Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
-            "message": "Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
-            "translation": "Gibt einen Pfad zu Ihrer eigenen Version des Typst-Compilers an. Lassen Sie das Feld leer, um die integrierte Version zu verwenden. Bitte überprüfen Sie die Kompatibilität vor dem Wechsel. Ein Neustart ist erforderlich."
-        },
-        {
-            "id": "External LSP Server(Tinymist) Path",
-            "message": "External LSP Server(Tinymist) Path",
-            "translation": "Externer LSP-Server-Pfad (Tinymist)"
-        },
-        {
-            "id": "Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
-            "message": "Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
-            "translation": "Gibt einen Pfad zu Ihrer eigenen Version von Tinymist an. Lassen Sie das Feld leer, um die integrierte Version zu verwenden. Bitte überprüfen Sie die Kompatibilität vor dem Wechsel. Ein Neustart ist erforderlich."
-        },
-        {
-            "id": "Check Update",
-            "message": "Check Update",
-            "translation": "Update prüfen"
-        },
-        {
-            "id": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
-            "message": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
-            "translation": "Beim App-Start nach Updates suchen. Bitte aktivieren Sie dies, um über neue Funktionen und Fehlerbehebungen auf dem Laufenden zu bleiben."
-        },
-        {
-            "id": "General",
-            "message": "General",
-            "translation": "Allgemein"
-        },
-        {
-            "id": "Auto Save Interval",
-            "message": "Auto Save Interval",
-            "translation": "Automatisches Speicherintervall"
-        },
-        {
-            "id": "Set the auto save delay (in seconds), cannot be completely disabled.",
-            "message": "Set the auto save delay (in seconds), cannot be completely disabled.",
-            "translation": "Legen Sie die Verzögerung für das automatische Speichern fest (in Sekunden). Kann nicht vollständig deaktiviert werden."
-        },
-        {
-            "id": "Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
-            "message": "Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
-            "translation": "Legen Sie die gewünschten Schriftarten für den Editor fest. Verwenden Sie die CSS-Schriftfamilien-Syntax als kommagetrennte Liste. Sie können das Feld auch leer lassen, damit die Anwendung eine Fallback-Schriftart wählt."
-        },
-        {
-            "id": "Text Size",
-            "message": "Text Size",
-            "translation": "Schriftgröße"
-        },
-        {
-            "id": "Set font size for the editor. The unit is in scale-independent pixel (sp).",
-            "message": "Set font size for the editor. The unit is in scale-independent pixel (sp).",
-            "translation": "Legen Sie die Schriftgröße für den Editor fest. Die Einheit ist skalierungsunabhängige Pixel (sp)."
-        },
-        {
-            "id": "Font Weight",
-            "message": "Font Weight",
-            "translation": "Schriftstärke"
-        },
-        {
-            "id": "Set the expected weight (or boldness) of the text. This is for variable fonts only.",
-            "message": "Set the expected weight (or boldness) of the text. This is for variable fonts only.",
-            "translation": "Legen Sie die erwartete Stärke (oder Fettung) des Textes fest. Dies gilt nur für variable Schriftarten."
-        },
-        {
-            "id": "Line Height Scale",
-            "message": "Line Height Scale",
-            "translation": "Zeilenhöhenfaktor"
-        },
-        {
-            "id": "Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.",
-            "message": "Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.",
-            "translation": "Legen Sie den Zeilenhöhenfaktor für den Editor fest. Der Zeilenhöhenfaktor wird mit der Zeilenhöhe multipliziert, um den endgültigen Abstand zwischen den Zeilen zu bestimmen."
-        },
-        {
-            "id": "Indentation",
-            "message": "Indentation",
-            "translation": "Einzug"
-        },
-        {
-            "id": "Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
-            "message": "Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
-            "translation": "Legen Sie die erwarteten Zeichen fest, die beim Drücken der Tabulatortaste verwendet werden. Beachten Sie, dass dies nur für leere Dateien gilt. Der Einzug für nicht-leere Dateien wird automatisch erkannt."
-        },
-        {
-            "id": "Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
-            "message": "Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
-            "translation": "Legen Sie fest, wie vielen Leerzeichen ein Tab entspricht. Beachten Sie, dass dies nur für leere Dateien gilt. Der Einzug für nicht-leere Dateien wird automatisch erkannt."
-        },
-        {
-            "id": "Editor",
-            "message": "Editor",
-            "translation": "Editor"
-        },
-        {
-            "id": "Typst",
-            "message": "Typst",
-            "translation": "Typst"
-        },
-        {
-            "id": "Versions",
-            "message": "Versions",
-            "translation": "Versionen"
-        },
-        {
-            "id": "Package Dir",
-            "message": "Package Dir",
-            "translation": "Paketverzeichnis"
-        },
-        {
-            "id": "Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.",
-            "message": "Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.",
-            "translation": "Gibt an, wo Ihre lokalen Typst-Pakete/Vorlagen gespeichert werden. Lassen Sie das Feld leer, um das Standardverzeichnis zu verwenden."
-        },
-        {
-            "id": "Package Cache Dir",
-            "message": "Package Cache Dir",
-            "translation": "Paket-Cache-Verzeichnis"
-        },
-        {
-            "id": "Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.",
-            "message": "Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.",
-            "translation": "Gibt an, wo die aus dem Netzwerk abgerufenen zwischengespeicherten Typst-Pakete/Vorlagen gespeichert werden. Lassen Sie das Feld leer, um das Standardverzeichnis zu verwenden."
-        },
-        {
-            "id": "Extra Font Path",
-            "message": "Extra Font Path",
-            "translation": "Zusätzlicher Schriftarten-Pfad"
-        },
-        {
-            "id": "The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.",
-            "message": "The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.",
-            "translation": "Das Verzeichnis, in dem beim Exportieren, Vorschauen und automatischen Vervollständigen nach Schriftarten gesucht wird. Beachten Sie, dass das aktuelle Projektstammverzeichnis immer durchsucht wird. Ein Neustart oder Neuladen ist erforderlich."
-        },
-        {
-            "id": "Export Dir",
-            "message": "Export Dir",
-            "translation": "Exportverzeichnis"
-        },
-        {
-            "id": "The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.",
-            "message": "The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.",
-            "translation": "Das Verzeichnis zum Speichern exportierter Dateien, einschließlich deps.json. Wenn nicht festgelegt, werden die exportierten Dateien in einem 'output'-Ordner neben der Quelldatei gespeichert."
-        },
-        {
-            "id": "Load External Inputs",
-            "message": "Load External Inputs",
-            "translation": "Externe Eingaben laden"
-        },
-        {
-            "id": "Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.",
-            "message": "Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.",
-            "translation": "Lädt externe Eingaben aus einer Datei namens sys-inputs.json als sys.inputs. Wenn keine vorhanden ist, wird sie im Stammverzeichnis erstellt.\nEine sys-inputs.json-Datei enthält benutzerdefinierte Schlüssel-Wert-Paare, auf die über Typsts sys.inputs zugegriffen werden kann. Die Werte sollten immer als Zeichenkette codierte Daten sein.\nEin Neustart oder Neuladen ist erforderlich, damit Änderungen für Code-Prüfung, Autovervollständigung und Vorschau wirksam werden."
-        },
-        {
-            "id": "Ignore System Fonts",
-            "message": "Ignore System Fonts",
-            "translation": "Systemschriftarten ignorieren"
-        },
-        {
-            "id": "Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.",
-            "message": "Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.",
-            "translation": "Systemschriftarten ignorieren oder nicht. Für Code-Prüfung, Autovervollständigung und Vorschau ist ein Neustart oder Neuladen erforderlich."
-        },
-        {
-            "id": "Ignore Compiler Embedded Fonts",
-            "message": "Ignore Compiler Embedded Fonts",
-            "translation": "Eingebettete Compiler-Schriftarten ignorieren"
-        },
-        {
-            "id": "Ignore embedded Fonts or not. This only works when exporting files.",
-            "message": "Ignore embedded Fonts or not. This only works when exporting files.",
-            "translation": "Eingebettete Schriftarten ignorieren oder nicht. Dies funktioniert nur beim Exportieren von Dateien."
-        },
-        {
-            "id": "Generate Dependencies file",
-            "message": "Generate Dependencies file",
-            "translation": "Abhängigkeitsdatei generieren"
-        },
-        {
-            "id": "Write dependencies of the file compiled to a file named deps.json in your project directory.",
-            "message": "Write dependencies of the file compiled to a file named deps.json in your project directory.",
-            "translation": "Schreibt die Abhängigkeiten der kompilierten Datei in eine Datei namens deps.json in Ihrem Projektverzeichnis."
-        },
-        {
-            "id": "TPIX",
-            "message": "TPIX",
-            "translation": "TPIX"
-        },
-        {
-            "id": "Loading...",
-            "message": "Loading...",
-            "translation": "Wird geladen..."
-        },
-        {
-            "id": "You have an active TPIX session",
-            "message": "You have an active TPIX session",
-            "translation": "Sie haben eine aktive TPIX-Sitzung"
-        },
-        {
-            "id": "Logout TPIX",
-            "message": "Logout TPIX",
-            "translation": "TPIX abmelden"
-        },
-        {
-            "id": "Login TPIX to access all the features of Typstify, including package management, Zotero sync, MCP tools for AI assistant etc. Some features may need a subscription.",
-            "message": "Login TPIX to access all the features of Typstify, including package management, Zotero sync, MCP tools for AI assistant etc. Some features may need a subscription.",
-            "translation": "Melden Sie sich bei TPIX an, um auf alle Funktionen von Typstify zuzugreifen, einschließlich Paketverwaltung, Zotero-Synchronisierung, MCP-Tools für den KI-Assistenten usw. Einige Funktionen erfordern möglicherweise ein Abonnement."
-        },
-        {
-            "id": "Login TPIX",
-            "message": "Login TPIX",
-            "translation": "TPIX anmelden"
-        },
-        {
-            "id": "To learn more about TPIX, go to",
-            "message": "To learn more about TPIX, go to",
-            "translation": "Um mehr über TPIX zu erfahren, besuchen Sie"
-        },
-        {
-            "id": "To get a subscription of TPIX, click",
-            "message": "To get a subscription of TPIX, click",
-            "translation": "Um ein TPIX-Abonnement zu erhalten, klicken Sie"
-        },
-        {
-            "id": "Check new version",
-            "message": "Check new version",
-            "translation": "Neue Version prüfen"
-        },
-        {
-            "id": "Version",
-            "message": "Version",
-            "translation": "Version"
-        },
-        {
-            "id": "Changelog",
-            "message": "Changelog",
-            "translation": "Änderungsprotokoll"
-        },
-        {
-            "id": "Release Time",
-            "message": "Release Time",
-            "translation": "Veröffentlichungszeit"
-        },
-        {
-            "id": "Go to download",
-            "message": "Go to download",
-            "translation": "Zum Download"
-        },
-        {
-            "id": "About",
-            "message": "About",
-            "translation": "Über"
-        },
-        {
-            "id": "git checkout {Name} failed: {Err}",
-            "message": "git checkout {Name} failed: {Err}",
-            "translation": "git checkout {Name} fehlgeschlagen: {Err}",
-            "placeholders": [
-                {
-                    "id": "Name",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "info.Name"
-                },
-                {
-                    "id": "Err",
-                    "string": "%[2]v",
-                    "type": "error",
-                    "underlyingType": "interface{Error() string}",
-                    "argNum": 2,
-                    "expr": "err"
-                }
-            ]
-        },
-        {
-            "id": "Width: {X}, Height: {Y}",
-            "message": "Width: {X}, Height: {Y}",
-            "translation": "Breite: {X}, Höhe: {Y}",
-            "placeholders": [
-                {
-                    "id": "X",
-                    "string": "%[1]d",
-                    "type": "int",
-                    "underlyingType": "int",
-                    "argNum": 1,
-                    "expr": "src.Size().X"
-                },
-                {
-                    "id": "Y",
-                    "string": "%[2]d",
-                    "type": "int",
-                    "underlyingType": "int",
-                    "argNum": 2,
-                    "expr": "src.Size().Y"
-                }
-            ]
-        },
-        {
-            "id": "popup and display the preview in a dedicated window",
-            "message": "popup and display the preview in a dedicated window",
-            "translation": "Vorschau in einem separaten Fenster anzeigen"
-        },
-        {
-            "id": "Open File Location",
-            "message": "Open File Location",
-            "translation": "Dateispeicherort öffnen"
-        },
-        {
-            "id": "Open Folder Location",
-            "message": "Open Folder Location",
-            "translation": "Ordnerspeicherort öffnen"
-        },
-        {
-            "id": "Remove “{Text}”",
-            "message": "Remove “{Text}”",
-            "translation": "„{Text}“ entfernen",
-            "placeholders": [
-                {
-                    "id": "Text",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "issue.Text"
-                }
-            ]
-        },
-        {
-            "id": "Remove duplicate word",
-            "message": "Remove duplicate word",
-            "translation": "Doppeltes Wort entfernen"
-        },
-        {
-            "id": "Replace with:",
-            "message": "Replace with:",
-            "translation": "Ersetzen durch:"
-        },
-        {
-            "id": "Ignore",
-            "message": "Ignore",
-            "translation": "Ignorieren"
-        },
-        {
-            "id": "Add to user dictionary",
-            "message": "Add to user dictionary",
-            "translation": "Zum Benutzerwörterbuch hinzufügen"
-        },
-        {
-            "id": "Add to project dictionary",
-            "message": "Add to project dictionary",
-            "translation": "Zum Projektwörterbuch hinzufügen"
-        },
-        {
-            "id": "Add to file dictionary",
-            "message": "Add to file dictionary",
-            "translation": "Zum Dateiwörterbuch hinzufügen"
-        },
-        {
-            "id": "Grammar checker is not running",
-            "message": "Grammar checker is not running",
-            "translation": "Die Grammatikprüfung läuft nicht"
-        },
-        {
-            "id": "No quick fixes available",
-            "message": "No quick fixes available",
-            "translation": "Keine Schnellkorrekturen verfügbar"
-        },
-        {
-            "id": "The text has not been checked yet, please try again",
-            "message": "The text has not been checked yet, please try again",
-            "translation": "Der Text wurde noch nicht geprüft, bitte versuchen Sie es erneut"
-        },
-        {
-            "id": "Grammar checker failed",
-            "message": "Grammar checker failed",
-            "translation": "Grammatikprüfung fehlgeschlagen"
-        },
-        {
-            "id": "Too large for grammar check",
-            "message": "Too large for grammar check",
-            "translation": "Zu groß für die Grammatikprüfung"
-        },
-        {
-            "id": "1 writing issue",
-            "message": "1 writing issue",
-            "translation": "1 Schreibproblem"
-        },
-        {
-            "id": "{Issues} writing issues",
-            "message": "{Issues} writing issues",
-            "translation": "{Issues} Schreibprobleme",
-            "placeholders": [
-                {
-                    "id": "Issues",
-                    "string": "%[1]d",
-                    "type": "int",
-                    "underlyingType": "int",
-                    "argNum": 1,
-                    "expr": "len(g.shown.Issues)"
-                }
-            ]
-        },
-        {
-            "id": "Quick Fix",
-            "message": "Quick Fix",
-            "translation": "Schnellkorrektur"
-        },
-        {
             "id": "Grammar",
             "message": "Grammar",
             "translation": "Grammatik"
@@ -1979,6 +2066,477 @@
             "id": "There is no Harper download for this platform. Please set the path of the harper-ls executable below.",
             "message": "There is no Harper download for this platform. Please set the path of the harper-ls executable below.",
             "translation": "Für diese Plattform gibt es keinen Harper-Download. Bitte geben Sie unten den Pfad zur ausführbaren Datei harper-ls an."
+        },
+        {
+            "id": "Version",
+            "message": "Version",
+            "translation": "Version"
+        },
+        {
+            "id": "Preview In Browser",
+            "message": "Preview In Browser",
+            "translation": "Vorschau im Browser"
+        },
+        {
+            "id": "When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.",
+            "message": "When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.",
+            "translation": "Wenn aktiviert, wird die Dokumentvorschau in Ihrem Standardbrowser geöffnet. Andernfalls wird die integrierte Vorschau verwendet."
+        },
+        {
+            "id": "Enable Partial Preview",
+            "message": "Enable Partial Preview",
+            "translation": "Teilweise Vorschau aktivieren"
+        },
+        {
+            "id": "The previewer will only render pages inside the viewport if enabled. This improves performance especially for large document.",
+            "message": "The previewer will only render pages inside the viewport if enabled. This improves performance especially for large document.",
+            "translation": "Wenn aktiviert, werden nur die sichtbaren Seiten gerendert. Das verbessert die Leistung, besonders bei großen Dokumenten."
+        },
+        {
+            "id": "Debug Log",
+            "message": "Debug Log",
+            "translation": "Debug-Protokoll"
+        },
+        {
+            "id": "When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.",
+            "message": "When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.",
+            "translation": "Wenn aktiviert, werden Protokolle des integrierten LSP-Servers (Language Server Protocol) im Konsolenbereich ausgegeben. Ein Neustart oder Neuladen ist erforderlich."
+        },
+        {
+            "id": "Power Saving",
+            "message": "Power Saving",
+            "translation": "Energiesparmodus"
+        },
+        {
+            "id": "When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.",
+            "message": "When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.",
+            "translation": "Wenn aktiviert, läuft der LSP-Server im Energiesparmodus. Nur grundlegende Syntaxprüfung und Codevervollständigung sind verfügbar, Diagnose und Vorschau funktionieren nicht. Ein Neustart oder Neuladen ist erforderlich."
+        },
+        {
+            "id": "Language Server",
+            "message": "Language Server",
+            "translation": "Sprachserver"
+        },
+        {
+            "id": "Keyboard Shortcuts",
+            "message": "Keyboard Shortcuts",
+            "translation": "Tastenkürzel"
+        },
+        {
+            "id": "Search by name or shortcut",
+            "message": "Search by name or shortcut",
+            "translation": "Nach Name oder Tastenkürzel suchen"
+        },
+        {
+            "id": "Reset All",
+            "message": "Reset All",
+            "translation": "Alle zurücksetzen"
+        },
+        {
+            "id": "Add Shortcut",
+            "message": "Add Shortcut",
+            "translation": "Tastenkürzel hinzufügen"
+        },
+        {
+            "id": "Reset to Default",
+            "message": "Reset to Default",
+            "translation": "Auf Standard zurücksetzen"
+        },
+        {
+            "id": "Press the new shortcut, or Esc to cancel",
+            "message": "Press the new shortcut, or Esc to cancel",
+            "translation": "Neues Tastenkürzel drücken, oder Esc zum Abbrechen"
+        },
+        {
+            "id": "Already used by: {Jointitles__}",
+            "message": "Already used by: {Jointitles__}",
+            "translation": "Bereits verwendet von: {Jointitles__}",
+            "placeholders": [
+                {
+                    "id": "Jointitles__",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strings.Join(titles, \", \")"
+                }
+            ]
+        },
+        {
+            "id": "Language",
+            "message": "Language",
+            "translation": "Sprache"
+        },
+        {
+            "id": "Set the displaying language of the user interface.",
+            "message": "Set the displaying language of the user interface.",
+            "translation": "Legen Sie die Anzeigesprache der Benutzeroberfläche fest."
+        },
+        {
+            "id": "UI Text Size",
+            "message": "UI Text Size",
+            "translation": "UI-Schriftgröße"
+        },
+        {
+            "id": "Set font size for the user interface. The unit is in scale-independent pixel (sp).",
+            "message": "Set font size for the user interface. The unit is in scale-independent pixel (sp).",
+            "translation": "Legen Sie die Schriftgröße für die Benutzeroberfläche fest. Die Einheit ist skalierungsunabhängige Pixel (sp)."
+        },
+        {
+            "id": "UI Font Family",
+            "message": "UI Font Family",
+            "translation": "UI-Schriftfamilie"
+        },
+        {
+            "id": "Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
+            "message": "Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
+            "translation": "Legen Sie die gewünschten Schriftarten für die UI fest. Verwenden Sie die CSS-Schriftfamilien-Syntax als kommagetrennte Liste. Sie können das Feld auch leer lassen, damit die Anwendung eine Fallback-Schriftart wählt."
+        },
+        {
+            "id": "Font Family",
+            "message": "Font Family",
+            "translation": "Schriftfamilie"
+        },
+        {
+            "id": "Theme",
+            "message": "Theme",
+            "translation": "Design"
+        },
+        {
+            "id": "Choose your favorite color theme for the user interface.",
+            "message": "Choose your favorite color theme for the user interface.",
+            "translation": "Wählen Sie Ihr bevorzugtes Farbdesign für die Benutzeroberfläche."
+        },
+        {
+            "id": "File Explorer Position",
+            "message": "File Explorer Position",
+            "translation": "Position des Datei-Explorers"
+        },
+        {
+            "id": "The side of the window where the file explorer is shown.",
+            "message": "The side of the window where the file explorer is shown.",
+            "translation": "Die Seite des Fensters, auf der der Datei-Explorer angezeigt wird."
+        },
+        {
+            "id": "Left",
+            "message": "Left",
+            "translation": "Links"
+        },
+        {
+            "id": "Right",
+            "message": "Right",
+            "translation": "Rechts"
+        },
+        {
+            "id": "AI Assistant Position",
+            "message": "AI Assistant Position",
+            "translation": "Position des KI-Assistenten"
+        },
+        {
+            "id": "The assistant can be docked at a side of the window, or opened in a tab.",
+            "message": "The assistant can be docked at a side of the window, or opened in a tab.",
+            "translation": "Der Assistent kann an einer Seite des Fensters angedockt oder in einem Tab geöffnet werden."
+        },
+        {
+            "id": "Tab",
+            "message": "Tab",
+            "translation": "Tab"
+        },
+        {
+            "id": "External Typst Compiler Path",
+            "message": "External Typst Compiler Path",
+            "translation": "Externer Typst-Compiler-Pfad"
+        },
+        {
+            "id": "Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
+            "message": "Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
+            "translation": "Gibt einen Pfad zu Ihrer eigenen Version des Typst-Compilers an. Lassen Sie das Feld leer, um die integrierte Version zu verwenden. Bitte überprüfen Sie die Kompatibilität vor dem Wechsel. Ein Neustart ist erforderlich."
+        },
+        {
+            "id": "External LSP Server(Tinymist) Path",
+            "message": "External LSP Server(Tinymist) Path",
+            "translation": "Externer LSP-Server-Pfad (Tinymist)"
+        },
+        {
+            "id": "Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
+            "message": "Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
+            "translation": "Gibt einen Pfad zu Ihrer eigenen Version von Tinymist an. Lassen Sie das Feld leer, um die integrierte Version zu verwenden. Bitte überprüfen Sie die Kompatibilität vor dem Wechsel. Ein Neustart ist erforderlich."
+        },
+        {
+            "id": "Check Update",
+            "message": "Check Update",
+            "translation": "Update prüfen"
+        },
+        {
+            "id": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
+            "message": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
+            "translation": "Beim App-Start nach Updates suchen. Bitte aktivieren Sie dies, um über neue Funktionen und Fehlerbehebungen auf dem Laufenden zu bleiben."
+        },
+        {
+            "id": "General",
+            "message": "General",
+            "translation": "Allgemein"
+        },
+        {
+            "id": "Auto Save Interval",
+            "message": "Auto Save Interval",
+            "translation": "Automatisches Speicherintervall"
+        },
+        {
+            "id": "Set the auto save delay (in seconds), cannot be completely disabled.",
+            "message": "Set the auto save delay (in seconds), cannot be completely disabled.",
+            "translation": "Legen Sie die Verzögerung für das automatische Speichern fest (in Sekunden). Kann nicht vollständig deaktiviert werden."
+        },
+        {
+            "id": "Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
+            "message": "Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
+            "translation": "Legen Sie die gewünschten Schriftarten für den Editor fest. Verwenden Sie die CSS-Schriftfamilien-Syntax als kommagetrennte Liste. Sie können das Feld auch leer lassen, damit die Anwendung eine Fallback-Schriftart wählt."
+        },
+        {
+            "id": "Text Size",
+            "message": "Text Size",
+            "translation": "Schriftgröße"
+        },
+        {
+            "id": "Set font size for the editor. The unit is in scale-independent pixel (sp).",
+            "message": "Set font size for the editor. The unit is in scale-independent pixel (sp).",
+            "translation": "Legen Sie die Schriftgröße für den Editor fest. Die Einheit ist skalierungsunabhängige Pixel (sp)."
+        },
+        {
+            "id": "Font Weight",
+            "message": "Font Weight",
+            "translation": "Schriftstärke"
+        },
+        {
+            "id": "Set the expected weight (or boldness) of the text. This is for variable fonts only.",
+            "message": "Set the expected weight (or boldness) of the text. This is for variable fonts only.",
+            "translation": "Legen Sie die erwartete Stärke (oder Fettung) des Textes fest. Dies gilt nur für variable Schriftarten."
+        },
+        {
+            "id": "Line Height Scale",
+            "message": "Line Height Scale",
+            "translation": "Zeilenhöhenfaktor"
+        },
+        {
+            "id": "Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.",
+            "message": "Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.",
+            "translation": "Legen Sie den Zeilenhöhenfaktor für den Editor fest. Der Zeilenhöhenfaktor wird mit der Zeilenhöhe multipliziert, um den endgültigen Abstand zwischen den Zeilen zu bestimmen."
+        },
+        {
+            "id": "Indentation",
+            "message": "Indentation",
+            "translation": "Einzug"
+        },
+        {
+            "id": "Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
+            "message": "Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
+            "translation": "Legen Sie die erwarteten Zeichen fest, die beim Drücken der Tabulatortaste verwendet werden. Beachten Sie, dass dies nur für leere Dateien gilt. Der Einzug für nicht-leere Dateien wird automatisch erkannt."
+        },
+        {
+            "id": "Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
+            "message": "Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
+            "translation": "Legen Sie fest, wie vielen Leerzeichen ein Tab entspricht. Beachten Sie, dass dies nur für leere Dateien gilt. Der Einzug für nicht-leere Dateien wird automatisch erkannt."
+        },
+        {
+            "id": "Typst",
+            "message": "Typst",
+            "translation": "Typst"
+        },
+        {
+            "id": "Package Dir",
+            "message": "Package Dir",
+            "translation": "Paketverzeichnis"
+        },
+        {
+            "id": "Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.",
+            "message": "Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.",
+            "translation": "Gibt an, wo Ihre lokalen Typst-Pakete/Vorlagen gespeichert werden. Lassen Sie das Feld leer, um das Standardverzeichnis zu verwenden."
+        },
+        {
+            "id": "Package Cache Dir",
+            "message": "Package Cache Dir",
+            "translation": "Paket-Cache-Verzeichnis"
+        },
+        {
+            "id": "Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.",
+            "message": "Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.",
+            "translation": "Gibt an, wo die aus dem Netzwerk abgerufenen zwischengespeicherten Typst-Pakete/Vorlagen gespeichert werden. Lassen Sie das Feld leer, um das Standardverzeichnis zu verwenden."
+        },
+        {
+            "id": "Extra Font Path",
+            "message": "Extra Font Path",
+            "translation": "Zusätzlicher Schriftarten-Pfad"
+        },
+        {
+            "id": "The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.",
+            "message": "The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.",
+            "translation": "Das Verzeichnis, in dem beim Exportieren, Vorschauen und automatischen Vervollständigen nach Schriftarten gesucht wird. Beachten Sie, dass das aktuelle Projektstammverzeichnis immer durchsucht wird. Ein Neustart oder Neuladen ist erforderlich."
+        },
+        {
+            "id": "Export Dir",
+            "message": "Export Dir",
+            "translation": "Exportverzeichnis"
+        },
+        {
+            "id": "The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.",
+            "message": "The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.",
+            "translation": "Das Verzeichnis zum Speichern exportierter Dateien, einschließlich deps.json. Wenn nicht festgelegt, werden die exportierten Dateien in einem 'output'-Ordner neben der Quelldatei gespeichert."
+        },
+        {
+            "id": "Load External Inputs",
+            "message": "Load External Inputs",
+            "translation": "Externe Eingaben laden"
+        },
+        {
+            "id": "Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.",
+            "message": "Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.",
+            "translation": "Lädt externe Eingaben aus einer Datei namens sys-inputs.json als sys.inputs. Wenn keine vorhanden ist, wird sie im Stammverzeichnis erstellt.\nEine sys-inputs.json-Datei enthält benutzerdefinierte Schlüssel-Wert-Paare, auf die über Typsts sys.inputs zugegriffen werden kann. Die Werte sollten immer als Zeichenkette codierte Daten sein.\nEin Neustart oder Neuladen ist erforderlich, damit Änderungen für Code-Prüfung, Autovervollständigung und Vorschau wirksam werden."
+        },
+        {
+            "id": "Ignore System Fonts",
+            "message": "Ignore System Fonts",
+            "translation": "Systemschriftarten ignorieren"
+        },
+        {
+            "id": "Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.",
+            "message": "Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.",
+            "translation": "Systemschriftarten ignorieren oder nicht. Für Code-Prüfung, Autovervollständigung und Vorschau ist ein Neustart oder Neuladen erforderlich."
+        },
+        {
+            "id": "Ignore Compiler Embedded Fonts",
+            "message": "Ignore Compiler Embedded Fonts",
+            "translation": "Eingebettete Compiler-Schriftarten ignorieren"
+        },
+        {
+            "id": "Ignore embedded Fonts or not. This only works when exporting files.",
+            "message": "Ignore embedded Fonts or not. This only works when exporting files.",
+            "translation": "Eingebettete Schriftarten ignorieren oder nicht. Dies funktioniert nur beim Exportieren von Dateien."
+        },
+        {
+            "id": "Generate Dependencies file",
+            "message": "Generate Dependencies file",
+            "translation": "Abhängigkeitsdatei generieren"
+        },
+        {
+            "id": "Write dependencies of the file compiled to a file named deps.json in your project directory.",
+            "message": "Write dependencies of the file compiled to a file named deps.json in your project directory.",
+            "translation": "Schreibt die Abhängigkeiten der kompilierten Datei in eine Datei namens deps.json in Ihrem Projektverzeichnis."
+        },
+        {
+            "id": "TPIX",
+            "message": "TPIX",
+            "translation": "TPIX"
+        },
+        {
+            "id": "API Key:",
+            "message": "API Key:",
+            "translation": "API-Schlüssel:"
+        },
+        {
+            "id": "Paste your API Key issued from TPIX server to start using TPIX service.",
+            "message": "Paste your API Key issued from TPIX server to start using TPIX service.",
+            "translation": "Fügen Sie Ihren vom TPIX-Server ausgestellten API-Schlüssel ein, um den TPIX-Dienst zu nutzen."
+        },
+        {
+            "id": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
+            "message": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
+            "translation": "TPIX ist ein Cloud-Dienst, mit dem Sie persönliche oder Team-Pakete und sogar Bibliografien finden und verwalten können."
+        },
+        {
+            "id": "To learn more about TPIX, go to",
+            "message": "To learn more about TPIX, go to",
+            "translation": "Um mehr über TPIX zu erfahren, besuchen Sie"
+        },
+        {
+            "id": "Check new version",
+            "message": "Check new version",
+            "translation": "Neue Version prüfen"
+        },
+        {
+            "id": "Changelog",
+            "message": "Changelog",
+            "translation": "Änderungsprotokoll"
+        },
+        {
+            "id": "Release Time",
+            "message": "Release Time",
+            "translation": "Veröffentlichungszeit"
+        },
+        {
+            "id": "Go to download",
+            "message": "Go to download",
+            "translation": "Zum Download"
+        },
+        {
+            "id": "About",
+            "message": "About",
+            "translation": "Über"
+        },
+        {
+            "id": "Console",
+            "message": "Console",
+            "translation": "Konsole"
+        },
+        {
+            "id": "git checkout {Name} failed: {Err}",
+            "message": "git checkout {Name} failed: {Err}",
+            "translation": "git checkout {Name} fehlgeschlagen: {Err}",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "info.Name"
+                },
+                {
+                    "id": "Err",
+                    "string": "%[2]v",
+                    "type": "error",
+                    "underlyingType": "interface{Error() string}",
+                    "argNum": 2,
+                    "expr": "err"
+                }
+            ]
+        },
+        {
+            "id": "Width: {X}, Height: {Y}",
+            "message": "Width: {X}, Height: {Y}",
+            "translation": "Breite: {X}, Höhe: {Y}",
+            "placeholders": [
+                {
+                    "id": "X",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "src.Size().X"
+                },
+                {
+                    "id": "Y",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "src.Size().Y"
+                }
+            ]
+        },
+        {
+            "id": "popup and display the preview in a dedicated window",
+            "message": "popup and display the preview in a dedicated window",
+            "translation": "Vorschau in einem separaten Fenster anzeigen"
+        },
+        {
+            "id": "Open File Location",
+            "message": "Open File Location",
+            "translation": "Dateispeicherort öffnen"
+        },
+        {
+            "id": "Open Folder Location",
+            "message": "Open Folder Location",
+            "translation": "Ordnerspeicherort öffnen"
         }
     ]
 }

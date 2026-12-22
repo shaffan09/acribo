@@ -2,6 +2,7 @@ package tests
 
 import (
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -10,6 +11,7 @@ import (
 	"github.com/oligo/gioview/view"
 
 	"looz.ws/typstify/keymap"
+	"looz.ws/typstify/lsp"
 	"looz.ws/typstify/service/settings"
 	"looz.ws/typstify/ui/assistant"
 	"looz.ws/typstify/ui/editors"
@@ -230,6 +232,26 @@ func TestOpenAndSwitchFiles(t *testing.T) {
 	if got := len(a.Home().OpenedViews()); got != 2 {
 		t.Fatalf("got %d tabs", got)
 	}
+}
+
+// A file opened together with its folder is known before the language server is ready.
+func TestCompileFileOpenedFirst(t *testing.T) {
+	a := newAppUI(t)
+	if _, err := exec.LookPath("tinymist"); err != nil {
+		t.Skip("tinymist is not installed")
+	}
+	dir := t.TempDir()
+	file := filepath.Join(dir, "main.typ")
+	if err := os.WriteFile(file, []byte("= Title\n#pagebreak()\nEnd"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	a.OpenPath(file)
+	a.wait("the editor", func() bool { return a.currentID() == editors.TypstEditorViewID })
+	client := lsp.GetLspClient(dir, a.srv.Settings())
+	a.wait("the compiled document", func() bool {
+		status := client.CompileStatus()
+		return status != nil && status.PageCount == 2
+	})
 }
 
 func TestChat(t *testing.T) {

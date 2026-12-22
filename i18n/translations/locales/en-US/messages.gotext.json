@@ -2,9 +2,33 @@
     "language": "en-US",
     "messages": [
         {
+            "id": "Sign in to {AgentName}",
+            "message": "Sign in to {AgentName}",
+            "translation": "Sign in to {AgentName}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "AgentName",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "agentName"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "Please choose a method to authenticate the agent:",
             "message": "Please choose a method to authenticate the agent:",
             "translation": "Please choose a method to authenticate the agent:",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Waiting for the authentication to finish...",
+            "message": "Waiting for the authentication to finish...",
+            "translation": "Waiting for the authentication to finish...",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -58,10 +82,62 @@
             "fuzzy": true
         },
         {
-            "id": "Type to start a conversation, press Shift+Enter to send",
-            "message": "Type to start a conversation, press Shift+Enter to send",
-            "translation": "Type to start a conversation, press Shift+Enter to send",
+            "id": "Working...",
+            "message": "Working...",
+            "translation": "Working...",
             "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Summarize this document",
+            "message": "Summarize this document",
+            "translation": "Summarize this document",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Improve the writing of the current section",
+            "message": "Improve the writing of the current section",
+            "translation": "Improve the writing of the current section",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Find and fix the compile errors",
+            "message": "Find and fix the compile errors",
+            "translation": "Find and fix the compile errors",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "What should we work on?",
+            "message": "What should we work on?",
+            "translation": "What should we work on?",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Type @ to mention a file and / to use a command.",
+            "message": "Type @ to mention a file and / to use a command.",
+            "translation": "Type @ to mention a file and / to use a command.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "{Percent}% used",
+            "message": "{Percent}% used",
+            "translation": "{Percent}% used",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Percent",
+                    "string": "%.0[1]f",
+                    "type": "float64",
+                    "underlyingType": "float64",
+                    "argNum": 1,
+                    "expr": "percent"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -93,16 +169,44 @@
             "fuzzy": true
         },
         {
-            "id": "Options",
-            "message": "Options",
-            "translation": "Options",
+            "id": "Ask anything about your document",
+            "message": "Ask anything about your document",
+            "translation": "Ask anything about your document",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Type @ to include resource, and / to use skills.",
-            "message": "Type @ to include resource, and / to use skills.",
-            "translation": "Type @ to include resource, and / to use skills.",
+            "id": "The assistant asks for permission",
+            "message": "The assistant asks for permission",
+            "translation": "The assistant asks for permission",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Allow Once",
+            "message": "Allow Once",
+            "translation": "Allow Once",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Allow Always",
+            "message": "Allow Always",
+            "translation": "Allow Always",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Reject",
+            "message": "Reject",
+            "translation": "Reject",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Reject Always",
+            "message": "Reject Always",
+            "translation": "Reject Always",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -121,10 +225,28 @@
             "fuzzy": true
         },
         {
-            "id": "Plan",
-            "message": "Plan",
-            "translation": "Plan",
+            "id": "Plan ({Done} of {Entries} done)",
+            "message": "Plan ({Done} of {Entries} done)",
+            "translation": "Plan ({Done} of {Entries} done)",
             "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Done",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "done"
+                },
+                {
+                    "id": "Entries",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "len(msg.Plan.Entries)"
+                }
+            ],
             "fuzzy": true
         },
         {
@@ -132,16 +254,6 @@
             "message": "Raw Input",
             "translation": "Raw Input",
             "translatorComment": "Copied from source.",
-            "placeholders": [
-                {
-                    "id": "RawInput",
-                    "string": "%[1]v",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "rawInput"
-                }
-            ],
             "fuzzy": true
         },
         {
@@ -149,16 +261,13 @@
             "message": "Raw Output",
             "translation": "Raw Output",
             "translatorComment": "Copied from source.",
-            "placeholders": [
-                {
-                    "id": "RawOutput",
-                    "string": "%[1]v",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "rawOutput"
-                }
-            ],
+            "fuzzy": true
+        },
+        {
+            "id": "No details.",
+            "message": "No details.",
+            "translation": "No details.",
+            "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
@@ -176,6 +285,131 @@
                     "expr": "content.TerminalId"
                 }
             ],
+            "fuzzy": true
+        },
+        {
+            "id": "Replace with:",
+            "message": "Replace with:",
+            "translation": "Replace with:",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Remove “{Text}”",
+            "message": "Remove “{Text}”",
+            "translation": "Remove “{Text}”",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Text",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "issue.Text"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Remove duplicate word",
+            "message": "Remove duplicate word",
+            "translation": "Remove duplicate word",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Ignore",
+            "message": "Ignore",
+            "translation": "Ignore",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Add to user dictionary",
+            "message": "Add to user dictionary",
+            "translation": "Add to user dictionary",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Add to project dictionary",
+            "message": "Add to project dictionary",
+            "translation": "Add to project dictionary",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Add to file dictionary",
+            "message": "Add to file dictionary",
+            "translation": "Add to file dictionary",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Grammar checker is not running",
+            "message": "Grammar checker is not running",
+            "translation": "Grammar checker is not running",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "No quick fixes available",
+            "message": "No quick fixes available",
+            "translation": "No quick fixes available",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The text has not been checked yet, please try again",
+            "message": "The text has not been checked yet, please try again",
+            "translation": "The text has not been checked yet, please try again",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Grammar checker failed",
+            "message": "Grammar checker failed",
+            "translation": "Grammar checker failed",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Too large for grammar check",
+            "message": "Too large for grammar check",
+            "translation": "Too large for grammar check",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "1 writing issue",
+            "message": "1 writing issue",
+            "translation": "1 writing issue",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "{Issues} writing issues",
+            "message": "{Issues} writing issues",
+            "translation": "{Issues} writing issues",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Issues",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(g.issues)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Quick Fix",
+            "message": "Quick Fix",
+            "translation": "Quick Fix",
+            "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
@@ -200,9 +434,9 @@
             "fuzzy": true
         },
         {
-            "id": "Find \u0026 Replace",
-            "message": "Find \u0026 Replace",
-            "translation": "Find \u0026 Replace",
+            "id": "Find & Replace",
+            "message": "Find & Replace",
+            "translation": "Find & Replace",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -344,6 +578,23 @@
             "fuzzy": true
         },
         {
+            "id": "Error: {Error}",
+            "message": "Error: {Error}",
+            "translation": "Error: {Error}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Error",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "s.SaveErr.Error()"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "Exit",
             "message": "Exit",
             "translation": "Exit",
@@ -351,9 +602,128 @@
             "fuzzy": true
         },
         {
-            "id": "Start",
-            "message": "Start",
-            "translation": "Start",
+            "id": "Search",
+            "message": "Search",
+            "translation": "Search",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Preview",
+            "message": "Preview",
+            "translation": "Preview",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Export",
+            "message": "Export",
+            "translation": "Export",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "AI Assistant",
+            "message": "AI Assistant",
+            "translation": "AI Assistant",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Show as Slides",
+            "message": "Show as Slides",
+            "translation": "Show as Slides",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Reload",
+            "message": "Reload",
+            "translation": "Reload",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Close",
+            "message": "Close",
+            "translation": "Close",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Search files and text",
+            "message": "Search files and text",
+            "translation": "Search files and text",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "New file",
+            "message": "New file",
+            "translation": "New file",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Ask the AI assistant",
+            "message": "Ask the AI assistant",
+            "translation": "Ask the AI assistant",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Show the preview",
+            "message": "Show the preview",
+            "translation": "Show the preview",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open a file or folder",
+            "message": "Open a file or folder",
+            "translation": "Open a file or folder",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Show all commands",
+            "message": "Show all commands",
+            "translation": "Show all commands",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "New project",
+            "message": "New project",
+            "translation": "New project",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Browse packages and templates",
+            "message": "Browse packages and templates",
+            "translation": "Browse packages and templates",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Recent Projects",
+            "message": "Recent Projects",
+            "translation": "Recent Projects",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "About Typstify",
+            "message": "About Typstify",
+            "translation": "About Typstify",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "About TPIX",
+            "message": "About TPIX",
+            "translation": "About TPIX",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -372,150 +742,179 @@
             "fuzzy": true
         },
         {
-            "id": "Welcome, {Username}!",
-            "message": "Welcome, {Username}!",
-            "translation": "Welcome, {Username}!",
+            "id": "Welcome, {Name}!",
+            "message": "Welcome, {Name}!",
+            "translation": "Welcome, {Name}!",
             "translatorComment": "Copied from source.",
             "placeholders": [
                 {
-                    "id": "Username",
+                    "id": "Name",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "vw.srv.Settings().Tpix().Username"
+                    "expr": "name"
                 }
             ],
             "fuzzy": true
         },
         {
-            "id": "Getting Started",
-            "message": "Getting Started",
-            "translation": "Getting Started",
+            "id": "The assistant is not available.",
+            "message": "The assistant is not available.",
+            "translation": "The assistant is not available.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "New project...",
-            "message": "New project...",
-            "translation": "New project...",
+            "id": "Search conversations",
+            "message": "Search conversations",
+            "translation": "Search conversations",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Open existing project...",
-            "message": "Open existing project...",
-            "translation": "Open existing project...",
+            "id": "Loading conversations...",
+            "message": "Loading conversations...",
+            "translation": "Loading conversations...",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Browse Packages/Templates...",
-            "message": "Browse Packages/Templates...",
-            "translation": "Browse Packages/Templates...",
+            "id": "No conversations found.",
+            "message": "No conversations found.",
+            "translation": "No conversations found.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Learn more",
-            "message": "Learn more",
-            "translation": "Learn more",
+            "id": "Just now",
+            "message": "Just now",
+            "translation": "Just now",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "To learn more about Typstify, go to",
-            "message": "To learn more about Typstify, go to",
-            "translation": "To learn more about Typstify, go to",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "To learn more about TPIX, click",
-            "message": "To learn more about TPIX, click",
-            "translation": "To learn more about TPIX, click",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Open/Hide File Explorer: {String} + D",
-            "message": "Open/Hide File Explorer: {String} + D",
-            "translation": "Open/Hide File Explorer: {String} + D",
+            "id": "{Minutes} min ago",
+            "message": "{Minutes} min ago",
+            "translation": "{Minutes} min ago",
             "translatorComment": "Copied from source.",
             "placeholders": [
                 {
-                    "id": "String",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
+                    "id": "Minutes",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
                     "argNum": 1,
-                    "expr": "key.ModShortcut.String()"
+                    "expr": "int(age.Minutes())"
                 }
             ],
             "fuzzy": true
         },
         {
-            "id": "Open/Hide Console: {String} + K",
-            "message": "Open/Hide Console: {String} + K",
-            "translation": "Open/Hide Console: {String} + K",
+            "id": "{Hours} h ago",
+            "message": "{Hours} h ago",
+            "translation": "{Hours} h ago",
             "translatorComment": "Copied from source.",
             "placeholders": [
                 {
-                    "id": "String",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
+                    "id": "Hours",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
                     "argNum": 1,
-                    "expr": "key.ModShortcut.String()"
+                    "expr": "int(age.Hours())"
                 }
             ],
             "fuzzy": true
         },
         {
-            "id": "Open/Hide Previewer: {String} + P",
-            "message": "Open/Hide Previewer: {String} + P",
-            "translation": "Open/Hide Previewer: {String} + P",
+            "id": "Conversations",
+            "message": "Conversations",
+            "translation": "Conversations",
             "translatorComment": "Copied from source.",
-            "placeholders": [
-                {
-                    "id": "String",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "key.ModShortcut.String()"
-                }
-            ],
             "fuzzy": true
         },
         {
-            "id": "Open AI Assistant: {String} + L",
-            "message": "Open AI Assistant: {String} + L",
-            "translation": "Open AI Assistant: {String} + L",
+            "id": "New Chat",
+            "message": "New Chat",
+            "translation": "New Chat",
             "translatorComment": "Copied from source.",
-            "placeholders": [
-                {
-                    "id": "String",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "key.ModShortcut.String()"
-                }
-            ],
+            "fuzzy": true
+        },
+        {
+            "id": "More Actions",
+            "message": "More Actions",
+            "translation": "More Actions",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Position",
+            "message": "Position",
+            "translation": "Position",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Dock Left",
+            "message": "Dock Left",
+            "translation": "Dock Left",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Dock Right",
+            "message": "Dock Right",
+            "translation": "Dock Right",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open as Tab",
+            "message": "Open as Tab",
+            "translation": "Open as Tab",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Agent Settings",
+            "message": "Agent Settings",
+            "translation": "Agent Settings",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open a project to use the assistant.",
+            "message": "Open a project to use the assistant.",
+            "translation": "Open a project to use the assistant.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open",
+            "message": "Open",
+            "translation": "Open",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The assistant could not be started.",
+            "message": "The assistant could not be started.",
+            "translation": "The assistant could not be started.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Try Again",
+            "message": "Try Again",
+            "translation": "Try Again",
+            "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
             "id": "Starting AI Assistant...",
             "message": "Starting AI Assistant...",
             "translation": "Starting AI Assistant...",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Sessions",
-            "message": "Sessions",
-            "translation": "Sessions",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -942,9 +1341,9 @@
             "fuzzy": true
         },
         {
-            "id": "Export",
-            "message": "Export",
-            "translation": "Export",
+            "id": "No document to export.",
+            "message": "No document to export.",
+            "translation": "No document to export.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -952,6 +1351,20 @@
             "id": "Exporting file...",
             "message": "Exporting file...",
             "translation": "Exporting file...",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Entry File",
+            "message": "Entry File",
+            "translation": "Entry File",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The file to be exported. When an entry file is pinned in the file tree, the pinned file is used no matter which document is open.",
+            "message": "The file to be exported. When an entry file is pinned in the file tree, the pinned file is used no matter which document is open.",
+            "translation": "The file to be exported. When an entry file is pinned in the file tree, the pinned file is used no matter which document is open.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1234,16 +1647,89 @@
             "fuzzy": true
         },
         {
-            "id": "No project",
-            "message": "No project",
-            "translation": "No project",
+            "id": "1 page",
+            "message": "1 page",
+            "translation": "1 page",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "No open project.",
-            "message": "No open project.",
-            "translation": "No open project.",
+            "id": "{PageCount} pages",
+            "message": "{PageCount} pages",
+            "translation": "{PageCount} pages",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "PageCount",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "status.PageCount"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Compile error",
+            "message": "Compile error",
+            "translation": "Compile error",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Explorer",
+            "message": "Explorer",
+            "translation": "Explorer",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open File or Folder",
+            "message": "Open File or Folder",
+            "translation": "Open File or Folder",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "New Project",
+            "message": "New Project",
+            "translation": "New Project",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Move Explorer to the Other Side",
+            "message": "Move Explorer to the Other Side",
+            "translation": "Move Explorer to the Other Side",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "New File",
+            "message": "New File",
+            "translation": "New File",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "New Folder",
+            "message": "New Folder",
+            "translation": "New Folder",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Collapse Folders",
+            "message": "Collapse Folders",
+            "translation": "Collapse Folders",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open a folder to see its files here.",
+            "message": "Open a folder to see its files here.",
+            "translation": "Open a folder to see its files here.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1293,37 +1779,64 @@
             "fuzzy": true
         },
         {
-            "id": "Hide Explorer",
-            "message": "Hide Explorer",
-            "translation": "Hide Explorer",
+            "id": "Set entry file failed: {Error}",
+            "message": "Set entry file failed: {Error}",
+            "translation": "Set entry file failed: {Error}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Error",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "err.Error()"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Entry file unpinned, preview and export follow the focused document.",
+            "message": "Entry file unpinned, preview and export follow the focused document.",
+            "translation": "Entry file unpinned, preview and export follow the focused document.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Open Folder",
-            "message": "Open Folder",
-            "translation": "Open Folder",
+            "id": "Entry file pinned to {RelPath}",
+            "message": "Entry file pinned to {RelPath}",
+            "translation": "Entry file pinned to {RelPath}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "RelPath",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "relPath"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Pin as Entry File",
+            "message": "Pin as Entry File",
+            "translation": "Pin as Entry File",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "New Project",
-            "message": "New Project",
-            "translation": "New Project",
+            "id": "Unpin Entry File",
+            "message": "Unpin Entry File",
+            "translation": "Unpin Entry File",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Typst Package Center",
-            "message": "Typst Package Center",
-            "translation": "Typst Package Center",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Settings",
-            "message": "Settings",
-            "translation": "Settings",
+            "id": "The folder does not exist anymore:",
+            "message": "The folder does not exist anymore:",
+            "translation": "The folder does not exist anymore:",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1338,6 +1851,34 @@
             "id": "Outline",
             "message": "Outline",
             "translation": "Outline",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The headings of the open Typst document are shown here.",
+            "message": "The headings of the open Typst document are shown here.",
+            "translation": "The headings of the open Typst document are shown here.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Sign In",
+            "message": "Sign In",
+            "translation": "Sign In",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Typst Package Center",
+            "message": "Typst Package Center",
+            "translation": "Typst Package Center",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Settings",
+            "message": "Settings",
+            "translation": "Settings",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1520,6 +2061,265 @@
                     "expr": "vw.lastFetchedCount"
                 }
             ],
+            "fuzzy": true
+        },
+        {
+            "id": "Search Files",
+            "message": "Search Files",
+            "translation": "Search Files",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Search Text in Project",
+            "message": "Search Text in Project",
+            "translation": "Search Text in Project",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Show All Commands",
+            "message": "Show All Commands",
+            "translation": "Show All Commands",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "File",
+            "message": "File",
+            "translation": "File",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Close Tab",
+            "message": "Close Tab",
+            "translation": "Close Tab",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Next Tab",
+            "message": "Next Tab",
+            "translation": "Next Tab",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Previous Tab",
+            "message": "Previous Tab",
+            "translation": "Previous Tab",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Export Document",
+            "message": "Export Document",
+            "translation": "Export Document",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "View",
+            "message": "View",
+            "translation": "View",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Toggle File Explorer",
+            "message": "Toggle File Explorer",
+            "translation": "Toggle File Explorer",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Toggle Outline",
+            "message": "Toggle Outline",
+            "translation": "Toggle Outline",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Toggle Sidebar",
+            "message": "Toggle Sidebar",
+            "translation": "Toggle Sidebar",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Toggle AI Assistant",
+            "message": "Toggle AI Assistant",
+            "translation": "Toggle AI Assistant",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Toggle Preview",
+            "message": "Toggle Preview",
+            "translation": "Toggle Preview",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Toggle Console",
+            "message": "Toggle Console",
+            "translation": "Toggle Console",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open Package Center",
+            "message": "Open Package Center",
+            "translation": "Open Package Center",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open Settings",
+            "message": "Open Settings",
+            "translation": "Open Settings",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open Keyboard Shortcuts",
+            "message": "Open Keyboard Shortcuts",
+            "translation": "Open Keyboard Shortcuts",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Layout",
+            "message": "Layout",
+            "translation": "Layout",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Dock AI Assistant Left",
+            "message": "Dock AI Assistant Left",
+            "translation": "Dock AI Assistant Left",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Dock AI Assistant Right",
+            "message": "Dock AI Assistant Right",
+            "translation": "Dock AI Assistant Right",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open AI Assistant as Tab",
+            "message": "Open AI Assistant as Tab",
+            "translation": "Open AI Assistant as Tab",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "New AI Assistant Chat",
+            "message": "New AI Assistant Chat",
+            "translation": "New AI Assistant Chat",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Editor",
+            "message": "Editor",
+            "translation": "Editor",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Save",
+            "message": "Save",
+            "translation": "Save",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Find and Replace",
+            "message": "Find and Replace",
+            "translation": "Find and Replace",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Trigger Suggestions",
+            "message": "Trigger Suggestions",
+            "translation": "Trigger Suggestions",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Toggle Line Wrap",
+            "message": "Toggle Line Wrap",
+            "translation": "Toggle Line Wrap",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Toggle Read-Only",
+            "message": "Toggle Read-Only",
+            "translation": "Toggle Read-Only",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Files",
+            "message": "Files",
+            "translation": "Files",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Text in Files",
+            "message": "Text in Files",
+            "translation": "Text in Files",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open a project to search its files.",
+            "message": "Open a project to search its files.",
+            "translation": "Open a project to search its files.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Searching...",
+            "message": "Searching...",
+            "translation": "Searching...",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Type the text to look for.",
+            "message": "Type the text to look for.",
+            "translation": "Type the text to look for.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Select",
+            "message": "Select",
+            "translation": "Select",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Commands",
+            "message": "Commands",
+            "translation": "Commands",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Only text",
+            "message": "Only text",
+            "translation": "Only text",
+            "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
@@ -1732,9 +2532,9 @@
             "fuzzy": true
         },
         {
-            "id": "Select an agent above or type a name directly.",
-            "message": "Select an agent above or type a name directly.",
-            "translation": "Select an agent above or type a name directly.",
+            "id": "Select an agent below or type a name directly.",
+            "message": "Select an agent below or type a name directly.",
+            "translation": "Select an agent below or type a name directly.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1746,9 +2546,9 @@
             "fuzzy": true
         },
         {
-            "id": "Select an agent above or edit directly, e.g. npx -y @scope/package",
-            "message": "Select an agent above or edit directly, e.g. npx -y @scope/package",
-            "translation": "Select an agent above or edit directly, e.g. npx -y @scope/package",
+            "id": "Select an agent below or edit directly, e.g. npx -y @scope/package",
+            "message": "Select an agent below or edit directly, e.g. npx -y @scope/package",
+            "translation": "Select an agent below or edit directly, e.g. npx -y @scope/package",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1777,664 +2577,6 @@
             "id": "FOO=bar BAZ=qux",
             "message": "FOO=bar BAZ=qux",
             "translation": "FOO=bar BAZ=qux",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Language",
-            "message": "Language",
-            "translation": "Language",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Set the displaying language of the user interface.",
-            "message": "Set the displaying language of the user interface.",
-            "translation": "Set the displaying language of the user interface.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "UI Text Size",
-            "message": "UI Text Size",
-            "translation": "UI Text Size",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Set font size for the user interface. The unit is in scale-independent pixel (sp).",
-            "message": "Set font size for the user interface. The unit is in scale-independent pixel (sp).",
-            "translation": "Set font size for the user interface. The unit is in scale-independent pixel (sp).",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "UI Font Family",
-            "message": "UI Font Family",
-            "translation": "UI Font Family",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
-            "message": "Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
-            "translation": "Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Font Family",
-            "message": "Font Family",
-            "translation": "Font Family",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Theme",
-            "message": "Theme",
-            "translation": "Theme",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Choose your favorite color theme for the user interface.",
-            "message": "Choose your favorite color theme for the user interface.",
-            "translation": "Choose your favorite color theme for the user interface.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Preview",
-            "message": "Preview",
-            "translation": "Preview",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.",
-            "message": "When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.",
-            "translation": "When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Debug Log",
-            "message": "Debug Log",
-            "translation": "Debug Log",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.",
-            "message": "When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.",
-            "translation": "When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Power Saving",
-            "message": "Power Saving",
-            "translation": "Power Saving",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.",
-            "message": "When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.",
-            "translation": "When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "External Typst Compiler Path",
-            "message": "External Typst Compiler Path",
-            "translation": "External Typst Compiler Path",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
-            "message": "Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
-            "translation": "Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "External LSP Server(Tinymist) Path",
-            "message": "External LSP Server(Tinymist) Path",
-            "translation": "External LSP Server(Tinymist) Path",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
-            "message": "Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
-            "translation": "Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Check Update",
-            "message": "Check Update",
-            "translation": "Check Update",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
-            "message": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
-            "translation": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "General",
-            "message": "General",
-            "translation": "General",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Auto Save Interval",
-            "message": "Auto Save Interval",
-            "translation": "Auto Save Interval",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Set the auto save delay (in seconds), cannot be completely disabled.",
-            "message": "Set the auto save delay (in seconds), cannot be completely disabled.",
-            "translation": "Set the auto save delay (in seconds), cannot be completely disabled.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
-            "message": "Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
-            "translation": "Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Text Size",
-            "message": "Text Size",
-            "translation": "Text Size",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Set font size for the editor. The unit is in scale-independent pixel (sp).",
-            "message": "Set font size for the editor. The unit is in scale-independent pixel (sp).",
-            "translation": "Set font size for the editor. The unit is in scale-independent pixel (sp).",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Font Weight",
-            "message": "Font Weight",
-            "translation": "Font Weight",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Set the expected weight (or boldness) of the text. This is for variable fonts only.",
-            "message": "Set the expected weight (or boldness) of the text. This is for variable fonts only.",
-            "translation": "Set the expected weight (or boldness) of the text. This is for variable fonts only.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Line Height Scale",
-            "message": "Line Height Scale",
-            "translation": "Line Height Scale",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.",
-            "message": "Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.",
-            "translation": "Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Indentation",
-            "message": "Indentation",
-            "translation": "Indentation",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
-            "message": "Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
-            "translation": "Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
-            "message": "Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
-            "translation": "Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Editor",
-            "message": "Editor",
-            "translation": "Editor",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Typst",
-            "message": "Typst",
-            "translation": "Typst",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Versions",
-            "message": "Versions",
-            "translation": "Versions",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Package Dir",
-            "message": "Package Dir",
-            "translation": "Package Dir",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.",
-            "message": "Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.",
-            "translation": "Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Package Cache Dir",
-            "message": "Package Cache Dir",
-            "translation": "Package Cache Dir",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.",
-            "message": "Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.",
-            "translation": "Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Extra Font Path",
-            "message": "Extra Font Path",
-            "translation": "Extra Font Path",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.",
-            "message": "The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.",
-            "translation": "The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Export Dir",
-            "message": "Export Dir",
-            "translation": "Export Dir",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.",
-            "message": "The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.",
-            "translation": "The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Load External Inputs",
-            "message": "Load External Inputs",
-            "translation": "Load External Inputs",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.",
-            "message": "Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.",
-            "translation": "Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Ignore System Fonts",
-            "message": "Ignore System Fonts",
-            "translation": "Ignore System Fonts",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.",
-            "message": "Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.",
-            "translation": "Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Ignore Compiler Embedded Fonts",
-            "message": "Ignore Compiler Embedded Fonts",
-            "translation": "Ignore Compiler Embedded Fonts",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Ignore embedded Fonts or not. This only works when exporting files.",
-            "message": "Ignore embedded Fonts or not. This only works when exporting files.",
-            "translation": "Ignore embedded Fonts or not. This only works when exporting files.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Generate Dependencies file",
-            "message": "Generate Dependencies file",
-            "translation": "Generate Dependencies file",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Write dependencies of the file compiled to a file named deps.json in your project directory.",
-            "message": "Write dependencies of the file compiled to a file named deps.json in your project directory.",
-            "translation": "Write dependencies of the file compiled to a file named deps.json in your project directory.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "TPIX",
-            "message": "TPIX",
-            "translation": "TPIX",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "You have an active TPIX session",
-            "message": "You have an active TPIX session",
-            "translation": "You have an active TPIX session",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Logout TPIX",
-            "message": "Logout TPIX",
-            "translation": "Logout TPIX",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Login TPIX to access all the features of Typstify, including package management, Zotero sync, etc. Some features may need a subscription.",
-            "message": "Login TPIX to access all the features of Typstify, including package management, Zotero sync, etc. Some features may need a subscription.",
-            "translation": "Login TPIX to access all the features of Typstify, including package management, Zotero sync, etc. Some features may need a subscription.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Login TPIX",
-            "message": "Login TPIX",
-            "translation": "Login TPIX",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "To learn more about TPIX, go to",
-            "message": "To learn more about TPIX, go to",
-            "translation": "To learn more about TPIX, go to",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "To get a subscription of TPIX, click",
-            "message": "To get a subscription of TPIX, click",
-            "translation": "To get a subscription of TPIX, click",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Check new version",
-            "message": "Check new version",
-            "translation": "Check new version",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Version",
-            "message": "Version",
-            "translation": "Version",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Changelog",
-            "message": "Changelog",
-            "translation": "Changelog",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Release Time",
-            "message": "Release Time",
-            "translation": "Release Time",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Go to download",
-            "message": "Go to download",
-            "translation": "Go to download",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "About",
-            "message": "About",
-            "translation": "About",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "git checkout {Name} failed: {Err}",
-            "message": "git checkout {Name} failed: {Err}",
-            "translation": "git checkout {Name} failed: {Err}",
-            "translatorComment": "Copied from source.",
-            "placeholders": [
-                {
-                    "id": "Name",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "info.Name"
-                },
-                {
-                    "id": "Err",
-                    "string": "%[2]v",
-                    "type": "error",
-                    "underlyingType": "interface{Error() string}",
-                    "argNum": 2,
-                    "expr": "err"
-                }
-            ],
-            "fuzzy": true
-        },
-        {
-            "id": "Width: {X}, Height: {Y}",
-            "message": "Width: {X}, Height: {Y}",
-            "translation": "Width: {X}, Height: {Y}",
-            "translatorComment": "Copied from source.",
-            "placeholders": [
-                {
-                    "id": "X",
-                    "string": "%[1]d",
-                    "type": "int",
-                    "underlyingType": "int",
-                    "argNum": 1,
-                    "expr": "src.Size().X"
-                },
-                {
-                    "id": "Y",
-                    "string": "%[2]d",
-                    "type": "int",
-                    "underlyingType": "int",
-                    "argNum": 2,
-                    "expr": "src.Size().Y"
-                }
-            ],
-            "fuzzy": true
-        },
-        {
-            "id": "popup and display the preview in a dedicated window",
-            "message": "popup and display the preview in a dedicated window",
-            "translation": "popup and display the preview in a dedicated window",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Open File Location",
-            "message": "Open File Location",
-            "translation": "Open File Location",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Open Folder Location",
-            "message": "Open Folder Location",
-            "translation": "Open Folder Location",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Remove “{Text}”",
-            "message": "Remove “{Text}”",
-            "translation": "Remove “{Text}”",
-            "translatorComment": "Copied from source.",
-            "placeholders": [
-                {
-                    "id": "Text",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "issue.Text"
-                }
-            ],
-            "fuzzy": true
-        },
-        {
-            "id": "Remove duplicate word",
-            "message": "Remove duplicate word",
-            "translation": "Remove duplicate word",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Replace with:",
-            "message": "Replace with:",
-            "translation": "Replace with:",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Ignore",
-            "message": "Ignore",
-            "translation": "Ignore",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Add to user dictionary",
-            "message": "Add to user dictionary",
-            "translation": "Add to user dictionary",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Add to project dictionary",
-            "message": "Add to project dictionary",
-            "translation": "Add to project dictionary",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Add to file dictionary",
-            "message": "Add to file dictionary",
-            "translation": "Add to file dictionary",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Grammar checker is not running",
-            "message": "Grammar checker is not running",
-            "translation": "Grammar checker is not running",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "No quick fixes available",
-            "message": "No quick fixes available",
-            "translation": "No quick fixes available",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "The text has not been checked yet, please try again",
-            "message": "The text has not been checked yet, please try again",
-            "translation": "The text has not been checked yet, please try again",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Grammar checker failed",
-            "message": "Grammar checker failed",
-            "translation": "Grammar checker failed",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Too large for grammar check",
-            "message": "Too large for grammar check",
-            "translation": "Too large for grammar check",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "1 writing issue",
-            "message": "1 writing issue",
-            "translation": "1 writing issue",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "{Issues} writing issues",
-            "message": "{Issues} writing issues",
-            "translation": "{Issues} writing issues",
-            "translatorComment": "Copied from source.",
-            "placeholders": [
-                {
-                    "id": "Issues",
-                    "string": "%[1]d",
-                    "type": "int",
-                    "underlyingType": "int",
-                    "argNum": 1,
-                    "expr": "len(g.shown.Issues)"
-                }
-            ],
-            "fuzzy": true
-        },
-        {
-            "id": "Quick Fix",
-            "message": "Quick Fix",
-            "translation": "Quick Fix",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2574,6 +2716,647 @@
             "id": "There is no Harper download for this platform. Please set the path of the harper-ls executable below.",
             "message": "There is no Harper download for this platform. Please set the path of the harper-ls executable below.",
             "translation": "There is no Harper download for this platform. Please set the path of the harper-ls executable below.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Version",
+            "message": "Version",
+            "translation": "Version",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Preview In Browser",
+            "message": "Preview In Browser",
+            "translation": "Preview In Browser",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.",
+            "message": "When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.",
+            "translation": "When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Enable Partial Preview",
+            "message": "Enable Partial Preview",
+            "translation": "Enable Partial Preview",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The previewer will only render pages inside the viewport if enabled. This improves performance especially for large document.",
+            "message": "The previewer will only render pages inside the viewport if enabled. This improves performance especially for large document.",
+            "translation": "The previewer will only render pages inside the viewport if enabled. This improves performance especially for large document.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Debug Log",
+            "message": "Debug Log",
+            "translation": "Debug Log",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.",
+            "message": "When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.",
+            "translation": "When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Power Saving",
+            "message": "Power Saving",
+            "translation": "Power Saving",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.",
+            "message": "When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.",
+            "translation": "When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Language Server",
+            "message": "Language Server",
+            "translation": "Language Server",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Keyboard Shortcuts",
+            "message": "Keyboard Shortcuts",
+            "translation": "Keyboard Shortcuts",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Search by name or shortcut",
+            "message": "Search by name or shortcut",
+            "translation": "Search by name or shortcut",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Reset All",
+            "message": "Reset All",
+            "translation": "Reset All",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Add Shortcut",
+            "message": "Add Shortcut",
+            "translation": "Add Shortcut",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Reset to Default",
+            "message": "Reset to Default",
+            "translation": "Reset to Default",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Press the new shortcut, or Esc to cancel",
+            "message": "Press the new shortcut, or Esc to cancel",
+            "translation": "Press the new shortcut, or Esc to cancel",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Already used by: {Jointitles__}",
+            "message": "Already used by: {Jointitles__}",
+            "translation": "Already used by: {Jointitles__}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Jointitles__",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strings.Join(titles, \", \")"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Language",
+            "message": "Language",
+            "translation": "Language",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Set the displaying language of the user interface.",
+            "message": "Set the displaying language of the user interface.",
+            "translation": "Set the displaying language of the user interface.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "UI Text Size",
+            "message": "UI Text Size",
+            "translation": "UI Text Size",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Set font size for the user interface. The unit is in scale-independent pixel (sp).",
+            "message": "Set font size for the user interface. The unit is in scale-independent pixel (sp).",
+            "translation": "Set font size for the user interface. The unit is in scale-independent pixel (sp).",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "UI Font Family",
+            "message": "UI Font Family",
+            "translation": "UI Font Family",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
+            "message": "Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
+            "translation": "Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Font Family",
+            "message": "Font Family",
+            "translation": "Font Family",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Theme",
+            "message": "Theme",
+            "translation": "Theme",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Choose your favorite color theme for the user interface.",
+            "message": "Choose your favorite color theme for the user interface.",
+            "translation": "Choose your favorite color theme for the user interface.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "File Explorer Position",
+            "message": "File Explorer Position",
+            "translation": "File Explorer Position",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The side of the window where the file explorer is shown.",
+            "message": "The side of the window where the file explorer is shown.",
+            "translation": "The side of the window where the file explorer is shown.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Left",
+            "message": "Left",
+            "translation": "Left",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Right",
+            "message": "Right",
+            "translation": "Right",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "AI Assistant Position",
+            "message": "AI Assistant Position",
+            "translation": "AI Assistant Position",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The assistant can be docked at a side of the window, or opened in a tab.",
+            "message": "The assistant can be docked at a side of the window, or opened in a tab.",
+            "translation": "The assistant can be docked at a side of the window, or opened in a tab.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Tab",
+            "message": "Tab",
+            "translation": "Tab",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "External Typst Compiler Path",
+            "message": "External Typst Compiler Path",
+            "translation": "External Typst Compiler Path",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
+            "message": "Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
+            "translation": "Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "External LSP Server(Tinymist) Path",
+            "message": "External LSP Server(Tinymist) Path",
+            "translation": "External LSP Server(Tinymist) Path",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
+            "message": "Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
+            "translation": "Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Check Update",
+            "message": "Check Update",
+            "translation": "Check Update",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
+            "message": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
+            "translation": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "General",
+            "message": "General",
+            "translation": "General",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Auto Save Interval",
+            "message": "Auto Save Interval",
+            "translation": "Auto Save Interval",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Set the auto save delay (in seconds), cannot be completely disabled.",
+            "message": "Set the auto save delay (in seconds), cannot be completely disabled.",
+            "translation": "Set the auto save delay (in seconds), cannot be completely disabled.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
+            "message": "Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
+            "translation": "Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Text Size",
+            "message": "Text Size",
+            "translation": "Text Size",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Set font size for the editor. The unit is in scale-independent pixel (sp).",
+            "message": "Set font size for the editor. The unit is in scale-independent pixel (sp).",
+            "translation": "Set font size for the editor. The unit is in scale-independent pixel (sp).",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Font Weight",
+            "message": "Font Weight",
+            "translation": "Font Weight",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Set the expected weight (or boldness) of the text. This is for variable fonts only.",
+            "message": "Set the expected weight (or boldness) of the text. This is for variable fonts only.",
+            "translation": "Set the expected weight (or boldness) of the text. This is for variable fonts only.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Line Height Scale",
+            "message": "Line Height Scale",
+            "translation": "Line Height Scale",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.",
+            "message": "Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.",
+            "translation": "Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Indentation",
+            "message": "Indentation",
+            "translation": "Indentation",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
+            "message": "Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
+            "translation": "Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
+            "message": "Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
+            "translation": "Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Typst",
+            "message": "Typst",
+            "translation": "Typst",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Package Dir",
+            "message": "Package Dir",
+            "translation": "Package Dir",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.",
+            "message": "Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.",
+            "translation": "Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Package Cache Dir",
+            "message": "Package Cache Dir",
+            "translation": "Package Cache Dir",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.",
+            "message": "Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.",
+            "translation": "Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Extra Font Path",
+            "message": "Extra Font Path",
+            "translation": "Extra Font Path",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.",
+            "message": "The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.",
+            "translation": "The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Export Dir",
+            "message": "Export Dir",
+            "translation": "Export Dir",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.",
+            "message": "The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.",
+            "translation": "The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Load External Inputs",
+            "message": "Load External Inputs",
+            "translation": "Load External Inputs",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.",
+            "message": "Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.",
+            "translation": "Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Ignore System Fonts",
+            "message": "Ignore System Fonts",
+            "translation": "Ignore System Fonts",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.",
+            "message": "Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.",
+            "translation": "Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Ignore Compiler Embedded Fonts",
+            "message": "Ignore Compiler Embedded Fonts",
+            "translation": "Ignore Compiler Embedded Fonts",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Ignore embedded Fonts or not. This only works when exporting files.",
+            "message": "Ignore embedded Fonts or not. This only works when exporting files.",
+            "translation": "Ignore embedded Fonts or not. This only works when exporting files.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Generate Dependencies file",
+            "message": "Generate Dependencies file",
+            "translation": "Generate Dependencies file",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Write dependencies of the file compiled to a file named deps.json in your project directory.",
+            "message": "Write dependencies of the file compiled to a file named deps.json in your project directory.",
+            "translation": "Write dependencies of the file compiled to a file named deps.json in your project directory.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "TPIX",
+            "message": "TPIX",
+            "translation": "TPIX",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "API Key:",
+            "message": "API Key:",
+            "translation": "API Key:",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Paste your API Key issued from TPIX server to start using TPIX service.",
+            "message": "Paste your API Key issued from TPIX server to start using TPIX service.",
+            "translation": "Paste your API Key issued from TPIX server to start using TPIX service.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
+            "message": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
+            "translation": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "To learn more about TPIX, go to",
+            "message": "To learn more about TPIX, go to",
+            "translation": "To learn more about TPIX, go to",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Check new version",
+            "message": "Check new version",
+            "translation": "Check new version",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Changelog",
+            "message": "Changelog",
+            "translation": "Changelog",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Release Time",
+            "message": "Release Time",
+            "translation": "Release Time",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Go to download",
+            "message": "Go to download",
+            "translation": "Go to download",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "About",
+            "message": "About",
+            "translation": "About",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Console",
+            "message": "Console",
+            "translation": "Console",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "git checkout {Name} failed: {Err}",
+            "message": "git checkout {Name} failed: {Err}",
+            "translation": "git checkout {Name} failed: {Err}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "info.Name"
+                },
+                {
+                    "id": "Err",
+                    "string": "%[2]v",
+                    "type": "error",
+                    "underlyingType": "interface{Error() string}",
+                    "argNum": 2,
+                    "expr": "err"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Width: {X}, Height: {Y}",
+            "message": "Width: {X}, Height: {Y}",
+            "translation": "Width: {X}, Height: {Y}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "X",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "src.Size().X"
+                },
+                {
+                    "id": "Y",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "src.Size().Y"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "popup and display the preview in a dedicated window",
+            "message": "popup and display the preview in a dedicated window",
+            "translation": "popup and display the preview in a dedicated window",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open File Location",
+            "message": "Open File Location",
+            "translation": "Open File Location",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open Folder Location",
+            "message": "Open Folder Location",
+            "translation": "Open Folder Location",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         }
