@@ -38,11 +38,13 @@ type (
 )
 
 var (
-	openFolder     = icons.NewSvgIcon(icons.FolderOpen)
-	newFolder      = icons.NewSvgIcon(icons.FolderPlus)
-	newFileIcon    = icons.NewSvgIcon(icons.FilePlus)
-	collapseIcon   = icons.NewSvgIcon(icons.ChevronsDownUp)
-	switchSideIcon = icons.NewSvgIcon(icons.ArrowLeftRight)
+	openFolder       = icons.NewSvgIcon(icons.FolderOpen)
+	newFolder        = icons.NewSvgIcon(icons.FolderPlus)
+	newFileIcon      = icons.NewSvgIcon(icons.FilePlus)
+	collapseIcon     = icons.NewSvgIcon(icons.ChevronsDownUp)
+	switchSideIcon   = icons.NewSvgIcon(icons.ArrowLeftRight)
+	newWindowIcon    = icons.NewSvgIcon(icons.AppWindow)
+	closeProjectIcon = icons.NewSvgIcon(icons.FolderX)
 )
 
 type FileTreeNav struct {
@@ -92,14 +94,25 @@ func NewFileTreeNav(title string, srv *service.ServiceFacade, vm view.ViewManage
 			panic("not a path")
 		}
 
-		ftn.queue.Post(func() { ftn.switchProject(path) })
+		ftn.queue.Post(func() { ftn.OpenPath(path) })
 	})
 
 	return ftn
 }
 
 func (tn *FileTreeNav) switchProject(path string) {
+	if abs, err := filepath.Abs(path); err == nil {
+		path = abs
+	}
 	if tn.tree != nil && path == tn.tree.Root() {
+		return
+	}
+	if !tn.srv.ClaimProject(path) {
+		if tn.openAfterSwitch != "" {
+			path = tn.openAfterSwitch
+			tn.openAfterSwitch = ""
+		}
+		tn.srv.ShowProject(path)
 		return
 	}
 	tn.saveLastWorkplace()
@@ -121,6 +134,20 @@ func (tn *FileTreeNav) OpenPath(path string) {
 	if err := tn.OpenFile(path); err != nil {
 		tn.notify(err.Error(), 1)
 	}
+}
+
+// CloseProject closes the project and all its files. They are opened again with the
+// project.
+func (tn *FileTreeNav) CloseProject() {
+	if tn.tree == nil {
+		return
+	}
+	tn.saveLastWorkplace()
+	tn.tree.Close()
+	tn.tree = nil
+	tn.newRoot, tn.openAfterSwitch, tn.revealed = "", "", ""
+	tn.focusPending, tn.createPending = false, false
+	tn.srv.CloseProject()
 }
 
 // OpenFile opens a file in the view for its type.
@@ -288,7 +315,11 @@ func (tn *FileTreeNav) projectItems() []widgets.MenuItem {
 	items := []widgets.MenuItem{
 		{Label: i18n.Translate("Open File or Folder"), Detail: km.Label(keymap.OpenPath), Icon: openFolder, OnClick: func() { tn.run(keymap.OpenPath) }},
 		{Label: i18n.Translate("New Project"), Detail: km.Label(keymap.NewProject), Icon: newFolder, OnClick: func() { tn.run(keymap.NewProject) }},
+		{Label: i18n.Translate("New Window"), Detail: km.Label(keymap.NewWindow), Icon: newWindowIcon, OnClick: func() { tn.run(keymap.NewWindow) }},
 		{Label: i18n.Translate("Move Explorer to the Other Side"), Detail: km.Label(keymap.MoveExplorer), Icon: switchSideIcon, OnClick: func() { tn.run(keymap.MoveExplorer) }},
+	}
+	if tn.tree != nil {
+		items = append(items, widgets.MenuItem{Label: i18n.Translate("Close Project"), Detail: km.Label(keymap.CloseProject), Icon: closeProjectIcon, OnClick: func() { tn.run(keymap.CloseProject) }})
 	}
 	if recent := RecentProjects(tn.srv, 20); len(recent) > 0 {
 		items = append(items, widgets.MenuItem{}, widgets.MenuItem{Label: i18n.Translate("Recent Projects")})

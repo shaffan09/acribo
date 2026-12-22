@@ -5,14 +5,16 @@ import (
 	"log"
 	"runtime"
 	"strings"
+	"sync"
 
 	"looz.ws/typstify/service/settings"
 	"looz.ws/typstify/utils"
 )
 
 var (
-	// Use a singleton to serve a workspace.
-	lspClient  *Client
+	// clients are the clients of the opened projects.
+	clients    = make(map[string]*Client)
+	clientsMu  sync.Mutex
 	version    string
 	cmdBuilder utils.CmdBuilder
 )
@@ -34,16 +36,21 @@ func SetupCmdBuilder(externalExe string) {
 	cmdBuilder.Check()
 }
 
+// GetLspClient returns the client of a project. It is started if necessary, and runs until
+// StopLsp is called. It returns nil if no project is open or if it cannot be started.
 func GetLspClient(workspace string, setting *settings.Settings) *Client {
-	if lspClient != nil && lspClient.server.Workspace() == workspace {
-		return lspClient
+	if workspace == "" {
+		return nil
 	}
 
-	if lspClient != nil {
-		lspClient.Stop()
+	clientsMu.Lock()
+	defer clientsMu.Unlock()
+	if client := clients[workspace]; client != nil {
+		return client
 	}
 
-	lspClient = newTinymistClient(workspace)
+	lspClient := newTinymistClient(workspace)
+	clients[workspace] = lspClient
 	err := lspClient.Start(context.Background(), setting)
 	if err != nil {
 		log.Println("LSP client setup failed: ", err)
@@ -54,9 +61,14 @@ func GetLspClient(workspace string, setting *settings.Settings) *Client {
 	return lspClient
 }
 
-func StopLsp() {
-	if lspClient != nil {
-		lspClient.Stop()
+// StopLsp stops the client of a project.
+func StopLsp(workspace string) {
+	clientsMu.Lock()
+	client := clients[workspace]
+	delete(clients, workspace)
+	clientsMu.Unlock()
+	if client != nil {
+		client.Stop()
 	}
 }
 

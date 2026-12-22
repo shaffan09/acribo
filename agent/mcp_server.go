@@ -84,6 +84,13 @@ func (s *McpServer) Run() error {
 			address = fmt.Sprintf("127.0.0.1:%d", s.port)
 		}
 		listener, err := net.Listen("tcp4", address)
+		if err != nil && s.port > 0 {
+			// The fixed port may be used by another window.
+			log.Printf("mcp server: %v, using a random port", err)
+			s.port = 0
+			address = "127.0.0.1:0"
+			listener, err = net.Listen("tcp4", address)
+		}
 		if err != nil {
 			panic(err)
 		}

@@ -18,13 +18,17 @@ const (
 	SearchText     ID = "search.text"
 	CommandPalette ID = "search.commands"
 
-	OpenPath   ID = "file.open"
-	NewFile    ID = "file.new"
-	NewProject ID = "project.new"
-	CloseTab   ID = "tab.close"
-	NextTab    ID = "tab.next"
-	PrevTab    ID = "tab.previous"
-	Export     ID = "document.export"
+	OpenPath            ID = "file.open"
+	OpenPathInNewWindow ID = "file.openInNewWindow"
+	CloseProject        ID = "project.close"
+	NewWindow           ID = "window.new"
+	CloseWindow         ID = "window.close"
+	NewFile             ID = "file.new"
+	NewProject          ID = "project.new"
+	CloseTab            ID = "tab.close"
+	NextTab             ID = "tab.next"
+	PrevTab             ID = "tab.previous"
+	Export              ID = "document.export"
 
 	ToggleExplorer  ID = "view.explorer"
 	ToggleOutline   ID = "view.outline"
@@ -87,8 +91,12 @@ var commands = []Command{
 	{CommandPalette, "Search", "Show All Commands", Global, []string{"mod+shift+p", "f1"}},
 
 	{OpenPath, "File", "Open File or Folder", Global, []string{"mod+o"}},
+	{OpenPathInNewWindow, "File", "Open File or Folder in New Window", Global, nil},
 	{NewFile, "File", "New File", Global, []string{"mod+n"}},
-	{NewProject, "File", "New Project", Global, []string{"mod+shift+n"}},
+	{NewProject, "File", "New Project", Global, []string{"mod+alt+n"}},
+	{CloseProject, "File", "Close Project", Global, []string{"mod+k f"}},
+	{NewWindow, "File", "New Window", Global, []string{"mod+shift+n"}},
+	{CloseWindow, "File", "Close Window", Global, []string{"mod+shift+w"}},
 	{CloseTab, "File", "Close Tab", Global, []string{"mod+w"}},
 	{NextTab, "File", "Next Tab", Global, []string{"ctrl+tab", "mod+shift+]"}},
 	{PrevTab, "File", "Previous Tab", Global, []string{"ctrl+shift+tab", "mod+shift+["}},

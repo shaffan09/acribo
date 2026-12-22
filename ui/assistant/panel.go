@@ -106,6 +106,9 @@ func (p *Panel) Focus() {
 	p.showHistory = false
 }
 
+// Focused reports whether the message box has the keyboard focus.
+func (p *Panel) Focused(gtx C) bool { return p.chat != nil && p.chat.Focused(gtx) }
+
 // NewChat starts a new conversation.
 func (p *Panel) NewChat() {
 	p.closeChat()

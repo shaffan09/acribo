@@ -209,9 +209,9 @@ func (p *Previewer) ToggleMode() {
 
 	p.srv.Workspace().SetPreviewMode(string(p.previewMode))
 	p.srv.RestartPreview(context.Background(), func() {
-		serverAddr := p.srv.PreviewService().Address()
-		if serverAddr != "" {
-			p.Navigate(serverAddr)
+		// The project may be closed in the meantime.
+		if previewSrv := p.srv.PreviewService(); previewSrv != nil && previewSrv.Address() != "" {
+			p.Navigate(previewSrv.Address())
 		}
 	})
 
@@ -219,10 +219,9 @@ func (p *Previewer) ToggleMode() {
 
 func (p *Previewer) Restart() {
 	p.srv.RestartPreview(context.Background(), func() {
-		serverAddr := p.srv.PreviewService().Address()
-
-		if serverAddr != "" {
-			p.Navigate(serverAddr)
+		// The project may be closed in the meantime.
+		if previewSrv := p.srv.PreviewService(); previewSrv != nil && previewSrv.Address() != "" {
+			p.Navigate(previewSrv.Address())
 		}
 	})
 }

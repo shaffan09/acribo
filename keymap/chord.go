@@ -16,11 +16,34 @@ import (
 // isMac is true if shortcuts follow the conventions of macOS.
 const isMac = runtime.GOOS == "darwin"
 
-// Chord is a key pressed together with modifiers. The zero value is not a valid chord.
+// Chord is a key pressed together with modifiers, optionally followed by a second one like
+// in Cmd+K F. The zero value is not a valid chord.
 type Chord struct {
 	Modifiers key.Modifiers
 	// Name is the key without the effect of Shift, e.g. "[" instead of "{".
 	Name key.Name
+	// Then is the second key, which does not need a modifier. It is empty for most chords.
+	Then Stroke
+}
+
+// Stroke is the second key of a chord.
+type Stroke struct {
+	Modifiers key.Modifiers
+	Name      key.Name
+}
+
+// First returns the chord without its second key.
+func (c Chord) First() Chord { return Chord{Modifiers: c.Modifiers, Name: c.Name} }
+
+// Second returns the second key as a chord, and false if there is none.
+func (c Chord) Second() (Chord, bool) {
+	return Chord{Modifiers: c.Then.Modifiers, Name: c.Then.Name}, c.Then.Name != ""
+}
+
+// Followed returns the chord with a second key.
+func (c Chord) Followed(second Chord) Chord {
+	c.Then = Stroke{Modifiers: second.Modifiers, Name: second.Name}
+	return c
 }
 
 // shiftedKeys maps keys to the names reported by the platform if Shift is pressed. Only
@@ -58,8 +81,30 @@ var keyLabels = map[key.Name]string{
 }
 
 // ParseChord parses a chord like "mod+shift+e". The modifiers are mod, ctrl, alt, shift
-// and super, where mod is Command on macOS and Ctrl on other platforms.
+// and super, where mod is Command on macOS and Ctrl on other platforms. A second key is
+// separated by a space, like in "mod+k f".
 func ParseChord(s string) (Chord, error) {
+	c, err := parseStroke(s)
+	if err == nil {
+		return c, nil
+	}
+	s = strings.TrimSpace(s)
+	idx := strings.LastIndexAny(s, " \t")
+	if idx < 0 {
+		return Chord{}, err
+	}
+	first, err := parseStroke(s[:idx])
+	if err != nil {
+		return Chord{}, err
+	}
+	second, err := parseStroke(s[idx+1:])
+	if err != nil {
+		return Chord{}, err
+	}
+	return first.Followed(second), nil
+}
+
+func parseStroke(s string) (Chord, error) {
 	var c Chord
 
 	rest := strings.ToLower(strings.TrimSpace(s))
@@ -131,6 +176,10 @@ func (c Chord) Names() []key.Name {
 
 // String returns the chord in the format of the settings file.
 func (c Chord) String() string {
+	if second, ok := c.Second(); ok {
+		return c.First().String() + " " + second.String()
+	}
+
 	var parts []string
 	mods := c.Modifiers
 	if mods.Contain(key.ModShortcut) {
@@ -158,6 +207,10 @@ func (c Chord) String() string {
 
 // Keys returns the labels of the keys in the order in which they are displayed.
 func (c Chord) Keys() []string {
+	if second, ok := c.Second(); ok {
+		return append(c.First().Keys(), second.Keys()...)
+	}
+
 	type modLabel struct {
 		mod   key.Modifiers
 		label string
@@ -183,6 +236,10 @@ func (c Chord) Keys() []string {
 
 // Label returns the text to display the chord, e.g. "⇧⌘E" or "Ctrl+Shift+E".
 func (c Chord) Label() string {
+	if second, ok := c.Second(); ok {
+		return c.First().Label() + " " + second.Label()
+	}
+
 	sep := "+"
 	if isMac {
 		sep = ""
@@ -202,6 +259,13 @@ var textChords = []string{
 
 // Validate reports why the chord cannot be used as a shortcut.
 func (c Chord) Validate() error {
+	if second, ok := c.Second(); ok {
+		if second.Name == key.NameEscape {
+			return fmt.Errorf("%s cancels a shortcut", second.Label())
+		}
+		return c.First().Validate()
+	}
+
 	if c.Name == "" {
 		return fmt.Errorf("no key is pressed")
 	}

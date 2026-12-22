@@ -37,6 +37,9 @@ Change both in *Settings > General*, with the menus of the panels, or with the c
 | Search text in the project | `Cmd+Shift+F` | `Ctrl+Shift+F` |
 | Show all commands | `Cmd+Shift+P`, `F1` | `Ctrl+Shift+P`, `F1` |
 | Open a file or folder | `Cmd+O` | `Ctrl+O` |
+| Close the project | `Cmd+K` `F` | `Ctrl+K` `F` |
+| New window | `Cmd+Shift+N` | `Ctrl+Shift+N` |
+| Close the window | `Cmd+Shift+W` | `Ctrl+Shift+W` |
 | File explorer | `Cmd+Shift+E` | `Ctrl+Shift+E` |
 | Outline | `Cmd+Shift+O` | `Ctrl+Shift+O` |
 | Show or hide the sidebar | `Cmd+B` | `Ctrl+B` |
@@ -44,6 +47,8 @@ Change both in *Settings > General*, with the menus of the panels, or with the c
 | Preview | `Cmd+Shift+V` | `Ctrl+Shift+V` |
 | Console | `Cmd+J` | `Ctrl+J` |
 | Settings | `Cmd+,` | `Ctrl+,` |
+
+Each window has its own project. A project which is already open in another window is shown there. As `Cmd+K` is also the first key of `Cmd+K F`, it opens the search after a short delay, while `Cmd+P` opens it immediately.
 
 All shortcuts can be changed in *Settings > Keyboard Shortcuts*. In the chat, press `Enter` to send a message and `Shift+Enter` to start a new line.
 

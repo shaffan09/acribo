@@ -3359,6 +3359,41 @@
             "translation": "Open Folder Location",
             "translatorComment": "Copied from source.",
             "fuzzy": true
+        },
+        {
+            "id": "Open File or Folder in New Window",
+            "message": "Open File or Folder in New Window",
+            "translation": "Open File or Folder in New Window",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Close Project",
+            "message": "Close Project",
+            "translation": "Close Project",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "New Window",
+            "message": "New Window",
+            "translation": "New Window",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Close Window",
+            "message": "Close Window",
+            "translation": "Close Window",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Enter to save, or press a second key",
+            "message": "Enter to save, or press a second key",
+            "translation": "Enter to save, or press a second key",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
         }
     ]
 }

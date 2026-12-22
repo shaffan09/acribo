@@ -151,6 +151,12 @@ func (p *Palette) Open(mode Mode) {
 	p.refresh()
 }
 
+// Type inserts text at the caret.
+func (p *Palette) Type(text string) {
+	p.input.Insert(text)
+	p.refresh()
+}
+
 // Close hides the palette.
 func (p *Palette) Close() {
 	p.visible = false

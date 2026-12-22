@@ -48,12 +48,44 @@ type AppState struct {
 	WindowSize []int
 }
 
+// workspaceStore keeps the state of the projects and the application. It is shared by all
+// windows, as the database can be opened only once.
+type workspaceStore struct {
+	db            *bolt.DB
+	stateIndex    *utils.Bucket[utils.SKey, WorkspaceState]
+	appStateIndex *utils.Bucket[utils.SKey, AppState]
+
+	mu sync.Mutex
+	// recent caches all projects, the last opened one first. It is nil if it is outdated.
+	recent []WorkspaceState
+}
+
+func newWorkspaceStore(dataDir string) *workspaceStore {
+	db := openDB(filepath.Join(dataDir, "recent.db"))
+	return &workspaceStore{
+		db:            db,
+		stateIndex:    utils.NewBucket[utils.SKey]("recent-projects", db, &utils.JsonEncoder[WorkspaceState]{}),
+		appStateIndex: utils.NewBucket[utils.SKey]("app-state", db, &utils.JsonEncoder[AppState]{}),
+	}
+}
+
+func (st *workspaceStore) Close() {
+	if err := st.db.Close(); err != nil {
+		log.Println("close database failed: ", err)
+	}
+}
+
+func (st *workspaceStore) save(project WorkspaceState) {
+	st.stateIndex.Save(utils.SKey(project.Path), project)
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	st.recent = nil
+}
+
+// WorkspaceService manages the project of a window.
 type WorkspaceService struct {
-	db               *bolt.DB
-	stateIndex       *utils.Bucket[utils.SKey, WorkspaceState]
-	appStateIndex    *utils.Bucket[utils.SKey, AppState]
+	store            *workspaceStore
 	currentWorkspace WorkspaceState
-	allCache         []WorkspaceState
 
 	appState AppState
 	// mu guards the switching/reading of currentWorkspace as well as the
@@ -76,18 +108,12 @@ type WorkspaceService struct {
 
 const gitDebounceInterval = 500 * time.Millisecond
 
-func NewWorkspaceService(dataDir string, eventBus *bus.EventBus) *WorkspaceService {
-	db := openDB(filepath.Join(dataDir, "recent.db"))
-	stateIndex := utils.NewBucket[utils.SKey]("recent-projects", db, &utils.JsonEncoder[WorkspaceState]{})
-	appStateIndex := utils.NewBucket[utils.SKey]("app-state", db, &utils.JsonEncoder[AppState]{})
-
+func newWorkspaceService(store *workspaceStore, eventBus *bus.EventBus) *WorkspaceService {
 	return &WorkspaceService{
-		db:            db,
-		stateIndex:    stateIndex,
-		appStateIndex: appStateIndex,
-		fileWatcher:   NewWorkspaceFileWatcher(eventBus),
-		eventBus:      eventBus,
-		gitRepoState:  &GitRepoState{},
+		store:        store,
+		fileWatcher:  NewWorkspaceFileWatcher(eventBus),
+		eventBus:     eventBus,
+		gitRepoState: &GitRepoState{},
 	}
 }
 
@@ -97,15 +123,14 @@ func (rp *WorkspaceService) SwitchWorkspace(projectDir string) {
 	lastWorkspaceDir := rp.currentWorkspace.Path
 
 	// restore or build states for the new workspace.
-	project, err := rp.stateIndex.Get(utils.SKey(projectDir))
+	project, err := rp.store.stateIndex.Get(utils.SKey(projectDir))
 	if err == nil {
 		rp.currentWorkspace = project
 		rp.currentWorkspace.LastAccessAt = time.Now()
 	} else {
 		rp.currentWorkspace = WorkspaceState{Path: projectDir, LastAccessAt: time.Now()}
 	}
-	rp.stateIndex.Save(utils.SKey(projectDir), rp.currentWorkspace)
-	rp.allCache = rp.allCache[:0] // invalidate cache
+	rp.store.save(rp.currentWorkspace)
 	rp.entryFile = rp.resolveEntryFileLocked()
 	rp.mu.Unlock()
 
@@ -123,6 +148,25 @@ func (rp *WorkspaceService) SwitchWorkspace(projectDir string) {
 
 }
 
+// CloseWorkspace closes the project.
+func (rp *WorkspaceService) CloseWorkspace() {
+	rp.mu.Lock()
+	dir := rp.currentWorkspace.Path
+	rp.currentWorkspace = WorkspaceState{}
+	rp.entryFile = ""
+	rp.mu.Unlock()
+	if dir != "" {
+		rp.unwatchGitRepo(dir)
+	}
+
+	rp.gitMu.Lock()
+	defer rp.gitMu.Unlock()
+	if rp.gitDebounceTimer != nil {
+		rp.gitDebounceTimer.Stop()
+	}
+	rp.gitRepoState = &GitRepoState{}
+}
+
 func (rp *WorkspaceService) SaveSnapshot(treeState *filetree.TreeState, openedFiles []string) {
 	rp.mu.Lock()
 	defer rp.mu.Unlock()
@@ -132,7 +176,7 @@ func (rp *WorkspaceService) SaveSnapshot(treeState *filetree.TreeState, openedFi
 	}
 	rp.currentWorkspace.TreeState = treeState
 	rp.currentWorkspace.OpenedFiles = openedFiles
-	rp.stateIndex.Save(utils.SKey(rp.currentWorkspace.Path), rp.currentWorkspace)
+	rp.store.save(rp.currentWorkspace)
 }
 
 func (rp *WorkspaceService) Current() *WorkspaceState {
@@ -140,11 +184,13 @@ func (rp *WorkspaceService) Current() *WorkspaceState {
 }
 
 func (rp *WorkspaceService) GetHistory(maxSize int) []WorkspaceState {
-	if len(rp.allCache) > 0 {
-		return rp.allCache
+	rp.store.mu.Lock()
+	defer rp.store.mu.Unlock()
+	if recent := rp.store.recent; recent != nil {
+		return recent[:min(len(recent), maxSize)]
 	}
 
-	all, err := rp.stateIndex.GetAll()
+	all, err := rp.store.stateIndex.GetAll()
 	if err != nil {
 		log.Println("get recent projects failed: ", err)
 		return nil
@@ -154,10 +200,10 @@ func (rp *WorkspaceService) GetHistory(maxSize int) []WorkspaceState {
 		return -a.LastAccessAt.Compare(b.LastAccessAt)
 	})
 
-	rp.allCache = append(rp.allCache, all[:min(len(all), maxSize)]...)
-	rp.shortenPaths(&rp.allCache)
+	rp.shortenPaths(&all)
+	rp.store.recent = all
 
-	return rp.allCache
+	return all[:min(len(all), maxSize)]
 }
 
 func (rp *WorkspaceService) shortenPaths(all *[]WorkspaceState) {
@@ -192,7 +238,7 @@ func (rp *WorkspaceService) RememberWindowSize(x, y int) {
 
 func (rp *WorkspaceService) GetAppState() *AppState {
 	if rp.appState.WindowSize == nil {
-		appState, err := rp.appStateIndex.Get(appStateKey)
+		appState, err := rp.store.appStateIndex.Get(appStateKey)
 		if err != nil {
 			return nil
 		}
@@ -203,10 +249,8 @@ func (rp *WorkspaceService) GetAppState() *AppState {
 }
 
 func (rp *WorkspaceService) Close() {
-	rp.appStateIndex.Save(appStateKey, rp.appState)
-
-	if rp.db != nil {
-		rp.db.Close()
+	if rp.appState.WindowSize != nil {
+		rp.store.appStateIndex.Save(appStateKey, rp.appState)
 	}
 
 	if rp.fileWatcher != nil {
@@ -447,6 +491,13 @@ func (rp *WorkspaceService) updateGitRepoState(workspaceRoot string) {
 		Branch:      branch,
 		Changes:     utils.GitRepoStatus(workspaceRoot),
 		AllBranches: allBranches,
+	}
+
+	rp.mu.Lock()
+	current := rp.currentWorkspace.Path
+	rp.mu.Unlock()
+	if workspaceRoot != current {
+		return // The project was closed in the meantime.
 	}
 
 	rp.gitMu.Lock()

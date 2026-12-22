@@ -4,6 +4,7 @@ import (
 	"image"
 	"image/color"
 	"strings"
+	"time"
 
 	"gioui.org/font"
 	"gioui.org/io/event"
@@ -67,10 +68,15 @@ type recorder struct {
 	// index is the shortcut to replace, or -1 to add one.
 	index int
 	// chord is the new shortcut, which is used by the commands in conflicts.
-	chord     keymap.Chord
+	chord keymap.Chord
+	// until is the time to wait for a second key. It is zero if none is expected.
+	until     time.Time
 	conflicts []keymap.Command
 	err       error
 }
+
+// secondKeyDelay is the time to press the second key of a shortcut like Cmd+K F.
+const secondKeyDelay = 1200 * time.Millisecond
 
 func NewShortcutsView(km *keymap.Keymap) *ShortcutsView {
 	return &ShortcutsView{keymap: km, rows: make(map[keymap.ID]*shortcutRow)}
@@ -114,14 +120,33 @@ func (v *ShortcutsView) bind() {
 	v.recorder = recorder{}
 }
 
+// finish saves the recorded shortcut, unless it is already used.
+func (v *ShortcutsView) finish() {
+	r := &v.recorder
+	r.until = time.Time{}
+	if r.err = r.chord.Validate(); r.err != nil {
+		return
+	}
+	if r.conflicts = v.keymap.Conflicts(r.command, r.chord); len(r.conflicts) == 0 {
+		v.bind()
+	}
+}
+
 // updateRecorder handles the keys pressed while recording.
 func (v *ShortcutsView) updateRecorder(gtx C) {
 	r := &v.recorder
 	if !r.active {
 		return
 	}
-	// Otherwise the shortcuts would be executed instead of recorded.
-	v.keymap.Suspend()
+	defer func() {
+		if v.recorder.active {
+			// Otherwise the shortcuts would be executed instead of recorded.
+			v.keymap.Suspend()
+		} else {
+			// The new shortcut is active after the next frame.
+			gtx.Execute(op.InvalidateCmd{})
+		}
+	}()
 	if !r.started {
 		r.started = true
 		gtx.Execute(key.FocusCmd{Tag: r})
@@ -152,20 +177,32 @@ func (v *ShortcutsView) updateRecorder(gtx C) {
 				v.bind()
 				return
 			}
+			if e.Name == key.NameReturn && e.Modifiers == 0 && !r.until.IsZero() {
+				v.finish()
+				return
+			}
 			chord, ok := keymap.ChordOf(e)
 			if !ok {
 				continue
 			}
-			r.chord = chord
-			r.conflicts = nil
-			if r.err = chord.Validate(); r.err != nil {
-				continue
-			}
-			if r.conflicts = v.keymap.Conflicts(r.command, chord); len(r.conflicts) == 0 {
-				v.bind()
+			if !r.until.IsZero() {
+				r.chord = r.chord.Followed(chord)
+				v.finish()
 				return
 			}
+			r.chord = chord
+			r.conflicts = nil
+			if r.err = chord.Validate(); r.err == nil {
+				r.until = gtx.Now.Add(secondKeyDelay)
+			}
 		}
+	}
+	if !r.until.IsZero() {
+		if !gtx.Now.Before(r.until) {
+			v.finish()
+			return
+		}
+		gtx.Execute(op.InvalidateCmd{At: r.until})
 	}
 
 	// A new handler gets an event that it is not focused, so the events are not used here.
@@ -407,13 +444,24 @@ func (v *ShortcutsView) layoutRecorder(gtx C, th *theme.Theme) D {
 	}
 	macro := op.Record(gtx.Ops)
 	dims := card.Layout(gtx, func(gtx C) D {
-		if r.chord.Name != "" {
-			return widgets.KeyCaps(gtx, th, r.chord.Keys())
+		hint := func(gtx C, text string) D {
+			lb := material.Label(th.Theme, th.TextSize*0.9, text)
+			lb.Color = widgets.MutedColor(th)
+			lb.MaxLines = 1
+			return lb.Layout(gtx)
 		}
-		lb := material.Label(th.Theme, th.TextSize*0.9, i18n.Translate("Press the new shortcut, or Esc to cancel"))
-		lb.Color = widgets.MutedColor(th)
-		lb.MaxLines = 1
-		return lb.Layout(gtx)
+		if r.chord.Name == "" {
+			return hint(gtx, i18n.Translate("Press the new shortcut, or Esc to cancel"))
+		}
+		return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(8))}.Layout(gtx,
+			layout.Rigid(func(gtx C) D { return widgets.KeyCaps(gtx, th, r.chord.Keys()) }),
+			layout.Rigid(func(gtx C) D {
+				if r.until.IsZero() {
+					return D{}
+				}
+				return hint(gtx, i18n.Translate("Enter to save, or press a second key"))
+			}),
+		)
 	})
 	call := macro.Stop()
 

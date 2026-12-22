@@ -44,6 +44,10 @@ type UI struct {
 	deco        widget.Decorations
 	title       string
 	crashReport *CrashReport
+	// first is set for the window which is opened at the start of the application.
+	first bool
+	// onShow replaces bringing the window to the front in tests.
+	onShow func()
 }
 
 func (ui *UI) Loop(ctx context.Context) error {
@@ -54,9 +58,10 @@ func (ui *UI) Loop(ctx context.Context) error {
 		app.MinSize(unit.Dp(960), unit.Dp(640)),
 		app.Size(width, height),
 	)
-	ui.window.Perform(system.ActionCenter)
-
-	ui.registerViews()
+	if ui.first {
+		// The system places other windows, so that they do not cover each other.
+		ui.window.Perform(system.ActionCenter)
+	}
 
 	ui.srv.InitFileChooser(func() *explorer.FileChooser {
 		// init file explorer
@@ -85,19 +90,20 @@ func (ui *UI) Loop(ctx context.Context) error {
 		switch e := evt.(type) {
 		case app.DestroyEvent:
 			log.Println("exiting application")
-			ui.vm.OnClose()
-			ui.vm.Reset() // release resources.
+			ui.close()
 			return e.Err
 		case app.ConfigEvent:
 			ui.deco.Maximized = e.Config.Mode == app.Maximized
 			ui.title = e.Config.Title
 		case app.FrameEvent:
 			gtx := app.NewContext(&ops, e)
+			frameMu.Lock()
 			if ui.crashReport == nil {
 				ui.Layout(gtx)
 			} else {
 				ui.crashReport.Layout(gtx, ui.theme)
 			}
+			frameMu.Unlock()
 
 			e.Frame(gtx.Ops)
 			// update window size
@@ -140,6 +146,7 @@ func (ui *UI) registerViews() {
 
 	ui.vm = vm
 	ui.srv.SetViewManager(vm.ViewManager)
+	ui.srv.OnShow(ui.show)
 }
 
 func (ui *UI) getWindowSize() (width unit.Dp, height unit.Dp) {

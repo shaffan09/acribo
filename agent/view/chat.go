@@ -136,6 +136,9 @@ func (v *AgentChat) Focus(gtx C) {
 	gtx.Execute(key.FocusCmd{Tag: v.inputEditor.Editor})
 }
 
+// Focused reports whether the message box has the keyboard focus.
+func (v *AgentChat) Focused(gtx C) bool { return gtx.Focused(v.inputEditor.Editor) }
+
 func (v *AgentChat) Layout(gtx C, th *theme.Theme) D {
 	v.update(gtx)
 

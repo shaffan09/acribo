@@ -15,7 +15,6 @@ import (
 
 	"github.com/coder/acp-go-sdk"
 	"github.com/oligo/gioview/explorer"
-	gvimage "github.com/oligo/gioview/image"
 	"github.com/oligo/gioview/view"
 	"looz.ws/typstify/agent"
 	"looz.ws/typstify/keymap"
@@ -26,8 +25,6 @@ import (
 	"looz.ws/typstify/service/settings"
 	"looz.ws/typstify/typst"
 	"looz.ws/typstify/typst/pkg"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/version"
 	"looz.ws/typstify/widgets/console"
 )
 
@@ -35,7 +32,14 @@ const (
 	staticMcpServerPort = 5322
 )
 
+// ServiceFacade gives access to the services of a window.
 type ServiceFacade struct {
+	app *Application
+	// show brings the window to the front and opens a file or a folder in it.
+	show func(path string)
+	// closing are the services of closed projects which are still shutting down.
+	closing sync.WaitGroup
+
 	vm                 view.ViewManager
 	settings           *settings.Settings
 	eventbus           *bus.EventBus
@@ -51,6 +55,8 @@ type ServiceFacade struct {
 	acpMu              sync.Mutex
 	mcpServer          *agent.McpServer // the built-in mcp server
 	keymap             *keymap.Keymap
+	// closed is called after the window is closed, if it is set.
+	closed func()
 
 	currentProjectDir string
 	// sourceJump is the last click in the preview which is not handled yet.
@@ -61,18 +67,14 @@ type ServiceFacade struct {
 	PreviewOrigin image.Point
 }
 
-func NewService(ctx context.Context) *ServiceFacade {
-	eventbus := bus.NewEventBus(ctx, false)
-	s := newService(ctx, eventbus, settings.NewSettings(eventbus))
-	s.RegisterDevice()
-	return s
-}
-
-func newService(ctx context.Context, eventbus *bus.EventBus, st *settings.Settings) *ServiceFacade {
+func newService(app *Application) *ServiceFacade {
+	st := app.settings
+	eventbus := bus.NewEventBus(app.ctx, false)
 	s := &ServiceFacade{
+		app:          app,
 		eventbus:     eventbus,
 		settings:     st,
-		windowSrv:    NewWindowService(ctx, st),
+		windowSrv:    NewWindowService(app.ctx, st),
 		consoleState: console.NewConsoleState(1000),
 	}
 
@@ -94,17 +96,17 @@ func newService(ctx context.Context, eventbus *bus.EventBus, st *settings.Settin
 		}
 	})
 
-	s.workspaceSrv = NewWorkspaceService(st.General().RootDir, eventbus)
+	s.workspaceSrv = newWorkspaceService(app.store, eventbus)
 
 	// init executable lookup path.
 	lsp.SetupCmdBuilder(s.settings.General().ExternalTinymist)
 	typst.SetupCmdBuilder(s.settings.General().ExternalTypst)
 
-	shortcuts := st.Shortcuts()
-	s.keymap = keymap.New(shortcuts.Bindings)
-	s.keymap.OnChange(func(overrides map[string][]string) error {
-		shortcuts.Bindings = overrides
-		return shortcuts.Save()
+	s.keymap = app.newKeymap()
+	eventbus.Subscribe(s, "service.onShortcutsUpdate", bus.TopicSettingsUpdated, func(topic string, data interface{}) {
+		if st, ok := data.(*settings.ShortcutSettings); ok {
+			s.keymap.SetOverrides(st.Bindings)
+		}
 	})
 
 	return s
@@ -159,81 +161,84 @@ func (s *ServiceFacade) RefreshWindow() {
 	s.vm.Invalidate()
 }
 
+// Close stops the services of the window.
 func (s *ServiceFacade) Close(ctx context.Context) {
-	gvimage.ClearCache()
+	s.CloseProject()
+	s.app.remove(s)
+	s.closing.Wait()
+
 	s.workspaceSrv.Close()
 	s.windowSrv.Shutdown()
 	s.windowSrv.Wait()
-
-	if s.bibliographySrv != nil {
-		s.bibliographySrv.Close()
-	}
-
 	s.grammarSrv.CancelInstall()
-	s.grammarSrv.Stop()
-	lsp.StopLsp()
-	if s.previewSrv != nil {
-		s.previewSrv.Destroy(ctx)
-	}
-
-	s.stopAcpSessionManager(ctx)
-	if s.mcpServer != nil {
-		s.mcpServer.Shutdown(ctx)
+	if s.closed != nil {
+		s.closed()
 	}
 	log.Println("service down")
 }
 
-func (s *ServiceFacade) RegisterDevice() {
-	api := net.NewRemote()
-	go func(dev settings.Device) {
-		req := &net.DeviceInfo{
-			DeviceID:   dev.ID,
-			Hostname:   dev.Hostname,
-			OS:         dev.OS,
-			Platform:   dev.Platform,
-			AppVersion: version.BinVersion,
-		}
+// CheckUpdate returns the latest release if it is newer than the application. It is
+// requested only once.
+func (s *ServiceFacade) CheckUpdate() *net.ReleaseInfo { return s.app.update() }
 
-		tz, _ := time.Now().Zone()
-		req.Timezone = tz
+// OnShow sets the function which brings the window to the front, and opens a file or a
+// folder in it.
+func (s *ServiceFacade) OnShow(show func(path string)) { s.show = show }
 
-		err := api.RegisterDevice(req)
-		if err != nil {
-			log.Println("Register device failed: ", err)
-		}
-	}(s.settings.General().GetDeviceInfo())
+// OpenWindow opens another window, with a file or a folder if path is not empty.
+func (s *ServiceFacade) OpenWindow(path string) { s.app.OpenWindow(path) }
 
+// ShowProject shows path in the window which has opened its project, see
+// [Application.ShowProject].
+func (s *ServiceFacade) ShowProject(path string) bool { return s.app.ShowProject(path) }
+
+// ClaimProject has to be called before a project is opened. It returns false if the
+// project is open in another window.
+func (s *ServiceFacade) ClaimProject(dir string) bool { return s.app.claim(s, dir) }
+
+// CloseProject stops everything which belongs to the project. The editors must be closed
+// before.
+func (s *ServiceFacade) CloseProject() {
+	if s.currentProjectDir == "" {
+		return
+	}
+	dir := s.currentProjectDir
+	s.currentProjectDir = "" // an agent which is still starting is stopped, too
+	s.stopProject(dir)
+	s.Workspace().CloseWorkspace()
+	s.app.release(s)
 }
 
-func (s *ServiceFacade) CheckUpdate() *net.ReleaseInfo {
-	api := net.NewRemote()
-	device := s.settings.General().GetDeviceInfo()
-	release, err := api.CheckUpdate(&net.UpdateCheckReq{
-		DeviceID:       device.ID,
-		CurrentVersion: version.BinVersion,
-		UseBeta:        false,
+// stopProject stops the services of a project. The agent may need some time, so
+// that is done in the background.
+func (s *ServiceFacade) stopProject(dir string) {
+	s.sourceJump.Store(nil)
+	s.grammarSrv.Stop()
+	if s.bibliographySrv != nil {
+		s.bibliographySrv.Close()
+		s.bibliographySrv = nil
+	}
+	// This stops the preview, too.
+	lsp.StopLsp(dir)
+	s.previewSrv = nil
+
+	s.acpMu.Lock()
+	manager, mcpServer := s.acpSessionManager, s.mcpServer
+	s.acpSessionManager, s.mcpServer = nil, nil
+	s.acpMu.Unlock()
+	if manager == nil && mcpServer == nil {
+		return
+	}
+	s.closing.Go(func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		if manager != nil {
+			manager.Close(ctx)
+		}
+		if mcpServer != nil {
+			mcpServer.Shutdown(ctx)
+		}
 	})
-
-	if err != nil {
-		log.Println("check update failed: ", err)
-		return nil
-	}
-
-	latestVer := utils.ParseVersion(release.AppVersion)
-	currentVer := utils.ParseVersion(version.BinVersion)
-
-	if latestVer == nil {
-		return nil
-	}
-	if currentVer == nil {
-		return release
-	}
-
-	if currentVer.Compare(latestVer) < 0 {
-		return release
-	}
-
-	return nil
 }
 
 func (s *ServiceFacade) SetProjectDir(dir string) {
@@ -241,12 +246,13 @@ func (s *ServiceFacade) SetProjectDir(dir string) {
 		return
 	}
 
+	previous := s.currentProjectDir
 	s.currentProjectDir = dir
+	if previous != "" {
+		s.stopProject(previous)
+	}
 
 	s.Workspace().SwitchWorkspace(s.currentProjectDir)
-	if s.bibliographySrv != nil {
-		s.bibliographySrv.Close()
-	}
 	s.bibliographySrv = NewBibliographyService(s.currentProjectDir, s.pkgService.TpixClient())
 
 	// init executable lookup path.
@@ -274,24 +280,24 @@ func (s *ServiceFacade) SetProjectDir(dir string) {
 		previewMode = lsp.DocumentPreviewMode
 	}
 
-	s.previewSrv = lsp.NewPreviwService(client)
+	// Settings are only accessed by the UI goroutine.
+	partialRender := s.settings.Lsp().EnablePartialRenderPreview
+	previewSrv := lsp.NewPreviwService(client)
+	s.previewSrv = previewSrv
 	// The preview always compiles the entry file pinned by the user, if any.
 	s.previewSrv.SetPinnedMainFileProvider(s.Workspace().EntryFile)
 	go func() {
-		s.previewSrv.Start(context.Background(),
+		previewSrv.Start(context.Background(),
 			lsp.PreviewOptions{
 				Mode:          previewMode,
 				InvertColor:   "never",
-				PartialRender: s.settings.Lsp().EnablePartialRenderPreview,
+				PartialRender: partialRender,
 			}, nil)
 		// The preview may already be waiting for the server.
 		if s.vm != nil {
 			s.RefreshWindow()
 		}
 	}()
-
-	// stop the last acpSessionManager
-	s.stopAcpSessionManager(context.Background())
 }
 
 func (s *ServiceFacade) RestartPreview(ctx context.Context, onFinish func()) {
@@ -304,13 +310,15 @@ func (s *ServiceFacade) RestartPreview(ctx context.Context, onFinish func()) {
 		previewMode = lsp.DocumentPreviewMode
 	}
 
+	previewSrv, projectDir := s.previewSrv, s.currentProjectDir
+	partialRender := s.settings.Lsp().EnablePartialRenderPreview
 	go func() {
-		s.previewSrv.Start(context.Background(),
+		previewSrv.Start(context.Background(),
 			lsp.PreviewOptions{
 				Mode:          previewMode,
-				ProjectRoot:   s.currentProjectDir,
+				ProjectRoot:   projectDir,
 				InvertColor:   "never",
-				PartialRender: s.settings.Lsp().EnablePartialRenderPreview,
+				PartialRender: partialRender,
 			}, onFinish)
 	}()
 }
@@ -372,9 +380,9 @@ func (s *ServiceFacade) SetEntryFile(relPath string) error {
 	// Pinning makes tinymist ignore the focused document, and unpinning makes it
 	// follow the focused document again.
 	if s.previewSrv != nil {
-		entryFile := s.Workspace().EntryFile()
+		entryFile, previewSrv := s.Workspace().EntryFile(), s.previewSrv
 		go func() {
-			if err := s.previewSrv.PinMain(context.Background(), entryFile); err != nil {
+			if err := previewSrv.PinMain(context.Background(), entryFile); err != nil {
 				log.Println(err)
 			}
 		}()
@@ -387,22 +395,19 @@ func (s *ServiceFacade) Console() *console.ConsoleState {
 	return s.consoleState
 }
 
-func (s *ServiceFacade) initMcpServer(ctx context.Context) {
-	if s.mcpServer != nil {
-		s.mcpServer.Shutdown(ctx)
-	}
-
+// newMcpServer starts the built-in MCP server for the agent of the current project.
+func (s *ServiceFacade) newMcpServer() *agent.McpServer {
 	serverPort := 0
 	useStaticPort := s.settings.AcpAgent().UseStaticMcpPort == 1
 	if useStaticPort {
 		serverPort = staticMcpServerPort
 	}
-	s.mcpServer = agent.NewMcpServer(serverPort)
+	server := agent.NewMcpServer(serverPort)
 
 	client := lsp.GetLspClient(s.currentProjectDir, s.Settings())
 
 	// compilerTool := mcp.TypstCompilerHandler(s.CurrentProjectDir(), s.Settings().Typst())
-	// agent.AddMcpTool(s.mcpServer, mcp.TypstCompilerTool, compilerTool)
+	// agent.AddMcpTool(server, mcp.TypstCompilerTool, compilerTool)
 	activeDocQuerier := func() *mcp.ActiveDocument {
 		if s.vm == nil {
 			return nil
@@ -418,20 +423,21 @@ func (s *ServiceFacade) initMcpServer(ctx context.Context) {
 		return nil
 	}
 	editorToolSrv := mcp.NewEditorMcpService(s.currentProjectDir, s.settings, client, s.previewSrv, s.eventbus, activeDocQuerier)
-	s.mcpServer.RegisterToolProvider(editorToolSrv)
+	server.RegisterToolProvider(editorToolSrv)
 
 	pkgToolSrv := mcp.NewPackageMcpService(s.currentProjectDir, s.PkgService().TpixClient(), s.PkgService())
-	s.mcpServer.RegisterToolProvider(pkgToolSrv)
-	s.mcpServer.RegisterResourceProvider(pkgToolSrv)
+	server.RegisterToolProvider(pkgToolSrv)
+	server.RegisterResourceProvider(pkgToolSrv)
 
-	s.mcpServer.Run()
+	server.Run()
+	return server
 }
 
-func (s *ServiceFacade) listMcpServer() []acp.McpServer {
+func listMcpServer(server *agent.McpServer) []acp.McpServer {
 	mcpServers := make([]acp.McpServer, 0)
 
 	// built-in mcp server
-	ip, port := s.mcpServer.Addr()
+	ip, port := server.Addr()
 	mcpServers = append(mcpServers, acp.McpServer{
 		Http: &acp.McpServerHttpInline{
 			Name:    agent.ServerName,
@@ -519,9 +525,16 @@ func (s *ServiceFacade) startAcpSessionManager(ctx context.Context) error {
 	defer cancel()
 
 	// start the mcp server
-	s.initMcpServer(ctx)
+	s.acpMu.Lock()
+	previous := s.mcpServer
+	s.mcpServer = nil
+	s.acpMu.Unlock()
+	if previous != nil {
+		previous.Shutdown(ctx)
+	}
+	server := s.newMcpServer()
 
-	mgr := agent.NewSessionManager(s.listMcpServer())
+	mgr := agent.NewSessionManager(listMcpServer(server))
 
 	// Setting env ACP_DEBUG=1 will turn Typstify into ACP debug mode.
 	acpDebug := os.Getenv("ACP_DEBUG") == "1"
@@ -530,28 +543,23 @@ func (s *ServiceFacade) startAcpSessionManager(ctx context.Context) error {
 	// stream agent logs(usually streamed via stderr) to console. Some agents like Cline
 	// write Device-auth flow guide to the console log stream, so user can complete the authentication flow.
 	if err := mgr.Start(childCtx, agentConfig, acpDebug, s.consoleState); err != nil {
+		server.Shutdown(ctx)
 		return err
 	}
 
-	if s.CurrentProjectDir() != cwd {
+	s.acpMu.Lock()
+	closed := s.CurrentProjectDir() != cwd
+	if !closed {
+		s.acpSessionManager, s.mcpServer = mgr, server
+	}
+	s.acpMu.Unlock()
+	if closed {
 		// The project was switched in the meantime.
 		mgr.Close(context.Background())
+		server.Shutdown(context.Background())
 		return errors.New("The project was closed")
 	}
-	s.acpSessionManager = mgr
 	return nil
-}
-
-func (s *ServiceFacade) stopAcpSessionManager(ctx context.Context) {
-	s.acpMu.Lock()
-	defer s.acpMu.Unlock()
-
-	if s.acpSessionManager != nil {
-		childCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
-		defer cancel()
-		s.acpSessionManager.Close(childCtx)
-		s.acpSessionManager = nil
-	}
 }
 
 func (s *ServiceFacade) AcpSessionManager() *agent.SessionManager {

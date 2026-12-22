@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"log"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -24,19 +23,18 @@ func main() {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
-	srv := service.NewService(ctx)
+	services := service.NewApplication(ctx)
 	// init logger
-	logger.InitLogger(filepath.Join(srv.Settings().General().RootDir, "application.log"))
+	logger.InitLogger(filepath.Join(services.Settings().General().RootDir, "application.log"))
 	defer logger.AppLogger.Close()
 
-	ui := ui.NewUI(srv, false)
+	windows := ui.NewApp(ctx, services)
+	windows.Open("")
 
 	go func() {
-		err := ui.Loop(ctx)
-		if err != nil {
-			log.Println(err)
-		}
-		srv.Close(ctx)
+		// The application exits with its last window.
+		windows.Wait()
+		services.Close()
 		os.Exit(0)
 	}()
 

@@ -26,3 +26,6 @@ func SearchTextForTest(root string, files []string, query string) []string {
 	}
 	return matches
 }
+
+// TextForTest returns the text in the input of the palette.
+func (p *Palette) TextForTest() string { return p.input.Text() }

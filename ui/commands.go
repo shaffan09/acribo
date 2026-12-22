@@ -4,6 +4,7 @@ import (
 	"log"
 	"slices"
 
+	"gioui.org/io/system"
 	"github.com/oligo/gioview/view"
 	"looz.ws/typstify/keymap"
 	"looz.ws/typstify/service/settings"
@@ -26,11 +27,20 @@ func (hv *HomeView) Run(id keymap.ID) {
 		hv.togglePalette(search.Commands)
 
 	case keymap.OpenPath:
-		hv.choosePath()
+		hv.choosePath(func(path string) { hv.sidebar.Explorer().OpenPath(path) })
+	case keymap.OpenPathInNewWindow:
+		hv.choosePath(hv.srv.OpenWindow)
+	case keymap.NewWindow:
+		hv.srv.OpenWindow("")
+	case keymap.CloseWindow:
+		// This waits for the main thread, which may be waiting for this frame.
+		go hv.window.Perform(system.ActionClose)
+	case keymap.CloseProject:
+		hv.closeProject()
 	case keymap.NewFile:
 		if hv.srv.CurrentProjectDir() == "" {
 			// A file belongs to a project.
-			hv.choosePath()
+			hv.Run(keymap.OpenPath)
 			return
 		}
 		hv.showSidebar(navpanel.ExplorerSection)
@@ -112,8 +122,14 @@ func (hv *HomeView) closePalette() {
 	hv.focusEditor = true
 }
 
+// closeProject closes the project with all its files, and shows the welcome page.
+func (hv *HomeView) closeProject() {
+	hv.previewer.Hide()
+	hv.sidebar.Explorer().CloseProject()
+}
+
 // choosePath asks for a file or a folder and opens it.
-func (hv *HomeView) choosePath() {
+func (hv *HomeView) choosePath(open func(path string)) {
 	if hv.choosing.Swap(true) {
 		return
 	}
@@ -126,7 +142,7 @@ func (hv *HomeView) choosePath() {
 			return
 		}
 		if path != "" {
-			hv.queue.Post(func() { hv.sidebar.Explorer().OpenPath(path) })
+			hv.queue.Post(func() { open(path) })
 		}
 	}()
 }
@@ -148,12 +164,13 @@ func (hv *HomeView) saveLayout(change func(l *settings.LayoutSettings)) {
 	}
 }
 
-func (hv *HomeView) sidebarVisible() bool { return hv.layoutSettings().HideSidebar != "true" }
+func (hv *HomeView) sidebarVisible() bool { return !hv.hideSidebar }
 
 func (hv *HomeView) setSidebarVisible(visible bool) {
 	if visible == hv.sidebarVisible() {
 		return
 	}
+	hv.hideSidebar = !visible
 	hv.saveLayout(func(l *settings.LayoutSettings) {
 		l.HideSidebar = "true"
 		if visible {

@@ -112,6 +112,12 @@ var ExternalLink []byte
 //go:embed lucide/folder-plus.svg
 var FolderPlus []byte
 
+//go:embed lucide/folder-x.svg
+var FolderX []byte
+
+//go:embed lucide/app-window.svg
+var AppWindow []byte
+
 //go:embed lucide/arrow-right.svg
 var ArrowRight []byte
 

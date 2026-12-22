@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"gioui.org/io/key"
 	"github.com/oligo/gioview/view"
@@ -75,8 +76,10 @@ func TestShortcutsOpenPanels(t *testing.T) {
 	// Both common shortcuts open the search, and the same one closes it.
 	for _, name := range []key.Name{"P", "K"} {
 		a.press(name, key.ModShortcut)
+		a.advance(time.Second) // Cmd+K waits for a second key
 		a.paletteIs(search.Files)
 		a.press(name, key.ModShortcut)
+		a.advance(time.Second)
 		if _, visible := a.PaletteMode(); visible {
 			t.Fatalf("Mod+%s did not close the search", name)
 		}
@@ -153,6 +156,7 @@ func TestRecordShortcut(t *testing.T) {
 	page.Record(keymap.ToggleConsole, 0)
 	a.frame()
 	a.press("U", key.ModShortcut)
+	a.advance(2 * time.Second) // no second key
 	if got := km.Bindings(keymap.ToggleConsole); got[0].Name != "U" || a.ConsoleVisible() {
 		t.Fatalf("got shortcuts %v", got)
 	}
@@ -165,6 +169,7 @@ func TestRecordShortcut(t *testing.T) {
 	page.Record(keymap.ToggleConsole, 0)
 	a.frame()
 	a.press("B", key.ModShortcut)
+	a.press(key.NameReturn, 0)
 	if !a.SidebarVisible() || len(page.Conflicts()) != 1 {
 		t.Fatalf("got conflicts %v", page.Conflicts())
 	}
@@ -182,6 +187,7 @@ func TestRecordShortcut(t *testing.T) {
 	a.frame()
 	a.shot("shortcuts-record")
 	a.press("B", key.ModShortcut)
+	a.advance(2 * time.Second)
 	a.shot("shortcuts-conflict")
 	a.press(key.NameEscape, 0)
 	if got := km.Bindings(keymap.Export); got[0].Name != "E" {

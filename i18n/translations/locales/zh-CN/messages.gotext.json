@@ -2537,6 +2537,31 @@
             "id": "Open Folder Location",
             "message": "Open Folder Location",
             "translation": "打开文件夹所在位置"
+        },
+        {
+            "id": "Open File or Folder in New Window",
+            "message": "Open File or Folder in New Window",
+            "translation": "在新窗口中打开文件或文件夹"
+        },
+        {
+            "id": "Close Project",
+            "message": "Close Project",
+            "translation": "关闭项目"
+        },
+        {
+            "id": "New Window",
+            "message": "New Window",
+            "translation": "新建窗口"
+        },
+        {
+            "id": "Close Window",
+            "message": "Close Window",
+            "translation": "关闭窗口"
+        },
+        {
+            "id": "Enter to save, or press a second key",
+            "message": "Enter to save, or press a second key",
+            "translation": "按 Enter 保存，或按下第二个键"
         }
     ]
 }

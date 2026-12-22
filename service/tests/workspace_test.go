@@ -13,8 +13,8 @@ import (
 func newTestWorkspace(t *testing.T) *service.WorkspaceService {
 	t.Helper()
 
-	ws := service.NewWorkspaceService(t.TempDir(), bus.NewEventBus(context.Background(), true))
-	t.Cleanup(ws.Close)
+	ws, closeWorkspace := service.NewWorkspaceServiceForTest(t.TempDir(), bus.NewEventBus(context.Background(), true))
+	t.Cleanup(closeWorkspace)
 
 	return ws
 }

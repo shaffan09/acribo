@@ -18,10 +18,26 @@ func NewUIForTest(srv *service.ServiceFacade) *UIForTest {
 	return &UIForTest{ui}
 }
 
+// NewAppForTest calls run in a goroutine for each new window. The window is closed when run
+// returns.
+func NewAppForTest(services *service.Application, run func(ui *UIForTest)) *App {
+	return newApp(services, func(ui *UI) {
+		run(&UIForTest{ui})
+		ui.close()
+	})
+}
+
+func (ui *UIForTest) Service() *service.ServiceFacade { return ui.srv }
+
+// OnShow sets a function which is called when the window should be brought to the front.
+func (ui *UIForTest) OnShow(f func()) { ui.onShow = f }
+
 func (ui *UIForTest) Home() *HomeView { return ui.vm }
 
 // LayoutForTest is like Layout, but does not hide a panic.
 func (ui *UIForTest) LayoutForTest(gtx C) D {
+	frameMu.Lock()
+	defer frameMu.Unlock()
 	return ui.vm.Layout(gtx, ui.theme, &widget.Decorations{}, "")
 }
 
@@ -35,6 +51,9 @@ func (ui *UIForTest) ConsoleVisible() bool   { return ui.vm.consolePanel.ShowCon
 func (ui *UIForTest) PaletteMode() (search.Mode, bool) {
 	return ui.vm.palette.Mode(), ui.vm.palette.IsVisible()
 }
+
+// PaletteText returns the text in the search palette.
+func (ui *UIForTest) PaletteText() string { return ui.vm.palette.TextForTest() }
 
 func (ui *UIForTest) OpenPath(path string) { ui.vm.sidebar.Explorer().OpenPath(path) }
 

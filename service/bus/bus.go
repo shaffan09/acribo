@@ -17,6 +17,7 @@ type EventBus struct {
 	bus         *mbus.Bus
 	idGenerator mbus.IDGenerator
 	eventChan   chan event
+	mu          sync.RWMutex // guards handleFuncs
 	handleFuncs map[string]HandleFunc
 	once        sync.Once
 	ctx         context.Context
@@ -60,7 +61,13 @@ func (eb *EventBus) Subscribe(instance interface{}, name string, topicPattern st
 	// duplicated subscribe op may be undesired and we should avoid it.
 	// So handler keys should be set carefully(with index or random id) for instances of the same component.
 	key := fmt.Sprintf("%p:%s", instance, name)
-	if _, exists := eb.handleFuncs[key]; exists {
+	eb.mu.Lock()
+	_, exists := eb.handleFuncs[key]
+	if !exists {
+		eb.handleFuncs[key] = handler
+	}
+	eb.mu.Unlock()
+	if exists {
 		log.Panicf("handler with key %v is already subscribed", key)
 	}
 
@@ -76,7 +83,6 @@ func (eb *EventBus) Subscribe(instance interface{}, name string, topicPattern st
 		},
 	}
 	eb.bus.RegisterHandler(key, h)
-	eb.handleFuncs[key] = handler
 	log.Printf("new subscriber found, name: %s, topics: %s", key, topicPattern)
 }
 
@@ -98,7 +104,10 @@ func (eb *EventBus) Emit(topic string, data interface{}) {
 }
 
 func (eb *EventBus) handleEvent(e event) {
-	if handle := eb.handleFuncs[e.handleKey]; handle != nil {
+	eb.mu.RLock()
+	handle := eb.handleFuncs[e.handleKey]
+	eb.mu.RUnlock()
+	if handle != nil {
 		handle(e.evt.Topic, e.evt.Data)
 	} else {
 		log.Println("Warning: no handler registered for topic: ", e.evt.Topic)
@@ -140,6 +149,8 @@ func (eb *EventBus) Unsubscribe(instance interface{}) {
 		}
 	}
 
+	eb.mu.Lock()
+	defer eb.mu.Unlock()
 	for k := range eb.handleFuncs {
 		if strings.HasPrefix(k, keyPrefix) {
 			delete(eb.handleFuncs, k)
@@ -158,6 +169,8 @@ func (eb *EventBus) UnsubscribeByName(instance interface{}, name string) {
 		}
 	}
 
+	eb.mu.Lock()
+	defer eb.mu.Unlock()
 	delete(eb.handleFuncs, key)
 }
 

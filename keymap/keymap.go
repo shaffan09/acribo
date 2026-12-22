@@ -3,6 +3,7 @@ package keymap
 import (
 	"fmt"
 	"log"
+	"maps"
 	"slices"
 	"sync"
 
@@ -18,35 +19,55 @@ type Keymap struct {
 	overrides map[string][]string
 	version   int
 	suspended bool
+	pending   pending
 	onChange  func(overrides map[string][]string) error
 }
 
 // New returns a keymap with the default bindings, replaced by overrides. An empty list
 // removes the shortcuts of a command. Invalid overrides are ignored.
 func New(overrides map[string][]string) *Keymap {
-	km := &Keymap{
-		bindings:  make(map[ID][]Chord),
-		overrides: make(map[string][]string),
+	km := &Keymap{}
+	km.bindings, km.overrides = resolve(overrides)
+	return km
+}
+
+// SetOverrides replaces the customized shortcuts, e.g. after they were changed in another
+// window. They are not saved.
+func (km *Keymap) SetOverrides(overrides map[string][]string) {
+	bindings, valid := resolve(overrides)
+
+	km.mu.Lock()
+	defer km.mu.Unlock()
+	if maps.EqualFunc(bindings, km.bindings, slices.Equal) {
+		return
 	}
+	km.bindings, km.overrides = bindings, valid
+	km.version++
+}
+
+// resolve returns the shortcuts of all commands, and the valid overrides.
+func resolve(overrides map[string][]string) (map[ID][]Chord, map[string][]string) {
+	bindings := make(map[ID][]Chord)
+	valid := make(map[string][]string)
 
 	for _, cmd := range commands {
-		km.bindings[cmd.ID] = parseAll(cmd.Defaults)
+		bindings[cmd.ID] = parseAll(cmd.Defaults)
 	}
 
 	for id, texts := range overrides {
-		if _, ok := km.bindings[ID(id)]; !ok {
+		if _, ok := bindings[ID(id)]; !ok {
 			// Keep it, it may belong to another version of the application.
-			km.overrides[id] = texts
+			valid[id] = texts
 			continue
 		}
 		chords := parseAll(texts)
 		if len(chords) == 0 && len(texts) > 0 {
 			continue
 		}
-		km.bindings[ID(id)] = chords
-		km.overrides[id] = texts
+		bindings[ID(id)] = chords
+		valid[id] = texts
 	}
-	return km
+	return bindings, valid
 }
 
 func parseAll(texts []string) []Chord {
@@ -128,10 +149,12 @@ func (km *Keymap) Bind(id ID, chords ...Chord) error {
 			// The completion does not support single keys.
 			return fmt.Errorf("%s needs a modifier for this command", chord.Label())
 		}
+		if _, ok := chord.Second(); id == Suggest && ok {
+			return fmt.Errorf("%s has two keys, which is not supported for this command", chord.Label())
+		}
 	}
 
 	km.mu.Lock()
-	defer km.mu.Unlock()
 	for _, cmd := range commands {
 		if cmd.ID == id {
 			km.setLocked(cmd, chords)
@@ -144,7 +167,9 @@ func (km *Keymap) Bind(id ID, chords ...Chord) error {
 			km.setLocked(cmd, rest)
 		}
 	}
-	return km.changedLocked()
+	save := km.changedLocked()
+	km.mu.Unlock()
+	return save()
 }
 
 // Reset restores the default shortcuts of a command. Defaults which are used by another
@@ -160,11 +185,12 @@ func (km *Keymap) Reset(id ID) error {
 // ResetAll restores the default shortcuts of all commands.
 func (km *Keymap) ResetAll() error {
 	km.mu.Lock()
-	defer km.mu.Unlock()
 	for _, cmd := range commands {
 		km.setLocked(cmd, parseAll(cmd.Defaults))
 	}
-	return km.changedLocked()
+	save := km.changedLocked()
+	km.mu.Unlock()
+	return save()
 }
 
 func (km *Keymap) setLocked(cmd Command, chords []Chord) {
@@ -181,16 +207,19 @@ func (km *Keymap) setLocked(cmd Command, chords []Chord) {
 	km.overrides[string(cmd.ID)] = texts
 }
 
-func (km *Keymap) changedLocked() error {
+// changedLocked returns a function which saves the shortcuts. It must be called without
+// holding the lock, as saving notifies all windows.
+func (km *Keymap) changedLocked() func() error {
 	km.version++
-	if km.onChange == nil {
-		return nil
+	onChange := km.onChange
+	if onChange == nil {
+		return func() error { return nil }
 	}
 	overrides := make(map[string][]string, len(km.overrides))
 	for id, texts := range km.overrides {
 		overrides[id] = slices.Clone(texts)
 	}
-	return km.onChange(overrides)
+	return func() error { return onChange(overrides) }
 }
 
 // Suspend disables the shortcuts for the next frame. It is called in every frame while a
@@ -199,11 +228,15 @@ func (km *Keymap) Suspend() {
 	km.mu.Lock()
 	defer km.mu.Unlock()
 	km.suspended = true
+	km.pending = pending{}
 }
 
 // Pressed returns the commands of the scope whose shortcuts were pressed. If focus is not
 // nil, it must be focused. Gio delivers a key event to the first one asking for it, so
 // the global scope has to be handled before widgets are laid out.
+//
+// The first key of a shortcut with two keys is handled in the global scope. The caller has
+// to call Continue while Waiting returns true.
 func (km *Keymap) Pressed(gtx layout.Context, scope Scope, focus event.Tag) []ID {
 	km.mu.Lock()
 	defer km.mu.Unlock()
@@ -212,25 +245,44 @@ func (km *Keymap) Pressed(gtx layout.Context, scope Scope, focus event.Tag) []ID
 		return nil
 	}
 
+	var pressed []ID
+	if scope == Editor && km.pending.editor != "" && (focus == nil || gtx.Focused(focus)) {
+		pressed = append(pressed, km.pending.editor)
+		km.pending.editor = ""
+	}
+
 	var filters []event.Filter
 	targets := make(map[Chord]ID)
+	first := make(map[Chord]bool)
+	addFilter := func(chord Chord) {
+		for _, name := range chord.Names() {
+			filters = append(filters, key.Filter{Focus: focus, Name: name, Required: chord.Modifiers})
+		}
+	}
 	for _, cmd := range commands {
+		if scope == Global {
+			for _, chord := range km.bindings[cmd.ID] {
+				if _, ok := chord.Second(); ok && !first[chord.First()] {
+					first[chord.First()] = true
+					addFilter(chord)
+				}
+			}
+		}
 		// The completion of the editor registers its own handler.
 		if cmd.Scope != scope || cmd.ID == Suggest {
 			continue
 		}
 		for _, chord := range km.bindings[cmd.ID] {
-			targets[chord] = cmd.ID
-			for _, name := range chord.Names() {
-				filters = append(filters, key.Filter{Focus: focus, Name: name, Required: chord.Modifiers})
+			if _, ok := chord.Second(); !ok {
+				targets[chord] = cmd.ID
+				addFilter(chord)
 			}
 		}
 	}
 	if len(filters) == 0 {
-		return nil
+		return pressed
 	}
 
-	var pressed []ID
 	for {
 		e, ok := gtx.Event(filters...)
 		if !ok {
@@ -241,6 +293,10 @@ func (km *Keymap) Pressed(gtx layout.Context, scope Scope, focus event.Tag) []ID
 			continue
 		}
 		if chord, ok := ChordOf(ke); ok {
+			if first[chord] {
+				km.waitLocked(gtx, chord)
+				return pressed
+			}
 			if id, ok := targets[chord]; ok {
 				pressed = append(pressed, id)
 			}

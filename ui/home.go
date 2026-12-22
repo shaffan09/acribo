@@ -107,6 +107,10 @@ type HomeView struct {
 
 	// focusEditor requests the keyboard focus for the current view.
 	focusEditor bool
+	sequence    keySequence
+	title       string
+	// hideSidebar is kept for each window. The last change is used for new ones.
+	hideSidebar bool
 	choosing    atomic.Bool
 	hasModal    bool
 }
@@ -127,14 +131,7 @@ func (hv *HomeView) update(gtx C) {
 
 	// A key is delivered to the first one asking for it, so this has to be done before any
 	// widget is updated.
-	if !hv.hasModal {
-		for _, id := range hv.srv.Keymap().Pressed(gtx, keymap.Global, nil) {
-			if hv.palette.IsVisible() && id != keymap.SearchFiles && id != keymap.SearchText && id != keymap.CommandPalette {
-				hv.closePalette()
-			}
-			hv.Run(id)
-		}
-	}
+	hv.runShortcuts(gtx)
 	wasVisible := hv.palette.IsVisible()
 	hv.palette.Update(gtx)
 	if wasVisible && !hv.palette.IsVisible() && !hv.assistantVisible() {
@@ -174,6 +171,7 @@ func (hv *HomeView) update(gtx C) {
 func (hv *HomeView) Layout(gtx C, th *theme.Theme, deco *widget.Decorations, title string) layout.Dimensions {
 	hv.update(gtx)
 	widgets.FillBackground(gtx, th.Bg)
+	hv.layoutSequence(gtx)
 
 	dims := layout.Flex{Axis: layout.Vertical}.Layout(gtx,
 		layout.Flexed(1, func(gtx C) D { return hv.layoutPanels(gtx, th) }),
@@ -189,7 +187,27 @@ func (hv *HomeView) Layout(gtx C, th *theme.Theme, deco *widget.Decorations, tit
 			vw.Focus(gtx)
 		}
 	}
+	hv.updateTitle()
 	return dims
+}
+
+// updateTitle shows the file and the project in the title, to tell the windows apart.
+func (hv *HomeView) updateTitle() {
+	title := "Typstify"
+	if project := hv.srv.CurrentProjectDir(); project != "" {
+		title = filepath.Base(project)
+	}
+	if vw := hv.CurrentView(); vw != nil {
+		if project := hv.srv.CurrentProjectDir(); project != "" {
+			title = vw.Title() + " — " + title
+		} else {
+			title = vw.Title()
+		}
+	}
+	if title != hv.title {
+		hv.title = title
+		hv.window.Option(app.Title(title))
+	}
 }
 
 func (hv *HomeView) layoutModals(gtx C, th *theme.Theme) {
@@ -497,6 +515,7 @@ func newHome(window *app.Window, srv *service.ServiceFacade) *HomeView {
 		previewResizer: widgets.Resize{Axis: layout.Horizontal, Ratio: 0.5},
 		previewBar:     widgets.NewResizeBar(layout.Vertical),
 		explorerDock:   widgets.Dock{Width: unit.Dp(places.ExplorerWidth), MinWidth: minExplorerWidth, MaxWidth: maxExplorerWidth},
+		hideSidebar:    places.HideSidebar == "true",
 		assistantDock:  widgets.Dock{Width: unit.Dp(places.AssistantWidth), MinWidth: minAssistantWidth, MaxWidth: maxAssistantWidth},
 	}
 	hv.queue.Invalidate = vm.Invalidate

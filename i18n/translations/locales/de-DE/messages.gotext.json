@@ -2537,6 +2537,31 @@
             "id": "Open Folder Location",
             "message": "Open Folder Location",
             "translation": "Ordnerspeicherort öffnen"
+        },
+        {
+            "id": "Open File or Folder in New Window",
+            "message": "Open File or Folder in New Window",
+            "translation": "Datei oder Ordner in neuem Fenster öffnen"
+        },
+        {
+            "id": "Close Project",
+            "message": "Close Project",
+            "translation": "Projekt schließen"
+        },
+        {
+            "id": "New Window",
+            "message": "New Window",
+            "translation": "Neues Fenster"
+        },
+        {
+            "id": "Close Window",
+            "message": "Close Window",
+            "translation": "Fenster schließen"
+        },
+        {
+            "id": "Enter to save, or press a second key",
+            "message": "Enter to save, or press a second key",
+            "translation": "Enter zum Speichern, oder eine zweite Taste drücken"
         }
     ]
 }

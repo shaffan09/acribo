@@ -4,7 +4,9 @@ import (
 	"image"
 	"slices"
 	"testing"
+	"time"
 
+	"gioui.org/io/event"
 	"gioui.org/io/input"
 	"gioui.org/io/key"
 	"gioui.org/layout"
@@ -38,13 +40,13 @@ func TestDefaultsAreValidAndUnique(t *testing.T) {
 }
 
 func TestParseChordRoundTrip(t *testing.T) {
-	for _, s := range []string{"mod+shift+e", "mod+k", "ctrl+space", "f1", "mod+,", "mod++", "mod+shift+]", "mod+alt+enter"} {
+	for _, s := range []string{"mod+shift+e", "mod+k", "ctrl+space", "f1", "mod+,", "mod++", "mod+shift+]", "mod+alt+enter", "mod+k f", "mod+k mod+shift+o", "mod++ +"} {
 		c := chord(t, s)
 		if again := chord(t, c.String()); again != c {
 			t.Errorf("%s: %v is parsed as %v", s, c, again)
 		}
 	}
-	for _, s := range []string{"", "mod+", "foo+a", "mod+abc"} {
+	for _, s := range []string{"", "mod+", "foo+a", "mod+abc", "mod+k f g", "mod+k abc"} {
 		if c, err := keymap.ParseChord(s); err == nil {
 			t.Errorf("%q is parsed as %v", s, c)
 		}
@@ -52,7 +54,7 @@ func TestParseChordRoundTrip(t *testing.T) {
 }
 
 func TestValidateRejectsKeysForTyping(t *testing.T) {
-	for _, s := range []string{"a", "shift+a", "enter", "mod+c", "mod+v", "mod+shift+z", "mod+left"} {
+	for _, s := range []string{"a f", "mod+c f", "mod+k escape", "a", "shift+a", "enter", "mod+c", "mod+v", "mod+shift+z", "mod+left"} {
 		if err := chord(t, s).Validate(); err == nil {
 			t.Errorf("%s is accepted", s)
 		}
@@ -122,11 +124,11 @@ func TestPressed(t *testing.T) {
 	got := press(km,
 		key.Event{Name: "E", Modifiers: key.ModShortcut | key.ModShift, State: key.Press},
 		key.Event{Name: "E", Modifiers: key.ModShortcut | key.ModShift, State: key.Release},
-		key.Event{Name: "K", Modifiers: key.ModShortcut, State: key.Press},
+		key.Event{Name: "P", Modifiers: key.ModShortcut, State: key.Press},
 		// Shift changes the name of the key.
 		key.Event{Name: "}", Modifiers: key.ModShortcut | key.ModShift, State: key.Press},
 		// Not bound, as there is an additional modifier.
-		key.Event{Name: "K", Modifiers: key.ModShortcut | key.ModAlt, State: key.Press},
+		key.Event{Name: "P", Modifiers: key.ModShortcut | key.ModAlt, State: key.Press},
 	)
 	want := []keymap.ID{keymap.ToggleExplorer, keymap.SearchFiles, keymap.NextTab}
 	if !slices.Equal(got, want) {
@@ -134,10 +136,83 @@ func TestPressed(t *testing.T) {
 	}
 
 	km.Suspend()
-	if got := press(km, key.Event{Name: "K", Modifiers: key.ModShortcut, State: key.Press}); len(got) != 0 {
+	if got := press(km, key.Event{Name: "P", Modifiers: key.ModShortcut, State: key.Press}); len(got) != 0 {
 		t.Errorf("shortcuts are active while recording: %v", got)
 	}
-	if got := press(km, key.Event{Name: "K", Modifiers: key.ModShortcut, State: key.Press}); len(got) != 1 {
+	if got := press(km, key.Event{Name: "P", Modifiers: key.ModShortcut, State: key.Press}); len(got) != 1 {
 		t.Errorf("shortcuts are not active after recording: %v", got)
+	}
+}
+
+func TestTwoKeys(t *testing.T) {
+	var router input.Router
+	now := time.Now()
+	km := keymap.New(nil)
+	tag := new(int)
+	frame := func(events ...key.Event) (keymap.ID, []keymap.ID) {
+		for _, e := range events {
+			router.Queue(e)
+		}
+		now = now.Add(10 * time.Millisecond)
+		gtx := layout.Context{Ops: new(op.Ops), Now: now, Source: router.Source(), Constraints: layout.Exact(image.Pt(100, 100))}
+		event.Op(gtx.Ops, tag)
+		var pressed []keymap.ID
+		if _, waiting := km.Waiting(); !waiting {
+			pressed = km.Pressed(gtx, keymap.Global, nil)
+		}
+		id, _ := km.Continue(gtx, tag)
+		router.Frame(gtx.Ops)
+		return id, pressed
+	}
+	press := func(name key.Name, mods key.Modifiers) keymap.ID {
+		t.Helper()
+		frame()
+		id, pressed := frame(key.Event{Name: name, Modifiers: mods, State: key.Press})
+		if len(pressed) > 0 {
+			return pressed[0]
+		}
+		return id
+	}
+
+	for _, test := range []struct {
+		name key.Name
+		mods key.Modifiers
+		want keymap.ID
+	}{
+		{"F", 0, keymap.CloseProject},
+		{"F", key.ModShortcut, keymap.CloseProject},
+		{"X", 0, keymap.SearchFiles},
+		{"E", key.ModShortcut, keymap.Export},
+		{key.NameEscape, 0, ""},
+	} {
+		if got := press("K", key.ModShortcut); got != "" {
+			t.Fatalf("the first key runs %v", got)
+		}
+		if got := press(test.name, test.mods); got != test.want {
+			t.Errorf("%v %v: got %q, want %q", test.mods, test.name, got, test.want)
+		}
+		if _, waiting := km.Waiting(); waiting {
+			t.Fatal("still waiting")
+		}
+	}
+
+	// Without a second key, the first one is a shortcut.
+	press("K", key.ModShortcut)
+	now = now.Add(time.Second)
+	if got, _ := frame(); got != keymap.SearchFiles {
+		t.Errorf("got %q after the timeout", got)
+	}
+}
+
+func TestSetOverrides(t *testing.T) {
+	km := keymap.New(nil)
+	version := km.Version()
+	km.SetOverrides(nil)
+	if km.Version() != version {
+		t.Error("the version changed without a change")
+	}
+	km.SetOverrides(map[string][]string{"project.close": {"mod+u"}})
+	if got := km.Bindings(keymap.CloseProject); km.Version() == version || !slices.Equal(got, []keymap.Chord{chord(t, "mod+u")}) {
+		t.Errorf("got %v", got)
 	}
 }
