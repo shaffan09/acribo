@@ -149,6 +149,7 @@ func (te *TypstEditor) setupEditor(path string) error {
 	}
 
 	te.srcEditor = srcEditor
+	te.srcEditor.SetupGrammar(te.srv.Grammar(), te.srv.RefreshWindow)
 	te.srcEditor.ApplyOptions(
 		editor.WithListeners(editor.EditorListeners{
 			OnSelectChange: func(p gvcode.Position) {

@@ -21,6 +21,7 @@ import (
 	"gioui.org/font"
 	"gioui.org/io/event"
 	"gioui.org/io/key"
+	"gioui.org/io/pointer"
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/op/clip"
@@ -78,6 +79,12 @@ type TextEditor struct {
 	diagnosticsDecos []decoration.Decoration
 	overviewRuler    OverviewRuler
 
+	// grammar checking, nil if it is not supported for the file.
+	grammar *grammarChecker
+	// position of the last right click, relative to the editor.
+	contextClickPos f32.Point
+	searchbarHeight int
+
 	diffProvider          *providers.VCSDiffProvider
 	differ                *GitDiff
 	pendingExternalChange atomic.Bool
@@ -122,7 +129,9 @@ func (me *TextEditor) layoutEditor(gtx C, th *theme.Theme, settings *settings.Ed
 				layout.Rigid(func(gtx C) D {
 					// Layout search bar on top of the editor
 					return layout.Inset{Right: unit.Dp(16)}.Layout(gtx, func(gtx C) D {
-						return me.layoutSearchBar(gtx, th)
+						dims := me.layoutSearchBar(gtx, th)
+						me.searchbarHeight = dims.Size.Y
+						return dims
 					})
 				}),
 				layout.Flexed(1, func(gtx C) D {
@@ -142,6 +151,7 @@ func (me *TextEditor) layoutEditor(gtx C, th *theme.Theme, settings *settings.Ed
 							me.state.PaintOverlay(gtx, me.hoverTips.Pos(), func(gtx layout.Context) layout.Dimensions {
 								return me.hoverTips.Layout(gtx, th)
 							})
+							me.layoutQuickFixMenu(gtx, th, dims.Size)
 
 							macro := op.Record(gtx.Ops)
 							scrollbarDims := func(gtx C) D {
@@ -218,7 +228,17 @@ func (me *TextEditor) ToggleSearchBar(gtx C) {
 }
 
 func (me *TextEditor) LayoutStatus(gtx C, th *theme.Theme, srv *service.ServiceFacade) D {
-	return me.status.Layout(gtx, th, me, srv)
+	return layout.Flex{
+		Axis:      layout.Horizontal,
+		Alignment: layout.Middle,
+	}.Layout(gtx,
+		layout.Rigid(func(gtx C) D {
+			return me.layoutGrammarStatus(gtx, th)
+		}),
+		layout.Rigid(func(gtx C) D {
+			return me.status.Layout(gtx, th, me, srv)
+		}),
+	)
 }
 
 func (me *TextEditor) update(gtx layout.Context, th *theme.Theme) {
@@ -256,11 +276,14 @@ func (me *TextEditor) update(gtx layout.Context, th *theme.Theme) {
 
 	me.overviewRuler.SetLines(me.state.Lines())
 	me.updateDiagnostics()
+	me.updateGrammar(gtx)
 	me.updateStatusBar()
 
 	// process events from hover tip window
 	link, external := me.hoverTips.Update(gtx, th)
-	if link != "" && me.listeners.OnOpenLink != nil {
+	if strings.HasPrefix(link, grammarLinkPrefix) {
+		me.onGrammarLink(gtx, link)
+	} else if link != "" && me.listeners.OnOpenLink != nil {
 		me.listeners.OnOpenLink(link, external)
 	}
 
@@ -293,17 +316,21 @@ func (me *TextEditor) handleEvents(gtx layout.Context) {
 			if me.lspClient != nil {
 				me.lspClient.OnEditorUpdated(me.filename, me.state.GetReader())
 			}
+			me.onGrammarTextChanged()
 
 			me.updateDiff()
 
 		case gvcode.HoverEvent:
-			if me.lspClient == nil {
+			if me.lspClient == nil && me.grammar == nil {
 				continue
 			}
-			me.hoverTips.OnHover(evt, me.queryDiagnosticsOnHover, me.queryDocOnHover)
+			me.onHover(gtx, evt)
 
 		case gvcode.SelectEvent:
 			me.hoverTips.Clear(gtx)
+			if me.grammar != nil {
+				me.grammar.hover = nil
+			}
 
 			if me.listeners.OnSelectChange != nil {
 				start, end := me.state.Selection()
@@ -324,6 +351,8 @@ func (me *TextEditor) handleEvents(gtx layout.Context) {
 			key.Filter{Focus: me.state, Name: "F", Required: key.ModShortcut},
 			key.Filter{Focus: me.state, Name: "L", Required: key.ModShortcut},
 			key.Filter{Focus: me.state, Name: "W", Required: key.ModShortcut},
+			key.Filter{Focus: me.state, Name: ";", Required: key.ModShortcut},
+			pointer.Filter{Target: me, Kinds: pointer.Press},
 			key.Filter{Focus: me.state, Name: key.NameEscape},
 		)
 		if !ok {
@@ -331,6 +360,10 @@ func (me *TextEditor) handleEvents(gtx layout.Context) {
 		}
 
 		switch event := e.(type) {
+		case pointer.Event:
+			if event.Buttons.Contain(pointer.ButtonSecondary) {
+				me.contextClickPos = event.Position
+			}
 		case key.Event:
 			if event.Modifiers == key.ModShortcut && event.State == key.Press {
 				if event.Name == "S" {
@@ -348,6 +381,10 @@ func (me *TextEditor) handleEvents(gtx layout.Context) {
 					me.state.WithOptions(gvcode.WrapLine(!me.wrapLine))
 					me.wrapLine = !me.wrapLine
 				}
+				if event.Name == ";" {
+					caret, _ := me.state.Selection()
+					me.ShowQuickFix(caret)
+				}
 			}
 
 			if event.Name == key.NameEscape {
@@ -359,6 +396,10 @@ func (me *TextEditor) handleEvents(gtx layout.Context) {
 }
 
 func (me *TextEditor) queryDocOnHover(pos gvcode.Position) (string, f32.Point) {
+	if me.lspClient == nil {
+		return "", f32.Point{}
+	}
+
 	result0, err := me.lspClient.Hover(context.Background(), me.filename, pos.Line, pos.Column)
 	if err != nil {
 		log.Printf("run lsp hover failed: %v", err)
@@ -377,6 +418,10 @@ func (me *TextEditor) queryDocOnHover(pos gvcode.Position) (string, f32.Point) {
 }
 
 func (me *TextEditor) queryDiagnosticsOnHover(pos gvcode.Position) (string, f32.Point) {
+	if me.lspClient == nil {
+		return "", f32.Point{}
+	}
+
 	diagnostics := me.lspClient.Diagnostics(me.filename)
 	if diagnostics == nil {
 		return "", f32.Point{}
@@ -573,6 +618,10 @@ func (me *TextEditor) reloadContent(content []byte, hash string) error {
 		me.lspClient.OnEditorUpdated(me.filename, me.state.GetReader())
 		me.lspClient.OnEditorSaved(me.filename)
 	}
+	if me.grammar != nil {
+		me.onGrammarTextChanged()
+		me.locateGrammarIssues(true) // SetText has removed the decorations
+	}
 
 	return nil
 }
@@ -675,6 +724,7 @@ func (me *TextEditor) Close() error {
 	if me.lspClient != nil {
 		me.lspClient.OnEditorClosed(me.filename)
 	}
+	me.closeGrammar()
 	return nil
 }
 

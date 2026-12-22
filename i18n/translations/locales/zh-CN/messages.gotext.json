@@ -1152,9 +1152,9 @@
             ]
         },
         {
-            "id": "Downloaded package {PkgSpec} and {Count} transitive dependencies.",
-            "message": "Downloaded package {PkgSpec} and {Count} transitive dependencies.",
-            "translation": "已下载包 {PkgSpec} 及 {Count} 个传递依赖。",
+            "id": "Downloaded package {PkgSpec} and {Count___1} transitive dependencies.",
+            "message": "Downloaded package {PkgSpec} and {Count___1} transitive dependencies.",
+            "translation": "已下载包 {PkgSpec} 及 {Count___1} 个传递依赖。",
             "placeholders": [
                 {
                     "id": "PkgSpec",
@@ -1165,12 +1165,12 @@
                     "expr": "pkgSpec"
                 },
                 {
-                    "id": "Count",
+                    "id": "Count___1",
                     "string": "%[2]d",
                     "type": "int",
                     "underlyingType": "int",
                     "argNum": 2,
-                    "expr": "count"
+                    "expr": "count - 1"
                 }
             ]
         },
@@ -1779,6 +1779,206 @@
             "id": "Open Folder Location",
             "message": "Open Folder Location",
             "translation": "打开文件夹所在位置"
+        },
+        {
+            "id": "Remove “{Text}”",
+            "message": "Remove “{Text}”",
+            "translation": "移除“{Text}”",
+            "placeholders": [
+                {
+                    "id": "Text",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "issue.Text"
+                }
+            ]
+        },
+        {
+            "id": "Remove duplicate word",
+            "message": "Remove duplicate word",
+            "translation": "移除重复的词"
+        },
+        {
+            "id": "Replace with:",
+            "message": "Replace with:",
+            "translation": "替换为："
+        },
+        {
+            "id": "Ignore",
+            "message": "Ignore",
+            "translation": "忽略"
+        },
+        {
+            "id": "Add to user dictionary",
+            "message": "Add to user dictionary",
+            "translation": "添加到用户词典"
+        },
+        {
+            "id": "Add to project dictionary",
+            "message": "Add to project dictionary",
+            "translation": "添加到项目词典"
+        },
+        {
+            "id": "Add to file dictionary",
+            "message": "Add to file dictionary",
+            "translation": "添加到文件词典"
+        },
+        {
+            "id": "Grammar checker is not running",
+            "message": "Grammar checker is not running",
+            "translation": "语法检查器未运行"
+        },
+        {
+            "id": "No quick fixes available",
+            "message": "No quick fixes available",
+            "translation": "没有可用的快速修复"
+        },
+        {
+            "id": "The text has not been checked yet, please try again",
+            "message": "The text has not been checked yet, please try again",
+            "translation": "文本尚未检查完成，请重试"
+        },
+        {
+            "id": "Grammar checker failed",
+            "message": "Grammar checker failed",
+            "translation": "语法检查器出错"
+        },
+        {
+            "id": "Too large for grammar check",
+            "message": "Too large for grammar check",
+            "translation": "文件过大，无法检查语法"
+        },
+        {
+            "id": "1 writing issue",
+            "message": "1 writing issue",
+            "translation": "1 个写作问题"
+        },
+        {
+            "id": "{Issues} writing issues",
+            "message": "{Issues} writing issues",
+            "translation": "{Issues} 个写作问题",
+            "placeholders": [
+                {
+                    "id": "Issues",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(g.shown.Issues)"
+                }
+            ]
+        },
+        {
+            "id": "Quick Fix",
+            "message": "Quick Fix",
+            "translation": "快速修复"
+        },
+        {
+            "id": "Grammar",
+            "message": "Grammar",
+            "translation": "语法"
+        },
+        {
+            "id": "Grammar Checker",
+            "message": "Grammar Checker",
+            "translation": "语法检查器"
+        },
+        {
+            "id": "Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
+            "message": "Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
+            "translation": "Typstify 使用 Harper 检查 Typst、Markdown 和文本文件中的英文拼写和语法。它在您的电脑上运行，绝不会上传您的文档。"
+        },
+        {
+            "id": "Enable Grammar Check",
+            "message": "Enable Grammar Check",
+            "translation": "启用语法检查"
+        },
+        {
+            "id": "When checked, spelling and grammar issues are underlined in the editor.",
+            "message": "When checked, spelling and grammar issues are underlined in the editor.",
+            "translation": "选中后，编辑器会用下划线标出拼写和语法问题。"
+        },
+        {
+            "id": "English Dialect",
+            "message": "English Dialect",
+            "translation": "英语变体"
+        },
+        {
+            "id": "Set the variety of English used in your documents.",
+            "message": "Set the variety of English used in your documents.",
+            "translation": "设置文档使用的英语变体。"
+        },
+        {
+            "id": "Spell Check",
+            "message": "Spell Check",
+            "translation": "拼写检查"
+        },
+        {
+            "id": "When checked, unknown words are reported in addition to grammar issues.",
+            "message": "When checked, unknown words are reported in addition to grammar issues.",
+            "translation": "选中后，除语法问题外还会报告未知单词。"
+        },
+        {
+            "id": "Only Check English Text",
+            "message": "Only Check English Text",
+            "translation": "仅检查英文文本"
+        },
+        {
+            "id": "When checked, sentences that do not look like English are skipped. Enable it for documents written in multiple languages.",
+            "message": "When checked, sentences that do not look like English are skipped. Enable it for documents written in multiple languages.",
+            "translation": "选中后，将跳过看起来不是英文的句子。适用于使用多种语言编写的文档。"
+        },
+        {
+            "id": "External Harper Path",
+            "message": "External Harper Path",
+            "translation": "外部 Harper 路径"
+        },
+        {
+            "id": "Specifies a path to your own version of the harper-ls executable. Leave it empty to use the installed one.",
+            "message": "Specifies a path to your own version of the harper-ls executable. Leave it empty to use the installed one.",
+            "translation": "指定您自己的 harper-ls 可执行文件路径。留空则使用已安装的版本。"
+        },
+        {
+            "id": "Downloading... {Progress100}",
+            "message": "Downloading... {Progress100}",
+            "translation": "正在下载... {Progress100}",
+            "placeholders": [
+                {
+                    "id": "Progress100",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "fmt.Sprintf(\"%d%%\", int(state.Progress*100))"
+                }
+            ]
+        },
+        {
+            "id": "Install Harper",
+            "message": "Install Harper",
+            "translation": "安装 Harper"
+        },
+        {
+            "id": "Version {HarperVersion}, about 16 MB, downloaded from GitHub",
+            "message": "Version {HarperVersion}, about 16 MB, downloaded from GitHub",
+            "translation": "版本 {HarperVersion}，约 16 MB，从 GitHub 下载",
+            "placeholders": [
+                {
+                    "id": "HarperVersion",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "lsp.HarperVersion"
+                }
+            ]
+        },
+        {
+            "id": "There is no Harper download for this platform. Please set the path of the harper-ls executable below.",
+            "message": "There is no Harper download for this platform. Please set the path of the harper-ls executable below.",
+            "translation": "此平台没有可下载的 Harper。请在下方设置 harper-ls 可执行文件的路径。"
         }
     ]
 }

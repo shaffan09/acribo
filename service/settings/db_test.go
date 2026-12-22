@@ -63,3 +63,33 @@ func TestModelGetDefault(t *testing.T) {
 	})
 
 }
+
+func TestGrammarSettings(t *testing.T) {
+	root := t.TempDir()
+	grammar := newSettings(root, nil).Grammar()
+	if grammar.Enabled != "true" || grammar.SpellCheck != "true" || grammar.Dialect != "American" {
+		t.Fatalf("unexpected defaults: %+v", grammar)
+	}
+
+	grammar.Enabled = "false"
+	grammar.SpellCheck = "false"
+	grammar.Dialect = "British"
+	if err := grammar.Save(); err != nil {
+		t.Fatal(err)
+	}
+
+	reloaded := newSettings(root, nil).Grammar()
+	if reloaded.Enabled != "false" || reloaded.SpellCheck != "false" || reloaded.Dialect != "British" {
+		t.Fatalf("settings are not kept: %+v", reloaded)
+	}
+
+	grammar.Dialect = "Klingon"
+	if err := grammar.Save(); err == nil {
+		t.Fatal("expected an error for an unknown dialect")
+	}
+	grammar.Dialect = "British"
+	grammar.HarperPath = filepath.Join(root, "missing")
+	if err := grammar.Save(); err == nil {
+		t.Fatal("expected an error for a missing executable")
+	}
+}

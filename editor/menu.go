@@ -18,6 +18,23 @@ import (
 )
 
 func EditorMenuOptions(gtx C, editor *TextEditor) [][]menu.MenuOption {
+	options := editorMenuOptions(gtx, editor)
+	if editor.grammar != nil {
+		options[0] = append(options[0], menu.MenuOption{
+			OnClicked: func() error {
+				editor.ShowQuickFix(editor.offsetAt(editor.contextClickPos))
+				return nil
+			},
+
+			Layout: func(gtx C, th *theme.Theme) D {
+				return layoutOption(gtx, th, i18n.Translate("Quick Fix"), ";")
+			},
+		})
+	}
+	return options
+}
+
+func editorMenuOptions(gtx C, editor *TextEditor) [][]menu.MenuOption {
 	return [][]menu.MenuOption{
 		{
 			// copy

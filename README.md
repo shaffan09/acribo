@@ -20,6 +20,12 @@ To run the app locally, you must
 * Or set custom executable paths for Typst and Tinymist in the setting page.
 
 
+### Grammar check
+
+Spelling and grammar of English text in `.typ`, `.md` and `.txt` files is checked by [Harper](https://github.com/automattic/harper), which runs locally.
+To enable it, install Harper in *Settings > Grammar*, or provide the `harper-ls` executable in the same ways as `tinymist`.
+Hover over an underlined word, or press `Ctrl+;` (`Cmd+;` on macOS) to see the suggestions.
+
 ## Build
 
 This project uses [Gio](https://gioui.org/) to build the UI. To build a binary release, you have to install and use the gogio tool, please 

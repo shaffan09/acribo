@@ -10,9 +10,19 @@ import (
 
 	"github.com/pkg/errors"
 	"golang.org/x/exp/jsonrpc2"
+	"looz.ws/typstify/utils"
 )
 
+// serverSpec describes how to launch a language server.
+type serverSpec struct {
+	// name is used in log messages.
+	name string
+	cmd  *utils.CmdBuilder
+	args []string
+}
+
 type Server struct {
+	spec serverSpec
 	// project root directory with source code.
 	workspace string
 	// command that execute the LSP server.
@@ -22,8 +32,9 @@ type Server struct {
 	logger    *slog.Logger
 }
 
-func newServer(workspace string) *Server {
+func newServer(workspace string, spec serverSpec) *Server {
 	return &Server{
+		spec:      spec,
 		workspace: workspace,
 		logger:    slog.Default(),
 	}
@@ -39,8 +50,9 @@ func (s *Server) Start(ctx context.Context) error {
 	}
 
 	var err error
-	s.serverCmd, err = newLspServer(ctx)
+	s.serverCmd, err = newLspServer(ctx, s.spec)
 	if err != nil {
+		s.running.Store(false)
 		s.logger.Error("start server failed", "error", err)
 		return err
 	}
@@ -103,8 +115,12 @@ type lspServer struct {
 	stderr io.ReadCloser
 }
 
-func newLspServer(ctx context.Context) (*lspServer, error) {
-	c := &lspServer{Cmd: cmdBuilder.Build(ctx, "lsp")}
+func newLspServer(ctx context.Context, spec serverSpec) (*lspServer, error) {
+	cmd := spec.cmd.Build(ctx, spec.args...)
+	if cmd == nil {
+		return nil, errors.Errorf("%s executable not found", spec.name)
+	}
+	c := &lspServer{Cmd: cmd}
 
 	// Get pipes for stdin and stdout of the lsp server process
 	stdinPipe, err := c.StdinPipe()
@@ -135,7 +151,7 @@ func (c *lspServer) Write(p []byte) (n int, err error) {
 	return c.stdin.Write(p)
 }
 
-// Tinymist writes all server logs to stderr, so we have to
+// Language servers write all server logs to stderr, so we have to
 // read logs via stderr.
 func (c *lspServer) logReader() io.Reader {
 	return c.stderr

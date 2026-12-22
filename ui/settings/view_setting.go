@@ -80,6 +80,7 @@ func NewSettingsView(srv *service.ServiceFacade) *SettingsView {
 		&LspSettingsView{setting: srv.Settings().Lsp()},
 		&TpixSettingsView{srv: srv},
 		&AgentView{setting: srv.Settings().AcpAgent()},
+		&GrammarSettingsView{setting: srv.Settings().Grammar(), grammar: srv.Grammar()},
 		&HelpView{updateCheck: &UpdateCheck{srv: srv}},
 	}
 

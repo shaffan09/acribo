@@ -3,6 +3,7 @@ package settings
 import (
 	"fmt"
 	"os"
+	"slices"
 
 	"gioui.org/font"
 )
@@ -21,6 +22,7 @@ var (
 	_ Model = (*LspSettings)(nil)
 	_ Model = (*TpixSettings)(nil)
 	_ Model = (*AcpAgentSettings)(nil)
+	_ Model = (*GrammarSettings)(nil)
 )
 
 var (
@@ -29,6 +31,7 @@ var (
 	defaultTypstSettings    *TypstSettings
 	defaultLspSettings      *LspSettings
 	defaultAcpAgentSettings *AcpAgentSettings
+	defaultGrammarSettings  *GrammarSettings
 )
 
 type GeneralSettings struct {
@@ -101,6 +104,45 @@ type AcpAgentSettings struct {
 
 	// MCP server
 	UseStaticMcpPort int `key:"useStaticMcpPort" json:"useStaticMcpPort"` // use fixed port when starting MCP server.
+}
+
+// GrammarDialects are the English dialects supported by Harper.
+var GrammarDialects = []string{"American", "British", "Australian", "Canadian", "Indian"}
+
+// GrammarSettings are the settings of the grammar checker. The switches are saved as
+// "true" or "false", as a zero value is replaced by the default when loading.
+type GrammarSettings struct {
+	baseModel
+
+	Enabled          string `key:"enabled" json:"enabled"`
+	Dialect          string `key:"dialect" json:"dialect"`
+	SpellCheck       string `key:"spellCheck" json:"spellCheck"`
+	OnlyCheckEnglish string `key:"onlyCheckEnglish" json:"onlyCheckEnglish"` // skip text in other languages
+	HarperPath       string `key:"harperPath" json:"harperPath"`             // custom harper-ls executable path
+}
+
+func (g *GrammarSettings) Load() error { return g.load(g, defaultGrammarSettings) }
+
+func (g *GrammarSettings) Save() error {
+	if err := g.Validate(); err != nil {
+		return err
+	}
+	return g.save(g)
+}
+
+func (g *GrammarSettings) Validate() error {
+	persisted := &GrammarSettings{}
+	g.baseModel.loadPersisted(persisted)
+
+	if g.HarperPath != persisted.HarperPath && g.HarperPath != "" {
+		if err := isFile(g.HarperPath); err != nil {
+			return err
+		}
+	}
+	if !slices.Contains(GrammarDialects, g.Dialect) {
+		return fmt.Errorf("unknown English dialect: %s", g.Dialect)
+	}
+	return nil
 }
 
 func (s *AcpAgentSettings) Validate() error { return nil }
@@ -352,6 +394,13 @@ func init() {
 		EnablePowerSaving:          0,
 		OpenPreviewInBrowser:       0,
 		EnablePartialRenderPreview: false,
+	}
+
+	defaultGrammarSettings = &GrammarSettings{
+		Enabled:          "true",
+		Dialect:          "American",
+		SpellCheck:       "true",
+		OnlyCheckEnglish: "false",
 	}
 
 	defaultAcpAgentSettings = &AcpAgentSettings{

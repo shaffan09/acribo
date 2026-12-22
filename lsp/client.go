@@ -37,10 +37,24 @@ type Client struct {
 
 	docCache *documentCache
 	// Messages: they should be reset whenever they have been consumed.
-	diagnostics []*DocDiagnostics
+	diagnostics   []*DocDiagnostics
+	diagnosticsMu sync.Mutex
 
 	compileStatus   atomic.Pointer[CompileStatus]
 	onCompileStatus atomic.Pointer[func()]
+
+	// The hooks below customize the client for servers other than Tinymist. They must
+	// be set before the client is started, and are called from the LSP connection
+	// goroutine, so they must not block on requests to the same server.
+
+	// configuration answers one item of the workspace/configuration request.
+	configuration func(item protocol.ConfigurationItem) any
+	// onDiagnostics is called with every published diagnostics.
+	onDiagnostics func(params protocol.PublishDiagnosticsParams)
+	// onDisconnected is called when the connection is lost or closed.
+	onDisconnected func()
+	// connectTimeout limits the time to wait for the server to be initialized.
+	connectTimeout time.Duration
 }
 
 func newClient(server *Server) *Client {
@@ -48,7 +62,16 @@ func newClient(server *Server) *Client {
 		server:   server,
 		logger:   slog.Default(),
 		docCache: newDocumentCache(),
+
+		connectTimeout: ConnectTimeout,
 	}
+}
+
+func (c *Client) serverName() string {
+	if c.server == nil {
+		return ""
+	}
+	return c.server.spec.name
 }
 
 func (c *Client) ServerCapabilities() *protocol.ServerCapabilities {
@@ -168,7 +191,7 @@ func (c *Client) buildInitOptions(setting *settings.Settings) map[string]any {
 
 // Connect to the LSP server. It also starts a goroutine to monitor receiving requests.
 func (c *Client) connectServer(ctx context.Context, initOpts map[string]any) error {
-	ctx, cancel := context.WithTimeout(ctx, ConnectTimeout)
+	ctx, cancel := context.WithTimeout(ctx, c.connectTimeout)
 	defer cancel()
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -188,11 +211,18 @@ func (c *Client) connectServer(ctx context.Context, initOpts map[string]any) err
 	c.connReady.Store(true)
 
 	go func() {
-		c.jsonConn.Wait()
-		if c.connReady.CompareAndSwap(true, false) {
+		jsonConn.Wait()
+		c.mu.Lock()
+		// Do not close the connection if it is already replaced by a new one.
+		if c.jsonConn == nil || c.jsonConn == jsonConn {
+			c.connReady.Store(false)
 			c.closeConn()
 		}
+		c.mu.Unlock()
 		c.logger.Info("- LSP server connection stopped")
+		if c.onDisconnected != nil {
+			c.onDisconnected()
+		}
 	}()
 
 	trace := protocol.Messages
@@ -239,6 +269,7 @@ func (c *Client) connectServer(ctx context.Context, initOpts map[string]any) err
 					ExecuteCommand: &protocol.ExecuteCommandClientCapabilities{
 						DynamicRegistration: false,
 					},
+					Configuration: c.configuration != nil,
 				},
 			},
 			InitializationOptions: initOpts,
@@ -305,6 +336,9 @@ func (c *Client) Stop() {
 }
 
 func (c *Client) Diagnostics(filePath string) *DocDiagnostics {
+	c.diagnosticsMu.Lock()
+	defer c.diagnosticsMu.Unlock()
+
 	idx := slices.IndexFunc(c.diagnostics, func(d *DocDiagnostics) bool {
 		return d.Match(filePath)
 	})
@@ -317,13 +351,16 @@ func (c *Client) Diagnostics(filePath string) *DocDiagnostics {
 }
 
 func (c *Client) updateDiagnostics(diagnostics DocDiagnostics) {
+	c.diagnosticsMu.Lock()
+	defer c.diagnosticsMu.Unlock()
+
 	idx := slices.IndexFunc(c.diagnostics, func(d *DocDiagnostics) bool {
 		return d.URI == diagnostics.URI
 	})
-	if idx < 0 && len(diagnostics.Diagnostics) > 0 {
-		c.diagnostics = append(c.diagnostics, &diagnostics)
-	} else {
+	if idx >= 0 {
 		c.diagnostics[idx] = &diagnostics
+	} else if len(diagnostics.Diagnostics) > 0 {
+		c.diagnostics = append(c.diagnostics, &diagnostics)
 	}
 }
 
@@ -337,11 +374,11 @@ func (c *Client) Handle(ctx context.Context, req *jsonrpc2.Request) (interface{}
 			c.logger.Error("Failed to parse LogTraceParams", "error", err)
 			return nil, err
 		}
-		c.logger.Info("[tinymist trace]", "message", params.Message)
+		c.logger.Info("["+c.serverName()+" trace]", "message", params.Message)
 	case protocol.RPCMethodLogMessage:
 		var p protocol.LogMessageParams
 		json.Unmarshal(req.Params, &p)
-		c.logger.Info("[Tinymist log]", "message", p.Message)
+		c.logger.Info("["+c.serverName()+" log]", "message", p.Message)
 
 	case protocol.RPCMethodPublishDiagnostics:
 		var params protocol.PublishDiagnosticsParams
@@ -350,8 +387,26 @@ func (c *Client) Handle(ctx context.Context, req *jsonrpc2.Request) (interface{}
 			c.logger.Error("Failed to parse PublishDiagnosticsParams", "error", err)
 			return nil, err
 		}
+		if c.onDiagnostics != nil {
+			c.onDiagnostics(params)
+			break
+		}
 		docDiagnostics := DocDiagnostics{URI: params.URI, Diagnostics: params.Diagnostics, refreshed: true}
 		c.updateDiagnostics(docDiagnostics)
+	case protocol.RPCMethodConfiguration:
+		if c.configuration == nil {
+			break
+		}
+		var params protocol.ConfigurationParams
+		if err := json.Unmarshal(req.Params, &params); err != nil {
+			c.logger.Error("Failed to parse ConfigurationParams", "error", err)
+			return nil, err
+		}
+		result := make([]any, 0, len(params.Items))
+		for _, item := range params.Items {
+			result = append(result, c.configuration(item))
+		}
+		return result, nil
 	case rpcMethodCompileStatus:
 		var status CompileStatus
 		err := json.Unmarshal(req.Params, &status)

@@ -40,972 +40,1101 @@ func init() {
 }
 
 var messageKeyToIndex = map[string]int{
-	" (%d selected)":                        37,
-	"%d of %d":                              33,
-	"'%s' into '%s'":                        98,
-	"A new version is avaliable: %s":        151,
-	"AI Assistant":                          170,
-	"About":                                 271,
-	"Agent":                                 171,
-	"Agent Name":                            197,
-	"Agent Registry":                        173,
-	"Are you sure you want to delete '%s'?": 93,
-	"Are you sure you want to move":         97,
-	"Are you sure you want to open file '%s'?": 125,
+	" (%d selected)":                        52,
+	"%d of %d":                              48,
+	"%d pages":                              305,
+	"%d writing issues":                     34,
+	"'%s' into '%s'":                        113,
+	"1 page":                                304,
+	"1 writing issue":                       33,
+	"A new version is avaliable: %s":        166,
+	"AI Assistant":                          185,
+	"API Key:":                              316,
+	"About":                                 295,
+	"Add to file dictionary":                27,
+	"Add to project dictionary":             26,
+	"Add to user dictionary":                25,
+	"Agent":                                 186,
+	"Agent Name":                            212,
+	"Agent Registry":                        188,
+	"Are you sure you want to delete '%s'?": 108,
+	"Are you sure you want to move":         112,
+	"Are you sure you want to open file '%s'?": 140,
 	"Args":                         6,
-	"Authors:":                     182,
-	"Auto Save Interval":           227,
-	"Bibliography File Name":       61,
-	"Browse Packages/Templates...": 47,
-	"Browsing thousands of packages and templates on TPIX server, including public namespaces, and private namespaces of your teams.": 161,
-	"Build":            131,
-	"Build And Export": 100,
-	"Bundle":           129,
-	"Bundle the project files to a valid Typst package/template.":                                                                                  130,
-	"By default a tagged PDF is generated to provide base accessibility. In some cases this may be not desired. You can check this to disable it.": 115,
-	"Cached":                   154,
-	"Cancel":                   95,
-	"Category":                 157,
-	"Change File Indentation":  117,
-	"Change tab display size.": 121,
-	"Changelog":                268,
-	"Check Update":             224,
-	"Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.": 225,
-	"Check new version": 266,
-	"Choose the indentation style for the current file.":       119,
-	"Choose your favorite color theme for the user interface.": 213,
-	"Clear":          158,
-	"Collection: %s": 76,
-	"Collections":    63,
-	"Command":        199,
-	"Configure agent for AI assitant. You can either manually configure your own agent, or select one from the Agent Registry below.": 172,
-	"Confirm":                 92,
-	"Convert the indentation": 122,
-	"Convert the indentation from spaces to tabs or from tabs to spaces, depending on what you choosed.": 123,
-	"Copy": 21,
-	"Crafting Typst documents at the speed of thought.": 42,
-	"Create":                                      79,
-	"Create New Project":                          78,
-	"Create project error: %s":                    84,
-	"Created Bundle: %s":                          132,
-	"Creating managed bibliography error: %s":     59,
-	"Creating managed bibliography succeeded: %s": 60,
-	"Cut":                       22,
-	"Debug Log":                 216,
-	"Delete File/Folder":        91,
+	"Authors:":                     197,
+	"Auto Save Interval":           259,
+	"Bibliography File Name":       76,
+	"Browse Packages/Templates...": 62,
+	"Browsing thousands of packages and templates on TPIX server, including public namespaces, and private namespaces of your teams.": 176,
+	"Build":            146,
+	"Build And Export": 115,
+	"Bundle":           144,
+	"Bundle the project files to a valid Typst package/template.":                                                                                  145,
+	"By default a tagged PDF is generated to provide base accessibility. In some cases this may be not desired. You can check this to disable it.": 130,
+	"Cached":                   169,
+	"Cancel":                   110,
+	"Category":                 172,
+	"Change File Indentation":  132,
+	"Change tab display size.": 136,
+	"Changelog":                292,
+	"Check Update":             256,
+	"Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.": 257,
+	"Check new version": 291,
+	"Choose the indentation style for the current file.":       134,
+	"Choose your favorite color theme for the user interface.": 251,
+	"Clear":          173,
+	"Collection: %s": 91,
+	"Collections":    78,
+	"Command":        214,
+	"Compile error":  306,
+	"Configure agent for AI assitant. You can either manually configure your own agent, or select one from the Agent Registry below.": 187,
+	"Confirm":                 107,
+	"Convert the indentation": 137,
+	"Convert the indentation from spaces to tabs or from tabs to spaces, depending on what you choosed.": 138,
+	"Copy": 36,
+	"Crafting Typst documents at the speed of thought.": 57,
+	"Create":                                      94,
+	"Create New Project":                          93,
+	"Create project error: %s":                    99,
+	"Created Bundle: %s":                          147,
+	"Creating managed bibliography error: %s":     74,
+	"Creating managed bibliography succeeded: %s": 75,
+	"Cut":                       37,
+	"Debug Log":                 239,
+	"Delete File/Folder":        106,
 	"Description":               3,
-	"Disable PDF Tags":          114,
-	"Download":                  153,
-	"Download package failed: ": 166,
-	"Download the archive for your platform, extract it, and ensure the binary is on your PATH.": 193,
-	"Downloaded package %s and %d transitive dependencies.":                                      168,
-	"Downloaded package %s. ":            167,
-	"Editor":                             239,
+	"Disable PDF Tags":          129,
+	"Download":                  168,
+	"Download package failed: ": 181,
+	"Download the archive for your platform, extract it, and ensure the binary is on your PATH.": 208,
+	"Downloaded package %s and %d transitive dependencies.":                                      183,
+	"Downloaded package %s. ": 182,
+	"Downloading... %s":       233,
+	"Editor":                  271,
+	"Enable Grammar Check":    223,
+	"Enable Partial Preview":  313,
+	"English Dialect":         225,
+	"Entry File":              302,
+	"Entry file pinned to %s": 309,
+	"Entry file unpinned, preview and export follow the focused document.": 308,
 	"Env":                                7,
-	"Environment":                        202,
-	"Exit":                               38,
-	"Export":                             101,
-	"Export Dir":                         248,
-	"Exported File Format":               103,
-	"Exporting file...":                  102,
-	"External LSP Server(Tinymist) Path": 222,
-	"External Typst Compiler Path":       220,
-	"Extra Font Path":                    246,
-	"Extra environment variables, space-separated KEY=value pairs, e.g. FOO=bar BAZ=qux": 203,
-	"FOO=bar BAZ=qux": 204,
-	"File Explorer":   149,
-	"File Name":       106,
-	"Find & Replace":  24,
-	"Find the desired template in Typst Packages explorer. Both local and remote templates can be used. \nA template name should have the form @namespace/package-name:version, for example: '@preview/aero-check:0.1.1'.\nIf you want to create project without template, just leave it empty.": 77,
-	"Font Family":                211,
-	"Font Weight":                232,
-	"Format:":                    72,
-	"Found %d packages.":         169,
-	"General":                    226,
-	"Generate Dependencies file": 256,
-	"Getting Started":            44,
-	"Go to download":             270,
-	"Hide Explorer":              144,
-	"ID":                         1,
-	"ID:":                        179,
-	"If the agent fails to start, try installing manually: npm install -g %s": 186,
-	"If the agent fails to start, try installing manually: uv pip install %s": 190,
-	"Ignore Compiler Embedded Fonts":                                          254,
-	"Ignore System Fonts":                                                     252,
-	"Ignore embedded Fonts or not. This only works when exporting files.":     255,
-	"Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.": 253,
-	"Indent with spaces or tabs": 118,
-	"Indentation":                236,
-	"Installation":               194,
-	"Installation (Binary)":      192,
-	"Installation (npx)":         187,
-	"Installation (uvx)":         191,
-	"Language":                   205,
-	"Later":                      152,
-	"Learn more":                 48,
-	"Library: %s":                75,
-	"License:":                   181,
-	"Line Height Scale":          234,
+	"Environment":                        217,
+	"Exit":                               53,
+	"Export":                             116,
+	"Export Dir":                         279,
+	"Exported File Format":               118,
+	"Exporting file...":                  117,
+	"External Harper Path":               231,
+	"External LSP Server(Tinymist) Path": 254,
+	"External Typst Compiler Path":       252,
+	"Extra Font Path":                    277,
+	"Extra environment variables, space-separated KEY=value pairs, e.g. FOO=bar BAZ=qux": 218,
+	"FOO=bar BAZ=qux": 219,
+	"File Explorer":   164,
+	"File Name":       121,
+	"Find & Replace":  39,
+	"Find the desired template in Typst Packages explorer. Both local and remote templates can be used. \nA template name should have the form @namespace/package-name:version, for example: '@preview/aero-check:0.1.1'.\nIf you want to create project without template, just leave it empty.": 92,
+	"Font Family":                    249,
+	"Font Weight":                    264,
+	"Format:":                        87,
+	"Found %d packages.":             184,
+	"General":                        258,
+	"Generate Dependencies file":     287,
+	"Getting Started":                59,
+	"Go to download":                 294,
+	"Grammar":                        220,
+	"Grammar Checker":                221,
+	"Grammar checker failed":         31,
+	"Grammar checker is not running": 28,
+	"Hide Explorer":                  159,
+	"ID":                             1,
+	"ID:":                            194,
+	"If the agent fails to start, try installing manually: npm install -g %s": 201,
+	"If the agent fails to start, try installing manually: uv pip install %s": 205,
+	"Ignore":                         24,
+	"Ignore Compiler Embedded Fonts": 285,
+	"Ignore System Fonts":            283,
+	"Ignore embedded Fonts or not. This only works when exporting files.":                                                        286,
+	"Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.": 284,
+	"Indent with spaces or tabs": 133,
+	"Indentation":                268,
+	"Install Harper":             234,
+	"Installation":               209,
+	"Installation (Binary)":      207,
+	"Installation (npx)":         202,
+	"Installation (uvx)":         206,
+	"Language":                   243,
+	"Language Server":            315,
+	"Later":                      167,
+	"Learn more":                 63,
+	"Library: %s":                90,
+	"License:":                   196,
+	"Line Height Scale":          266,
 	"Link":                       4,
-	"Ln %d, Col %d":              36,
-	"Load External Inputs":       250,
-	"Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.": 251,
-	"Loading collecions...": 65,
-	"Loading namespaces...": 135,
-	"Loading packages...":   155,
-	"Loading...":            259,
-	"Lock":                  25,
-	"Login TPIX":            263,
-	"Login TPIX to access all the features of Typstify, including package management, Zotero sync, MCP tools for AI assistant etc. Some features may need a subscription.": 262,
-	"Logout TPIX":                     261,
-	"MCP":                             175,
-	"Match Case":                      29,
-	"Move File/Folder":                96,
+	"Ln %d, Col %d":              51,
+	"Load External Inputs":       281,
+	"Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.": 282,
+	"Loading collecions...":           80,
+	"Loading namespaces...":           150,
+	"Loading packages...":             170,
+	"Lock":                            40,
+	"MCP":                             190,
+	"Match Case":                      44,
+	"Move File/Folder":                111,
 	"Name":                            2,
-	"Namespace":                       133,
-	"Namespace: %s":                   74,
-	"New Project":                     146,
-	"New project...":                  45,
-	"No PDF Tags":                     116,
-	"No collections found":            66,
+	"Namespace":                       148,
+	"Namespace: %s":                   89,
+	"New Project":                     161,
+	"New project...":                  60,
+	"No PDF Tags":                     131,
+	"No collections found":            81,
+	"No document to export.":          301,
 	"No messages.":                    15,
-	"No open project.":                138,
-	"No packages/templates found":     156,
-	"No project":                      137,
-	"No results":                      32,
-	"No writable namespaces":          136,
+	"No open project.":                153,
+	"No packages/templates found":     171,
+	"No project":                      152,
+	"No quick fixes available":        29,
+	"No results":                      47,
+	"No writable namespaces":          151,
 	"Off":                             11,
 	"On":                              12,
-	"Open AI Assistant: %s + L":       54,
-	"Open File Location":              275,
-	"Open File With...":               124,
-	"Open Folder":                     145,
-	"Open Folder Location":            276,
-	"Open existing project...":        46,
-	"Open/Hide Console: %s + K":       52,
-	"Open/Hide File Explorer: %s + D": 51,
-	"Open/Hide Previewer: %s + P":     53,
+	"Only Check English Text":         229,
+	"Open AI Assistant: %s + L":       69,
+	"Open File Location":              299,
+	"Open File With...":               139,
+	"Open Folder":                     160,
+	"Open Folder Location":            300,
+	"Open existing project...":        61,
+	"Open/Hide Console: %s + K":       67,
+	"Open/Hide File Explorer: %s + D": 66,
+	"Open/Hide Previewer: %s + P":     68,
 	"Options":                         13,
-	"Outline":                         150,
-	"PDF Standards":                   112,
-	"PDF Versions":                    110,
-	"PDF standards that Typstify will enforce conformance with.": 113,
-	"PDF version that Typstify will enforce conformance with.":   111,
-	"PPI":               108,
-	"Package Cache Dir": 244,
-	"Package Dir":       242,
-	"Package kind":      159,
-	"Pages":             104,
-	"Paste":             23,
+	"Outline":                         165,
+	"PDF Standards":                   127,
+	"PDF Versions":                    125,
+	"PDF standards that Typstify will enforce conformance with.": 128,
+	"PDF version that Typstify will enforce conformance with.":   126,
+	"PPI":               123,
+	"Package Cache Dir": 275,
+	"Package Dir":       273,
+	"Package kind":      174,
+	"Pages":             119,
+	"Paste":             38,
+	"Paste your API Key issued from TPIX server to start using TPIX service.": 317,
+	"Pin as Entry File": 310,
 	"Plan":              17,
 	"Please choose a method to authenticate the agent:":                 0,
-	"Please input a valid full template name.":                          82,
-	"Please open a folder in File Explorer to place the project files.": 81,
-	"Please set a name for your package/template.":                      83,
-	"Please set a name for your project.":                               80,
-	"Power Saving":                                                      218,
-	"Preview":                                                           214,
-	"Project Location":                                                  86,
-	"Project Name":                                                      89,
-	"Project Type":                                                      85,
-	"Publish Package":                                                   126,
-	"Query packages failed: ":                                           164,
-	"Query packages...":                                                 163,
+	"Please input a valid full template name.":                          97,
+	"Please open a folder in File Explorer to place the project files.": 96,
+	"Please set a name for your package/template.":                      98,
+	"Please set a name for your project.":                               95,
+	"Power Saving":                                                      241,
+	"Preview In Browser":                                                312,
+	"Project Location":                                                  101,
+	"Project Name":                                                      104,
+	"Project Type":                                                      100,
+	"Publish Package":                                                   141,
+	"Query packages failed: ":                                           179,
+	"Query packages...":                                                 178,
+	"Quick Fix":                                                         35,
 	"Raw Input":                                                         18,
 	"Raw Output":                                                        19,
-	"Ready — npx is available on your system.":                          184,
-	"Ready — uvx is available on your system.":                          188,
-	"Refresh":                         178,
-	"Release Time":                    269,
-	"Replace":                         34,
-	"Replace All":                     35,
-	"Repository:":                     183,
+	"Ready — npx is available on your system.":                          199,
+	"Ready — uvx is available on your system.":                          203,
+	"Refresh":                         193,
+	"Release Time":                    293,
+	"Remove duplicate word":           23,
+	"Remove “%s”":                     22,
+	"Replace":                         49,
+	"Replace All":                     50,
+	"Replace with:":                   21,
+	"Repository:":                     198,
 	"Required environment variables:": 5,
-	"Requires Node.js. Install from https://nodejs.org, then restart Typstify.":                       185,
-	"Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Typstify.": 189,
-	"Search TPIX...":                                                                                            162,
-	"Search packages/templates on TPIX":                                                                         160,
-	"See https://agentclientprotocol.com/get-started/registry":                                                  196,
-	"Select an agent below or edit directly, e.g. npx -y @scope/package":                                        200,
-	"Select an agent below or type a name directly.":                                                            198,
-	"Select an agent from the registry. Click use to overwrite the above configuration.":                        174,
-	"Select the collection to sync with. Make sure you or your team have added Zotero API key on TPIX server. ": 64,
-	"Select the location where the project will be created.":                                                    87,
-	"Select the namespace to publish to. Make sure you have logged in TPIX in the app and have accessible namespaces of your TPIX account. ": 134,
-	"Send":     9,
-	"Sessions": 56,
-	"Set font size for the editor. The unit is in scale-independent pixel (sp).":                                                                                                             231,
-	"Set font size for the user interface. The unit is in scale-independent pixel (sp).":                                                                                                     208,
-	"Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.":                             238,
-	"Set the auto save delay (in seconds), cannot be completely disabled.":                                                                                                                   228,
-	"Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.":     210,
-	"Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.": 229,
-	"Set the displaying language of the user interface.":                                                                                                                                     206,
-	"Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.":                  237,
-	"Set the expected weight (or boldness) of the text. This is for variable fonts only.":                                                                                                    233,
-	"Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.":                                             235,
-	"Settings": 148,
-	"Sign In":  39,
-	"Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.":       223,
-	"Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.": 221,
-	"Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.":                                                                                  243,
-	"Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.":                                                  245,
-	"Start":                    40,
-	"Starting AI Assistant...": 55,
+	"Requires Node.js. Install from https://nodejs.org, then restart Typstify.":                       200,
+	"Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Typstify.": 204,
+	"Save":                              318,
+	"Search TPIX...":                    177,
+	"Search packages/templates on TPIX": 175,
+	"See https://agentclientprotocol.com/get-started/registry":                                                                               211,
+	"Select an agent below or edit directly, e.g. npx -y @scope/package":                                                                     215,
+	"Select an agent below or type a name directly.":                                                                                         213,
+	"Select an agent from the registry. Click use to overwrite the above configuration.":                                                     189,
+	"Select the collection to sync with. Make sure you or your team have added Zotero API key on TPIX server. ":                              79,
+	"Select the location where the project will be created.":                                                                                 102,
+	"Select the namespace to publish to. Make sure you have logged in TPIX in the app and have accessible namespaces of your TPIX account. ": 149,
+	"Send":                      9,
+	"Sessions":                  71,
+	"Set entry file failed: %s": 307,
+	"Set font size for the editor. The unit is in scale-independent pixel (sp).":                                                                                                             263,
+	"Set font size for the user interface. The unit is in scale-independent pixel (sp).":                                                                                                     246,
+	"Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.":                             270,
+	"Set the auto save delay (in seconds), cannot be completely disabled.":                                                                                                                   260,
+	"Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.":     248,
+	"Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.": 261,
+	"Set the displaying language of the user interface.":                                                                                                                                     244,
+	"Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.":                  269,
+	"Set the expected weight (or boldness) of the text. This is for variable fonts only.":                                                                                                    265,
+	"Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.":                                             267,
+	"Set the variety of English used in your documents.":                                                                                                                                     226,
+	"Settings": 163,
+	"Sign In":  54,
+	"Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.":       255,
+	"Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.": 253,
+	"Specifies a path to your own version of the harper-ls executable. Leave it empty to use the installed one.":                                                                            232,
+	"Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.":                                                                                  274,
+	"Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.":                                                  276,
+	"Spell Check":              227,
+	"Start":                    55,
+	"Starting AI Assistant...": 70,
 	"Stop":                     10,
-	"Submit":                   58,
-	"Sync Bibliographies":      142,
-	"Sync Bibliography":        57,
-	"Sync Dependencies":        141,
-	"TPIX":                     258,
-	"Tab Width":                120,
-	"Terminal: %s":             20,
-	"Text Size":                230,
-	"The PPI (pixels per inch) to use for PNG export.": 109,
-	"The built-in MCP server use dynamic network port by default, and it registers itself to agent at runtime. \nSome agents does not support runtime registration, you have to fix the MCP server port and register the server manually. When using static port, the server address is 127.0.0.1:5322, transport: http.": 176,
-	"The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.":                                                                                                                                                         249,
-	"The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.":                                                                                                              247,
-	"The format of the output file.": 99,
-	"The name of the managed bibliography file, such as 'bib-file-name.bib'. You can leave it empty to use a auto generated one.":                                  62,
-	"The name of your project. A new folder will be created inside of the directory selected.":                                                                     90,
-	"The path of the managed bibliography file. Clicking unlink below will turn it to a regular file, and it will not sync with remote Zotero collection anymore.": 71,
-	"Theme":    212,
+	"Submit":                   73,
+	"Sync Bibliographies":      157,
+	"Sync Bibliography":        72,
+	"Sync Dependencies":        156,
+	"TPIX":                     289,
+	"TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.": 319,
+	"Tab Width":    135,
+	"Terminal: %s": 20,
+	"Text Size":    262,
+	"The PPI (pixels per inch) to use for PNG export.": 124,
+	"The built-in MCP server use dynamic network port by default, and it registers itself to agent at runtime. \nSome agents does not support runtime registration, you have to fix the MCP server port and register the server manually. When using static port, the server address is 127.0.0.1:5322, transport: http.": 191,
+	"The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.":                                                                                                                                                         280,
+	"The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.":                                                                                                              278,
+	"The file to be exported. When an entry file is pinned in the file tree, the pinned file is used no matter which document is open.":                                                                                                                                                                                   303,
+	"The format of the output file.": 114,
+	"The name of the managed bibliography file, such as 'bib-file-name.bib'. You can leave it empty to use a auto generated one.":                                  77,
+	"The name of your project. A new folder will be created inside of the directory selected.":                                                                     105,
+	"The path of the managed bibliography file. Clicking unlink below will turn it to a regular file, and it will not sync with remote Zotero collection anymore.": 86,
+	"The previewer will only render pages inside the viewport if enabled. This improves performance especially for large document.":                                314,
+	"The text has not been checked yet, please try again":                                                                                                          30,
+	"Theme": 250,
+	"There is no Harper download for this platform. Please set the path of the harper-ls executable below.": 236,
 	"Thinking": 16,
-	"This agent is not directly available for your platform. Visit the ACP registry for more details.":                                                                            195,
-	"This specifies the output file name. If multiple files is generated, the file name will be suffixed with a number. When not specified, the name of the source file is used.": 107,
-	"To get a subscription of TPIX, click ":                   265,
-	"To learn more about TPIX, click ":                        50,
-	"To learn more about TPIX, go to ":                        264,
-	"To learn more about Typstify, go to ":                    49,
+	"This agent is not directly available for your platform. Visit the ACP registry for more details.":                                                                            210,
+	"This specifies the output file name. If multiple files is generated, the file name will be suffixed with a number. When not specified, the name of the source file is used.": 122,
+	"To learn more about TPIX, click ":                        65,
+	"To learn more about TPIX, go to ":                        290,
+	"To learn more about Typstify, go to ":                    64,
+	"Too large for grammar check":                             32,
 	"Type @ to include resource, and / to use skills.":        14,
 	"Type to start a conversation, press Shift+Enter to send": 8,
-	"Typst":                                 240,
-	"Typst Package Center":                  147,
-	"Typst Template":                        88,
-	"Typst packages info loaded.":           165,
-	"Typstify":                              41,
-	"UI Font Family":                        209,
-	"UI Text Size":                          207,
-	"Unlink":                                68,
-	"Unlink managed bibliography error: %s": 69,
-	"Unlink managed bibliography succeeded: %s": 70,
-	"Unlock":                    26,
-	"Unwrap Lines":              27,
-	"Use":                       177,
-	"Use Regex":                 31,
-	"Version":                   267,
-	"Version:":                  180,
-	"Versions":                  241,
-	"View Bibliography Info":    143,
-	"View Managed Bibliography": 67,
-	"Welcome, %s!":              43,
-	"When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.": 219,
-	"When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.":                                                                                215,
-	"When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.":                                                 217,
-	"Which pages to export. Valid value can be comma seperated page numbers and page ranges, for example, 1,3,5,6-9. When unspecified, all document pages are exported.":                                        105,
-	"Whole Word":            30,
-	"Width: %d, Height: %d": 273,
-	"Wrap Lines":            28,
-	"Write dependencies of the file compiled to a file named deps.json in your project directory.": 257,
-	"You can restore this file from the Trash.":                                                    94,
-	"You have an active TPIX session":                                                              260,
-	"Zotero Collection Info":                                                                       73,
-	"git checkout %s failed: %v":                                                                   272,
-	"npx -y @scope/package":                                                                        201,
-	"popup and display the preview in a dedicated window":                                          274,
-	"publish package error: %s":                                                                    127,
-	"publish package succeeded: %s":                                                                128,
-	"pull dependencies error: %s":                                                                  139,
-	"pull dependencies succeeded!":                                                                 140,
+	"Typst":                       272,
+	"Typst Package Center":        162,
+	"Typst Template":              103,
+	"Typst packages info loaded.": 180,
+	"Typstify":                    56,
+	"Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.": 222,
+	"UI Font Family":                        247,
+	"UI Text Size":                          245,
+	"Unlink":                                83,
+	"Unlink managed bibliography error: %s": 84,
+	"Unlink managed bibliography succeeded: %s": 85,
+	"Unlock":           41,
+	"Unpin Entry File": 311,
+	"Unwrap Lines":     42,
+	"Use":              192,
+	"Use Regex":        46,
+	"Version":          237,
+	"Version %s, about 16 MB, downloaded from GitHub": 235,
+	"Version:":                  195,
+	"View Bibliography Info":    158,
+	"View Managed Bibliography": 82,
+	"Welcome, %s!":              58,
+	"When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.": 242,
+	"When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.":                                                                                238,
+	"When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.":                                                 240,
+	"When checked, sentences that do not look like English are skipped. Enable it for documents written in multiple languages.":                                                                                 230,
+	"When checked, spelling and grammar issues are underlined in the editor.":                                                                                                                                   224,
+	"When checked, unknown words are reported in addition to grammar issues.":                                                                                                                                   228,
+	"Which pages to export. Valid value can be comma seperated page numbers and page ranges, for example, 1,3,5,6-9. When unspecified, all document pages are exported.":                                        120,
+	"Whole Word":            45,
+	"Width: %d, Height: %d": 297,
+	"Wrap Lines":            43,
+	"Write dependencies of the file compiled to a file named deps.json in your project directory.": 288,
+	"You can restore this file from the Trash.":                                                    109,
+	"Zotero Collection Info":                              88,
+	"git checkout %s failed: %v":                          296,
+	"npx -y @scope/package":                               216,
+	"popup and display the preview in a dedicated window": 298,
+	"publish package error: %s":                           142,
+	"publish package succeeded: %s":                       143,
+	"pull dependencies error: %s":                         154,
+	"pull dependencies succeeded!":                        155,
 }
 
-var de_DEIndex = []uint32{ // 278 elements
+var de_DEIndex = []uint32{ // 321 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000042, 0x00000045, 0x0000004a,
 	0x00000057, 0x0000005c, 0x0000007e, 0x00000083,
 	0x0000008c, 0x000000cd, 0x000000d4, 0x000000da,
 	0x000000de, 0x000000e1, 0x000000ea, 0x00000127,
 	0x0000013a, 0x00000145, 0x0000014a, 0x00000155,
-	0x00000160, 0x00000170, 0x00000179, 0x00000186,
-	0x00000190, 0x000001a2, 0x000001aa, 0x000001b5,
-	0x000001cd, 0x000001db, 0x000001f2, 0x000001fe,
+	0x00000160, 0x00000170, 0x00000180, 0x00000196,
+	0x000001af, 0x000001ba, 0x000001de, 0x00000201,
+	0x00000222, 0x00000245, 0x00000269, 0x000002ab,
 	// Entry 20 - 3F
-	0x0000020e, 0x0000021f, 0x0000022f, 0x00000238,
-	0x00000246, 0x00000258, 0x00000271, 0x00000279,
-	0x00000282, 0x00000288, 0x00000291, 0x000002c0,
-	0x000002d3, 0x000002e2, 0x000002f3, 0x00000312,
-	0x00000331, 0x0000033f, 0x00000375, 0x000003a6,
-	0x000003d3, 0x000003f9, 0x00000420, 0x00000440,
-	0x0000045f, 0x00000469, 0x00000486, 0x0000048f,
-	0x000004c9, 0x000004fd, 0x00000514, 0x000005ab,
+	0x000002cc, 0x000002f0, 0x00000301, 0x00000317,
+	0x00000328, 0x00000331, 0x0000033e, 0x00000348,
+	0x0000035a, 0x00000362, 0x0000036d, 0x00000385,
+	0x00000393, 0x000003aa, 0x000003b6, 0x000003c6,
+	0x000003d7, 0x000003e7, 0x000003f0, 0x000003fe,
+	0x00000410, 0x00000429, 0x00000431, 0x0000043a,
+	0x00000440, 0x00000449, 0x00000478, 0x0000048b,
+	0x0000049a, 0x000004ab, 0x000004ca, 0x000004e9,
 	// Entry 40 - 5F
-	0x000005b6, 0x0000065c, 0x00000679, 0x00000693,
-	0x000006b4, 0x000006ca, 0x00000704, 0x0000073c,
-	0x000007f4, 0x000007fc, 0x00000811, 0x00000822,
-	0x00000834, 0x00000844, 0x0000098d, 0x000009a5,
-	0x000009af, 0x000009e0, 0x00000a33, 0x00000a75,
-	0x00000ab1, 0x00000adb, 0x00000ae6, 0x00000af6,
-	0x00000b28, 0x00000b36, 0x00000b42, 0x00000b98,
-	0x00000bae, 0x00000bba, 0x00000be2, 0x00000c1f,
+	0x000004f7, 0x0000052d, 0x0000055e, 0x0000058b,
+	0x000005b1, 0x000005d8, 0x000005f8, 0x00000617,
+	0x00000621, 0x0000063e, 0x00000647, 0x00000681,
+	0x000006b5, 0x000006cc, 0x00000763, 0x0000076e,
+	0x00000814, 0x00000831, 0x0000084b, 0x0000086c,
+	0x00000882, 0x000008bc, 0x000008f4, 0x000009ac,
+	0x000009b4, 0x000009c9, 0x000009da, 0x000009ec,
+	0x000009fc, 0x00000b45, 0x00000b5d, 0x00000b67,
 	// Entry 60 - 7F
-	0x00000c29, 0x00000c42, 0x00000c58, 0x00000c7a,
-	0x00000c97, 0x00000cb1, 0x00000cbd, 0x00000cd6,
-	0x00000cef, 0x00000cf6, 0x00000db0, 0x00000dba,
-	0x00000e6c, 0x00000e70, 0x00000ead, 0x00000ebb,
-	0x00000eee, 0x00000efc, 0x00000f31, 0x00000f47,
-	0x0000101f, 0x0000102e, 0x00001042, 0x00001063,
-	0x00001098, 0x000010a3, 0x000010bf, 0x000010d3,
-	0x00001130, 0x0000113f, 0x00001170, 0x00001187,
+	0x00000b98, 0x00000beb, 0x00000c2d, 0x00000c69,
+	0x00000c93, 0x00000c9e, 0x00000cae, 0x00000ce0,
+	0x00000cee, 0x00000cfa, 0x00000d50, 0x00000d66,
+	0x00000d72, 0x00000d9a, 0x00000dd7, 0x00000de1,
+	0x00000dfa, 0x00000e10, 0x00000e32, 0x00000e4f,
+	0x00000e69, 0x00000e75, 0x00000e8e, 0x00000ea7,
+	0x00000eae, 0x00000f68, 0x00000f72, 0x00001024,
+	0x00001028, 0x00001065, 0x00001073, 0x000010a6,
 	// Entry 80 - 9F
-	0x000011b6, 0x000011df, 0x000011e8, 0x00001232,
-	0x0000123c, 0x00001254, 0x0000125e, 0x0000130f,
-	0x0000132c, 0x0000134c, 0x00001359, 0x00001371,
-	0x000013a0, 0x000013c7, 0x000013e7, 0x00001405,
-	0x00001420, 0x00001434, 0x00001443, 0x00001451,
-	0x00001464, 0x00001472, 0x00001481, 0x0000148c,
-	0x000014b4, 0x000014bc, 0x000014ca, 0x000014de,
-	0x000014f7, 0x00001516, 0x00001520, 0x00001529,
+	0x000010b4, 0x000010e9, 0x000010ff, 0x000011d7,
+	0x000011e6, 0x000011fa, 0x0000121b, 0x00001250,
+	0x0000125b, 0x00001277, 0x0000128b, 0x000012e8,
+	0x000012f7, 0x00001328, 0x0000133f, 0x0000136e,
+	0x00001397, 0x000013a0, 0x000013ea, 0x000013f4,
+	0x0000140c, 0x00001416, 0x000014c7, 0x000014e4,
+	0x00001504, 0x00001511, 0x00001529, 0x00001558,
+	0x0000157f, 0x0000159f, 0x000015bd, 0x000015d8,
 	// Entry A0 - BF
-	0x00001532, 0x00001552, 0x000015e7, 0x000015fb,
-	0x0000160e, 0x00001630, 0x00001652, 0x00001676,
-	0x00001698, 0x000016da, 0x000016f1, 0x000016fe,
-	0x00001704, 0x000017bb, 0x000017cc, 0x00001841,
-	0x00001845, 0x000019b2, 0x000019bc, 0x000019ca,
-	0x000019ce, 0x000019d7, 0x000019df, 0x000019e8,
-	0x000019f4, 0x00001a24, 0x00001a85, 0x00001ae1,
-	0x00001af4, 0x00001b24, 0x00001ba0, 0x00001bfc,
+	0x000015ec, 0x000015fb, 0x00001609, 0x0000161c,
+	0x0000162a, 0x00001639, 0x00001644, 0x0000166c,
+	0x00001674, 0x00001682, 0x00001696, 0x000016af,
+	0x000016ce, 0x000016d8, 0x000016e1, 0x000016ea,
+	0x0000170a, 0x0000179f, 0x000017b3, 0x000017c6,
+	0x000017e8, 0x0000180a, 0x0000182e, 0x00001850,
+	0x00001892, 0x000018a9, 0x000018b6, 0x000018bc,
+	0x00001973, 0x00001984, 0x000019f9, 0x000019fd,
 	// Entry C0 - DF
-	0x00001c0f, 0x00001c25, 0x00001ca9, 0x00001cb6,
-	0x00001d28, 0x00001d63, 0x00001d6f, 0x00001dba,
-	0x00001dc1, 0x00001e1d, 0x00001e33, 0x00001e3c,
-	0x00001ea6, 0x00001eb6, 0x00001ebe, 0x00001ef9,
-	0x00001f0b, 0x00001f7f, 0x00001f91, 0x0000206e,
-	0x0000207d, 0x00002084, 0x000020c9, 0x000020d2,
-	0x00002155, 0x00002165, 0x0000220b, 0x0000221c,
-	0x000022fb, 0x00002318, 0x000023f7, 0x0000241b,
+	0x00001b6a, 0x00001b74, 0x00001b82, 0x00001b86,
+	0x00001b8f, 0x00001b97, 0x00001ba0, 0x00001bac,
+	0x00001bdc, 0x00001c3d, 0x00001c99, 0x00001cac,
+	0x00001cdc, 0x00001d58, 0x00001db4, 0x00001dc7,
+	0x00001ddd, 0x00001e61, 0x00001e6e, 0x00001ee0,
+	0x00001f1b, 0x00001f27, 0x00001f72, 0x00001f79,
+	0x00001fd5, 0x00001feb, 0x00001ff4, 0x0000205e,
+	0x0000206e, 0x00002078, 0x0000208a, 0x0000214e,
 	// Entry E0 - FF
-	0x000024f3, 0x00002502, 0x0000258d, 0x00002597,
-	0x000025b7, 0x00002632, 0x00002713, 0x00002722,
-	0x00002789, 0x00002798, 0x00002802, 0x00002815,
-	0x000028c9, 0x000028d0, 0x000029a1, 0x00002a4f,
-	0x00002a56, 0x00002a5c, 0x00002a66, 0x00002a77,
-	0x00002afd, 0x00002b15, 0x00002bc5, 0x00002be5,
-	0x00002cda, 0x00002cec, 0x00002dad, 0x00002dc4,
-	0x00002f9f, 0x00002fbd, 0x0000304c, 0x0000307a,
+	0x0000216b, 0x000021bf, 0x000021d8, 0x0000221e,
+	0x00002233, 0x00002285, 0x000022a1, 0x00002321,
+	0x00002336, 0x000023ba, 0x000023d8, 0x000023ec,
+	0x00002427, 0x000024a1, 0x000024a9, 0x0000252c,
+	0x0000253c, 0x000025e2, 0x000025f3, 0x000026d2,
+	0x000026da, 0x00002715, 0x00002727, 0x0000279b,
+	0x000027ad, 0x0000288a, 0x00002899, 0x000028a0,
+	0x000028e5, 0x00002902, 0x000029e1, 0x00002a05,
 	// Entry 100 - 11F
-	0x000030df, 0x000030fe, 0x0000316e, 0x00003173,
-	0x00003183, 0x000031a6, 0x000031b4, 0x0000329f,
-	0x000032ad, 0x000032df, 0x00003314, 0x00003329,
-	0x00003331, 0x00003345, 0x0000335c, 0x00003369,
-	0x0000336f, 0x00003398, 0x000033b4, 0x000033e1,
-	0x000033fa, 0x00003414,
-} // Size: 1136 bytes
+	0x00002add, 0x00002aec, 0x00002b77, 0x00002b81,
+	0x00002ba1, 0x00002c1c, 0x00002cfd, 0x00002d0c,
+	0x00002d73, 0x00002d82, 0x00002dec, 0x00002dff,
+	0x00002eb3, 0x00002eba, 0x00002f8b, 0x00003039,
+	0x00003040, 0x00003046, 0x00003057, 0x000030dd,
+	0x000030f5, 0x000031a5, 0x000031c5, 0x000032ba,
+	0x000032cc, 0x0000338d, 0x000033a4, 0x0000357f,
+	0x0000359d, 0x0000362c, 0x0000365a, 0x000036bf,
+	// Entry 120 - 13F
+	0x000036de, 0x0000374e, 0x00003753, 0x00003785,
+	0x0000379a, 0x000037ae, 0x000037c5, 0x000037d2,
+	0x000037d8, 0x00003801, 0x0000381d, 0x0000384a,
+	0x00003863, 0x0000387d, 0x0000387d, 0x0000387d,
+	0x0000387d, 0x0000387d, 0x0000387d, 0x0000387d,
+	0x0000387d, 0x0000387d, 0x0000387d, 0x0000387d,
+	0x0000387d, 0x0000387d, 0x0000387d, 0x0000387d,
+	0x0000387d, 0x0000387d, 0x0000387d, 0x0000387d,
+	// Entry 140 - 15F
+	0x0000387d,
+} // Size: 1308 bytes
 
-const de_DEData string = "" + // Size: 13332 bytes
+const de_DEData string = "" + // Size: 14461 bytes
 	"\x02Bitte wählen Sie eine Methode zur Authentifizierung des Agenten:\x02" +
 	"ID\x02Name\x02Beschreibung\x02Link\x02Erforderliche Umgebungsvariablen:" +
 	"\x02Args\x02Umgebung\x02Tippen Sie, um ein Gespräch zu beginnen. Mit Shi" +
 	"ft+Enter senden\x02Senden\x02Stopp\x02Aus\x02An\x02Optionen\x02@ eingebe" +
 	"n, um Ressourcen einzubinden, / um Skills zu nutzen\x02Keine Nachrichten" +
 	".\x02Denkt nach\x02Plan\x02Roheingabe\x02Rohausgabe\x02Terminal: %[1]s" +
-	"\x02Kopieren\x02Ausschneiden\x02Einfügen\x02Suchen & Ersetzen\x02Sperren" +
-	"\x02Entsperren\x02Zeilenumbruch entfernen\x02Zeilenumbruch\x02Groß-/Klei" +
-	"nschreibung\x02Ganzes Wort\x02Regex verwenden\x02Keine Ergebnisse\x02%[1" +
-	"]d von %[2]d\x02Ersetzen\x02Alle ersetzen\x02Z %[1]d, Sp %[2]d\x04\x01 " +
-	"\x00\x14\x02(%[1]d ausgewählt)\x02Beenden\x02Anmelden\x02Start\x02Typsti" +
-	"fy\x02Typst-Dokumente in Gedankenschnelle erstellen.\x02Willkommen, %[1]" +
-	"s!\x02Erste Schritte\x02Neues Projekt...\x02Bestehendes Projekt öffnen.." +
-	".\x02Pakete/Vorlagen durchsuchen...\x02Mehr erfahren\x04\x00\x01 1\x02Um" +
-	" mehr über Typstify zu erfahren, besuchen Sie\x04\x00\x01 ,\x02Um mehr ü" +
-	"ber TPIX zu erfahren, klicken Sie\x02Datei-Explorer öffnen/ausblenden: %" +
-	"[1]s + D\x02Konsole öffnen/ausblenden: %[1]s + K\x02Vorschau öffnen/ausb" +
-	"lenden: %[1]s + P\x02KI-Assistent öffnen: %[1]s + L\x02KI-Assistent wird" +
-	" gestartet...\x02Sitzungen\x02Bibliografie synchronisieren\x02Absenden" +
-	"\x02Fehler beim Erstellen der verwalteten Bibliografie: %[1]s\x02Verwalt" +
-	"ete Bibliografie erfolgreich erstellt: %[1]s\x02Bibliografie-Dateiname" +
-	"\x02Der Name der verwalteten Bibliografie-Datei, z. B. 'bib-file-name.bi" +
-	"b'. Lassen Sie das Feld leer, um einen automatisch generierten Namen zu " +
-	"verwenden.\x02Sammlungen\x04\x00\x01 \xa0\x01\x02Wählen Sie die zu synch" +
-	"ronisierende Sammlung aus. Stellen Sie sicher, dass Sie oder Ihr Team de" +
-	"n Zotero-API-Schlüssel auf dem TPIX-Server hinzugefügt haben.\x02Sammlun" +
-	"gen werden geladen...\x02Keine Sammlungen gefunden\x02Verwaltete Bibliog" +
-	"rafie anzeigen\x02Verknüpfung aufheben\x02Fehler beim Aufheben der Bibli" +
-	"ografie-Verknüpfung: %[1]s\x02Bibliografie-Verknüpfung erfolgreich aufge" +
-	"hoben: %[1]s\x02Der Pfad der verwalteten Bibliografie-Datei. Durch Klick" +
-	"en auf Verknüpfung aufheben wird sie zu einer normalen Datei und nicht m" +
-	"ehr mit der entfernten Zotero-Sammlung synchronisiert.\x02Format:\x02Zot" +
-	"ero-Sammlungsinfo\x02Namespace: %[1]s\x02Bibliothek: %[1]s\x02Sammlung: " +
-	"%[1]s\x02Finden Sie die gewünschte Vorlage im Typst-Paket-Explorer. Es k" +
-	"önnen sowohl lokale als auch entfernte Vorlagen verwendet werden.\x0aEi" +
-	"n Vorlagenname sollte das Format @namespace/package-name:version haben, " +
-	"z. B.: '@preview/aero-check:0.1.1'.\x0aWenn Sie ein Projekt ohne Vorlage" +
-	" erstellen möchten, lassen Sie das Feld einfach leer.\x02Neues Projekt e" +
-	"rstellen\x02Erstellen\x02Bitte geben Sie einen Namen für Ihr Projekt an." +
-	"\x02Bitte öffnen Sie einen Ordner im Datei-Explorer, um die Projektdatei" +
-	"en abzulegen.\x02Bitte geben Sie einen gültigen vollständigen Vorlagenna" +
-	"men ein.\x02Bitte geben Sie einen Namen für Ihr Paket/Ihre Vorlage an." +
-	"\x02Fehler beim Erstellen des Projekts: %[1]s\x02Projekttyp\x02Projektst" +
-	"andort\x02Wählen Sie den Speicherort für das Projekt aus.\x02Typst-Vorla" +
-	"ge\x02Projektname\x02Der Name Ihres Projekts. Im ausgewählten Verzeichni" +
-	"s wird ein neuer Ordner erstellt.\x02Datei/Ordner löschen\x02Bestätigen" +
-	"\x02Möchten Sie '%[1]s' wirklich löschen?\x02Sie können diese Datei aus " +
-	"dem Papierkorb wiederherstellen.\x02Abbrechen\x02Datei/Ordner verschiebe" +
-	"n\x02Möchten Sie wirklich\x02'%[1]s' nach '%[2]s' verschieben?\x02Das Fo" +
-	"rmat der Ausgabedatei.\x02Erstellen und Exportieren\x02Exportieren\x02Da" +
-	"tei wird exportiert...\x02Exportiertes Dateiformat\x02Seiten\x02Welche S" +
-	"eiten exportiert werden sollen. Gültige Werte sind durch Kommas getrennt" +
-	"e Seitenzahlen und Seitenbereiche, z. B. 1,3,5,6-9. Wenn nicht angegeben" +
-	", werden alle Seiten exportiert.\x02Dateiname\x02Gibt den Ausgabedateina" +
-	"men an. Wenn mehrere Dateien generiert werden, wird der Dateiname mit ei" +
-	"ner Nummer versehen. Wenn nicht angegeben, wird der Name der Quelldatei " +
-	"verwendet.\x02PPI\x02Die für den PNG-Export zu verwendende PPI (Pixel pr" +
-	"o Zoll).\x02PDF-Versionen\x02PDF-Version, deren Konformität Typstify erz" +
-	"wingt.\x02PDF-Standards\x02PDF-Standards, deren Konformität Typstify erz" +
-	"wingt.\x02PDF-Tags deaktivieren\x02Standardmäßig wird ein getaggtes PDF " +
-	"generiert, um grundlegende Barrierefreiheit zu gewährleisten. In einigen" +
-	" Fällen ist dies möglicherweise nicht erwünscht. Aktivieren Sie diese Op" +
-	"tion, um es zu deaktivieren.\x02Keine PDF-Tags\x02Dateieinzug ändern\x02" +
-	"Einzug mit Leerzeichen oder Tabs\x02Wählen Sie den Einzugsstil für die a" +
-	"ktuelle Datei.\x02Tab-Breite\x02Tab-Anzeigegröße ändern.\x02Einzug konve" +
-	"rtieren\x02Konvertiert den Einzug je nach Auswahl von Leerzeichen zu Tab" +
-	"s oder von Tabs zu Leerzeichen.\x02Öffnen mit...\x02Möchten Sie die Date" +
-	"i '%[1]s' wirklich öffnen?\x02Paket veröffentlichen\x02Fehler beim Veröf" +
-	"fentlichen des Pakets: %[1]s\x02Paket erfolgreich veröffentlicht: %[1]s" +
-	"\x02Bündeln\x02Die Projektdateien zu einem gültigen Typst-Paket/einer Vo" +
-	"rlage bündeln.\x02Erstellen\x02Bündel erstellt: %[1]s\x02Namespace\x04" +
-	"\x00\x01 \xab\x01\x02Wählen Sie den Namespace für die Veröffentlichung. " +
-	"Stellen Sie sicher, dass Sie in der App bei TPIX angemeldet sind und Zug" +
-	"riff auf Namespaces Ihres TPIX-Kontos haben.\x02Namespaces werden gelade" +
-	"n...\x02Keine beschreibbaren Namespaces\x02Kein Projekt\x02Kein Projekt " +
-	"geöffnet.\x02Fehler beim Abrufen der Abhängigkeiten: %[1]s\x02Abhängigke" +
-	"iten erfolgreich abgerufen!\x02Abhängigkeiten synchronisieren\x02Bibliog" +
-	"rafien synchronisieren\x02Bibliografie-Info anzeigen\x02Explorer ausblen" +
-	"den\x02Ordner öffnen\x02Neues Projekt\x02Typst-Paketzentrum\x02Einstellu" +
-	"ngen\x02Datei-Explorer\x02Gliederung\x02Eine neue Version ist verfügbar:" +
-	" %[1]s\x02Später\x02Herunterladen\x02Zwischengespeichert\x02Pakete werde" +
-	"n geladen...\x02Keine Pakete/Vorlagen gefunden\x02Kategorie\x02Löschen" +
-	"\x02Paketart\x02Pakete/Vorlagen auf TPIX suchen\x02Durchsuchen Sie Tause" +
-	"nde von Paketen und Vorlagen auf dem TPIX-Server, einschließlich öffentl" +
-	"icher Namespaces und privater Namespaces Ihrer Teams.\x02TPIX durchsuche" +
-	"n...\x02Pakete abfragen...\x04\x00\x01 \x1d\x02Paketabfrage fehlgeschlag" +
-	"en:\x02Typst-Paketinformationen geladen.\x04\x00\x01 \x1f\x02Paket-Downl" +
-	"oad fehlgeschlagen:\x04\x00\x01 \x1d\x02Paket %[1]s heruntergeladen.\x02" +
-	"Paket %[1]s und %[2]d transitive Abhängigkeiten heruntergeladen.\x02%[1]" +
-	"d Pakete gefunden.\x02KI-Assistent\x02Agent\x02Konfigurieren Sie den Age" +
-	"nten für den KI-Assistenten. Sie können entweder Ihren eigenen Agenten m" +
-	"anuell konfigurieren oder einen aus der untenstehenden Agenten-Registry " +
-	"auswählen.\x02Agenten-Registry\x02Wählen Sie einen Agenten aus der Regis" +
-	"try. Klicken Sie auf Verwenden, um die obige Konfiguration zu überschrei" +
-	"ben.\x02MCP\x02Der integrierte MCP-Server verwendet standardmäßig einen " +
-	"dynamischen Netzwerkport und registriert sich zur Laufzeit beim Agenten." +
-	"\x0aEinige Agenten unterstützen keine Laufzeitregistrierung. Sie müssen " +
-	"den MCP-Server-Port festlegen und den Server manuell registrieren. Bei V" +
-	"erwendung eines statischen Ports lautet die Serveradresse 127.0.0.1:5322" +
-	", Transport: http.\x02Verwenden\x02Aktualisieren\x02ID:\x02Version:\x02L" +
-	"izenz:\x02Autoren:\x02Repository:\x02Bereit — npx ist auf Ihrem System v" +
-	"erfügbar.\x02Erfordert Node.js. Installieren Sie es von https://nodejs.o" +
-	"rg und starten Sie dann Typstify neu.\x02Wenn der Agent nicht startet, v" +
-	"ersuchen Sie die manuelle Installation: npm install -g %[1]s\x02Installa" +
-	"tion (npx)\x02Bereit — uvx ist auf Ihrem System verfügbar.\x02Erfordert " +
-	"uvx. Installieren Sie es über `pip install uv` oder https://docs.astral." +
-	"sh/uv und starten Sie dann Typstify neu.\x02Wenn der Agent nicht startet" +
-	", versuchen Sie die manuelle Installation: uv pip install %[1]s\x02Insta" +
-	"llation (uvx)\x02Installation (Binär)\x02Laden Sie das Archiv für Ihre P" +
-	"lattform herunter, entpacken Sie es und stellen Sie sicher, dass die Bin" +
-	"ärdatei in Ihrem PATH ist.\x02Installation\x02Dieser Agent ist für Ihre" +
-	" Plattform nicht direkt verfügbar. Besuchen Sie die ACP-Registry für wei" +
-	"tere Details.\x02Siehe https://agentclientprotocol.com/get-started/regis" +
-	"try\x02Agentenname\x02Wählen Sie unten einen Agenten aus oder geben Sie " +
-	"direkt einen Namen ein.\x02Befehl\x02Wählen Sie unten einen Agenten aus " +
-	"oder bearbeiten Sie direkt, z. B. npx -y @scope/package\x02npx -y @scope" +
-	"/package\x02Umgebung\x02Zusätzliche Umgebungsvariablen, durch Leerzeiche" +
-	"n getrennte SCHLÜSSEL=Wert-Paare, z. B. FOO=bar BAZ=qux\x02FOO=bar BAZ=q" +
-	"ux\x02Sprache\x02Legen Sie die Anzeigesprache der Benutzeroberfläche fes" +
-	"t.\x02UI-Schriftgröße\x02Legen Sie die Schriftgröße für die Benutzerober" +
-	"fläche fest. Die Einheit ist skalierungsunabhängige Pixel (sp).\x02UI-Sc" +
-	"hriftfamilie\x02Legen Sie die gewünschten Schriftarten für die UI fest. " +
-	"Verwenden Sie die CSS-Schriftfamilien-Syntax als kommagetrennte Liste. S" +
-	"ie können das Feld auch leer lassen, damit die Anwendung eine Fallback-S" +
-	"chriftart wählt.\x02Schriftfamilie\x02Design\x02Wählen Sie Ihr bevorzugt" +
-	"es Farbdesign für die Benutzeroberfläche.\x02Vorschau\x02Wenn aktiviert," +
-	" wird die Dokumentvorschau in Ihrem Standardbrowser geöffnet. Andernfall" +
-	"s wird die integrierte Vorschau verwendet.\x02Debug-Protokoll\x02Wenn ak" +
-	"tiviert, werden Protokolle des integrierten LSP-Servers (Language Server" +
-	" Protocol) im Konsolenbereich ausgegeben. Ein Neustart oder Neuladen ist" +
-	" erforderlich.\x02Energiesparmodus\x02Wenn aktiviert, läuft der LSP-Serv" +
-	"er im Energiesparmodus. Nur grundlegende Syntaxprüfung und Codevervollst" +
-	"ändigung sind verfügbar, Diagnose und Vorschau funktionieren nicht. Ein" +
-	" Neustart oder Neuladen ist erforderlich.\x02Externer Typst-Compiler-Pfa" +
-	"d\x02Gibt einen Pfad zu Ihrer eigenen Version des Typst-Compilers an. La" +
-	"ssen Sie das Feld leer, um die integrierte Version zu verwenden. Bitte ü" +
-	"berprüfen Sie die Kompatibilität vor dem Wechsel. Ein Neustart ist erfor" +
-	"derlich.\x02Externer LSP-Server-Pfad (Tinymist)\x02Gibt einen Pfad zu Ih" +
-	"rer eigenen Version von Tinymist an. Lassen Sie das Feld leer, um die in" +
-	"tegrierte Version zu verwenden. Bitte überprüfen Sie die Kompatibilität " +
-	"vor dem Wechsel. Ein Neustart ist erforderlich.\x02Update prüfen\x02Beim" +
-	" App-Start nach Updates suchen. Bitte aktivieren Sie dies, um über neue " +
-	"Funktionen und Fehlerbehebungen auf dem Laufenden zu bleiben.\x02Allgeme" +
-	"in\x02Automatisches Speicherintervall\x02Legen Sie die Verzögerung für d" +
-	"as automatische Speichern fest (in Sekunden). Kann nicht vollständig dea" +
-	"ktiviert werden.\x02Legen Sie die gewünschten Schriftarten für den Edito" +
-	"r fest. Verwenden Sie die CSS-Schriftfamilien-Syntax als kommagetrennte " +
-	"Liste. Sie können das Feld auch leer lassen, damit die Anwendung eine Fa" +
-	"llback-Schriftart wählt.\x02Schriftgröße\x02Legen Sie die Schriftgröße f" +
-	"ür den Editor fest. Die Einheit ist skalierungsunabhängige Pixel (sp)." +
-	"\x02Schriftstärke\x02Legen Sie die erwartete Stärke (oder Fettung) des T" +
-	"extes fest. Dies gilt nur für variable Schriftarten.\x02Zeilenhöhenfakto" +
-	"r\x02Legen Sie den Zeilenhöhenfaktor für den Editor fest. Der Zeilenhöhe" +
-	"nfaktor wird mit der Zeilenhöhe multipliziert, um den endgültigen Abstan" +
-	"d zwischen den Zeilen zu bestimmen.\x02Einzug\x02Legen Sie die erwartete" +
-	"n Zeichen fest, die beim Drücken der Tabulatortaste verwendet werden. Be" +
-	"achten Sie, dass dies nur für leere Dateien gilt. Der Einzug für nicht-l" +
-	"eere Dateien wird automatisch erkannt.\x02Legen Sie fest, wie vielen Lee" +
-	"rzeichen ein Tab entspricht. Beachten Sie, dass dies nur für leere Datei" +
-	"en gilt. Der Einzug für nicht-leere Dateien wird automatisch erkannt." +
-	"\x02Editor\x02Typst\x02Versionen\x02Paketverzeichnis\x02Gibt an, wo Ihre" +
-	" lokalen Typst-Pakete/Vorlagen gespeichert werden. Lassen Sie das Feld l" +
-	"eer, um das Standardverzeichnis zu verwenden.\x02Paket-Cache-Verzeichnis" +
-	"\x02Gibt an, wo die aus dem Netzwerk abgerufenen zwischengespeicherten T" +
-	"ypst-Pakete/Vorlagen gespeichert werden. Lassen Sie das Feld leer, um da" +
-	"s Standardverzeichnis zu verwenden.\x02Zusätzlicher Schriftarten-Pfad" +
-	"\x02Das Verzeichnis, in dem beim Exportieren, Vorschauen und automatisch" +
-	"en Vervollständigen nach Schriftarten gesucht wird. Beachten Sie, dass d" +
-	"as aktuelle Projektstammverzeichnis immer durchsucht wird. Ein Neustart " +
-	"oder Neuladen ist erforderlich.\x02Exportverzeichnis\x02Das Verzeichnis " +
-	"zum Speichern exportierter Dateien, einschließlich deps.json. Wenn nicht" +
-	" festgelegt, werden die exportierten Dateien in einem 'output'-Ordner ne" +
-	"ben der Quelldatei gespeichert.\x02Externe Eingaben laden\x02Lädt extern" +
-	"e Eingaben aus einer Datei namens sys-inputs.json als sys.inputs. Wenn k" +
-	"eine vorhanden ist, wird sie im Stammverzeichnis erstellt.\x0aEine sys-i" +
-	"nputs.json-Datei enthält benutzerdefinierte Schlüssel-Wert-Paare, auf di" +
-	"e über Typsts sys.inputs zugegriffen werden kann. Die Werte sollten imme" +
-	"r als Zeichenkette codierte Daten sein.\x0aEin Neustart oder Neuladen is" +
-	"t erforderlich, damit Änderungen für Code-Prüfung, Autovervollständigung" +
-	" und Vorschau wirksam werden.\x02Systemschriftarten ignorieren\x02System" +
-	"schriftarten ignorieren oder nicht. Für Code-Prüfung, Autovervollständig" +
-	"ung und Vorschau ist ein Neustart oder Neuladen erforderlich.\x02Eingebe" +
-	"ttete Compiler-Schriftarten ignorieren\x02Eingebettete Schriftarten igno" +
-	"rieren oder nicht. Dies funktioniert nur beim Exportieren von Dateien." +
-	"\x02Abhängigkeitsdatei generieren\x02Schreibt die Abhängigkeiten der kom" +
-	"pilierten Datei in eine Datei namens deps.json in Ihrem Projektverzeichn" +
-	"is.\x02TPIX\x02Wird geladen...\x02Sie haben eine aktive TPIX-Sitzung\x02" +
-	"TPIX abmelden\x02Melden Sie sich bei TPIX an, um auf alle Funktionen von" +
-	" Typstify zuzugreifen, einschließlich Paketverwaltung, Zotero-Synchronis" +
-	"ierung, MCP-Tools für den KI-Assistenten usw. Einige Funktionen erforder" +
-	"n möglicherweise ein Abonnement.\x02TPIX anmelden\x04\x00\x01 -\x02Um me" +
-	"hr über TPIX zu erfahren, besuchen Sie\x04\x00\x01 0\x02Um ein TPIX-Abon" +
-	"nement zu erhalten, klicken Sie\x02Neue Version prüfen\x02Version\x02Änd" +
-	"erungsprotokoll\x02Veröffentlichungszeit\x02Zum Download\x02Über\x02git " +
-	"checkout %[1]s fehlgeschlagen: %[2]v\x02Breite: %[1]d, Höhe: %[2]d\x02Vo" +
-	"rschau in einem separaten Fenster anzeigen\x02Dateispeicherort öffnen" +
-	"\x02Ordnerspeicherort öffnen"
+	"\x02Ersetzen durch:\x02„%[1]s“ entfernen\x02Doppeltes Wort entfernen\x02" +
+	"Ignorieren\x02Zum Benutzerwörterbuch hinzufügen\x02Zum Projektwörterbuch" +
+	" hinzufügen\x02Zum Dateiwörterbuch hinzufügen\x02Die Grammatikprüfung lä" +
+	"uft nicht\x02Keine Schnellkorrekturen verfügbar\x02Der Text wurde noch n" +
+	"icht geprüft, bitte versuchen Sie es erneut\x02Grammatikprüfung fehlgesc" +
+	"hlagen\x02Zu groß für die Grammatikprüfung\x021 Schreibproblem\x02%[1]d " +
+	"Schreibprobleme\x02Schnellkorrektur\x02Kopieren\x02Ausschneiden\x02Einfü" +
+	"gen\x02Suchen & Ersetzen\x02Sperren\x02Entsperren\x02Zeilenumbruch entfe" +
+	"rnen\x02Zeilenumbruch\x02Groß-/Kleinschreibung\x02Ganzes Wort\x02Regex v" +
+	"erwenden\x02Keine Ergebnisse\x02%[1]d von %[2]d\x02Ersetzen\x02Alle erse" +
+	"tzen\x02Z %[1]d, Sp %[2]d\x04\x01 \x00\x14\x02(%[1]d ausgewählt)\x02Been" +
+	"den\x02Anmelden\x02Start\x02Typstify\x02Typst-Dokumente in Gedankenschne" +
+	"lle erstellen.\x02Willkommen, %[1]s!\x02Erste Schritte\x02Neues Projekt." +
+	"..\x02Bestehendes Projekt öffnen...\x02Pakete/Vorlagen durchsuchen..." +
+	"\x02Mehr erfahren\x04\x00\x01 1\x02Um mehr über Typstify zu erfahren, be" +
+	"suchen Sie\x04\x00\x01 ,\x02Um mehr über TPIX zu erfahren, klicken Sie" +
+	"\x02Datei-Explorer öffnen/ausblenden: %[1]s + D\x02Konsole öffnen/ausble" +
+	"nden: %[1]s + K\x02Vorschau öffnen/ausblenden: %[1]s + P\x02KI-Assistent" +
+	" öffnen: %[1]s + L\x02KI-Assistent wird gestartet...\x02Sitzungen\x02Bib" +
+	"liografie synchronisieren\x02Absenden\x02Fehler beim Erstellen der verwa" +
+	"lteten Bibliografie: %[1]s\x02Verwaltete Bibliografie erfolgreich erstel" +
+	"lt: %[1]s\x02Bibliografie-Dateiname\x02Der Name der verwalteten Bibliogr" +
+	"afie-Datei, z. B. 'bib-file-name.bib'. Lassen Sie das Feld leer, um eine" +
+	"n automatisch generierten Namen zu verwenden.\x02Sammlungen\x04\x00\x01 " +
+	"\xa0\x01\x02Wählen Sie die zu synchronisierende Sammlung aus. Stellen Si" +
+	"e sicher, dass Sie oder Ihr Team den Zotero-API-Schlüssel auf dem TPIX-S" +
+	"erver hinzugefügt haben.\x02Sammlungen werden geladen...\x02Keine Sammlu" +
+	"ngen gefunden\x02Verwaltete Bibliografie anzeigen\x02Verknüpfung aufhebe" +
+	"n\x02Fehler beim Aufheben der Bibliografie-Verknüpfung: %[1]s\x02Bibliog" +
+	"rafie-Verknüpfung erfolgreich aufgehoben: %[1]s\x02Der Pfad der verwalte" +
+	"ten Bibliografie-Datei. Durch Klicken auf Verknüpfung aufheben wird sie " +
+	"zu einer normalen Datei und nicht mehr mit der entfernten Zotero-Sammlun" +
+	"g synchronisiert.\x02Format:\x02Zotero-Sammlungsinfo\x02Namespace: %[1]s" +
+	"\x02Bibliothek: %[1]s\x02Sammlung: %[1]s\x02Finden Sie die gewünschte Vo" +
+	"rlage im Typst-Paket-Explorer. Es können sowohl lokale als auch entfernt" +
+	"e Vorlagen verwendet werden.\x0aEin Vorlagenname sollte das Format @name" +
+	"space/package-name:version haben, z. B.: '@preview/aero-check:0.1.1'." +
+	"\x0aWenn Sie ein Projekt ohne Vorlage erstellen möchten, lassen Sie das " +
+	"Feld einfach leer.\x02Neues Projekt erstellen\x02Erstellen\x02Bitte gebe" +
+	"n Sie einen Namen für Ihr Projekt an.\x02Bitte öffnen Sie einen Ordner i" +
+	"m Datei-Explorer, um die Projektdateien abzulegen.\x02Bitte geben Sie ei" +
+	"nen gültigen vollständigen Vorlagennamen ein.\x02Bitte geben Sie einen N" +
+	"amen für Ihr Paket/Ihre Vorlage an.\x02Fehler beim Erstellen des Projekt" +
+	"s: %[1]s\x02Projekttyp\x02Projektstandort\x02Wählen Sie den Speicherort " +
+	"für das Projekt aus.\x02Typst-Vorlage\x02Projektname\x02Der Name Ihres P" +
+	"rojekts. Im ausgewählten Verzeichnis wird ein neuer Ordner erstellt.\x02" +
+	"Datei/Ordner löschen\x02Bestätigen\x02Möchten Sie '%[1]s' wirklich lösch" +
+	"en?\x02Sie können diese Datei aus dem Papierkorb wiederherstellen.\x02Ab" +
+	"brechen\x02Datei/Ordner verschieben\x02Möchten Sie wirklich\x02'%[1]s' n" +
+	"ach '%[2]s' verschieben?\x02Das Format der Ausgabedatei.\x02Erstellen un" +
+	"d Exportieren\x02Exportieren\x02Datei wird exportiert...\x02Exportiertes" +
+	" Dateiformat\x02Seiten\x02Welche Seiten exportiert werden sollen. Gültig" +
+	"e Werte sind durch Kommas getrennte Seitenzahlen und Seitenbereiche, z. " +
+	"B. 1,3,5,6-9. Wenn nicht angegeben, werden alle Seiten exportiert.\x02Da" +
+	"teiname\x02Gibt den Ausgabedateinamen an. Wenn mehrere Dateien generiert" +
+	" werden, wird der Dateiname mit einer Nummer versehen. Wenn nicht angege" +
+	"ben, wird der Name der Quelldatei verwendet.\x02PPI\x02Die für den PNG-E" +
+	"xport zu verwendende PPI (Pixel pro Zoll).\x02PDF-Versionen\x02PDF-Versi" +
+	"on, deren Konformität Typstify erzwingt.\x02PDF-Standards\x02PDF-Standar" +
+	"ds, deren Konformität Typstify erzwingt.\x02PDF-Tags deaktivieren\x02Sta" +
+	"ndardmäßig wird ein getaggtes PDF generiert, um grundlegende Barrierefre" +
+	"iheit zu gewährleisten. In einigen Fällen ist dies möglicherweise nicht " +
+	"erwünscht. Aktivieren Sie diese Option, um es zu deaktivieren.\x02Keine " +
+	"PDF-Tags\x02Dateieinzug ändern\x02Einzug mit Leerzeichen oder Tabs\x02Wä" +
+	"hlen Sie den Einzugsstil für die aktuelle Datei.\x02Tab-Breite\x02Tab-An" +
+	"zeigegröße ändern.\x02Einzug konvertieren\x02Konvertiert den Einzug je n" +
+	"ach Auswahl von Leerzeichen zu Tabs oder von Tabs zu Leerzeichen.\x02Öff" +
+	"nen mit...\x02Möchten Sie die Datei '%[1]s' wirklich öffnen?\x02Paket ve" +
+	"röffentlichen\x02Fehler beim Veröffentlichen des Pakets: %[1]s\x02Paket " +
+	"erfolgreich veröffentlicht: %[1]s\x02Bündeln\x02Die Projektdateien zu ei" +
+	"nem gültigen Typst-Paket/einer Vorlage bündeln.\x02Erstellen\x02Bündel e" +
+	"rstellt: %[1]s\x02Namespace\x04\x00\x01 \xab\x01\x02Wählen Sie den Names" +
+	"pace für die Veröffentlichung. Stellen Sie sicher, dass Sie in der App b" +
+	"ei TPIX angemeldet sind und Zugriff auf Namespaces Ihres TPIX-Kontos hab" +
+	"en.\x02Namespaces werden geladen...\x02Keine beschreibbaren Namespaces" +
+	"\x02Kein Projekt\x02Kein Projekt geöffnet.\x02Fehler beim Abrufen der Ab" +
+	"hängigkeiten: %[1]s\x02Abhängigkeiten erfolgreich abgerufen!\x02Abhängig" +
+	"keiten synchronisieren\x02Bibliografien synchronisieren\x02Bibliografie-" +
+	"Info anzeigen\x02Explorer ausblenden\x02Ordner öffnen\x02Neues Projekt" +
+	"\x02Typst-Paketzentrum\x02Einstellungen\x02Datei-Explorer\x02Gliederung" +
+	"\x02Eine neue Version ist verfügbar: %[1]s\x02Später\x02Herunterladen" +
+	"\x02Zwischengespeichert\x02Pakete werden geladen...\x02Keine Pakete/Vorl" +
+	"agen gefunden\x02Kategorie\x02Löschen\x02Paketart\x02Pakete/Vorlagen auf" +
+	" TPIX suchen\x02Durchsuchen Sie Tausende von Paketen und Vorlagen auf de" +
+	"m TPIX-Server, einschließlich öffentlicher Namespaces und privater Names" +
+	"paces Ihrer Teams.\x02TPIX durchsuchen...\x02Pakete abfragen...\x04\x00" +
+	"\x01 \x1d\x02Paketabfrage fehlgeschlagen:\x02Typst-Paketinformationen ge" +
+	"laden.\x04\x00\x01 \x1f\x02Paket-Download fehlgeschlagen:\x04\x00\x01 " +
+	"\x1d\x02Paket %[1]s heruntergeladen.\x02Paket %[1]s und %[2]d transitive" +
+	" Abhängigkeiten heruntergeladen.\x02%[1]d Pakete gefunden.\x02KI-Assiste" +
+	"nt\x02Agent\x02Konfigurieren Sie den Agenten für den KI-Assistenten. Sie" +
+	" können entweder Ihren eigenen Agenten manuell konfigurieren oder einen " +
+	"aus der untenstehenden Agenten-Registry auswählen.\x02Agenten-Registry" +
+	"\x02Wählen Sie einen Agenten aus der Registry. Klicken Sie auf Verwenden" +
+	", um die obige Konfiguration zu überschreiben.\x02MCP\x02Der integrierte" +
+	" MCP-Server verwendet standardmäßig einen dynamischen Netzwerkport und r" +
+	"egistriert sich zur Laufzeit beim Agenten.\x0aEinige Agenten unterstütze" +
+	"n keine Laufzeitregistrierung. Sie müssen den MCP-Server-Port festlegen " +
+	"und den Server manuell registrieren. Bei Verwendung eines statischen Por" +
+	"ts lautet die Serveradresse 127.0.0.1:5322, Transport: http.\x02Verwende" +
+	"n\x02Aktualisieren\x02ID:\x02Version:\x02Lizenz:\x02Autoren:\x02Reposito" +
+	"ry:\x02Bereit — npx ist auf Ihrem System verfügbar.\x02Erfordert Node.js" +
+	". Installieren Sie es von https://nodejs.org und starten Sie dann Typsti" +
+	"fy neu.\x02Wenn der Agent nicht startet, versuchen Sie die manuelle Inst" +
+	"allation: npm install -g %[1]s\x02Installation (npx)\x02Bereit — uvx ist" +
+	" auf Ihrem System verfügbar.\x02Erfordert uvx. Installieren Sie es über " +
+	"`pip install uv` oder https://docs.astral.sh/uv und starten Sie dann Typ" +
+	"stify neu.\x02Wenn der Agent nicht startet, versuchen Sie die manuelle I" +
+	"nstallation: uv pip install %[1]s\x02Installation (uvx)\x02Installation " +
+	"(Binär)\x02Laden Sie das Archiv für Ihre Plattform herunter, entpacken S" +
+	"ie es und stellen Sie sicher, dass die Binärdatei in Ihrem PATH ist.\x02" +
+	"Installation\x02Dieser Agent ist für Ihre Plattform nicht direkt verfügb" +
+	"ar. Besuchen Sie die ACP-Registry für weitere Details.\x02Siehe https://" +
+	"agentclientprotocol.com/get-started/registry\x02Agentenname\x02Wählen Si" +
+	"e unten einen Agenten aus oder geben Sie direkt einen Namen ein.\x02Befe" +
+	"hl\x02Wählen Sie unten einen Agenten aus oder bearbeiten Sie direkt, z. " +
+	"B. npx -y @scope/package\x02npx -y @scope/package\x02Umgebung\x02Zusätzl" +
+	"iche Umgebungsvariablen, durch Leerzeichen getrennte SCHLÜSSEL=Wert-Paar" +
+	"e, z. B. FOO=bar BAZ=qux\x02FOO=bar BAZ=qux\x02Grammatik\x02Grammatikprü" +
+	"fung\x02Typstify verwendet Harper, um englische Rechtschreibung und Gram" +
+	"matik in Typst-, Markdown- und Textdateien zu prüfen. Harper läuft auf I" +
+	"hrem Computer, Ihre Dokumente werden niemals hochgeladen.\x02Grammatikpr" +
+	"üfung aktivieren\x02Wenn aktiviert, werden Rechtschreib- und Grammatikp" +
+	"robleme im Editor unterstrichen.\x02Englische Sprachvariante\x02Legt die" +
+	" in Ihren Dokumenten verwendete Variante des Englischen fest.\x02Rechtsc" +
+	"hreibprüfung\x02Wenn aktiviert, werden neben Grammatikproblemen auch unb" +
+	"ekannte Wörter gemeldet.\x02Nur englischen Text prüfen\x02Wenn aktiviert" +
+	", werden Sätze übersprungen, die nicht wie Englisch aussehen. Aktivieren" +
+	" Sie dies für mehrsprachige Dokumente.\x02Externer Harper-Pfad\x02Gibt d" +
+	"en Pfad zu Ihrer eigenen Version der ausführbaren Datei harper-ls an. Le" +
+	"er lassen, um die installierte Version zu verwenden.\x02Wird heruntergel" +
+	"aden... %[1]s\x02Harper installieren\x02Version %[1]s, etwa 16 MB, wird " +
+	"von GitHub heruntergeladen\x02Für diese Plattform gibt es keinen Harper-" +
+	"Download. Bitte geben Sie unten den Pfad zur ausführbaren Datei harper-l" +
+	"s an.\x02Version\x02Wenn aktiviert, wird die Dokumentvorschau in Ihrem S" +
+	"tandardbrowser geöffnet. Andernfalls wird die integrierte Vorschau verwe" +
+	"ndet.\x02Debug-Protokoll\x02Wenn aktiviert, werden Protokolle des integr" +
+	"ierten LSP-Servers (Language Server Protocol) im Konsolenbereich ausgege" +
+	"ben. Ein Neustart oder Neuladen ist erforderlich.\x02Energiesparmodus" +
+	"\x02Wenn aktiviert, läuft der LSP-Server im Energiesparmodus. Nur grundl" +
+	"egende Syntaxprüfung und Codevervollständigung sind verfügbar, Diagnose " +
+	"und Vorschau funktionieren nicht. Ein Neustart oder Neuladen ist erforde" +
+	"rlich.\x02Sprache\x02Legen Sie die Anzeigesprache der Benutzeroberfläche" +
+	" fest.\x02UI-Schriftgröße\x02Legen Sie die Schriftgröße für die Benutzer" +
+	"oberfläche fest. Die Einheit ist skalierungsunabhängige Pixel (sp).\x02U" +
+	"I-Schriftfamilie\x02Legen Sie die gewünschten Schriftarten für die UI fe" +
+	"st. Verwenden Sie die CSS-Schriftfamilien-Syntax als kommagetrennte List" +
+	"e. Sie können das Feld auch leer lassen, damit die Anwendung eine Fallba" +
+	"ck-Schriftart wählt.\x02Schriftfamilie\x02Design\x02Wählen Sie Ihr bevor" +
+	"zugtes Farbdesign für die Benutzeroberfläche.\x02Externer Typst-Compiler" +
+	"-Pfad\x02Gibt einen Pfad zu Ihrer eigenen Version des Typst-Compilers an" +
+	". Lassen Sie das Feld leer, um die integrierte Version zu verwenden. Bit" +
+	"te überprüfen Sie die Kompatibilität vor dem Wechsel. Ein Neustart ist e" +
+	"rforderlich.\x02Externer LSP-Server-Pfad (Tinymist)\x02Gibt einen Pfad z" +
+	"u Ihrer eigenen Version von Tinymist an. Lassen Sie das Feld leer, um di" +
+	"e integrierte Version zu verwenden. Bitte überprüfen Sie die Kompatibili" +
+	"tät vor dem Wechsel. Ein Neustart ist erforderlich.\x02Update prüfen\x02" +
+	"Beim App-Start nach Updates suchen. Bitte aktivieren Sie dies, um über n" +
+	"eue Funktionen und Fehlerbehebungen auf dem Laufenden zu bleiben.\x02All" +
+	"gemein\x02Automatisches Speicherintervall\x02Legen Sie die Verzögerung f" +
+	"ür das automatische Speichern fest (in Sekunden). Kann nicht vollständi" +
+	"g deaktiviert werden.\x02Legen Sie die gewünschten Schriftarten für den " +
+	"Editor fest. Verwenden Sie die CSS-Schriftfamilien-Syntax als kommagetre" +
+	"nnte Liste. Sie können das Feld auch leer lassen, damit die Anwendung ei" +
+	"ne Fallback-Schriftart wählt.\x02Schriftgröße\x02Legen Sie die Schriftgr" +
+	"öße für den Editor fest. Die Einheit ist skalierungsunabhängige Pixel (" +
+	"sp).\x02Schriftstärke\x02Legen Sie die erwartete Stärke (oder Fettung) d" +
+	"es Textes fest. Dies gilt nur für variable Schriftarten.\x02Zeilenhöhenf" +
+	"aktor\x02Legen Sie den Zeilenhöhenfaktor für den Editor fest. Der Zeilen" +
+	"höhenfaktor wird mit der Zeilenhöhe multipliziert, um den endgültigen Ab" +
+	"stand zwischen den Zeilen zu bestimmen.\x02Einzug\x02Legen Sie die erwar" +
+	"teten Zeichen fest, die beim Drücken der Tabulatortaste verwendet werden" +
+	". Beachten Sie, dass dies nur für leere Dateien gilt. Der Einzug für nic" +
+	"ht-leere Dateien wird automatisch erkannt.\x02Legen Sie fest, wie vielen" +
+	" Leerzeichen ein Tab entspricht. Beachten Sie, dass dies nur für leere D" +
+	"ateien gilt. Der Einzug für nicht-leere Dateien wird automatisch erkannt" +
+	".\x02Editor\x02Typst\x02Paketverzeichnis\x02Gibt an, wo Ihre lokalen Typ" +
+	"st-Pakete/Vorlagen gespeichert werden. Lassen Sie das Feld leer, um das " +
+	"Standardverzeichnis zu verwenden.\x02Paket-Cache-Verzeichnis\x02Gibt an," +
+	" wo die aus dem Netzwerk abgerufenen zwischengespeicherten Typst-Pakete/" +
+	"Vorlagen gespeichert werden. Lassen Sie das Feld leer, um das Standardve" +
+	"rzeichnis zu verwenden.\x02Zusätzlicher Schriftarten-Pfad\x02Das Verzeic" +
+	"hnis, in dem beim Exportieren, Vorschauen und automatischen Vervollständ" +
+	"igen nach Schriftarten gesucht wird. Beachten Sie, dass das aktuelle Pro" +
+	"jektstammverzeichnis immer durchsucht wird. Ein Neustart oder Neuladen i" +
+	"st erforderlich.\x02Exportverzeichnis\x02Das Verzeichnis zum Speichern e" +
+	"xportierter Dateien, einschließlich deps.json. Wenn nicht festgelegt, we" +
+	"rden die exportierten Dateien in einem 'output'-Ordner neben der Quellda" +
+	"tei gespeichert.\x02Externe Eingaben laden\x02Lädt externe Eingaben aus " +
+	"einer Datei namens sys-inputs.json als sys.inputs. Wenn keine vorhanden " +
+	"ist, wird sie im Stammverzeichnis erstellt.\x0aEine sys-inputs.json-Date" +
+	"i enthält benutzerdefinierte Schlüssel-Wert-Paare, auf die über Typsts s" +
+	"ys.inputs zugegriffen werden kann. Die Werte sollten immer als Zeichenke" +
+	"tte codierte Daten sein.\x0aEin Neustart oder Neuladen ist erforderlich," +
+	" damit Änderungen für Code-Prüfung, Autovervollständigung und Vorschau w" +
+	"irksam werden.\x02Systemschriftarten ignorieren\x02Systemschriftarten ig" +
+	"norieren oder nicht. Für Code-Prüfung, Autovervollständigung und Vorscha" +
+	"u ist ein Neustart oder Neuladen erforderlich.\x02Eingebettete Compiler-" +
+	"Schriftarten ignorieren\x02Eingebettete Schriftarten ignorieren oder nic" +
+	"ht. Dies funktioniert nur beim Exportieren von Dateien.\x02Abhängigkeits" +
+	"datei generieren\x02Schreibt die Abhängigkeiten der kompilierten Datei i" +
+	"n eine Datei namens deps.json in Ihrem Projektverzeichnis.\x02TPIX\x04" +
+	"\x00\x01 -\x02Um mehr über TPIX zu erfahren, besuchen Sie\x02Neue Versio" +
+	"n prüfen\x02Änderungsprotokoll\x02Veröffentlichungszeit\x02Zum Download" +
+	"\x02Über\x02git checkout %[1]s fehlgeschlagen: %[2]v\x02Breite: %[1]d, H" +
+	"öhe: %[2]d\x02Vorschau in einem separaten Fenster anzeigen\x02Dateispei" +
+	"cherort öffnen\x02Ordnerspeicherort öffnen"
 
-var en_USIndex = []uint32{ // 278 elements
+var en_USIndex = []uint32{ // 321 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000032, 0x00000035, 0x0000003a,
 	0x00000046, 0x0000004b, 0x0000006b, 0x00000070,
 	0x00000074, 0x000000ac, 0x000000b1, 0x000000b6,
 	0x000000ba, 0x000000bd, 0x000000c5, 0x000000f6,
 	0x00000103, 0x0000010c, 0x00000111, 0x0000011b,
-	0x00000126, 0x00000136, 0x0000013b, 0x0000013f,
-	0x00000145, 0x00000154, 0x00000159, 0x00000160,
-	0x0000016d, 0x00000178, 0x00000183, 0x0000018e,
+	0x00000126, 0x00000136, 0x00000144, 0x00000157,
+	0x0000016d, 0x00000174, 0x0000018b, 0x000001a5,
+	0x000001bc, 0x000001db, 0x000001f4, 0x00000228,
 	// Entry 20 - 3F
-	0x00000198, 0x000001a3, 0x000001b2, 0x000001ba,
-	0x000001c6, 0x000001da, 0x000001f0, 0x000001f5,
-	0x000001fd, 0x00000203, 0x0000020c, 0x0000023e,
-	0x0000024e, 0x0000025e, 0x0000026d, 0x00000286,
-	0x000002a3, 0x000002ae, 0x000002d7, 0x000002fc,
-	0x0000031f, 0x0000033c, 0x0000035b, 0x00000378,
-	0x00000391, 0x0000039a, 0x000003ac, 0x000003b3,
-	0x000003de, 0x0000040d, 0x00000424, 0x000004a0,
+	0x0000023f, 0x0000025b, 0x0000026b, 0x00000280,
+	0x0000028a, 0x0000028f, 0x00000293, 0x00000299,
+	0x000002a8, 0x000002ad, 0x000002b4, 0x000002c1,
+	0x000002cc, 0x000002d7, 0x000002e2, 0x000002ec,
+	0x000002f7, 0x00000306, 0x0000030e, 0x0000031a,
+	0x0000032e, 0x00000344, 0x00000349, 0x00000351,
+	0x00000357, 0x00000360, 0x00000392, 0x000003a2,
+	0x000003b2, 0x000003c1, 0x000003da, 0x000003f7,
 	// Entry 40 - 5F
-	0x000004ac, 0x0000051a, 0x00000530, 0x00000545,
-	0x0000055f, 0x00000566, 0x0000058f, 0x000005bc,
-	0x00000659, 0x00000661, 0x00000678, 0x00000689,
-	0x00000698, 0x000006aa, 0x000007c3, 0x000007d6,
-	0x000007dd, 0x00000801, 0x00000843, 0x0000086c,
-	0x00000899, 0x000008b5, 0x000008c2, 0x000008d3,
-	0x0000090a, 0x00000919, 0x00000926, 0x0000097f,
-	0x00000992, 0x0000099a, 0x000009c3, 0x000009ed,
+	0x00000402, 0x0000042b, 0x00000450, 0x00000473,
+	0x00000490, 0x000004af, 0x000004cc, 0x000004e5,
+	0x000004ee, 0x00000500, 0x00000507, 0x00000532,
+	0x00000561, 0x00000578, 0x000005f4, 0x00000600,
+	0x0000066e, 0x00000684, 0x00000699, 0x000006b3,
+	0x000006ba, 0x000006e3, 0x00000710, 0x000007ad,
+	0x000007b5, 0x000007cc, 0x000007dd, 0x000007ec,
+	0x000007fe, 0x00000917, 0x0000092a, 0x00000931,
 	// Entry 60 - 7F
-	0x000009f4, 0x00000a05, 0x00000a23, 0x00000a38,
-	0x00000a57, 0x00000a68, 0x00000a6f, 0x00000a81,
-	0x00000a96, 0x00000a9c, 0x00000b3f, 0x00000b49,
-	0x00000bf5, 0x00000bf9, 0x00000c2a, 0x00000c37,
-	0x00000c70, 0x00000c7e, 0x00000cb9, 0x00000cca,
-	0x00000d57, 0x00000d63, 0x00000d7b, 0x00000d96,
-	0x00000dc9, 0x00000dd3, 0x00000dec, 0x00000e04,
-	0x00000e67, 0x00000e79, 0x00000ea5, 0x00000eb5,
+	0x00000955, 0x00000997, 0x000009c0, 0x000009ed,
+	0x00000a09, 0x00000a16, 0x00000a27, 0x00000a5e,
+	0x00000a6d, 0x00000a7a, 0x00000ad3, 0x00000ae6,
+	0x00000aee, 0x00000b17, 0x00000b41, 0x00000b48,
+	0x00000b59, 0x00000b77, 0x00000b8c, 0x00000bab,
+	0x00000bbc, 0x00000bc3, 0x00000bd5, 0x00000bea,
+	0x00000bf0, 0x00000c93, 0x00000c9d, 0x00000d49,
+	0x00000d4d, 0x00000d7e, 0x00000d8b, 0x00000dc4,
 	// Entry 80 - 9F
-	0x00000ed2, 0x00000ef3, 0x00000efa, 0x00000f36,
-	0x00000f3c, 0x00000f52, 0x00000f5c, 0x00000fe8,
-	0x00000ffe, 0x00001015, 0x00001020, 0x00001031,
-	0x00001050, 0x0000106d, 0x0000107f, 0x00001093,
-	0x000010aa, 0x000010b8, 0x000010c4, 0x000010d0,
-	0x000010e5, 0x000010ee, 0x000010fc, 0x00001104,
-	0x00001126, 0x0000112c, 0x00001135, 0x0000113c,
-	0x00001150, 0x0000116c, 0x00001175, 0x0000117b,
+	0x00000dd2, 0x00000e0d, 0x00000e1e, 0x00000eab,
+	0x00000eb7, 0x00000ecf, 0x00000eea, 0x00000f1d,
+	0x00000f27, 0x00000f40, 0x00000f58, 0x00000fbb,
+	0x00000fcd, 0x00000ff9, 0x00001009, 0x00001026,
+	0x00001047, 0x0000104e, 0x0000108a, 0x00001090,
+	0x000010a6, 0x000010b0, 0x0000113c, 0x00001152,
+	0x00001169, 0x00001174, 0x00001185, 0x000011a4,
+	0x000011c1, 0x000011d3, 0x000011e7, 0x000011fe,
 	// Entry A0 - BF
-	0x00001188, 0x000011aa, 0x0000122a, 0x00001239,
-	0x0000124b, 0x00001267, 0x00001283, 0x000012a1,
-	0x000012c0, 0x000012fc, 0x00001312, 0x0000131f,
-	0x00001325, 0x000013a5, 0x000013b4, 0x00001407,
-	0x0000140b, 0x0000153e, 0x00001542, 0x0000154a,
-	0x0000154e, 0x00001557, 0x00001560, 0x00001569,
-	0x00001575, 0x000015a0, 0x000015ea, 0x00001635,
-	0x00001648, 0x00001673, 0x000016d3, 0x0000171e,
+	0x0000120c, 0x00001218, 0x00001224, 0x00001239,
+	0x00001242, 0x00001250, 0x00001258, 0x0000127a,
+	0x00001280, 0x00001289, 0x00001290, 0x000012a4,
+	0x000012c0, 0x000012c9, 0x000012cf, 0x000012dc,
+	0x000012fe, 0x0000137e, 0x0000138d, 0x0000139f,
+	0x000013bb, 0x000013d7, 0x000013f5, 0x00001414,
+	0x00001450, 0x00001466, 0x00001473, 0x00001479,
+	0x000014f9, 0x00001508, 0x0000155b, 0x0000155f,
 	// Entry C0 - DF
-	0x00001731, 0x00001747, 0x000017a2, 0x000017af,
-	0x00001810, 0x00001849, 0x00001854, 0x00001883,
-	0x0000188b, 0x000018ce, 0x000018e4, 0x000018f0,
-	0x00001943, 0x00001953, 0x0000195c, 0x0000198f,
-	0x0000199c, 0x000019ef, 0x000019fe, 0x00001ab1,
-	0x00001abd, 0x00001ac3, 0x00001afc, 0x00001b04,
-	0x00001b7f, 0x00001b89, 0x00001c23, 0x00001c30,
-	0x00001cfa, 0x00001d17, 0x00001dcd, 0x00001df0,
+	0x00001692, 0x00001696, 0x0000169e, 0x000016a2,
+	0x000016ab, 0x000016b4, 0x000016bd, 0x000016c9,
+	0x000016f4, 0x0000173e, 0x00001789, 0x0000179c,
+	0x000017c7, 0x00001827, 0x00001872, 0x00001885,
+	0x0000189b, 0x000018f6, 0x00001903, 0x00001964,
+	0x0000199d, 0x000019a8, 0x000019d7, 0x000019df,
+	0x00001a22, 0x00001a38, 0x00001a44, 0x00001a97,
+	0x00001aa7, 0x00001aaf, 0x00001abf, 0x00001b5a,
 	// Entry E0 - FF
-	0x00001ea0, 0x00001ead, 0x00001f12, 0x00001f1a,
-	0x00001f2d, 0x00001f72, 0x00002029, 0x00002033,
-	0x0000207e, 0x0000208a, 0x000020de, 0x000020f0,
-	0x0000217b, 0x00002187, 0x0000222d, 0x000022c8,
-	0x000022cf, 0x000022d5, 0x000022de, 0x000022ea,
-	0x0000234f, 0x00002361, 0x000023e6, 0x000023f6,
-	0x000024bd, 0x000024c8, 0x00002564, 0x00002579,
-	0x000026f9, 0x0000270d, 0x00002788, 0x000027a7,
+	0x00001b6f, 0x00001bb7, 0x00001bc7, 0x00001bfa,
+	0x00001c06, 0x00001c4e, 0x00001c66, 0x00001ce0,
+	0x00001cf5, 0x00001d60, 0x00001d75, 0x00001d84,
+	0x00001db7, 0x00001e1d, 0x00001e25, 0x00001ea0,
+	0x00001eaa, 0x00001f44, 0x00001f51, 0x0000201b,
+	0x00002024, 0x00002057, 0x00002064, 0x000020b7,
+	0x000020c6, 0x00002179, 0x00002185, 0x0000218b,
+	0x000021c4, 0x000021e1, 0x00002297, 0x000022ba,
 	// Entry 100 - 11F
-	0x000027eb, 0x00002806, 0x00002863, 0x00002868,
-	0x00002873, 0x00002893, 0x0000289f, 0x00002944,
-	0x0000294f, 0x00002974, 0x0000299e, 0x000029b0,
-	0x000029b8, 0x000029c2, 0x000029cf, 0x000029de,
-	0x000029e4, 0x00002a05, 0x00002a21, 0x00002a55,
-	0x00002a68, 0x00002a7d,
-} // Size: 1136 bytes
+	0x0000236a, 0x00002377, 0x000023dc, 0x000023e4,
+	0x000023f7, 0x0000243c, 0x000024f3, 0x000024fd,
+	0x00002548, 0x00002554, 0x000025a8, 0x000025ba,
+	0x00002645, 0x00002651, 0x000026f7, 0x00002792,
+	0x00002799, 0x0000279f, 0x000027ab, 0x00002810,
+	0x00002822, 0x000028a7, 0x000028b7, 0x0000297e,
+	0x00002989, 0x00002a25, 0x00002a3a, 0x00002bba,
+	0x00002bce, 0x00002c49, 0x00002c68, 0x00002cac,
+	// Entry 120 - 13F
+	0x00002cc7, 0x00002d24, 0x00002d29, 0x00002d4e,
+	0x00002d60, 0x00002d6a, 0x00002d77, 0x00002d86,
+	0x00002d8c, 0x00002dad, 0x00002dc9, 0x00002dfd,
+	0x00002e10, 0x00002e25, 0x00002e3c, 0x00002e47,
+	0x00002ec9, 0x00002ed0, 0x00002edc, 0x00002eea,
+	0x00002f07, 0x00002f4c, 0x00002f67, 0x00002f79,
+	0x00002f8a, 0x00002f9d, 0x00002fb4, 0x00003032,
+	0x00003042, 0x0000304b, 0x00003093, 0x00003098,
+	// Entry 140 - 15F
+	0x00003106,
+} // Size: 1308 bytes
 
-const en_USData string = "" + // Size: 10877 bytes
+const en_USData string = "" + // Size: 12550 bytes
 	"\x02Please choose a method to authenticate the agent:\x02ID\x02Name\x02D" +
 	"escription\x02Link\x02Required environment variables:\x02Args\x02Env\x02" +
 	"Type to start a conversation, press Shift+Enter to send\x02Send\x02Stop" +
 	"\x02Off\x02On\x02Options\x02Type @ to include resource, and / to use ski" +
 	"lls.\x02No messages.\x02Thinking\x02Plan\x02Raw Input\x02Raw Output\x02T" +
-	"erminal: %[1]s\x02Copy\x02Cut\x02Paste\x02Find & Replace\x02Lock\x02Unlo" +
-	"ck\x02Unwrap Lines\x02Wrap Lines\x02Match Case\x02Whole Word\x02Use Rege" +
-	"x\x02No results\x02%[1]d of %[2]d\x02Replace\x02Replace All\x02Ln %[1]d," +
-	" Col %[2]d\x04\x01 \x00\x11\x02(%[1]d selected)\x02Exit\x02Sign In\x02St" +
-	"art\x02Typstify\x02Crafting Typst documents at the speed of thought.\x02" +
-	"Welcome, %[1]s!\x02Getting Started\x02New project...\x02Open existing pr" +
-	"oject...\x02Browse Packages/Templates...\x02Learn more\x04\x00\x01 $\x02" +
-	"To learn more about Typstify, go to\x04\x00\x01  \x02To learn more about" +
-	" TPIX, click\x02Open/Hide File Explorer: %[1]s + D\x02Open/Hide Console:" +
-	" %[1]s + K\x02Open/Hide Previewer: %[1]s + P\x02Open AI Assistant: %[1]s" +
-	" + L\x02Starting AI Assistant...\x02Sessions\x02Sync Bibliography\x02Sub" +
-	"mit\x02Creating managed bibliography error: %[1]s\x02Creating managed bi" +
-	"bliography succeeded: %[1]s\x02Bibliography File Name\x02The name of the" +
-	" managed bibliography file, such as 'bib-file-name.bib'. You can leave i" +
-	"t empty to use a auto generated one.\x02Collections\x04\x00\x01 i\x02Sel" +
-	"ect the collection to sync with. Make sure you or your team have added Z" +
-	"otero API key on TPIX server.\x02Loading collecions...\x02No collections" +
-	" found\x02View Managed Bibliography\x02Unlink\x02Unlink managed bibliogr" +
-	"aphy error: %[1]s\x02Unlink managed bibliography succeeded: %[1]s\x02The" +
-	" path of the managed bibliography file. Clicking unlink below will turn " +
-	"it to a regular file, and it will not sync with remote Zotero collection" +
-	" anymore.\x02Format:\x02Zotero Collection Info\x02Namespace: %[1]s\x02Li" +
-	"brary: %[1]s\x02Collection: %[1]s\x02Find the desired template in Typst " +
-	"Packages explorer. Both local and remote templates can be used. \x0aA te" +
-	"mplate name should have the form @namespace/package-name:version, for ex" +
-	"ample: '@preview/aero-check:0.1.1'.\x0aIf you want to create project wit" +
-	"hout template, just leave it empty.\x02Create New Project\x02Create\x02P" +
-	"lease set a name for your project.\x02Please open a folder in File Explo" +
-	"rer to place the project files.\x02Please input a valid full template na" +
-	"me.\x02Please set a name for your package/template.\x02Create project er" +
-	"ror: %[1]s\x02Project Type\x02Project Location\x02Select the location wh" +
-	"ere the project will be created.\x02Typst Template\x02Project Name\x02Th" +
-	"e name of your project. A new folder will be created inside of the direc" +
-	"tory selected.\x02Delete File/Folder\x02Confirm\x02Are you sure you want" +
-	" to delete '%[1]s'?\x02You can restore this file from the Trash.\x02Canc" +
-	"el\x02Move File/Folder\x02Are you sure you want to move\x02'%[1]s' into " +
-	"'%[2]s'\x02The format of the output file.\x02Build And Export\x02Export" +
-	"\x02Exporting file...\x02Exported File Format\x02Pages\x02Which pages to" +
-	" export. Valid value can be comma seperated page numbers and page ranges" +
-	", for example, 1,3,5,6-9. When unspecified, all document pages are expor" +
-	"ted.\x02File Name\x02This specifies the output file name. If multiple fi" +
-	"les is generated, the file name will be suffixed with a number. When not" +
-	" specified, the name of the source file is used.\x02PPI\x02The PPI (pixe" +
-	"ls per inch) to use for PNG export.\x02PDF Versions\x02PDF version that " +
-	"Typstify will enforce conformance with.\x02PDF Standards\x02PDF standard" +
-	"s that Typstify will enforce conformance with.\x02Disable PDF Tags\x02By" +
-	" default a tagged PDF is generated to provide base accessibility. In som" +
-	"e cases this may be not desired. You can check this to disable it.\x02No" +
-	" PDF Tags\x02Change File Indentation\x02Indent with spaces or tabs\x02Ch" +
-	"oose the indentation style for the current file.\x02Tab Width\x02Change " +
-	"tab display size.\x02Convert the indentation\x02Convert the indentation " +
-	"from spaces to tabs or from tabs to spaces, depending on what you choose" +
-	"d.\x02Open File With...\x02Are you sure you want to open file '%[1]s'?" +
-	"\x02Publish Package\x02publish package error: %[1]s\x02publish package s" +
-	"ucceeded: %[1]s\x02Bundle\x02Bundle the project files to a valid Typst p" +
-	"ackage/template.\x02Build\x02Created Bundle: %[1]s\x02Namespace\x04\x00" +
-	"\x01 \x86\x01\x02Select the namespace to publish to. Make sure you have " +
-	"logged in TPIX in the app and have accessible namespaces of your TPIX ac" +
-	"count.\x02Loading namespaces...\x02No writable namespaces\x02No project" +
-	"\x02No open project.\x02pull dependencies error: %[1]s\x02pull dependenc" +
-	"ies succeeded!\x02Sync Dependencies\x02Sync Bibliographies\x02View Bibli" +
-	"ography Info\x02Hide Explorer\x02Open Folder\x02New Project\x02Typst Pac" +
-	"kage Center\x02Settings\x02File Explorer\x02Outline\x02A new version is " +
-	"avaliable: %[1]s\x02Later\x02Download\x02Cached\x02Loading packages..." +
-	"\x02No packages/templates found\x02Category\x02Clear\x02Package kind\x02" +
-	"Search packages/templates on TPIX\x02Browsing thousands of packages and " +
-	"templates on TPIX server, including public namespaces, and private names" +
-	"paces of your teams.\x02Search TPIX...\x02Query packages...\x04\x00\x01 " +
-	"\x17\x02Query packages failed:\x02Typst packages info loaded.\x04\x00" +
-	"\x01 \x19\x02Download package failed:\x04\x00\x01 \x1a\x02Downloaded pac" +
-	"kage %[1]s.\x02Downloaded package %[1]s and %[2]d transitive dependencie" +
-	"s.\x02Found %[1]d packages.\x02AI Assistant\x02Agent\x02Configure agent " +
-	"for AI assitant. You can either manually configure your own agent, or se" +
-	"lect one from the Agent Registry below.\x02Agent Registry\x02Select an a" +
-	"gent from the registry. Click use to overwrite the above configuration." +
-	"\x02MCP\x02The built-in MCP server use dynamic network port by default, " +
-	"and it registers itself to agent at runtime. \x0aSome agents does not su" +
-	"pport runtime registration, you have to fix the MCP server port and regi" +
-	"ster the server manually. When using static port, the server address is " +
-	"127.0.0.1:5322, transport: http.\x02Use\x02Refresh\x02ID:\x02Version:" +
-	"\x02License:\x02Authors:\x02Repository:\x02Ready — npx is available on y" +
-	"our system.\x02Requires Node.js. Install from https://nodejs.org, then r" +
-	"estart Typstify.\x02If the agent fails to start, try installing manually" +
-	": npm install -g %[1]s\x02Installation (npx)\x02Ready — uvx is available" +
-	" on your system.\x02Requires uvx. Install via `pip install uv` or https:" +
-	"//docs.astral.sh/uv, then restart Typstify.\x02If the agent fails to sta" +
-	"rt, try installing manually: uv pip install %[1]s\x02Installation (uvx)" +
-	"\x02Installation (Binary)\x02Download the archive for your platform, ext" +
-	"ract it, and ensure the binary is on your PATH.\x02Installation\x02This " +
-	"agent is not directly available for your platform. Visit the ACP registr" +
-	"y for more details.\x02See https://agentclientprotocol.com/get-started/r" +
-	"egistry\x02Agent Name\x02Select an agent below or type a name directly." +
-	"\x02Command\x02Select an agent below or edit directly, e.g. npx -y @scop" +
-	"e/package\x02npx -y @scope/package\x02Environment\x02Extra environment v" +
-	"ariables, space-separated KEY=value pairs, e.g. FOO=bar BAZ=qux\x02FOO=b" +
-	"ar BAZ=qux\x02Language\x02Set the displaying language of the user interf" +
-	"ace.\x02UI Text Size\x02Set font size for the user interface. The unit i" +
-	"s in scale-independent pixel (sp).\x02UI Font Family\x02Set the desired " +
-	"fonts for the UI. Use CSS style font family syntax which is a list of co" +
-	"mma separated names. You can also leave it empty to let the application " +
-	"choose a fallback.\x02Font Family\x02Theme\x02Choose your favorite color" +
-	" theme for the user interface.\x02Preview\x02When checked, document prev" +
-	"iew will be opening in your default browser. Otherwise the preview will " +
-	"use built-in previewer.\x02Debug Log\x02When checked, logs from the buil" +
-	"t-in LSP (Language Server Procotol) server is written to the console pan" +
-	"el. It needs to restart or reload to take effect.\x02Power Saving\x02Whe" +
-	"n checked, LSP server runs in power saving mode, only basic syntax check" +
-	"ing and code completion are avaliable, diagnostics and previewing will n" +
-	"ot work. It needs to restart or reload to take effect.\x02External Typst" +
-	" Compiler Path\x02Specifies a path to your own version of Typst compiler" +
-	". Leave it empty to use the built-in one. Please check the compatibility" +
-	" before you switch. It needs to restart to take effect.\x02External LSP " +
-	"Server(Tinymist) Path\x02Specifies a path to your own version of Tinymis" +
-	"t. Leave it empty to use the built-in one. Please check the compatibilit" +
-	"y before you switch. It needs to restart to take effect.\x02Check Update" +
-	"\x02Check for updates on app startup. Please enable it to keep up to dat" +
-	"e for new features and bugfixes.\x02General\x02Auto Save Interval\x02Set" +
-	" the auto save delay (in seconds), cannot be completely disabled.\x02Set" +
-	" the desired fonts for the editor. Use CSS style font family syntax whic" +
-	"h is a list of comma separated names. You can also leave it empty to let" +
-	" the application choose a fallback.\x02Text Size\x02Set font size for th" +
-	"e editor. The unit is in scale-independent pixel (sp).\x02Font Weight" +
-	"\x02Set the expected weight (or boldness) of the text. This is for varia" +
-	"ble fonts only.\x02Line Height Scale\x02Set the line height scale of the" +
-	" lines in editor. Line height scale is multiplied by line height to dete" +
-	"rmine the final gap between lines.\x02Indentation\x02Set the expected ch" +
-	"aracters to use when pressing the Tab key. Please be noted that this wor" +
-	"ks only for empty file. Indentation for non-empty files are auto detecte" +
-	"d.\x02Set how many number of spaces the Tab is equal to. Please be noted" +
-	" that this works only for empty file. Indentation for non-empty files ar" +
-	"e auto detected.\x02Editor\x02Typst\x02Versions\x02Package Dir\x02Specif" +
-	"ies where to store your local Typst packages/templates. Leave it empty t" +
-	"o use the default dir.\x02Package Cache Dir\x02Specifies where to store " +
-	"your the cached Typst packages/templates retrieved from the network. Lea" +
-	"ve it empty to use the default dir.\x02Extra Font Path\x02The directory " +
-	"where to search for fonts when exporting, previewing and auto-completing" +
-	". Be aware that the current project root directory is always searched. N" +
-	"eed to restart or reload to take effect.\x02Export Dir\x02The directory " +
-	"to save exported files to, including the deps.json. If not set, the expo" +
-	"rted files will be saved to a 'output' folder beside the source file." +
-	"\x02Load External Inputs\x02Load external inputs from a file named sys-i" +
-	"nputs.json as sys.inputs. If there is no such one, it is created at the " +
-	"root dir. \x0aA sys-inputs.json file contains user defined key-value pai" +
-	"rs which can be accessed via Typst's sys.inputs. The values should alway" +
-	"s be string encoded data.\x0aNeed to restart or reload to take effect fo" +
-	"r code linter, auto-completion, and preview when changed.\x02Ignore Syst" +
-	"em Fonts\x02Ignore system fonts or not. For code linter, auto-completion" +
-	" and previewing, it needs to restart or reload to take effect.\x02Ignore" +
-	" Compiler Embedded Fonts\x02Ignore embedded Fonts or not. This only work" +
-	"s when exporting files.\x02Generate Dependencies file\x02Write dependenc" +
-	"ies of the file compiled to a file named deps.json in your project direc" +
-	"tory.\x02TPIX\x02Loading...\x02You have an active TPIX session\x02Logout" +
-	" TPIX\x02Login TPIX to access all the features of Typstify, including pa" +
-	"ckage management, Zotero sync, MCP tools for AI assistant etc. Some feat" +
-	"ures may need a subscription.\x02Login TPIX\x04\x00\x01  \x02To learn mo" +
-	"re about TPIX, go to\x04\x00\x01 %\x02To get a subscription of TPIX, cli" +
-	"ck\x02Check new version\x02Version\x02Changelog\x02Release Time\x02Go to" +
-	" download\x02About\x02git checkout %[1]s failed: %[2]v\x02Width: %[1]d, " +
-	"Height: %[2]d\x02popup and display the preview in a dedicated window\x02" +
-	"Open File Location\x02Open Folder Location"
+	"erminal: %[1]s\x02Replace with:\x02Remove “%[1]s”\x02Remove duplicate wo" +
+	"rd\x02Ignore\x02Add to user dictionary\x02Add to project dictionary\x02A" +
+	"dd to file dictionary\x02Grammar checker is not running\x02No quick fixe" +
+	"s available\x02The text has not been checked yet, please try again\x02Gr" +
+	"ammar checker failed\x02Too large for grammar check\x021 writing issue" +
+	"\x02%[1]d writing issues\x02Quick Fix\x02Copy\x02Cut\x02Paste\x02Find & " +
+	"Replace\x02Lock\x02Unlock\x02Unwrap Lines\x02Wrap Lines\x02Match Case" +
+	"\x02Whole Word\x02Use Regex\x02No results\x02%[1]d of %[2]d\x02Replace" +
+	"\x02Replace All\x02Ln %[1]d, Col %[2]d\x04\x01 \x00\x11\x02(%[1]d select" +
+	"ed)\x02Exit\x02Sign In\x02Start\x02Typstify\x02Crafting Typst documents " +
+	"at the speed of thought.\x02Welcome, %[1]s!\x02Getting Started\x02New pr" +
+	"oject...\x02Open existing project...\x02Browse Packages/Templates...\x02" +
+	"Learn more\x04\x00\x01 $\x02To learn more about Typstify, go to\x04\x00" +
+	"\x01  \x02To learn more about TPIX, click\x02Open/Hide File Explorer: %[" +
+	"1]s + D\x02Open/Hide Console: %[1]s + K\x02Open/Hide Previewer: %[1]s + " +
+	"P\x02Open AI Assistant: %[1]s + L\x02Starting AI Assistant...\x02Session" +
+	"s\x02Sync Bibliography\x02Submit\x02Creating managed bibliography error:" +
+	" %[1]s\x02Creating managed bibliography succeeded: %[1]s\x02Bibliography" +
+	" File Name\x02The name of the managed bibliography file, such as 'bib-fi" +
+	"le-name.bib'. You can leave it empty to use a auto generated one.\x02Col" +
+	"lections\x04\x00\x01 i\x02Select the collection to sync with. Make sure " +
+	"you or your team have added Zotero API key on TPIX server.\x02Loading co" +
+	"llecions...\x02No collections found\x02View Managed Bibliography\x02Unli" +
+	"nk\x02Unlink managed bibliography error: %[1]s\x02Unlink managed bibliog" +
+	"raphy succeeded: %[1]s\x02The path of the managed bibliography file. Cli" +
+	"cking unlink below will turn it to a regular file, and it will not sync " +
+	"with remote Zotero collection anymore.\x02Format:\x02Zotero Collection I" +
+	"nfo\x02Namespace: %[1]s\x02Library: %[1]s\x02Collection: %[1]s\x02Find t" +
+	"he desired template in Typst Packages explorer. Both local and remote te" +
+	"mplates can be used. \x0aA template name should have the form @namespace" +
+	"/package-name:version, for example: '@preview/aero-check:0.1.1'.\x0aIf y" +
+	"ou want to create project without template, just leave it empty.\x02Crea" +
+	"te New Project\x02Create\x02Please set a name for your project.\x02Pleas" +
+	"e open a folder in File Explorer to place the project files.\x02Please i" +
+	"nput a valid full template name.\x02Please set a name for your package/t" +
+	"emplate.\x02Create project error: %[1]s\x02Project Type\x02Project Locat" +
+	"ion\x02Select the location where the project will be created.\x02Typst T" +
+	"emplate\x02Project Name\x02The name of your project. A new folder will b" +
+	"e created inside of the directory selected.\x02Delete File/Folder\x02Con" +
+	"firm\x02Are you sure you want to delete '%[1]s'?\x02You can restore this" +
+	" file from the Trash.\x02Cancel\x02Move File/Folder\x02Are you sure you " +
+	"want to move\x02'%[1]s' into '%[2]s'\x02The format of the output file." +
+	"\x02Build And Export\x02Export\x02Exporting file...\x02Exported File For" +
+	"mat\x02Pages\x02Which pages to export. Valid value can be comma seperate" +
+	"d page numbers and page ranges, for example, 1,3,5,6-9. When unspecified" +
+	", all document pages are exported.\x02File Name\x02This specifies the ou" +
+	"tput file name. If multiple files is generated, the file name will be su" +
+	"ffixed with a number. When not specified, the name of the source file is" +
+	" used.\x02PPI\x02The PPI (pixels per inch) to use for PNG export.\x02PDF" +
+	" Versions\x02PDF version that Typstify will enforce conformance with." +
+	"\x02PDF Standards\x02PDF standards that Typstify will enforce conformanc" +
+	"e with.\x02Disable PDF Tags\x02By default a tagged PDF is generated to p" +
+	"rovide base accessibility. In some cases this may be not desired. You ca" +
+	"n check this to disable it.\x02No PDF Tags\x02Change File Indentation" +
+	"\x02Indent with spaces or tabs\x02Choose the indentation style for the c" +
+	"urrent file.\x02Tab Width\x02Change tab display size.\x02Convert the ind" +
+	"entation\x02Convert the indentation from spaces to tabs or from tabs to " +
+	"spaces, depending on what you choosed.\x02Open File With...\x02Are you s" +
+	"ure you want to open file '%[1]s'?\x02Publish Package\x02publish package" +
+	" error: %[1]s\x02publish package succeeded: %[1]s\x02Bundle\x02Bundle th" +
+	"e project files to a valid Typst package/template.\x02Build\x02Created B" +
+	"undle: %[1]s\x02Namespace\x04\x00\x01 \x86\x01\x02Select the namespace t" +
+	"o publish to. Make sure you have logged in TPIX in the app and have acce" +
+	"ssible namespaces of your TPIX account.\x02Loading namespaces...\x02No w" +
+	"ritable namespaces\x02No project\x02No open project.\x02pull dependencie" +
+	"s error: %[1]s\x02pull dependencies succeeded!\x02Sync Dependencies\x02S" +
+	"ync Bibliographies\x02View Bibliography Info\x02Hide Explorer\x02Open Fo" +
+	"lder\x02New Project\x02Typst Package Center\x02Settings\x02File Explorer" +
+	"\x02Outline\x02A new version is avaliable: %[1]s\x02Later\x02Download" +
+	"\x02Cached\x02Loading packages...\x02No packages/templates found\x02Cate" +
+	"gory\x02Clear\x02Package kind\x02Search packages/templates on TPIX\x02Br" +
+	"owsing thousands of packages and templates on TPIX server, including pub" +
+	"lic namespaces, and private namespaces of your teams.\x02Search TPIX..." +
+	"\x02Query packages...\x04\x00\x01 \x17\x02Query packages failed:\x02Typs" +
+	"t packages info loaded.\x04\x00\x01 \x19\x02Download package failed:\x04" +
+	"\x00\x01 \x1a\x02Downloaded package %[1]s.\x02Downloaded package %[1]s a" +
+	"nd %[2]d transitive dependencies.\x02Found %[1]d packages.\x02AI Assista" +
+	"nt\x02Agent\x02Configure agent for AI assitant. You can either manually " +
+	"configure your own agent, or select one from the Agent Registry below." +
+	"\x02Agent Registry\x02Select an agent from the registry. Click use to ov" +
+	"erwrite the above configuration.\x02MCP\x02The built-in MCP server use d" +
+	"ynamic network port by default, and it registers itself to agent at runt" +
+	"ime. \x0aSome agents does not support runtime registration, you have to " +
+	"fix the MCP server port and register the server manually. When using sta" +
+	"tic port, the server address is 127.0.0.1:5322, transport: http.\x02Use" +
+	"\x02Refresh\x02ID:\x02Version:\x02License:\x02Authors:\x02Repository:" +
+	"\x02Ready — npx is available on your system.\x02Requires Node.js. Instal" +
+	"l from https://nodejs.org, then restart Typstify.\x02If the agent fails " +
+	"to start, try installing manually: npm install -g %[1]s\x02Installation " +
+	"(npx)\x02Ready — uvx is available on your system.\x02Requires uvx. Insta" +
+	"ll via `pip install uv` or https://docs.astral.sh/uv, then restart Typst" +
+	"ify.\x02If the agent fails to start, try installing manually: uv pip ins" +
+	"tall %[1]s\x02Installation (uvx)\x02Installation (Binary)\x02Download th" +
+	"e archive for your platform, extract it, and ensure the binary is on you" +
+	"r PATH.\x02Installation\x02This agent is not directly available for your" +
+	" platform. Visit the ACP registry for more details.\x02See https://agent" +
+	"clientprotocol.com/get-started/registry\x02Agent Name\x02Select an agent" +
+	" below or type a name directly.\x02Command\x02Select an agent below or e" +
+	"dit directly, e.g. npx -y @scope/package\x02npx -y @scope/package\x02Env" +
+	"ironment\x02Extra environment variables, space-separated KEY=value pairs" +
+	", e.g. FOO=bar BAZ=qux\x02FOO=bar BAZ=qux\x02Grammar\x02Grammar Checker" +
+	"\x02Typstify uses Harper to check English spelling and grammar in Typst," +
+	" Markdown and text files. It runs on your computer, your documents are n" +
+	"ever uploaded.\x02Enable Grammar Check\x02When checked, spelling and gra" +
+	"mmar issues are underlined in the editor.\x02English Dialect\x02Set the " +
+	"variety of English used in your documents.\x02Spell Check\x02When checke" +
+	"d, unknown words are reported in addition to grammar issues.\x02Only Che" +
+	"ck English Text\x02When checked, sentences that do not look like English" +
+	" are skipped. Enable it for documents written in multiple languages.\x02" +
+	"External Harper Path\x02Specifies a path to your own version of the harp" +
+	"er-ls executable. Leave it empty to use the installed one.\x02Downloadin" +
+	"g... %[1]s\x02Install Harper\x02Version %[1]s, about 16 MB, downloaded f" +
+	"rom GitHub\x02There is no Harper download for this platform. Please set " +
+	"the path of the harper-ls executable below.\x02Version\x02When checked, " +
+	"document preview will be opening in your default browser. Otherwise the " +
+	"preview will use built-in previewer.\x02Debug Log\x02When checked, logs " +
+	"from the built-in LSP (Language Server Procotol) server is written to th" +
+	"e console panel. It needs to restart or reload to take effect.\x02Power " +
+	"Saving\x02When checked, LSP server runs in power saving mode, only basic" +
+	" syntax checking and code completion are avaliable, diagnostics and prev" +
+	"iewing will not work. It needs to restart or reload to take effect.\x02L" +
+	"anguage\x02Set the displaying language of the user interface.\x02UI Text" +
+	" Size\x02Set font size for the user interface. The unit is in scale-inde" +
+	"pendent pixel (sp).\x02UI Font Family\x02Set the desired fonts for the U" +
+	"I. Use CSS style font family syntax which is a list of comma separated n" +
+	"ames. You can also leave it empty to let the application choose a fallba" +
+	"ck.\x02Font Family\x02Theme\x02Choose your favorite color theme for the " +
+	"user interface.\x02External Typst Compiler Path\x02Specifies a path to y" +
+	"our own version of Typst compiler. Leave it empty to use the built-in on" +
+	"e. Please check the compatibility before you switch. It needs to restart" +
+	" to take effect.\x02External LSP Server(Tinymist) Path\x02Specifies a pa" +
+	"th to your own version of Tinymist. Leave it empty to use the built-in o" +
+	"ne. Please check the compatibility before you switch. It needs to restar" +
+	"t to take effect.\x02Check Update\x02Check for updates on app startup. P" +
+	"lease enable it to keep up to date for new features and bugfixes.\x02Gen" +
+	"eral\x02Auto Save Interval\x02Set the auto save delay (in seconds), cann" +
+	"ot be completely disabled.\x02Set the desired fonts for the editor. Use " +
+	"CSS style font family syntax which is a list of comma separated names. Y" +
+	"ou can also leave it empty to let the application choose a fallback.\x02" +
+	"Text Size\x02Set font size for the editor. The unit is in scale-independ" +
+	"ent pixel (sp).\x02Font Weight\x02Set the expected weight (or boldness) " +
+	"of the text. This is for variable fonts only.\x02Line Height Scale\x02Se" +
+	"t the line height scale of the lines in editor. Line height scale is mul" +
+	"tiplied by line height to determine the final gap between lines.\x02Inde" +
+	"ntation\x02Set the expected characters to use when pressing the Tab key." +
+	" Please be noted that this works only for empty file. Indentation for no" +
+	"n-empty files are auto detected.\x02Set how many number of spaces the Ta" +
+	"b is equal to. Please be noted that this works only for empty file. Inde" +
+	"ntation for non-empty files are auto detected.\x02Editor\x02Typst\x02Pac" +
+	"kage Dir\x02Specifies where to store your local Typst packages/templates" +
+	". Leave it empty to use the default dir.\x02Package Cache Dir\x02Specifi" +
+	"es where to store your the cached Typst packages/templates retrieved fro" +
+	"m the network. Leave it empty to use the default dir.\x02Extra Font Path" +
+	"\x02The directory where to search for fonts when exporting, previewing a" +
+	"nd auto-completing. Be aware that the current project root directory is " +
+	"always searched. Need to restart or reload to take effect.\x02Export Dir" +
+	"\x02The directory to save exported files to, including the deps.json. If" +
+	" not set, the exported files will be saved to a 'output' folder beside t" +
+	"he source file.\x02Load External Inputs\x02Load external inputs from a f" +
+	"ile named sys-inputs.json as sys.inputs. If there is no such one, it is " +
+	"created at the root dir. \x0aA sys-inputs.json file contains user define" +
+	"d key-value pairs which can be accessed via Typst's sys.inputs. The valu" +
+	"es should always be string encoded data.\x0aNeed to restart or reload to" +
+	" take effect for code linter, auto-completion, and preview when changed." +
+	"\x02Ignore System Fonts\x02Ignore system fonts or not. For code linter, " +
+	"auto-completion and previewing, it needs to restart or reload to take ef" +
+	"fect.\x02Ignore Compiler Embedded Fonts\x02Ignore embedded Fonts or not." +
+	" This only works when exporting files.\x02Generate Dependencies file\x02" +
+	"Write dependencies of the file compiled to a file named deps.json in you" +
+	"r project directory.\x02TPIX\x04\x00\x01  \x02To learn more about TPIX, " +
+	"go to\x02Check new version\x02Changelog\x02Release Time\x02Go to downloa" +
+	"d\x02About\x02git checkout %[1]s failed: %[2]v\x02Width: %[1]d, Height: " +
+	"%[2]d\x02popup and display the preview in a dedicated window\x02Open Fil" +
+	"e Location\x02Open Folder Location\x02No document to export.\x02Entry Fi" +
+	"le\x02The file to be exported. When an entry file is pinned in the file " +
+	"tree, the pinned file is used no matter which document is open.\x021 pag" +
+	"e\x02%[1]d pages\x02Compile error\x02Set entry file failed: %[1]s\x02Ent" +
+	"ry file unpinned, preview and export follow the focused document.\x02Ent" +
+	"ry file pinned to %[1]s\x02Pin as Entry File\x02Unpin Entry File\x02Prev" +
+	"iew In Browser\x02Enable Partial Preview\x02The previewer will only rend" +
+	"er pages inside the viewport if enabled. This improves performance espec" +
+	"ially for large document.\x02Language Server\x02API Key:\x02Paste your A" +
+	"PI Key issued from TPIX server to start using TPIX service.\x02Save\x02T" +
+	"PIX is a cloud service that you can use to find & manage personal or tea" +
+	"m packages, and even bibliographies."
 
-var zh_CNIndex = []uint32{ // 278 elements
+var zh_CNIndex = []uint32{ // 321 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000025, 0x00000028, 0x0000002f,
 	0x00000036, 0x0000003d, 0x00000056, 0x0000005d,
 	0x0000006a, 0x00000099, 0x000000a0, 0x000000a7,
 	0x000000ab, 0x000000af, 0x000000b6, 0x000000e4,
 	0x000000f1, 0x000000fb, 0x00000102, 0x0000010f,
-	0x0000011c, 0x0000012a, 0x00000131, 0x00000138,
-	0x0000013f, 0x0000014f, 0x00000156, 0x0000015d,
-	0x0000016a, 0x00000177, 0x00000187, 0x00000194,
+	0x0000011c, 0x0000012a, 0x00000137, 0x00000149,
+	0x0000015c, 0x00000163, 0x00000179, 0x0000018f,
+	0x000001a5, 0x000001be, 0x000001da, 0x000001ff,
 	// Entry 20 - 3F
-	0x000001a1, 0x000001ab, 0x000001b9, 0x000001c0,
-	0x000001cd, 0x000001e2, 0x00000204, 0x0000020b,
-	0x00000212, 0x00000219, 0x00000222, 0x0000024b,
-	0x0000025a, 0x00000267, 0x00000277, 0x0000028d,
-	0x000002a1, 0x000002ae, 0x000002dc, 0x00000306,
-	0x0000032e, 0x00000350, 0x00000372, 0x0000038e,
-	0x000003a8, 0x000003af, 0x000003c2, 0x000003c9,
-	0x000003ef, 0x00000415, 0x0000042b, 0x0000048e,
+	0x00000215, 0x00000237, 0x00000249, 0x0000025f,
+	0x0000026c, 0x00000273, 0x0000027a, 0x00000281,
+	0x00000291, 0x00000298, 0x0000029f, 0x000002ac,
+	0x000002b9, 0x000002c9, 0x000002d6, 0x000002e3,
+	0x000002ed, 0x000002fb, 0x00000302, 0x0000030f,
+	0x00000324, 0x00000346, 0x0000034d, 0x00000354,
+	0x0000035b, 0x00000364, 0x0000038d, 0x0000039c,
+	0x000003a9, 0x000003b9, 0x000003cf, 0x000003e3,
 	// Entry 40 - 5F
-	0x00000495, 0x00000507, 0x0000051d, 0x0000052d,
-	0x00000546, 0x00000553, 0x0000057f, 0x000005ab,
-	0x0000062c, 0x00000634, 0x00000648, 0x0000065c,
-	0x0000066a, 0x00000678, 0x0000076d, 0x0000077d,
-	0x00000784, 0x000007a6, 0x000007ec, 0x00000814,
-	0x00000840, 0x0000085a, 0x00000867, 0x00000874,
-	0x00000893, 0x000008a0, 0x000008ad, 0x000008ed,
-	0x00000904, 0x0000090b, 0x00000928, 0x00000950,
+	0x000003f0, 0x0000041e, 0x00000448, 0x00000470,
+	0x00000492, 0x000004b4, 0x000004d0, 0x000004ea,
+	0x000004f1, 0x00000504, 0x0000050b, 0x00000531,
+	0x00000557, 0x0000056d, 0x000005d0, 0x000005d7,
+	0x00000649, 0x0000065f, 0x0000066f, 0x00000688,
+	0x00000695, 0x000006c1, 0x000006ed, 0x0000076e,
+	0x00000776, 0x0000078a, 0x0000079e, 0x000007ac,
+	0x000007ba, 0x000008af, 0x000008bf, 0x000008c6,
 	// Entry 60 - 7F
-	0x00000957, 0x0000096e, 0x0000097e, 0x00000997,
-	0x000009b0, 0x000009c0, 0x000009c7, 0x000009dd,
-	0x000009f0, 0x000009f7, 0x00000a7a, 0x00000a84,
-	0x00000afa, 0x00000afe, 0x00000b31, 0x00000b3c,
-	0x00000b66, 0x00000b71, 0x00000b9b, 0x00000bad,
-	0x00000c2e, 0x00000c3d, 0x00000c50, 0x00000c6f,
-	0x00000c94, 0x00000ca4, 0x00000cc3, 0x00000cd0,
-	0x00000d2b, 0x00000d41, 0x00000d64, 0x00000d6e,
+	0x000008e8, 0x0000092e, 0x00000956, 0x00000982,
+	0x0000099c, 0x000009a9, 0x000009b6, 0x000009d5,
+	0x000009e2, 0x000009ef, 0x00000a2f, 0x00000a46,
+	0x00000a4d, 0x00000a6a, 0x00000a92, 0x00000a99,
+	0x00000ab0, 0x00000ac0, 0x00000ad9, 0x00000af2,
+	0x00000b02, 0x00000b09, 0x00000b1f, 0x00000b32,
+	0x00000b39, 0x00000bbc, 0x00000bc6, 0x00000c3c,
+	0x00000c40, 0x00000c73, 0x00000c7e, 0x00000ca8,
 	// Entry 80 - 9F
-	0x00000d85, 0x00000d9c, 0x00000da3, 0x00000dd9,
-	0x00000de0, 0x00000dfd, 0x00000e0a, 0x00000e84,
-	0x00000ea0, 0x00000ebc, 0x00000ec6, 0x00000edf,
-	0x00000ef9, 0x00000f0d, 0x00000f1a, 0x00000f2d,
-	0x00000f46, 0x00000f5c, 0x00000f6c, 0x00000f79,
-	0x00000f89, 0x00000f90, 0x00000fa6, 0x00000fad,
-	0x00000fc7, 0x00000fce, 0x00000fd5, 0x00000fdf,
-	0x00000ff2, 0x00001006, 0x0000100d, 0x00001014,
+	0x00000cb3, 0x00000cdd, 0x00000cef, 0x00000d70,
+	0x00000d7f, 0x00000d92, 0x00000db1, 0x00000dd6,
+	0x00000de6, 0x00000e05, 0x00000e12, 0x00000e6d,
+	0x00000e83, 0x00000ea6, 0x00000eb0, 0x00000ec7,
+	0x00000ede, 0x00000ee5, 0x00000f1b, 0x00000f22,
+	0x00000f3f, 0x00000f4c, 0x00000fc6, 0x00000fe2,
+	0x00000ffe, 0x00001008, 0x00001021, 0x0000103b,
+	0x0000104f, 0x0000105c, 0x0000106f, 0x00001088,
 	// Entry A0 - BF
-	0x0000101e, 0x0000103b, 0x000010ab, 0x000010ba,
-	0x000010c7, 0x000010dd, 0x000010f9, 0x0000110f,
-	0x0000112a, 0x0000115a, 0x00001171, 0x0000117a,
-	0x00001180, 0x000011f4, 0x00001204, 0x0000124d,
-	0x00001251, 0x00001356, 0x0000135d, 0x00001364,
-	0x00001368, 0x00001370, 0x00001378, 0x00001380,
-	0x00001388, 0x000013a7, 0x000013f4, 0x0000143b,
-	0x0000144e, 0x0000146d, 0x000014d5, 0x0000151c,
+	0x0000109e, 0x000010ae, 0x000010bb, 0x000010cb,
+	0x000010d2, 0x000010e8, 0x000010ef, 0x00001109,
+	0x00001110, 0x00001117, 0x00001121, 0x00001134,
+	0x00001148, 0x0000114f, 0x00001156, 0x00001160,
+	0x0000117d, 0x000011ed, 0x000011fc, 0x00001209,
+	0x0000121f, 0x0000123b, 0x00001251, 0x0000126c,
+	0x0000129c, 0x000012b3, 0x000012bc, 0x000012c2,
+	0x00001336, 0x00001346, 0x0000138f, 0x00001393,
 	// Entry C0 - DF
-	0x0000152f, 0x00001548, 0x000015a6, 0x000015b3,
-	0x0000160a, 0x00001649, 0x00001656, 0x0000168f,
-	0x00001696, 0x000016e4, 0x000016fa, 0x00001707,
-	0x0000175a, 0x0000176a, 0x00001771, 0x00001796,
-	0x000017a6, 0x000017ee, 0x000017f8, 0x00001895,
-	0x0000189c, 0x000018a3, 0x000018d1, 0x000018d8,
-	0x00001939, 0x00001946, 0x000019cf, 0x000019dc,
-	0x00001a8f, 0x00001aac, 0x00001b35, 0x00001b5b,
+	0x00001498, 0x0000149f, 0x000014a6, 0x000014aa,
+	0x000014b2, 0x000014ba, 0x000014c2, 0x000014ca,
+	0x000014e9, 0x00001536, 0x0000157d, 0x00001590,
+	0x000015af, 0x00001617, 0x0000165e, 0x00001671,
+	0x0000168a, 0x000016e8, 0x000016f5, 0x0000174c,
+	0x0000178b, 0x00001798, 0x000017d1, 0x000017d8,
+	0x00001826, 0x0000183c, 0x00001849, 0x0000189c,
+	0x000018ac, 0x000018b3, 0x000018c3, 0x0000195c,
 	// Entry E0 - FF
-	0x00001bde, 0x00001beb, 0x00001c40, 0x00001c47,
-	0x00001c5a, 0x00001c94, 0x00001d36, 0x00001d43,
-	0x00001d88, 0x00001d95, 0x00001de4, 0x00001df1,
-	0x00001e5b, 0x00001e62, 0x00001eda, 0x00001f4c,
-	0x00001f56, 0x00001f5c, 0x00001f63, 0x00001f6d,
-	0x00001fbb, 0x00001fcb, 0x0000202e, 0x00002041,
-	0x000020db, 0x000020e8, 0x0000216f, 0x00002182,
-	0x000022e1, 0x000022f4, 0x00002367, 0x00002383,
+	0x0000196f, 0x000019b2, 0x000019bf, 0x000019e4,
+	0x000019f1, 0x00001a2b, 0x00001a41, 0x00001aa5,
+	0x00001aba, 0x00001b14, 0x00001b2a, 0x00001b38,
+	0x00001b65, 0x00001bc3, 0x00001bca, 0x00001c2b,
+	0x00001c38, 0x00001cc1, 0x00001cce, 0x00001d81,
+	0x00001d88, 0x00001dad, 0x00001dbd, 0x00001e05,
+	0x00001e0f, 0x00001eac, 0x00001eb3, 0x00001eba,
+	0x00001ee8, 0x00001f05, 0x00001f8e, 0x00001fb4,
 	// Entry 100 - 11F
-	0x000023bd, 0x000023d0, 0x0000241b, 0x00002420,
-	0x0000242d, 0x0000244f, 0x0000245b, 0x000024ed,
-	0x000024f9, 0x00002523, 0x00002547, 0x00002557,
-	0x0000255e, 0x0000256b, 0x00002578, 0x00002585,
-	0x0000258c, 0x000025ad, 0x000025ca, 0x000025f2,
-	0x0000260b, 0x00002627,
-} // Size: 1136 bytes
+	0x00002037, 0x00002044, 0x00002099, 0x000020a0,
+	0x000020b3, 0x000020ed, 0x0000218f, 0x0000219c,
+	0x000021e1, 0x000021ee, 0x0000223d, 0x0000224a,
+	0x000022b4, 0x000022bb, 0x00002333, 0x000023a5,
+	0x000023af, 0x000023b5, 0x000023bf, 0x0000240d,
+	0x0000241d, 0x00002480, 0x00002493, 0x0000252d,
+	0x0000253a, 0x000025c1, 0x000025d4, 0x00002733,
+	0x00002746, 0x000027b9, 0x000027d5, 0x0000280f,
+	// Entry 120 - 13F
+	0x00002822, 0x0000286d, 0x00002872, 0x0000289c,
+	0x000028ac, 0x000028b9, 0x000028c6, 0x000028d3,
+	0x000028da, 0x000028fb, 0x00002918, 0x00002940,
+	0x00002959, 0x00002975, 0x00002975, 0x00002975,
+	0x00002975, 0x00002975, 0x00002975, 0x00002975,
+	0x00002975, 0x00002975, 0x00002975, 0x00002975,
+	0x00002975, 0x00002975, 0x00002975, 0x00002975,
+	0x00002975, 0x00002975, 0x00002975, 0x00002975,
+	// Entry 140 - 15F
+	0x00002975,
+} // Size: 1308 bytes
 
-const zh_CNData string = "" + // Size: 9767 bytes
+const zh_CNData string = "" + // Size: 10613 bytes
 	"\x02请选择一种方式验证代理：\x02ID\x02名称\x02描述\x02链接\x02需要的环境变量：\x02参数\x02环境变量\x02输入" +
 	"以开始对话，按 Shift+Enter 发送\x02发送\x02停止\x02关\x02开\x02选项\x02输入 @ 引用资源，输入 / 使" +
-	"用技能\x02暂无消息\x02思考中\x02计划\x02原始输入\x02原始输出\x02终端: %[1]s\x02复制\x02剪切\x02粘" +
-	"贴\x02查找与替换\x02锁定\x02解锁\x02取消换行\x02自动换行\x02区分大小写\x02全词匹配\x02使用正则\x02无结果" +
-	"\x02%[1]d / %[2]d\x02替换\x02全部替换\x02行 %[1]d, 列 %[2]d\x04\x01 \x00\x1d\x02" +
-	"（已选 %[1]d 个字符）\x02退出\x02登陆\x02开始\x02Typstify\x02以思维的速度编写 Typst 文档。\x02" +
-	"欢迎, %[1]s!\x02开始使用\x02新建项目...\x02打开已有项目...\x02浏览包/模板...\x02了解更多\x04" +
-	"\x00\x01 )\x02了解更多 Typstify 信息，请访问\x04\x00\x01 %\x02了解更多 TPIX 信息，请访问\x02" +
-	"打开/隐藏文件管理器: %[1]s + D\x02打开/隐藏控制台: %[1]s + K\x02打开/隐藏预览器: %[1]s + P" +
-	"\x02打开 AI 助手: %[1]s + L\x02正在启动 AI 助手...\x02会话\x02同步参考文献\x02提交\x02创建托管参考" +
-	"文献出错: %[1]s\x02创建托管参考文献成功: %[1]s\x02参考文献文件名\x02托管参考文献文件名，例如 'bib-file-" +
-	"name.bib'。留空则使用自动生成的名称。\x02集合\x04\x00\x01 m\x02选择要同步的集合。请确保您或您的团队已在 TPIX" +
-	" 服务器上添加了 Zotero API 密钥。\x02正在加载集合...\x02未找到集合\x02查看托管参考文献\x02取消关联\x02取消关" +
-	"联托管参考文献出错: %[1]s\x02取消关联托管参考文献成功: %[1]s\x02托管参考文献文件路径。点击下方的取消关联将把它转为普通" +
-	"文件，不再与远程 Zotero 集合同步。\x02格式:\x02Zotero 集合信息\x02命名空间: %[1]s\x02文库: %[1]" +
-	"s\x02集合: %[1]s\x02在 Typst 包资源管理器中找到所需的模板。本地和远程模板均可使用。\x0a模板名称格式应为 @names" +
-	"pace/package-name:version，例如: '@preview/aero-check:0.1.1'。\x0a如果要创建不使用模板" +
-	"的项目，请留空。\x02创建新项目\x02创建\x02请为项目设置一个名称。\x02请在文件管理器中选择一个文件夹来放置项目文件。\x02请" +
-	"输入有效的完整模板名称。\x02请为您的包/模板设置一个名称。\x02创建项目出错: %[1]s\x02项目类型\x02项目位置\x02选择" +
-	"项目的创建位置。\x02Typst 模板\x02项目名称\x02项目名称。将在所选目录中创建一个新文件夹。\x02删除文件/文件夹\x02确" +
-	"认\x02确定要删除 '%[1]s' 吗?\x02您可以从回收站恢复此文件。\x02取消\x02移动文件/文件夹\x02确定要移动\x02'" +
-	"%[1]s' 到 '%[2]s' 吗?\x02输出文件的格式。\x02构建并导出\x02导出\x02正在导出文件...\x02导出文件格式" +
-	"\x02页面\x02要导出的页面。有效值可以是逗号分隔的页码和页码范围，例如 1,3,5,6-9。未指定时导出所有页面。\x02文件名\x02指" +
-	"定输出文件名。如果生成多个文件，文件名将附带数字后缀。未指定时使用源文件名。\x02PPI\x02PNG 导出使用的 PPI（每英寸像素数）" +
-	"。\x02PDF 版本\x02Typstify 将强制遵循的 PDF 版本。\x02PDF 标准\x02Typstify 将强制遵循的 PD" +
-	"F 标准。\x02禁用 PDF 标签\x02默认生成带标签的 PDF 以提供基本的可访问性。在某些情况下可能不需要。勾选此选项可禁用它。\x02" +
-	"无 PDF 标签\x02更改文件缩进\x02使用空格或制表符缩进\x02选择当前文件的缩进样式。\x02制表符宽度\x02更改制表符显示宽度" +
-	"。\x02转换缩进\x02根据您的选择，将缩进从空格转换为制表符或从制表符转换为空格。\x02选择打开方式...\x02确定要打开文件 '%" +
-	"[1]s' 吗?\x02发布包\x02发布包出错: %[1]s\x02发布包成功: %[1]s\x02打包\x02将项目文件打包为有效的 Typ" +
-	"st 包/模板。\x02构建\x02已创建打包文件: %[1]s\x02命名空间\x04\x00\x01 u\x02选择要发布到的命名空间。请确" +
-	"保您已在应用中登录 TPIX，并且拥有可访问的命名空间。\x02正在加载命名空间...\x02没有可写的命名空间\x02无项目\x02没有打" +
-	"开的项目。\x02拉取依赖出错: %[1]s\x02拉取依赖成功!\x02同步依赖\x02同步参考文献\x02查看参考文献信息\x02隐藏资" +
-	"源管理器\x02打开文件夹\x02新建项目\x02Typst 包中心\x02设置\x02文件资源管理器\x02大纲\x02有新版本可用: %" +
-	"[1]s\x02稍后\x02下载\x02已缓存\x02正在加载包...\x02未找到包/模板\x02分类\x02清除\x02包类型\x02在 T" +
-	"PIX 上搜索包/模板\x02浏览 TPIX 服务器上的数千个包和模板，包括公共命名空间和您团队的私有命名空间。\x02搜索 TPIX..." +
-	"\x02查询包...\x04\x00\x01 \x11\x02查询包失败:\x02Typst 包信息已加载。\x04\x00\x01 \x11" +
-	"\x02下载包失败:\x04\x00\x01 \x16\x02已下载包 %[1]s。\x02已下载包 %[1]s 及 %[2]d 个传递依赖。" +
-	"\x02找到 %[1]d 个包。\x02AI助手\x02Agent\x02为 AI 助手配置代理。您可以手动配置自己的代理，或从下方的代理注册表" +
-	"中选择一个。\x02代理注册表\x02从注册表中选择一个代理。点击使用以覆盖上述配置。\x02MCP\x02内置 MCP 服务器默认使用动态" +
-	"网络端口，并在运行时向代理注册。\x0a某些代理不支持运行时注册，您需要固定 MCP 服务器端口并手动注册。使用静态端口时，服务器地址为 1" +
-	"27.0.0.1:5322，传输方式: http。\x02使用\x02刷新\x02ID:\x02版本:\x02许可:\x02作者:\x02仓库:" +
-	"\x02就绪 — 系统可用 npx。\x02需要 Node.js。请从 https://nodejs.org 安装，然后重启 Typstify。" +
-	"\x02如果代理启动失败，请尝试手动安装: npm install -g %[1]s\x02安装方式 (npx)\x02就绪 — 系统可用 uv" +
-	"x。\x02需要 uvx。请通过 `pip install uv` 或 https://docs.astral.sh/uv 安装，然后重启 Ty" +
-	"pstify。\x02如果代理启动失败，请尝试手动安装: uv pip install %[1]s\x02安装方式 (uvx)\x02安装方式 " +
-	"(二进制)\x02下载适用于您平台的压缩包，解压后确保将二进制文件添加到 PATH 中。\x02安装方式\x02该代理不直接适用于您的平台。请访" +
-	"问 ACP 注册表了解更多详情。\x02请参见 https://agentclientprotocol.com/get-started/re" +
-	"gistry\x02代理名称\x02从下面选择一个Agent或者直接输入一个名字\x02命令\x02从下面选择一个Agent或者直接输入，例如：" +
-	"npx -y @scope/package\x02npx -y @scope/package\x02环境变量\x02额外的环境变量，空格分隔的 " +
-	"KEY=值 键值对，例如 FOO=bar BAZ=qux\x02FOO=bar BAZ=qux\x02语言\x02设置用户界面的显示语言。" +
-	"\x02UI 文字大小\x02设置用户界面的字体大小。单位为缩放无关像素 (sp)。\x02UI 字体\x02设置 UI 所需的字体。使用 CS" +
-	"S 样式的字体族语法，即以逗号分隔的名称列表。您也可以留空让应用程序选择后备字体。\x02字体\x02主题\x02选择您喜欢的用户界面颜色主题。" +
-	"\x02预览\x02勾选后，文档预览将在默认浏览器中打开。否则预览将使用内置预览器。\x02调试日志\x02勾选后，内置 LSP（语言服务器协议" +
-	"）服务器的日志将写入控制台面板。需要重启或重新加载才能生效。\x02省电模式\x02勾选后，LSP 服务器将运行在省电模式，仅提供基本语法检" +
-	"查和代码补全功能，诊断和预览将无法使用。需要重启或重新加载才能生效。\x02外部 Typst 编译器路径\x02指定您自己的 Typst 编" +
-	"译器版本路径。留空则使用内置版本。切换前请检查兼容性。需要重启才能生效。\x02外部 LSP 服务器(Tinymist) 路径\x02指定您" +
-	"自己的 Tinymist 版本路径。留空则使用内置版本。切换前请检查兼容性。需要重启才能生效。\x02检查更新\x02应用启动时检查更新。请" +
-	"启用以保持获取最新功能和错误修复。\x02通用\x02自动保存间隔\x02设置自动保存延迟（秒），无法完全禁用。\x02设置编辑器所需的字体" +
-	"。使用 CSS 样式的字体族语法，即以逗号分隔的名称列表。您也可以留空让应用程序选择后备字体。\x02文字大小\x02设置编辑器的字体大小。" +
-	"单位为缩放无关像素 (sp)。\x02字体粗细\x02设置文本的预期粗细（或加粗程度）。仅适用于可变字体。\x02行高倍率\x02设置编辑器" +
-	"中行的行高倍率。行高倍率乘以行高以确定行与行之间的最终间距。\x02缩进\x02设置按 Tab 键时要使用的字符。请注意，这仅适用于空文件。" +
-	"非空文件的缩进将自动检测。\x02设置 Tab 等于多少个空格。请注意，这仅适用于空文件。非空文件的缩进将自动检测。\x02编辑器\x02T" +
-	"ypst\x02版本\x02包目录\x02指定存储本地 Typst 包/模板的位置。留空则使用默认目录。\x02包缓存目录\x02指定存储从网络" +
-	"获取的已缓存 Typst 包/模板的位置。留空则使用默认目录。\x02额外字体路径\x02导出、预览和自动补全时搜索字体的目录。请注意，当前" +
-	"项目根目录始终会被搜索。需要重启或重新加载才能生效。\x02导出目录\x02保存导出文件的目录，包括 deps.json。如果未设置，导出文" +
-	"件将保存到源文件旁边的 'output' 文件夹中。\x02加载外部输入\x02从名为 sys-inputs.json 的文件加载外部输入作" +
-	"为 sys.inputs。如果没有此文件，将在根目录创建。\x0asys-inputs.json 文件包含用户定义的键值对，可通过 Typs" +
-	"t 的 sys.inputs 访问。值应始终为字符串编码数据。\x0a更改后需要重启或重新加载才能对代码检查器、自动补全和预览生效。\x02忽略" +
-	"系统字体\x02是否忽略系统字体。对于代码检查、自动补全和预览，需要重启或重新加载才能生效。\x02忽略编译器嵌入字体\x02是否忽略嵌入字" +
-	"体。仅在导出文件时生效。\x02生成依赖文件\x02将编译文件的依赖写入项目目录中名为 deps.json 的文件。\x02TPIX\x02" +
-	"加载中...\x02您有一个活跃的 TPIX 会话\x02登出 TPIX\x02登录 TPIX 以访问 Typstify 的所有功能，包括包" +
-	"管理、Zotero 同步、AI 助手的 MCP 工具等。部分功能可能需要订阅。\x02登录 TPIX\x04\x00\x01 %\x02了解" +
-	"更多 TPIX 信息，请访问\x04\x00\x01 \x1f\x02获取 TPIX 订阅，请点击\x02检查新版本\x02版本\x02更新" +
-	"日志\x02发布时间\x02前往下载\x02关于\x02git checkout %[1]s 失败: %[2]v\x02宽度: %[1]d," +
-	" 高度: %[2]d\x02弹出并在独立窗口中显示预览\x02打开文件所在位置\x02打开文件夹所在位置"
+	"用技能\x02暂无消息\x02思考中\x02计划\x02原始输入\x02原始输出\x02终端: %[1]s\x02替换为：\x02移除“%[" +
+	"1]s”\x02移除重复的词\x02忽略\x02添加到用户词典\x02添加到项目词典\x02添加到文件词典\x02语法检查器未运行\x02没有可" +
+	"用的快速修复\x02文本尚未检查完成，请重试\x02语法检查器出错\x02文件过大，无法检查语法\x021 个写作问题\x02%[1]d 个" +
+	"写作问题\x02快速修复\x02复制\x02剪切\x02粘贴\x02查找与替换\x02锁定\x02解锁\x02取消换行\x02自动换行" +
+	"\x02区分大小写\x02全词匹配\x02使用正则\x02无结果\x02%[1]d / %[2]d\x02替换\x02全部替换\x02行 %[1" +
+	"]d, 列 %[2]d\x04\x01 \x00\x1d\x02（已选 %[1]d 个字符）\x02退出\x02登陆\x02开始\x02Typs" +
+	"tify\x02以思维的速度编写 Typst 文档。\x02欢迎, %[1]s!\x02开始使用\x02新建项目...\x02打开已有项目..." +
+	"\x02浏览包/模板...\x02了解更多\x04\x00\x01 )\x02了解更多 Typstify 信息，请访问\x04\x00\x01 " +
+	"%\x02了解更多 TPIX 信息，请访问\x02打开/隐藏文件管理器: %[1]s + D\x02打开/隐藏控制台: %[1]s + K" +
+	"\x02打开/隐藏预览器: %[1]s + P\x02打开 AI 助手: %[1]s + L\x02正在启动 AI 助手...\x02会话" +
+	"\x02同步参考文献\x02提交\x02创建托管参考文献出错: %[1]s\x02创建托管参考文献成功: %[1]s\x02参考文献文件名" +
+	"\x02托管参考文献文件名，例如 'bib-file-name.bib'。留空则使用自动生成的名称。\x02集合\x04\x00\x01 m" +
+	"\x02选择要同步的集合。请确保您或您的团队已在 TPIX 服务器上添加了 Zotero API 密钥。\x02正在加载集合...\x02未找到" +
+	"集合\x02查看托管参考文献\x02取消关联\x02取消关联托管参考文献出错: %[1]s\x02取消关联托管参考文献成功: %[1]s" +
+	"\x02托管参考文献文件路径。点击下方的取消关联将把它转为普通文件，不再与远程 Zotero 集合同步。\x02格式:\x02Zotero 集合" +
+	"信息\x02命名空间: %[1]s\x02文库: %[1]s\x02集合: %[1]s\x02在 Typst 包资源管理器中找到所需的模板。" +
+	"本地和远程模板均可使用。\x0a模板名称格式应为 @namespace/package-name:version，例如: '@preview" +
+	"/aero-check:0.1.1'。\x0a如果要创建不使用模板的项目，请留空。\x02创建新项目\x02创建\x02请为项目设置一个名称。" +
+	"\x02请在文件管理器中选择一个文件夹来放置项目文件。\x02请输入有效的完整模板名称。\x02请为您的包/模板设置一个名称。\x02创建项目出" +
+	"错: %[1]s\x02项目类型\x02项目位置\x02选择项目的创建位置。\x02Typst 模板\x02项目名称\x02项目名称。将在所" +
+	"选目录中创建一个新文件夹。\x02删除文件/文件夹\x02确认\x02确定要删除 '%[1]s' 吗?\x02您可以从回收站恢复此文件。" +
+	"\x02取消\x02移动文件/文件夹\x02确定要移动\x02'%[1]s' 到 '%[2]s' 吗?\x02输出文件的格式。\x02构建并导出" +
+	"\x02导出\x02正在导出文件...\x02导出文件格式\x02页面\x02要导出的页面。有效值可以是逗号分隔的页码和页码范围，例如 1,3," +
+	"5,6-9。未指定时导出所有页面。\x02文件名\x02指定输出文件名。如果生成多个文件，文件名将附带数字后缀。未指定时使用源文件名。\x02P" +
+	"PI\x02PNG 导出使用的 PPI（每英寸像素数）。\x02PDF 版本\x02Typstify 将强制遵循的 PDF 版本。\x02PDF" +
+	" 标准\x02Typstify 将强制遵循的 PDF 标准。\x02禁用 PDF 标签\x02默认生成带标签的 PDF 以提供基本的可访问性。在" +
+	"某些情况下可能不需要。勾选此选项可禁用它。\x02无 PDF 标签\x02更改文件缩进\x02使用空格或制表符缩进\x02选择当前文件的缩进" +
+	"样式。\x02制表符宽度\x02更改制表符显示宽度。\x02转换缩进\x02根据您的选择，将缩进从空格转换为制表符或从制表符转换为空格。" +
+	"\x02选择打开方式...\x02确定要打开文件 '%[1]s' 吗?\x02发布包\x02发布包出错: %[1]s\x02发布包成功: %[1" +
+	"]s\x02打包\x02将项目文件打包为有效的 Typst 包/模板。\x02构建\x02已创建打包文件: %[1]s\x02命名空间\x04" +
+	"\x00\x01 u\x02选择要发布到的命名空间。请确保您已在应用中登录 TPIX，并且拥有可访问的命名空间。\x02正在加载命名空间..." +
+	"\x02没有可写的命名空间\x02无项目\x02没有打开的项目。\x02拉取依赖出错: %[1]s\x02拉取依赖成功!\x02同步依赖\x02" +
+	"同步参考文献\x02查看参考文献信息\x02隐藏资源管理器\x02打开文件夹\x02新建项目\x02Typst 包中心\x02设置\x02文" +
+	"件资源管理器\x02大纲\x02有新版本可用: %[1]s\x02稍后\x02下载\x02已缓存\x02正在加载包...\x02未找到包/模" +
+	"板\x02分类\x02清除\x02包类型\x02在 TPIX 上搜索包/模板\x02浏览 TPIX 服务器上的数千个包和模板，包括公共命名空" +
+	"间和您团队的私有命名空间。\x02搜索 TPIX...\x02查询包...\x04\x00\x01 \x11\x02查询包失败:\x02Ty" +
+	"pst 包信息已加载。\x04\x00\x01 \x11\x02下载包失败:\x04\x00\x01 \x16\x02已下载包 %[1]s。" +
+	"\x02已下载包 %[1]s 及 %[2]d 个传递依赖。\x02找到 %[1]d 个包。\x02AI助手\x02Agent\x02为 AI 助" +
+	"手配置代理。您可以手动配置自己的代理，或从下方的代理注册表中选择一个。\x02代理注册表\x02从注册表中选择一个代理。点击使用以覆盖上述配" +
+	"置。\x02MCP\x02内置 MCP 服务器默认使用动态网络端口，并在运行时向代理注册。\x0a某些代理不支持运行时注册，您需要固定 MC" +
+	"P 服务器端口并手动注册。使用静态端口时，服务器地址为 127.0.0.1:5322，传输方式: http。\x02使用\x02刷新\x02ID" +
+	":\x02版本:\x02许可:\x02作者:\x02仓库:\x02就绪 — 系统可用 npx。\x02需要 Node.js。请从 https:/" +
+	"/nodejs.org 安装，然后重启 Typstify。\x02如果代理启动失败，请尝试手动安装: npm install -g %[1]s" +
+	"\x02安装方式 (npx)\x02就绪 — 系统可用 uvx。\x02需要 uvx。请通过 `pip install uv` 或 https:" +
+	"//docs.astral.sh/uv 安装，然后重启 Typstify。\x02如果代理启动失败，请尝试手动安装: uv pip instal" +
+	"l %[1]s\x02安装方式 (uvx)\x02安装方式 (二进制)\x02下载适用于您平台的压缩包，解压后确保将二进制文件添加到 PATH " +
+	"中。\x02安装方式\x02该代理不直接适用于您的平台。请访问 ACP 注册表了解更多详情。\x02请参见 https://agentcli" +
+	"entprotocol.com/get-started/registry\x02代理名称\x02从下面选择一个Agent或者直接输入一个名字" +
+	"\x02命令\x02从下面选择一个Agent或者直接输入，例如：npx -y @scope/package\x02npx -y @scope/p" +
+	"ackage\x02环境变量\x02额外的环境变量，空格分隔的 KEY=值 键值对，例如 FOO=bar BAZ=qux\x02FOO=bar " +
+	"BAZ=qux\x02语法\x02语法检查器\x02Typstify 使用 Harper 检查 Typst、Markdown 和文本文件中的英文" +
+	"拼写和语法。它在您的电脑上运行，绝不会上传您的文档。\x02启用语法检查\x02选中后，编辑器会用下划线标出拼写和语法问题。\x02英语变体" +
+	"\x02设置文档使用的英语变体。\x02拼写检查\x02选中后，除语法问题外还会报告未知单词。\x02仅检查英文文本\x02选中后，将跳过看起来" +
+	"不是英文的句子。适用于使用多种语言编写的文档。\x02外部 Harper 路径\x02指定您自己的 harper-ls 可执行文件路径。留空" +
+	"则使用已安装的版本。\x02正在下载... %[1]s\x02安装 Harper\x02版本 %[1]s，约 16 MB，从 GitHub " +
+	"下载\x02此平台没有可下载的 Harper。请在下方设置 harper-ls 可执行文件的路径。\x02版本\x02勾选后，文档预览将在默" +
+	"认浏览器中打开。否则预览将使用内置预览器。\x02调试日志\x02勾选后，内置 LSP（语言服务器协议）服务器的日志将写入控制台面板。需要重" +
+	"启或重新加载才能生效。\x02省电模式\x02勾选后，LSP 服务器将运行在省电模式，仅提供基本语法检查和代码补全功能，诊断和预览将无法使用" +
+	"。需要重启或重新加载才能生效。\x02语言\x02设置用户界面的显示语言。\x02UI 文字大小\x02设置用户界面的字体大小。单位为缩放无" +
+	"关像素 (sp)。\x02UI 字体\x02设置 UI 所需的字体。使用 CSS 样式的字体族语法，即以逗号分隔的名称列表。您也可以留空让应" +
+	"用程序选择后备字体。\x02字体\x02主题\x02选择您喜欢的用户界面颜色主题。\x02外部 Typst 编译器路径\x02指定您自己的 " +
+	"Typst 编译器版本路径。留空则使用内置版本。切换前请检查兼容性。需要重启才能生效。\x02外部 LSP 服务器(Tinymist) 路径" +
+	"\x02指定您自己的 Tinymist 版本路径。留空则使用内置版本。切换前请检查兼容性。需要重启才能生效。\x02检查更新\x02应用启动时检" +
+	"查更新。请启用以保持获取最新功能和错误修复。\x02通用\x02自动保存间隔\x02设置自动保存延迟（秒），无法完全禁用。\x02设置编辑器" +
+	"所需的字体。使用 CSS 样式的字体族语法，即以逗号分隔的名称列表。您也可以留空让应用程序选择后备字体。\x02文字大小\x02设置编辑器的" +
+	"字体大小。单位为缩放无关像素 (sp)。\x02字体粗细\x02设置文本的预期粗细（或加粗程度）。仅适用于可变字体。\x02行高倍率\x02" +
+	"设置编辑器中行的行高倍率。行高倍率乘以行高以确定行与行之间的最终间距。\x02缩进\x02设置按 Tab 键时要使用的字符。请注意，这仅适用" +
+	"于空文件。非空文件的缩进将自动检测。\x02设置 Tab 等于多少个空格。请注意，这仅适用于空文件。非空文件的缩进将自动检测。\x02编辑器" +
+	"\x02Typst\x02包目录\x02指定存储本地 Typst 包/模板的位置。留空则使用默认目录。\x02包缓存目录\x02指定存储从网络获" +
+	"取的已缓存 Typst 包/模板的位置。留空则使用默认目录。\x02额外字体路径\x02导出、预览和自动补全时搜索字体的目录。请注意，当前项" +
+	"目根目录始终会被搜索。需要重启或重新加载才能生效。\x02导出目录\x02保存导出文件的目录，包括 deps.json。如果未设置，导出文件" +
+	"将保存到源文件旁边的 'output' 文件夹中。\x02加载外部输入\x02从名为 sys-inputs.json 的文件加载外部输入作为" +
+	" sys.inputs。如果没有此文件，将在根目录创建。\x0asys-inputs.json 文件包含用户定义的键值对，可通过 Typst 的" +
+	" sys.inputs 访问。值应始终为字符串编码数据。\x0a更改后需要重启或重新加载才能对代码检查器、自动补全和预览生效。\x02忽略系统字" +
+	"体\x02是否忽略系统字体。对于代码检查、自动补全和预览，需要重启或重新加载才能生效。\x02忽略编译器嵌入字体\x02是否忽略嵌入字体。仅" +
+	"在导出文件时生效。\x02生成依赖文件\x02将编译文件的依赖写入项目目录中名为 deps.json 的文件。\x02TPIX\x04" +
+	"\x00\x01 %\x02了解更多 TPIX 信息，请访问\x02检查新版本\x02更新日志\x02发布时间\x02前往下载\x02关于" +
+	"\x02git checkout %[1]s 失败: %[2]v\x02宽度: %[1]d, 高度: %[2]d\x02弹出并在独立窗口中显示预" +
+	"览\x02打开文件所在位置\x02打开文件夹所在位置"
 
-	// Total table size 37384 bytes (36KiB); checksum: 138FE6B8
+	// Total table size 41548 bytes (40KiB); checksum: 68E014E5

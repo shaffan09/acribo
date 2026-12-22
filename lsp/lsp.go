@@ -43,7 +43,7 @@ func GetLspClient(workspace string, setting *settings.Settings) *Client {
 		lspClient.Stop()
 	}
 
-	lspClient = newClient(newServer(workspace))
+	lspClient = newTinymistClient(workspace)
 	err := lspClient.Start(context.Background(), setting)
 	if err != nil {
 		log.Println("LSP client setup failed: ", err)
@@ -58,6 +58,14 @@ func StopLsp() {
 	if lspClient != nil {
 		lspClient.Stop()
 	}
+}
+
+func newTinymistClient(workspace string) *Client {
+	return newClient(newServer(workspace, serverSpec{
+		name: "Tinymist",
+		cmd:  &cmdBuilder,
+		args: []string{"lsp"},
+	}))
 }
 
 // Version returns the LSP server version.

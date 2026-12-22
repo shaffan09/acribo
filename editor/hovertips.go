@@ -58,6 +58,8 @@ type HoverTips struct {
 	hoverSeq       uint64
 	pendingResult  atomic.Pointer[hoverResult]
 	hoverDebouncer *utils.Debouncer
+	// refresh requests a new frame from another goroutine. It is optional.
+	refresh func()
 
 	// Mouse tracking for tip area
 	tipBounds      image.Rectangle
@@ -74,7 +76,8 @@ func newHoverTips(editor *gvcode.Editor) *HoverTips {
 			Duration: 150 * time.Millisecond,
 		},
 		hoverDebouncer: &utils.Debouncer{
-			Debounce: 200 * time.Millisecond,
+			// The event is already delayed until the mouse is stationary.
+			Debounce: 50 * time.Millisecond,
 		},
 	}
 }
@@ -84,13 +87,14 @@ func (h *HoverTips) Pos() image.Point {
 }
 
 func (h *HoverTips) OnHover(evt gvcode.HoverEvent, hoverCallbacks ...OnHoverAt) {
-	if evt.IsCancel && h.anim.Visible() {
-		h.cancelled = true
+	// Increment sequence so stale results are discarded.
+	h.hoverSeq++
+	if evt.IsCancel {
+		h.hoverDebouncer.Stop()
+		h.cancelled = h.anim.Visible()
 		return
 	}
 
-	// Increment sequence so stale results are discarded.
-	h.hoverSeq++
 	seq := h.hoverSeq
 	fallbackPos := evt.PixelOff
 	hoverPos := evt.Pos
@@ -112,15 +116,39 @@ func (h *HoverTips) OnHover(evt gvcode.HoverEvent, hoverCallbacks ...OnHoverAt) 
 			pixelPos:    pixelPos,
 			fallbackPos: fallbackPos,
 		})
+		if h.refresh != nil {
+			h.refresh()
+		}
 	})
 }
 
+// Clear hides the tip, and drops the pending one.
 func (h *HoverTips) Clear(gtx layout.Context) {
+	h.drop()
+	gtx.Execute(op.InvalidateCmd{})
+}
+
+func (h *HoverTips) drop() {
+	h.hoverSeq++
+	h.hoverDebouncer.Stop()
+	h.hide()
+}
+
+func (h *HoverTips) hide() {
 	h.spanStyles = h.spanStyles[:0]
+	h.lastContent = ""
 	h.list.ScrollTo(0)
-	h.anim.Disappear(gtx.Now)
+	h.anim.State = component.Invisible
 	h.cancelled = false
 	h.needRebuild = false
+	h.tipBounds = image.Rectangle{}
+	h.hoverInTip = false
+	h.prevHoverInTip = false
+}
+
+// Shows reports whether a tip with the text in its source is displayed.
+func (h *HoverTips) Shows(text string) bool {
+	return h.anim.Visible() && strings.Contains(h.lastContent, text)
 }
 
 func (h *HoverTips) SetColorScheme(colorScheme string) {
@@ -154,6 +182,7 @@ func (h *HoverTips) buildSpans(th *theme.Theme) {
 		return
 	}
 
+	formatGrammarTip(h.lastContent, spanStyles)
 	h.spanStyles = spanStyles
 }
 
@@ -189,6 +218,9 @@ func (h *HoverTips) Update(gtx layout.Context, th *theme.Theme) (string, bool) {
 			h.hoverInTip = true
 			// If mouse is in tip area, cancel any pending dismissal
 			h.cancelled = false
+			if h.anim.State == component.Disappearing {
+				h.anim.State = component.Visible
+			}
 		} else {
 			h.hoverInTip = false
 		}
@@ -202,6 +234,9 @@ func (h *HoverTips) Update(gtx layout.Context, th *theme.Theme) (string, bool) {
 	h.prevHoverInTip = h.hoverInTip
 
 	if h.cancelled && h.anim.Visible() {
+		if h.anim.State == component.Appearing {
+			h.anim.State = component.Visible // otherwise Disappear does nothing
+		}
 		h.anim.Disappear(gtx.Now.Add(300 * time.Millisecond))
 		h.cancelled = false
 	}
@@ -215,7 +250,14 @@ func (h *HoverTips) Update(gtx layout.Context, th *theme.Theme) (string, bool) {
 	}
 
 	// Pick up async hover result from the goroutine.
-	if result := h.pendingResult.Swap(nil); result != nil && result.seq == h.hoverSeq {
+	result := h.pendingResult.Swap(nil)
+	if h.hoverInTip {
+		result = nil // do not replace the tip while it is used
+	}
+	if result != nil && result.seq == h.hoverSeq && result.content == "" {
+		// There is nothing to show here, the tip of another position must not stay.
+		h.hide()
+	} else if result != nil && result.seq == h.hoverSeq {
 		h.cancelled = false
 		h.lastContent = result.content
 		if result.pixelPos != (f32.Point{}) {
@@ -228,7 +270,8 @@ func (h *HoverTips) Update(gtx layout.Context, th *theme.Theme) (string, bool) {
 
 	if h.needRebuild {
 		h.buildSpans(th)
-		h.anim.Appear(gtx.Now.Add(350 * time.Millisecond))
+		h.list.ScrollTo(0)
+		h.anim.State = component.Visible // Appear does nothing while another tip is fading out
 		h.needRebuild = false
 	}
 
@@ -327,6 +370,11 @@ func parseLink(link string) (string, bool, error) {
 	// tinymist uses command:tinymist.openInternal?["file:///Users/zjzhang/work/projects/typst-project/doc-test/figures/blue.png"]
 	// or command:tinymist.openExternal?["file:///Users/zjzhang/work/projects/typst-project/doc-test/figures/blue.png"]
 	// to tell LSP to open file, but we are not going to leverage LSP command here.
+
+	// Actions of grammar issues are handled by the editor.
+	if strings.HasPrefix(link, grammarLinkPrefix) {
+		return link, false, nil
+	}
 
 	extractPath := func(query string) string {
 		finalLink, err := url.QueryUnescape(query)

@@ -5,6 +5,7 @@ import (
 	"image/color"
 	"maps"
 	"math"
+	"slices"
 
 	"gioui.org/layout"
 	"gioui.org/op"
@@ -21,6 +22,7 @@ type MarkerKind int
 const (
 	MarkerKindDiagnostic MarkerKind = iota // LSP diagnostics
 	MarkerKindDiff                         // Git diff changes
+	MarkerKindGrammar                      // spelling and grammar issues
 )
 
 var (
@@ -36,6 +38,7 @@ type OverviewRuler struct {
 	lineMarkers     map[MarkerKind][]lineMarker
 	diagnosticColor gvcolor.Color
 	diffColor       gvcolor.Color
+	grammarColor    gvcolor.Color
 
 	// Width configuration
 	markerWidth unit.Dp // total width per marker (default: 10dp)
@@ -72,6 +75,17 @@ func (r *OverviewRuler) UpdateDiagnosticMarkers(lines ...int) {
 	}
 }
 
+func (r *OverviewRuler) UpdateGrammarMarkers(lines ...int) {
+	if r.lineMarkers == nil {
+		r.lineMarkers = map[MarkerKind][]lineMarker{}
+	}
+	markers := r.lineMarkers[MarkerKindGrammar][:0]
+	for _, line := range lines {
+		markers = append(markers, lineMarker{line: line})
+	}
+	r.lineMarkers[MarkerKindGrammar] = markers
+}
+
 func (r *OverviewRuler) UpdateDiffMarkers(hunks []*providers.DiffHunk) {
 	r.clearDiffMarkers()
 
@@ -97,6 +111,7 @@ func (r *OverviewRuler) SetDiffColor(color gvcolor.Color) {
 func (r *OverviewRuler) UseDefaultColors() {
 	r.diagnosticColor, _ = gvcolor.Hex2Color("#e74c3c")
 	r.diffColor, _ = gvcolor.Hex2Color("#007AFF99")
+	r.grammarColor = grammarColor
 	// Default dimensions
 	if r.markerWidth == 0 {
 		r.markerWidth = rulerMarkerWidth
@@ -109,6 +124,8 @@ func (r *OverviewRuler) colorForCategory(cat MarkerKind) gvcolor.Color {
 		return r.diagnosticColor
 	case MarkerKindDiff:
 		return r.diffColor
+	case MarkerKindGrammar:
+		return r.grammarColor
 	default:
 		return gvcolor.MakeColor(color.NRGBA{R: 0x80, G: 0x80, B: 0x80, A: 0xff}) // gray fallback
 	}
@@ -167,11 +184,9 @@ func (r *OverviewRuler) layoutOtherMarkers(gtx layout.Context, segmentWidth int,
 	otherMarkers := maps.Clone(r.lineMarkers)
 	delete(otherMarkers, MarkerKindDiff)
 
-	for kindIdx, kind := range allCategories() {
-		if kind == MarkerKindDiff {
-			continue
-		}
-
+	// Grammar issues share the column of the diagnostics, which are drawn on top.
+	kindIdx := slices.Index(allCategories(), MarkerKindDiagnostic)
+	for _, kind := range []MarkerKind{MarkerKindGrammar, MarkerKindDiagnostic} {
 		color := r.colorForCategory(kind)
 
 		lines := otherMarkers[kind]

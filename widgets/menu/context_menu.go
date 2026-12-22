@@ -217,14 +217,20 @@ func (m *ContextMenu) layoutOptions(gtx C, th *theme.Theme) D {
 }
 
 func (m *ContextMenu) layoutOption(gtx C, th *theme.Theme, state *widget.Clickable, opt *MenuOption) D {
+	if m.OptionInset == (layout.Inset{}) {
+		m.OptionInset = defaultOptionInset
+	}
+
+	if opt.OnClicked == nil {
+		return m.OptionInset.Layout(gtx, func(gtx C) D {
+			return opt.Layout(gtx, th)
+		})
+	}
+
 	if state.Clicked(gtx) {
 		opt.OnClicked(gtx)
 		m.state.RequestDismiss = true
 		gtx.Execute(op.InvalidateCmd{})
-	}
-
-	if m.OptionInset == (layout.Inset{}) {
-		m.OptionInset = defaultOptionInset
 	}
 
 	return layout.Inset{
@@ -272,16 +278,10 @@ func (m *ContextMenu) update(gtx C) {
 		switch e := e.(type) {
 		case key.Event:
 			if e.Name == key.NameDownArrow && e.State == key.Release {
-				m.state.FocusedOption++
-				if m.state.FocusedOption >= len(m.menuItems) {
-					m.state.FocusedOption = 0
-				}
+				m.state.moveFocus(1, len(m.menuItems))
 			}
 			if e.Name == key.NameUpArrow && e.State == key.Release {
-				m.state.FocusedOption--
-				if m.state.FocusedOption < 0 {
-					m.state.FocusedOption = len(m.menuItems) - 1
-				}
+				m.state.moveFocus(-1, len(m.menuItems))
 			}
 			if (e.Name == key.NameEnter || e.Name == key.NameReturn) && e.State == key.Release {
 				if m.state.FocusedOption >= 0 {

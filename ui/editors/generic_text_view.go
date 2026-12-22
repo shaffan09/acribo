@@ -63,6 +63,7 @@ func (te *GenericTextEditor) OnNavTo(intent view.Intent) error {
 	}
 
 	te.srcEditor = srcEditor
+	te.srcEditor.SetupGrammar(te.srv.Grammar(), te.srv.RefreshWindow)
 	te.header = newEditorHeader(rootDir, te.currentFile, te.headerActions())
 	return nil
 }

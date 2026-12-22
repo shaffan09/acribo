@@ -41,6 +41,7 @@ type ServiceFacade struct {
 	pkgService         *pkg.TypstPkgService
 	windowSrv          *WindowService
 	previewSrv         *lsp.PreviewService
+	grammarSrv         *lsp.GrammarService
 	fileChooserBuilder func() *explorer.FileChooser
 	consoleState       *console.ConsoleState
 	acpSessionManager  *agent.SessionManager
@@ -71,6 +72,17 @@ func NewService(ctx context.Context) *ServiceFacade {
 
 	eventbus.Subscribe(s, "service.onSettingUpdate", bus.TopicSettingsUpdated, func(topic string, data interface{}) {
 		s.pkgService = pkg.NewTypstPkgService(st.Typst(), st.Tpix(), s.consoleState)
+	})
+
+	s.grammarSrv = lsp.NewGrammarService(func() {
+		if s.vm != nil {
+			s.RefreshWindow()
+		}
+	})
+	eventbus.Subscribe(s, "service.onGrammarSettingUpdate", bus.TopicSettingsUpdated, func(topic string, data interface{}) {
+		if st, ok := data.(*settings.GrammarSettings); ok {
+			s.grammarSrv.Configure(st)
+		}
 	})
 
 	s.workspaceSrv = NewWorkspaceService(st.General().RootDir, eventbus)
@@ -138,6 +150,8 @@ func (s *ServiceFacade) Close(ctx context.Context) {
 		s.bibliographySrv.Close()
 	}
 
+	s.grammarSrv.CancelInstall()
+	s.grammarSrv.Stop()
 	lsp.StopLsp()
 	if s.previewSrv != nil {
 		s.previewSrv.Destroy(ctx)
@@ -229,6 +243,8 @@ func (s *ServiceFacade) SetProjectDir(dir string) {
 	}
 	client.OnCompileStatusChanged(s.RefreshWindow)
 
+	s.grammarSrv.Start(s.currentProjectDir, s.settings.Grammar())
+
 	previewMode := lsp.PreviewMode(s.Workspace().LoadWorkspaceSettings().PreviewMode)
 	if previewMode == "" {
 		previewMode = lsp.DocumentPreviewMode
@@ -273,6 +289,11 @@ func (s *ServiceFacade) RestartPreview(ctx context.Context, onFinish func()) {
 
 func (s *ServiceFacade) PreviewService() *lsp.PreviewService {
 	return s.previewSrv
+}
+
+// Grammar returns the grammar checker. It is never nil.
+func (s *ServiceFacade) Grammar() *lsp.GrammarService {
+	return s.grammarSrv
 }
 
 func (s *ServiceFacade) CurrentProjectDir() string {

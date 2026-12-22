@@ -18,6 +18,12 @@ type Settings struct {
 	lsp      *LspSettings
 	tpix     *TpixSettings
 	acpAgent *AcpAgentSettings
+	grammar  *GrammarSettings
+}
+
+// ConfigRoot returns the directory where the settings and app data are stored.
+func ConfigRoot() string {
+	return configRoot()
 }
 
 func configRoot() string {
@@ -118,6 +124,17 @@ func (s *Settings) AcpAgent() *AcpAgentSettings {
 
 	s.acpAgent.Load()
 	return s.acpAgent
+}
+
+func (s *Settings) Grammar() *GrammarSettings {
+	if s.grammar == nil {
+		s.grammar = &GrammarSettings{
+			baseModel: s.initModel("grammar"),
+		}
+	}
+
+	s.grammar.Load()
+	return s.grammar
 }
 
 func (s *Settings) initModel(name string) baseModel {

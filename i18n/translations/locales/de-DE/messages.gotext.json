@@ -1152,9 +1152,9 @@
             ]
         },
         {
-            "id": "Downloaded package {PkgSpec} and {Count} transitive dependencies.",
-            "message": "Downloaded package {PkgSpec} and {Count} transitive dependencies.",
-            "translation": "Paket {PkgSpec} und {Count} transitive Abhängigkeiten heruntergeladen.",
+            "id": "Downloaded package {PkgSpec} and {Count___1} transitive dependencies.",
+            "message": "Downloaded package {PkgSpec} and {Count___1} transitive dependencies.",
+            "translation": "Paket {PkgSpec} und {Count___1} transitive Abhängigkeiten heruntergeladen.",
             "placeholders": [
                 {
                     "id": "PkgSpec",
@@ -1165,12 +1165,12 @@
                     "expr": "pkgSpec"
                 },
                 {
-                    "id": "Count",
+                    "id": "Count___1",
                     "string": "%[2]d",
                     "type": "int",
                     "underlyingType": "int",
                     "argNum": 2,
-                    "expr": "count"
+                    "expr": "count - 1"
                 }
             ]
         },
@@ -1779,6 +1779,206 @@
             "id": "Open Folder Location",
             "message": "Open Folder Location",
             "translation": "Ordnerspeicherort öffnen"
+        },
+        {
+            "id": "Remove “{Text}”",
+            "message": "Remove “{Text}”",
+            "translation": "„{Text}“ entfernen",
+            "placeholders": [
+                {
+                    "id": "Text",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "issue.Text"
+                }
+            ]
+        },
+        {
+            "id": "Remove duplicate word",
+            "message": "Remove duplicate word",
+            "translation": "Doppeltes Wort entfernen"
+        },
+        {
+            "id": "Replace with:",
+            "message": "Replace with:",
+            "translation": "Ersetzen durch:"
+        },
+        {
+            "id": "Ignore",
+            "message": "Ignore",
+            "translation": "Ignorieren"
+        },
+        {
+            "id": "Add to user dictionary",
+            "message": "Add to user dictionary",
+            "translation": "Zum Benutzerwörterbuch hinzufügen"
+        },
+        {
+            "id": "Add to project dictionary",
+            "message": "Add to project dictionary",
+            "translation": "Zum Projektwörterbuch hinzufügen"
+        },
+        {
+            "id": "Add to file dictionary",
+            "message": "Add to file dictionary",
+            "translation": "Zum Dateiwörterbuch hinzufügen"
+        },
+        {
+            "id": "Grammar checker is not running",
+            "message": "Grammar checker is not running",
+            "translation": "Die Grammatikprüfung läuft nicht"
+        },
+        {
+            "id": "No quick fixes available",
+            "message": "No quick fixes available",
+            "translation": "Keine Schnellkorrekturen verfügbar"
+        },
+        {
+            "id": "The text has not been checked yet, please try again",
+            "message": "The text has not been checked yet, please try again",
+            "translation": "Der Text wurde noch nicht geprüft, bitte versuchen Sie es erneut"
+        },
+        {
+            "id": "Grammar checker failed",
+            "message": "Grammar checker failed",
+            "translation": "Grammatikprüfung fehlgeschlagen"
+        },
+        {
+            "id": "Too large for grammar check",
+            "message": "Too large for grammar check",
+            "translation": "Zu groß für die Grammatikprüfung"
+        },
+        {
+            "id": "1 writing issue",
+            "message": "1 writing issue",
+            "translation": "1 Schreibproblem"
+        },
+        {
+            "id": "{Issues} writing issues",
+            "message": "{Issues} writing issues",
+            "translation": "{Issues} Schreibprobleme",
+            "placeholders": [
+                {
+                    "id": "Issues",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(g.shown.Issues)"
+                }
+            ]
+        },
+        {
+            "id": "Quick Fix",
+            "message": "Quick Fix",
+            "translation": "Schnellkorrektur"
+        },
+        {
+            "id": "Grammar",
+            "message": "Grammar",
+            "translation": "Grammatik"
+        },
+        {
+            "id": "Grammar Checker",
+            "message": "Grammar Checker",
+            "translation": "Grammatikprüfung"
+        },
+        {
+            "id": "Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
+            "message": "Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
+            "translation": "Typstify verwendet Harper, um englische Rechtschreibung und Grammatik in Typst-, Markdown- und Textdateien zu prüfen. Harper läuft auf Ihrem Computer, Ihre Dokumente werden niemals hochgeladen."
+        },
+        {
+            "id": "Enable Grammar Check",
+            "message": "Enable Grammar Check",
+            "translation": "Grammatikprüfung aktivieren"
+        },
+        {
+            "id": "When checked, spelling and grammar issues are underlined in the editor.",
+            "message": "When checked, spelling and grammar issues are underlined in the editor.",
+            "translation": "Wenn aktiviert, werden Rechtschreib- und Grammatikprobleme im Editor unterstrichen."
+        },
+        {
+            "id": "English Dialect",
+            "message": "English Dialect",
+            "translation": "Englische Sprachvariante"
+        },
+        {
+            "id": "Set the variety of English used in your documents.",
+            "message": "Set the variety of English used in your documents.",
+            "translation": "Legt die in Ihren Dokumenten verwendete Variante des Englischen fest."
+        },
+        {
+            "id": "Spell Check",
+            "message": "Spell Check",
+            "translation": "Rechtschreibprüfung"
+        },
+        {
+            "id": "When checked, unknown words are reported in addition to grammar issues.",
+            "message": "When checked, unknown words are reported in addition to grammar issues.",
+            "translation": "Wenn aktiviert, werden neben Grammatikproblemen auch unbekannte Wörter gemeldet."
+        },
+        {
+            "id": "Only Check English Text",
+            "message": "Only Check English Text",
+            "translation": "Nur englischen Text prüfen"
+        },
+        {
+            "id": "When checked, sentences that do not look like English are skipped. Enable it for documents written in multiple languages.",
+            "message": "When checked, sentences that do not look like English are skipped. Enable it for documents written in multiple languages.",
+            "translation": "Wenn aktiviert, werden Sätze übersprungen, die nicht wie Englisch aussehen. Aktivieren Sie dies für mehrsprachige Dokumente."
+        },
+        {
+            "id": "External Harper Path",
+            "message": "External Harper Path",
+            "translation": "Externer Harper-Pfad"
+        },
+        {
+            "id": "Specifies a path to your own version of the harper-ls executable. Leave it empty to use the installed one.",
+            "message": "Specifies a path to your own version of the harper-ls executable. Leave it empty to use the installed one.",
+            "translation": "Gibt den Pfad zu Ihrer eigenen Version der ausführbaren Datei harper-ls an. Leer lassen, um die installierte Version zu verwenden."
+        },
+        {
+            "id": "Downloading... {Progress100}",
+            "message": "Downloading... {Progress100}",
+            "translation": "Wird heruntergeladen... {Progress100}",
+            "placeholders": [
+                {
+                    "id": "Progress100",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "fmt.Sprintf(\"%d%%\", int(state.Progress*100))"
+                }
+            ]
+        },
+        {
+            "id": "Install Harper",
+            "message": "Install Harper",
+            "translation": "Harper installieren"
+        },
+        {
+            "id": "Version {HarperVersion}, about 16 MB, downloaded from GitHub",
+            "message": "Version {HarperVersion}, about 16 MB, downloaded from GitHub",
+            "translation": "Version {HarperVersion}, etwa 16 MB, wird von GitHub heruntergeladen",
+            "placeholders": [
+                {
+                    "id": "HarperVersion",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "lsp.HarperVersion"
+                }
+            ]
+        },
+        {
+            "id": "There is no Harper download for this platform. Please set the path of the harper-ls executable below.",
+            "message": "There is no Harper download for this platform. Please set the path of the harper-ls executable below.",
+            "translation": "Für diese Plattform gibt es keinen Harper-Download. Bitte geben Sie unten den Pfad zur ausführbaren Datei harper-ls an."
         }
     ]
 }

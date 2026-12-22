@@ -1481,9 +1481,9 @@
             "fuzzy": true
         },
         {
-            "id": "Downloaded package {PkgSpec} and {Count} transitive dependencies.",
-            "message": "Downloaded package {PkgSpec} and {Count} transitive dependencies.",
-            "translation": "Downloaded package {PkgSpec} and {Count} transitive dependencies.",
+            "id": "Downloaded package {PkgSpec} and {Count___1} transitive dependencies.",
+            "message": "Downloaded package {PkgSpec} and {Count___1} transitive dependencies.",
+            "translation": "Downloaded package {PkgSpec} and {Count___1} transitive dependencies.",
             "translatorComment": "Copied from source.",
             "placeholders": [
                 {
@@ -1495,12 +1495,12 @@
                     "expr": "pkgSpec"
                 },
                 {
-                    "id": "Count",
+                    "id": "Count___1",
                     "string": "%[2]d",
                     "type": "int",
                     "underlyingType": "int",
                     "argNum": 2,
-                    "expr": "count"
+                    "expr": "count - 1"
                 }
             ],
             "fuzzy": true
@@ -2310,6 +2310,270 @@
             "id": "Open Folder Location",
             "message": "Open Folder Location",
             "translation": "Open Folder Location",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Remove “{Text}”",
+            "message": "Remove “{Text}”",
+            "translation": "Remove “{Text}”",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Text",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "issue.Text"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Remove duplicate word",
+            "message": "Remove duplicate word",
+            "translation": "Remove duplicate word",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Replace with:",
+            "message": "Replace with:",
+            "translation": "Replace with:",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Ignore",
+            "message": "Ignore",
+            "translation": "Ignore",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Add to user dictionary",
+            "message": "Add to user dictionary",
+            "translation": "Add to user dictionary",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Add to project dictionary",
+            "message": "Add to project dictionary",
+            "translation": "Add to project dictionary",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Add to file dictionary",
+            "message": "Add to file dictionary",
+            "translation": "Add to file dictionary",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Grammar checker is not running",
+            "message": "Grammar checker is not running",
+            "translation": "Grammar checker is not running",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "No quick fixes available",
+            "message": "No quick fixes available",
+            "translation": "No quick fixes available",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The text has not been checked yet, please try again",
+            "message": "The text has not been checked yet, please try again",
+            "translation": "The text has not been checked yet, please try again",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Grammar checker failed",
+            "message": "Grammar checker failed",
+            "translation": "Grammar checker failed",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Too large for grammar check",
+            "message": "Too large for grammar check",
+            "translation": "Too large for grammar check",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "1 writing issue",
+            "message": "1 writing issue",
+            "translation": "1 writing issue",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "{Issues} writing issues",
+            "message": "{Issues} writing issues",
+            "translation": "{Issues} writing issues",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Issues",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(g.shown.Issues)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Quick Fix",
+            "message": "Quick Fix",
+            "translation": "Quick Fix",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Grammar",
+            "message": "Grammar",
+            "translation": "Grammar",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Grammar Checker",
+            "message": "Grammar Checker",
+            "translation": "Grammar Checker",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
+            "message": "Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
+            "translation": "Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Enable Grammar Check",
+            "message": "Enable Grammar Check",
+            "translation": "Enable Grammar Check",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "When checked, spelling and grammar issues are underlined in the editor.",
+            "message": "When checked, spelling and grammar issues are underlined in the editor.",
+            "translation": "When checked, spelling and grammar issues are underlined in the editor.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "English Dialect",
+            "message": "English Dialect",
+            "translation": "English Dialect",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Set the variety of English used in your documents.",
+            "message": "Set the variety of English used in your documents.",
+            "translation": "Set the variety of English used in your documents.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Spell Check",
+            "message": "Spell Check",
+            "translation": "Spell Check",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "When checked, unknown words are reported in addition to grammar issues.",
+            "message": "When checked, unknown words are reported in addition to grammar issues.",
+            "translation": "When checked, unknown words are reported in addition to grammar issues.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Only Check English Text",
+            "message": "Only Check English Text",
+            "translation": "Only Check English Text",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "When checked, sentences that do not look like English are skipped. Enable it for documents written in multiple languages.",
+            "message": "When checked, sentences that do not look like English are skipped. Enable it for documents written in multiple languages.",
+            "translation": "When checked, sentences that do not look like English are skipped. Enable it for documents written in multiple languages.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "External Harper Path",
+            "message": "External Harper Path",
+            "translation": "External Harper Path",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Specifies a path to your own version of the harper-ls executable. Leave it empty to use the installed one.",
+            "message": "Specifies a path to your own version of the harper-ls executable. Leave it empty to use the installed one.",
+            "translation": "Specifies a path to your own version of the harper-ls executable. Leave it empty to use the installed one.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Downloading... {Progress100}",
+            "message": "Downloading... {Progress100}",
+            "translation": "Downloading... {Progress100}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Progress100",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "fmt.Sprintf(\"%d%%\", int(state.Progress*100))"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Install Harper",
+            "message": "Install Harper",
+            "translation": "Install Harper",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Version {HarperVersion}, about 16 MB, downloaded from GitHub",
+            "message": "Version {HarperVersion}, about 16 MB, downloaded from GitHub",
+            "translation": "Version {HarperVersion}, about 16 MB, downloaded from GitHub",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "HarperVersion",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "lsp.HarperVersion"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "There is no Harper download for this platform. Please set the path of the harper-ls executable below.",
+            "message": "There is no Harper download for this platform. Please set the path of the harper-ls executable below.",
+            "translation": "There is no Harper download for this platform. Please set the path of the harper-ls executable below.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         }
