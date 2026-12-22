@@ -2,131 +2,101 @@ package editor
 
 import (
 	"log"
-	"sync/atomic"
+	"sync"
 	"time"
 )
 
-// An auto saver should be bound to a dedicated editor.
+const maxAutoSaveInterval = 10 * time.Second
+
+// AutoSaver saves the content of an editor some time after it has changed. The content is
+// handed over by Update, so that the editor is never read while a save is running.
 type AutoSaver struct {
-	duration time.Duration
-	timer    *time.Timer
-	// saveFunc is invoked when internal timer fired or autoSaver is reset.
-	// Caller should use a closure to capture outer lexical scoped variables.
-	saveFunc func() error
-	// updateCnt records how many saving request this autosaver has received since last successful saving.
-	updateCnt    atomic.Uint32
-	isRunning    bool
-	lastSaveTime time.Time
-	stopChan     chan struct{}
-	isStopped    bool
+	interval time.Duration
+	// write saves the content. It is called by one goroutine at a time.
+	write func(content string) error
+
+	// saving is held during a save. It is locked before mu.
+	saving sync.Mutex
+
+	mu      sync.Mutex
+	content string
+	// version counts the updates, saved is the version of the last saved content.
+	version, saved uint64
+	// timer is nil if no save is scheduled.
+	timer   *time.Timer
+	stopped bool
 }
 
-func NewAutoSaver(duration time.Duration, saveFunc func() error) *AutoSaver {
-	if duration > time.Second*10 {
-		duration = time.Second * 10
-	}
-
-	return &AutoSaver{
-		duration:     duration,
-		saveFunc:     saveFunc,
-		lastSaveTime: time.Time{},
-		stopChan:     make(chan struct{}, 1), // use a non-blocking channel
-	}
+func NewAutoSaver(interval time.Duration, write func(content string) error) *AutoSaver {
+	return &AutoSaver{interval: min(interval, maxAutoSaveInterval), write: write}
 }
 
-func (as *AutoSaver) Update() {
-	as.updateCnt.Add(1)
-}
-
-func (as *AutoSaver) HasPendingChanges() bool {
-	return as.updateCnt.Load() > 0
-}
-
-func (as *AutoSaver) IsIdle() bool {
-	return as.updateCnt.Load() == 0 && (!as.lastSaveTime.IsZero()) && time.Since(as.lastSaveTime) > 5*time.Minute
-}
-
-func (as *AutoSaver) IdleDuration() time.Duration {
-	return time.Since(as.lastSaveTime)
-}
-
-func (as *AutoSaver) run() {
-	if as.isRunning {
+// Update sets the content to save, and schedules a save if there is none yet.
+func (as *AutoSaver) Update(content string) {
+	as.mu.Lock()
+	defer as.mu.Unlock()
+	if as.stopped {
 		return
 	}
 
-	go func() {
-		as.isRunning = true
-		defer func() { as.isRunning = false }()
-
-		select {
-		case <-as.timer.C:
-			as.doSave()
-
-		case <-as.stopChan:
-			log.Println("Stoppping auto saver...")
-			if !as.timer.Stop() {
-				<-as.timer.C
-			}
-			as.doSave()
-			as.isRunning = false
-			return
-		}
-	}()
-
+	as.content = content
+	as.version++
+	if as.timer == nil {
+		as.timer = time.AfterFunc(as.interval, func() { as.Save() })
+	}
 }
 
-func (as *AutoSaver) doSave() error {
-	//log.Println("updateCnt: ", as.updateCnt.Load())
-	if as.updateCnt.Load() > 0 && as.saveFunc != nil {
-		if err := as.saveFunc(); err == nil {
-			as.updateCnt.Store(0)
-			as.lastSaveTime = time.Now()
-		} else {
-			log.Printf("autosave error: %v", err)
-			return err
-		}
+// HasPendingChanges reports whether there is content which has not been saved.
+func (as *AutoSaver) HasPendingChanges() bool {
+	as.mu.Lock()
+	defer as.mu.Unlock()
+	return as.version != as.saved
+}
+
+// Save saves the pending content now. The content stays pending if that fails, and is saved
+// after the next update or by Stop.
+func (as *AutoSaver) Save() error {
+	as.saving.Lock()
+	defer as.saving.Unlock()
+
+	as.mu.Lock()
+	// An update from here on is not part of this save, and has to schedule another one.
+	if as.timer != nil {
+		as.timer.Stop()
+		as.timer = nil
+	}
+	content, version := as.content, as.version
+	pending := version != as.saved
+	as.mu.Unlock()
+
+	if !pending {
+		return nil
+	}
+	if err := as.write(content); err != nil {
+		log.Printf("autosave error: %v", err)
+		return err
 	}
 
+	as.mu.Lock()
+	defer as.mu.Unlock()
+	as.saved = version
+	if as.version == version {
+		as.content = ""
+	}
 	return nil
 }
 
-func (as *AutoSaver) SaveNow(cb func(), async bool) {
-	call := func() {
-		err := as.doSave()
-		if err == nil && cb != nil {
-			cb()
-		}
-	}
-
-	if async {
-		go call()
-	} else {
-		call()
-	}
+// Exclusive calls f while no save is running.
+func (as *AutoSaver) Exclusive(f func()) {
+	as.saving.Lock()
+	defer as.saving.Unlock()
+	f()
 }
 
-func (as *AutoSaver) Start() {
-	if as.timer != nil {
-		as.timer.Reset(as.duration)
-	} else {
-		as.timer = time.NewTimer(as.duration)
-	}
-
-	as.run()
-}
-
-func (as *AutoSaver) Stop() {
-	if as.isRunning {
-		as.stopChan <- struct{}{}
-	}
-
-	if !as.isStopped {
-		close(as.stopChan)
-		as.isStopped = true
-	}
-}
-
-func (as *AutoSaver) IsRunning() bool {
-	return as.isRunning
+// Stop saves the pending content and ignores later updates.
+func (as *AutoSaver) Stop() error {
+	as.mu.Lock()
+	as.stopped = true
+	as.mu.Unlock()
+	return as.Save()
 }

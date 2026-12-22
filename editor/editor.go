@@ -58,13 +58,17 @@ type (
 var errHighlightColor, _ = gvcolor.Hex2Color("#e74c3c")
 
 type TextEditor struct {
-	state        *gvcode.Editor
-	filename     string // for syntax highlight
+	state *gvcode.Editor
+	// originalHash is the digest of the file when it was read or saved last. It is
+	// guarded by autoSaver.Exclusive.
 	originalHash string
-	autoSaver    *AutoSaver
-	highlighter  *Highlighter
-	colorScheme  *syntax.ColorScheme
-	wrapLine     bool
+	// saveErr is the reason why the file could not be saved or reloaded, if any.
+	saveErr     atomic.Pointer[error]
+	filename    string // for syntax highlight
+	autoSaver   *AutoSaver
+	highlighter *Highlighter
+	colorScheme *syntax.ColorScheme
+	wrapLine    bool
 
 	contextMenu *menu.ContextMenu
 	//editorConf  *editor.EditorConf
@@ -251,7 +255,7 @@ func (me *TextEditor) LayoutStatus(gtx C, th *theme.Theme, srv *service.ServiceF
 
 func (me *TextEditor) update(gtx layout.Context, th *theme.Theme) {
 	if me.pendingExternalChange.Swap(false) {
-		me.checkExternalChanges()
+		me.autoSaver.Exclusive(me.checkExternalChanges)
 	}
 
 	colorScheme := th.Get("codeColorScheme").(string)
@@ -407,6 +411,7 @@ func (me *TextEditor) run(gtx layout.Context, id keymap.ID) {
 	case keymap.Save:
 		if me.state.Mode() != gvcode.ModeReadOnly {
 			me.onTextChanged()
+			me.autoSaver.Save()
 		}
 	case keymap.Find:
 		me.searchbar.Show(gtx)
@@ -519,6 +524,10 @@ func (me *TextEditor) updateStatusBar() {
 	} else {
 		me.status.Indentation = fmt.Sprintf("Tab: %d", size)
 	}
+	me.status.SaveErr = nil
+	if err := me.saveErr.Load(); err != nil {
+		me.status.SaveErr = *err
+	}
 	me.status.ReadOnly = me.state.Mode() == gvcode.ModeReadOnly
 
 	if me.status.Encoding == "" {
@@ -542,15 +551,19 @@ func (me *TextEditor) updateStatusBar() {
 }
 
 func (me *TextEditor) onTextChanged() {
-	if !me.autoSaver.IsRunning() {
-		me.autoSaver.Start()
-	}
-
-	me.autoSaver.Update()
+	me.autoSaver.Update(me.state.PrepareForSave(me.state.Text()))
 
 	if me.listeners.OnTextChange != nil {
 		me.listeners.OnTextChange()
 	}
+}
+
+func (me *TextEditor) setSaveErr(err error) {
+	if err == nil {
+		me.saveErr.Store(nil)
+		return
+	}
+	me.saveErr.Store(&err)
 }
 
 func (me *TextEditor) hasPendingChanges() bool {
@@ -601,31 +614,32 @@ func (me *TextEditor) ensureStatus() *EditorStatus {
 	return me.status
 }
 
+// checkExternalChanges reloads the file if it was modified by another program. It must not
+// run during a save, which would look like such a modification.
 func (me *TextEditor) checkExternalChanges() {
 	content, err := os.ReadFile(me.filename)
 	if err != nil {
-		me.ensureStatus().SaveErr = err
+		me.setSaveErr(err)
 		return
 	}
 
 	newHash := calcDigest(content)
 	if newHash == me.originalHash {
-		me.ensureStatus().SaveErr = nil
+		me.setSaveErr(nil)
 		return
 	}
 
-	status := me.ensureStatus()
 	if me.hasPendingChanges() {
-		status.SaveErr = errors.New("file changed on disk while editor has unsaved changes")
+		me.setSaveErr(errors.New("file changed on disk while editor has unsaved changes"))
 		return
 	}
 
 	if err := me.reloadContent(content, newHash); err != nil {
-		status.SaveErr = err
+		me.setSaveErr(err)
 		return
 	}
 
-	status.SaveErr = nil
+	me.setSaveErr(nil)
 }
 
 func (me *TextEditor) reloadContent(content []byte, hash string) error {
@@ -773,7 +787,7 @@ func (me *TextEditor) convertIndentation(kind gvcode.TabStyle, tabWidth int, tex
 }
 
 func (me *TextEditor) Close() error {
-	me.autoSaver.Stop()
+	me.autoSaver.Stop() // logs its error
 	me.highlighter.Close()
 	if me.srv != nil {
 		me.srv.EventBus().Unsubscribe(me)
@@ -794,7 +808,7 @@ func (me *TextEditor) Close() error {
 }
 
 func (te *TextEditor) SetupLsp(gtx layout.Context, client *lsp.Client) {
-	te.lspClient = client
+	te.autoSaver.Exclusive(func() { te.lspClient = client }) // a save notifies the client
 	maxSize := gtx.Constraints.Max
 	te.setupCompletion(image.Point{
 		X: min(gtx.Dp(unit.Dp(550)), maxSize.X),
@@ -905,63 +919,62 @@ func NewTextEditor(path string, showDiff bool, settings *settings.EditorSettings
 		)
 	}
 
+	ed.autoSaver = NewAutoSaver(time.Second*time.Duration(settings.AutoSaveInterval), ed.save)
+
+	ed.updateDiff()
+
+	return ed, nil
+}
+
+// save writes the content to the file. It is called by the auto saver, mostly in another
+// goroutine, so it must not access the state of the editor.
+func (ed *TextEditor) save(content string) error {
+	err := ed.writeFile([]byte(content))
+	ed.setSaveErr(err)
+	if err != nil {
+		if ed.srv != nil {
+			ed.srv.RefreshWindow() // show the error
+		}
+		return err
+	}
+
+	// On successful write, notify the LSP
+	if ed.lspClient != nil {
+		ed.lspClient.OnEditorSaved(ed.filename)
+	}
+	return nil
+}
+
+// writeFile overwrites the file, unless it was modified by another program.
+func (ed *TextEditor) writeFile(newContent []byte) error {
 	// Some file systems or file system watchers, like fswatch, might not
 	// pick up changes if they are batched together or if the file is not
 	// closed promptly after a write. For example, if you keep writing to
 	// the file without closing it, some file system watchers may not report
 	// the event until the file handle is closed or the write is flushed.
-	ed.autoSaver = NewAutoSaver(time.Second*time.Duration(settings.AutoSaveInterval), func() error {
-		file, err := os.OpenFile(path, os.O_RDWR, 0755)
-		if err != nil {
-			return err
-		}
+	file, err := os.OpenFile(ed.filename, os.O_RDWR, 0755)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
 
-		defer file.Close()
+	// detect changes before overwriting the file with editor buffer.
+	content, err := io.ReadAll(file)
+	if err != nil {
+		return err
+	}
+	if calcDigest(content) != ed.originalHash {
+		return errors.New("cannot save file as it has been edited elsewhere")
+	}
 
-		// detect changes before overwriting the file with editor buffer.
-		content, err := io.ReadAll(file)
-		if err != nil {
-			return err
-		}
-
-		status := ed.ensureStatus()
-		if newHash := calcDigest(content); newHash != ed.originalHash {
-			err := errors.New("cannot save file as it has beed edited elsewhere")
-			status.SaveErr = err
-			return err
-		} else {
-			status.SaveErr = nil
-		}
-
-		file.Truncate(0)
-		file.Seek(0, 0)
-
-		editorContent := []byte(ed.state.PrepareForSave(ed.state.Text()))
-
-		written, err := file.Write(editorContent)
-		// written, err := io.Copy(file, ed.state.Text())
-		if err != nil {
-			return err
-		}
-
-		if written != len(editorContent) {
-			return errors.New("write file error: partial write")
-		}
-
-		// update editor original hash
-		ed.originalHash = calcDigest(editorContent)
-
-		// On successful write, notify the LSP
-		if ed.lspClient != nil {
-			ed.lspClient.OnEditorSaved(ed.filename)
-		}
-
-		return nil
-	})
-
-	ed.updateDiff()
-
-	return ed, nil
+	if err := file.Truncate(0); err != nil {
+		return err
+	}
+	written, err := file.WriteAt(newContent, 0)
+	// Also after a partial write, so that the next save does not take it for a
+	// modification by another program.
+	ed.originalHash = calcDigest(newContent[:written])
+	return err
 }
 
 func calcDigest(content []byte) string {
