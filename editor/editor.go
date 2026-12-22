@@ -11,6 +11,7 @@ import (
 	"image"
 	"io"
 	"log"
+	"math"
 	"os"
 	"path/filepath"
 	"strings"
@@ -70,6 +71,7 @@ type TextEditor struct {
 	searchbar *TextSearchBar
 	xScroll   widget.Scrollbar
 	yScroll   widget.Scrollbar
+	swipe     swipe
 
 	// features relying on LSP.
 	lspClient *lsp.Client
@@ -146,6 +148,7 @@ func (me *TextEditor) layoutEditor(gtx C, th *theme.Theme, settings *settings.Ed
 							)
 
 							dims := me.state.Layout(gtx, th.Shaper)
+							me.layoutSwipe(gtx, dims.Size)
 
 							// draw overlay
 							me.state.PaintOverlay(gtx, me.hoverTips.Pos(), func(gtx layout.Context) layout.Dimensions {
@@ -273,7 +276,9 @@ func (me *TextEditor) update(gtx layout.Context, th *theme.Theme) {
 		me.state.Scroll(gtx, xScrollDist, yScrollDist)
 	}
 
+	scrollY := me.state.TextView().ScrollOff().Y
 	me.handleEvents(gtx)
+	me.updateSwipe(gtx, me.state.TextView().ScrollOff().Y-scrollY)
 
 	me.overviewRuler.SetLines(me.state.Lines())
 	me.updateDiagnostics()
@@ -353,7 +358,11 @@ func (me *TextEditor) handleEvents(gtx layout.Context) {
 			key.Filter{Focus: me.state, Name: "L", Required: key.ModShortcut},
 			key.Filter{Focus: me.state, Name: "W", Required: key.ModShortcut},
 			key.Filter{Focus: me.state, Name: ";", Required: key.ModShortcut},
-			pointer.Filter{Target: me, Kinds: pointer.Press},
+			pointer.Filter{
+				Target:  me,
+				Kinds:   pointer.Press | pointer.Scroll,
+				ScrollY: pointer.ScrollRange{Min: math.MinInt32, Max: math.MaxInt32},
+			},
 			key.Filter{Focus: me.state, Name: key.NameEscape},
 		)
 		if !ok {
@@ -362,7 +371,9 @@ func (me *TextEditor) handleEvents(gtx layout.Context) {
 
 		switch event := e.(type) {
 		case pointer.Event:
-			if event.Buttons.Contain(pointer.ButtonSecondary) {
+			if event.Kind == pointer.Scroll {
+				me.swipe.unusedY += event.Scroll.Y
+			} else if event.Buttons.Contain(pointer.ButtonSecondary) {
 				me.contextClickPos = event.Position
 			}
 		case key.Event:
