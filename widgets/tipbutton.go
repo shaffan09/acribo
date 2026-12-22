@@ -10,6 +10,7 @@ import (
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/op/clip"
+	"gioui.org/unit"
 	cmp "gioui.org/x/component"
 	"github.com/oligo/gioview/theme"
 )
@@ -44,6 +45,7 @@ type TipArea struct {
 }
 
 const (
+	tipMaxWidth              = unit.Dp(480)
 	tipAreaHoverDelay        = time.Millisecond * 500
 	tipAreaLongPressDuration = time.Millisecond * 1500
 	tipAreaFadeDuration      = time.Millisecond * 250
@@ -116,12 +118,11 @@ func (t *TipArea) Layout(gtx C, tip cmp.Tooltip, w layout.Widget) D {
 			event.Op(gtx.Ops, t)
 
 			originalMin := gtx.Constraints.Min
-			gtx.Constraints.Min = image.Point{}
 
 			if t.Visible() {
 				macro := op.Record(gtx.Ops)
 				tip.Bg = cmp.Interpolate(color.NRGBA{}, tip.Bg, t.VisibilityAnimation.Revealed(gtx))
-				dims := tip.Layout(gtx)
+				dims := layoutTip(gtx, tip)
 				call := macro.Stop()
 
 				xOffset := 0
@@ -152,6 +153,13 @@ func (t *TipArea) Layout(gtx C, tip cmp.Tooltip, w layout.Widget) D {
 	)
 }
 
+// layoutTip lays out the tooltip in a single line, which may be wider than the widget and
+// the panel around it.
+func layoutTip(gtx C, tip cmp.Tooltip) D {
+	gtx.Constraints = layout.Constraints{Max: image.Pt(gtx.Dp(tipMaxWidth), gtx.Dp(tipMaxWidth))}
+	return tip.Layout(gtx)
+}
+
 // TipIconButtonStyle lays out an IconButton with a tooltip configured.
 type TipIconButtonStyle struct {
 	cmp.Tooltip
@@ -163,6 +171,7 @@ func TipIconButton(th *theme.Theme, area *TipArea, label string) TipIconButtonSt
 	tip := cmp.PlatformTooltip(th.Theme, label)
 	tip.Bg = th.Fg
 	tip.Text.Color = th.Bg
+	tip.Text.MaxLines = 1
 	tip.Text.TextSize = th.TextSize * 0.9
 	return TipIconButtonStyle{
 		State:   area,
