@@ -109,7 +109,6 @@ type HomeView struct {
 	focusEditor bool
 	choosing    atomic.Bool
 	hasModal    bool
-	metric      unit.Metric
 }
 
 func (hv *HomeView) ID() string {
@@ -173,7 +172,6 @@ func (hv *HomeView) update(gtx C) {
 }
 
 func (hv *HomeView) Layout(gtx C, th *theme.Theme, deco *widget.Decorations, title string) layout.Dimensions {
-	hv.metric = gtx.Metric
 	hv.update(gtx)
 	widgets.FillBackground(gtx, th.Bg)
 

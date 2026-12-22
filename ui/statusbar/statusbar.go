@@ -140,15 +140,16 @@ func (s *StatusBar) Layout(gtx C, th *theme.Theme) D {
 		})
 	}
 
-	layout.Inset{Left: unit.Dp(12), Right: unit.Dp(8)}.Layout(gtx, func(gtx C) D {
+	inset := layout.Inset{Left: unit.Dp(12), Right: unit.Dp(8)}
+	row := func(gtx C) D {
+		gtx.Constraints.Min.Y = 0
 		return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(8))}.Layout(gtx,
 			layout.Rigid(func(gtx C) D {
 				gtx.Constraints.Min = image.Point{}
 				return s.gitStatusIndicator.Layout(gtx, th)
 			}),
 			layout.Flexed(1, func(gtx C) D {
-				gtx.Constraints.Min.Y = 0
-				return s.notification.Layout(gtx, th)
+				return widgets.Expand(gtx, func(gtx C) D { return s.notification.Layout(gtx, th) })
 			}),
 			layout.Rigid(func(gtx C) D {
 				gtx.Constraints.Min = image.Point{}
@@ -160,7 +161,8 @@ func (s *StatusBar) Layout(gtx C, th *theme.Theme) D {
 			button(&s.showChatBtn, chatIcon, i18n.Translate("AI Assistant"), keymap.ToggleAssistant),
 			button(&s.showConsoleBtn, consoleIcon, i18n.Translate("Console"), keymap.ToggleConsole),
 		)
-	})
+	}
+	inset.Layout(gtx, func(gtx C) D { return layout.W.Layout(gtx, row) })
 	return D{Size: size}
 }
 

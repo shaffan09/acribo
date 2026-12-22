@@ -46,6 +46,7 @@ func (b *IconButton) Layout(gtx C, th *theme.Theme, style IconButtonStyle) D {
 	if style.Size == 0 {
 		style.Size = unit.Dp(26)
 	}
+	gtx.Constraints.Min = image.Point{}
 
 	button := func(gtx C) D {
 		size := image.Pt(gtx.Dp(style.Size), gtx.Dp(style.Size))
@@ -130,20 +131,20 @@ func (s ButtonStyle) Layout(gtx C, th *theme.Theme, click *widget.Clickable) D {
 		}
 		return card.Layout(gtx, func(gtx C) D {
 			pointer.CursorPointer.Add(gtx.Ops)
+			gtx.Constraints.Min = image.Point{}
+			label := func(gtx C) D {
+				lb := material.Label(th.Theme, th.TextSize, s.Text)
+				lb.Color = fg
+				lb.Font.Weight = font.Medium
+				lb.MaxLines = 1
+				return lb.Layout(gtx)
+			}
+			if s.Icon == nil {
+				return label(gtx)
+			}
 			return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(6))}.Layout(gtx,
-				layout.Rigid(func(gtx C) D {
-					if s.Icon == nil {
-						return D{}
-					}
-					return s.Icon.Layout(gtx, fg, th.TextSize*1.1)
-				}),
-				layout.Rigid(func(gtx C) D {
-					lb := material.Label(th.Theme, th.TextSize, s.Text)
-					lb.Color = fg
-					lb.Font.Weight = font.Medium
-					lb.MaxLines = 1
-					return lb.Layout(gtx)
-				}),
+				layout.Rigid(func(gtx C) D { return s.Icon.Layout(gtx, fg, th.TextSize*1.1) }),
+				layout.Rigid(label),
 			)
 		})
 	})
@@ -155,8 +156,17 @@ var (
 	SuccessColor = color.NRGBA{R: 0x2f, G: 0xa3, B: 0x6b, A: 0xff}
 )
 
+var keyIcons = map[string]*icons.SvgIcon{
+	"⌘": icons.NewSvgIcon(icons.KeyCommand),
+	"⌥": icons.NewSvgIcon(icons.KeyOption),
+	"⇧": icons.NewSvgIcon(icons.KeyShift),
+	"⌃": icons.NewSvgIcon(icons.KeyControl),
+}
+
 // KeyCaps draws the keys of a shortcut.
 func KeyCaps(gtx C, th *theme.Theme, keys []string) D {
+	gtx.Constraints.Min = image.Point{}
+	height := gtx.Sp(th.TextSize * 0.85 * 1.35)
 	children := make([]layout.FlexChild, 0, len(keys))
 	for _, k := range keys {
 		children = append(children, layout.Rigid(func(gtx C) D {
@@ -166,12 +176,24 @@ func KeyCaps(gtx C, th *theme.Theme, keys []string) D {
 				Inset: layout.Inset{Top: unit.Dp(1), Bottom: unit.Dp(1), Left: unit.Dp(5), Right: unit.Dp(5)},
 			}
 			return card.Layout(gtx, func(gtx C) D {
-				gtx.Constraints.Min = image.Pt(minWidth-gtx.Dp(unit.Dp(10)), 0)
 				lb := material.Label(th.Theme, th.TextSize*0.85, k)
 				lb.Color = MutedColor(th)
 				lb.Alignment = text.Middle
 				lb.MaxLines = 1
-				return lb.Layout(gtx)
+
+				// All keys have the same height.
+				macro := op.Record(gtx.Ops)
+				var dims D
+				if icon := keyIcons[k]; icon != nil {
+					dims = icon.Layout(gtx, lb.Color, th.TextSize*0.8)
+				} else {
+					dims = lb.Layout(gtx)
+				}
+				call := macro.Stop()
+				size := image.Pt(max(dims.Size.X, minWidth-gtx.Dp(unit.Dp(10))), height)
+				defer op.Offset(size.Sub(dims.Size).Div(2)).Push(gtx.Ops).Pop()
+				call.Add(gtx.Ops)
+				return D{Size: size}
 			})
 		}))
 	}

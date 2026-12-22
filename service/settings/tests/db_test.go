@@ -11,7 +11,7 @@ import (
 
 func TestModelSave(t *testing.T) {
 	root := t.TempDir()
-	db := settings.NewSettingsForTest(root)
+	db := settings.NewSettingsForTest(root, nil)
 	general := db.General()
 
 	t.Log("general: ", general)
@@ -44,7 +44,7 @@ func TestModelSave(t *testing.T) {
 		t.Fatalf("Language = %q, want %q", persisted.Language, "cn/zh")
 	}
 
-	reloaded := settings.NewSettingsForTest(root)
+	reloaded := settings.NewSettingsForTest(root, nil)
 	if got := reloaded.General().Language; got != "cn/zh" {
 		t.Fatalf("reloaded Language = %q, want %q", got, "cn/zh")
 	}
@@ -52,7 +52,7 @@ func TestModelSave(t *testing.T) {
 }
 
 func TestModelGetDefault(t *testing.T) {
-	db := settings.NewSettingsForTest(t.TempDir())
+	db := settings.NewSettingsForTest(t.TempDir(), nil)
 	general := db.General()
 	typst := db.Typst()
 
@@ -68,7 +68,7 @@ func TestModelGetDefault(t *testing.T) {
 
 func TestGrammarSettings(t *testing.T) {
 	root := t.TempDir()
-	grammar := settings.NewSettingsForTest(root).Grammar()
+	grammar := settings.NewSettingsForTest(root, nil).Grammar()
 	if grammar.Enabled != "true" || grammar.SpellCheck != "true" || grammar.Dialect != "American" {
 		t.Fatalf("unexpected defaults: %+v", grammar)
 	}
@@ -80,7 +80,7 @@ func TestGrammarSettings(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	reloaded := settings.NewSettingsForTest(root).Grammar()
+	reloaded := settings.NewSettingsForTest(root, nil).Grammar()
 	if reloaded.Enabled != "false" || reloaded.SpellCheck != "false" || reloaded.Dialect != "British" {
 		t.Fatalf("settings are not kept: %+v", reloaded)
 	}

@@ -149,8 +149,9 @@ func (v *AgentChat) Layout(gtx C, th *theme.Theme) D {
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
 		layout.Flexed(1, func(gtx C) D { return v.layoutMessages(gtx, th, inset) }),
 		layout.Rigid(func(gtx C) D {
-			inset.Top, inset.Bottom = unit.Dp(8), unit.Dp(12)
-			return inset.Layout(gtx, func(gtx C) D {
+			// The rigid child is laid out first, so do not change the inset of the messages.
+			inputInset := layout.Inset{Top: unit.Dp(8), Bottom: unit.Dp(12), Left: padding, Right: padding}
+			return inputInset.Layout(gtx, func(gtx C) D {
 				return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
 					layout.Rigid(func(gtx C) D { return v.layoutPermission(gtx, th) }),
 					layout.Rigid(func(gtx C) D { return v.layoutInput(gtx, th) }),
@@ -338,7 +339,9 @@ func (v *AgentChat) layoutInput(gtx C, th *theme.Theme) D {
 			layout.Rigid(func(gtx C) D { return v.layoutContext(gtx, th) }),
 			layout.Rigid(func(gtx C) D {
 				return layout.Flex{Alignment: layout.End, Gap: gtx.Dp(unit.Dp(6))}.Layout(gtx,
-					layout.Flexed(1, func(gtx C) D { return v.configStyle.Layout(gtx, th) }),
+					layout.Flexed(1, func(gtx C) D {
+						return widgets.Expand(gtx, func(gtx C) D { return v.configStyle.Layout(gtx, th) })
+					}),
 					layout.Rigid(func(gtx C) D { return v.layoutUsage(gtx, th) }),
 					layout.Rigid(func(gtx C) D { return v.layoutSend(gtx, th) }),
 				)

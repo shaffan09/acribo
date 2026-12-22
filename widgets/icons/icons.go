@@ -248,3 +248,17 @@ func NewSvgIcon(iconData []byte) *SvgIcon {
 		state: newIcon(iconData),
 	}
 }
+
+// The modifier keys of macOS. They are drawn, as the fonts have different sizes for them.
+
+//go:embed lucide/key-command.svg
+var KeyCommand []byte
+
+//go:embed lucide/key-option.svg
+var KeyOption []byte
+
+//go:embed lucide/key-shift.svg
+var KeyShift []byte
+
+//go:embed lucide/key-control.svg
+var KeyControl []byte

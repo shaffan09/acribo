@@ -62,6 +62,7 @@ type chordState struct {
 type recorder struct {
 	active  bool
 	started bool
+	focused bool
 	command keymap.ID
 	// index is the shortcut to replace, or -1 to add one.
 	index int
@@ -136,14 +137,9 @@ func (v *ShortcutsView) updateRecorder(gtx C) {
 	for {
 		e, ok := gtx.Event(filters...)
 		if !ok {
-			return
+			break
 		}
 		switch e := e.(type) {
-		case key.FocusEvent:
-			if !e.Focus && len(r.conflicts) == 0 {
-				v.recorder = recorder{}
-				return
-			}
 		case key.Event:
 			if e.State != key.Press {
 				continue
@@ -171,6 +167,14 @@ func (v *ShortcutsView) updateRecorder(gtx C) {
 			}
 		}
 	}
+
+	// A new handler gets an event that it is not focused, so the events are not used here.
+	focused := gtx.Focused(r)
+	if r.focused && !focused && len(r.conflicts) == 0 {
+		v.recorder = recorder{}
+		return
+	}
+	r.focused = focused
 }
 
 func (v *ShortcutsView) update(gtx C) {
@@ -314,7 +318,7 @@ func (v *ShortcutsView) layoutRow(gtx C, th *theme.Theme, cmd keymap.Command) D 
 		gtx.Constraints.Min = image.Pt(gtx.Constraints.Max.X, 0)
 		return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
 			layout.Rigid(func(gtx C) D {
-				gtx.Constraints.Min.Y = gtx.Dp(unit.Dp(28))
+				gtx.Constraints.Min.Y = 0
 				return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(4))}.Layout(gtx,
 					layout.Flexed(1, func(gtx C) D {
 						return material.Label(th.Theme, th.TextSize, i18n.Translate(cmd.Title)).Layout(gtx)

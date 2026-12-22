@@ -24,7 +24,28 @@ To run the app locally, you must
 
 Spelling and grammar of English text in `.typ`, `.md` and `.txt` files is checked by [Harper](https://github.com/automattic/harper), which runs locally.
 To enable it, install Harper in *Settings > Grammar*, or provide the `harper-ls` executable in the same ways as `tinymist`.
-Hover over an underlined word, or press `Ctrl+;` (`Cmd+;` on macOS) to see the suggestions.
+Hover over an underlined word, or press `Ctrl+.` (`Cmd+.` on macOS) to see the suggestions.
+
+### Layout and keyboard shortcuts
+
+The file explorer can be moved to the left or right side of the window. The AI assistant can be docked at either side, or opened in a tab.
+Change both in *Settings > General*, with the menus of the panels, or with the command palette.
+
+| Command | macOS | Windows and Linux |
+| --- | --- | --- |
+| Search files and text | `Cmd+P`, `Cmd+K` | `Ctrl+P`, `Ctrl+K` |
+| Search text in the project | `Cmd+Shift+F` | `Ctrl+Shift+F` |
+| Show all commands | `Cmd+Shift+P`, `F1` | `Ctrl+Shift+P`, `F1` |
+| Open a file or folder | `Cmd+O` | `Ctrl+O` |
+| File explorer | `Cmd+Shift+E` | `Ctrl+Shift+E` |
+| Outline | `Cmd+Shift+O` | `Ctrl+Shift+O` |
+| Show or hide the sidebar | `Cmd+B` | `Ctrl+B` |
+| AI assistant | `Cmd+L` | `Ctrl+L` |
+| Preview | `Cmd+Shift+V` | `Ctrl+Shift+V` |
+| Console | `Cmd+J` | `Ctrl+J` |
+| Settings | `Cmd+,` | `Ctrl+,` |
+
+All shortcuts can be changed in *Settings > Keyboard Shortcuts*. In the chat, press `Enter` to send a message and `Shift+Enter` to start a new line.
 
 ## Build
 

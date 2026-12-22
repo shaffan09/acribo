@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
+	"strings"
 
 	"gioui.org/font"
 	"gioui.org/layout"
@@ -135,7 +136,7 @@ func (g *GeneralView) Layout(gtx C, th *theme.Theme) D {
 	if !g.isInitialized {
 		g.externalTypstInput.SetText(g.setting.ExternalTypst)
 		g.externalTinymistInput.SetText(g.setting.ExternalTinymist)
-		g.langPref.Value = g.setting.Language
+		g.langPref.Value = strings.ToLower(g.setting.Language)
 		g.textSizeInput = form.NewFloatBinder(float32(g.setting.TextSize), []float32{10, 18})
 		g.typeface.SetText(string(g.setting.TypeFace))
 		g.themeChoice.Value = string(g.setting.Theme)

@@ -42,7 +42,7 @@ var (
 	panelLeftIcon  = icons.NewSvgIcon(icons.PanelLeft)
 	panelRightIcon = icons.NewSvgIcon(icons.PanelRight)
 	panelTabIcon   = icons.NewSvgIcon(icons.PanelTop)
-	settingsIcon   = icons.NewSvgIcon(icons.Settings)
+	settingsIcon   = icons.NewSvgIcon(icons.Cog)
 	retryIcon      = icons.NewSvgIcon(icons.RotateCcw)
 )
 
@@ -300,6 +300,7 @@ func (p *Panel) layoutHeader(gtx C, th *theme.Theme, docked bool) D {
 		layout.Rigid(func(gtx C) D { return chatIcon.Layout(gtx, th.ContrastBg, th.TextSize*1.1) }),
 		layout.Flexed(1, func(gtx C) D {
 			return layout.Inset{Left: unit.Dp(6)}.Layout(gtx, func(gtx C) D {
+				gtx.Constraints.Min.X = gtx.Constraints.Max.X
 				lb := material.Label(th.Theme, th.TextSize, title)
 				lb.Font.Weight = font.SemiBold
 				lb.MaxLines = 1

@@ -22,7 +22,7 @@ const RailWidth = unit.Dp(44)
 var (
 	searchIcon     = icons.NewSvgIcon(icons.Search)
 	pkgManagerIcon = icons.NewSvgIcon(icons.PackageOpen)
-	settingsIcon   = icons.NewSvgIcon(icons.Settings)
+	settingsIcon   = icons.NewSvgIcon(icons.Cog)
 	userIcon       = icons.NewSvgIcon(icons.User)
 )
 

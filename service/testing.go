@@ -11,7 +11,7 @@ import (
 // the network. It must not be used by other code than tests.
 func NewServiceForTest(ctx context.Context, rootDir string) (*ServiceFacade, error) {
 	eventbus := bus.NewEventBus(ctx, false)
-	st := settings.NewSettingsForTest(rootDir)
+	st := settings.NewSettingsForTest(rootDir, eventbus)
 
 	general := st.General()
 	general.RootDir = rootDir

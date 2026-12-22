@@ -9,7 +9,6 @@ import (
 	"gioui.org/op/clip"
 	"gioui.org/op/paint"
 	"gioui.org/unit"
-	"gioui.org/x/component"
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 )
@@ -25,10 +24,10 @@ const (
 // the themes.
 
 // MutedColor is for secondary text and icons.
-func MutedColor(th *theme.Theme) color.NRGBA { return misc.WithAlpha(th.Fg, 0xa8) }
+func MutedColor(th *theme.Theme) color.NRGBA { return misc.WithAlpha(th.Fg, 0xc4) }
 
 // FaintColor is for hints and placeholders.
-func FaintColor(th *theme.Theme) color.NRGBA { return misc.WithAlpha(th.Fg, 0x78) }
+func FaintColor(th *theme.Theme) color.NRGBA { return misc.WithAlpha(th.Fg, 0x94) }
 
 // LineColor is for borders and separators.
 func LineColor(th *theme.Theme) color.NRGBA { return misc.WithAlpha(th.Fg, 0x20) }
@@ -55,8 +54,14 @@ func StrokeRounded(gtx C, size image.Point, radius, width unit.Dp, stroke color.
 
 // Shadow draws the shadow of a floating element.
 func Shadow(gtx C, size image.Point, radius unit.Dp) {
-	gtx.Constraints.Min = size
-	component.Shadow(radius, unit.Dp(8)).Layout(gtx)
+	const layers = 10
+	for i := range layers {
+		// The layers are stacked, so the shadow gets darker towards the element.
+		spread := gtx.Dp(unit.Dp(18)) * (layers - i) / layers
+		rect := image.Rectangle{Max: size}.Inset(-spread).Add(image.Pt(0, gtx.Dp(unit.Dp(6))))
+		rr := clip.UniformRRect(rect, gtx.Dp(radius)+spread)
+		paint.FillShape(gtx.Ops, color.NRGBA{A: 5}, rr.Op(gtx.Ops))
+	}
 }
 
 // CardStyle draws a background and an optional border around a widget.
@@ -103,9 +108,22 @@ func PanelHeader(gtx C, th *theme.Theme, bg color.NRGBA, inset layout.Inset, w l
 
 	gtx.Constraints = layout.Exact(image.Pt(size.X, size.Y-line))
 	inset.Layout(gtx, func(gtx C) D {
-		return layout.W.Layout(gtx, w)
+		return layout.W.Layout(gtx, func(gtx C) D {
+			// Otherwise a row passes the height to its children, which are aligned at the top.
+			gtx.Constraints.Min.Y = 0
+			return w(gtx)
+		})
 	})
 	return D{Size: size}
+}
+
+// Expand uses the available width for w, so that the following widgets are at the end of
+// the row.
+func Expand(gtx C, w layout.Widget) D {
+	gtx.Constraints.Min.X = 0
+	dims := w(gtx)
+	dims.Size.X = max(dims.Size.X, gtx.Constraints.Max.X)
+	return dims
 }
 
 // Flow lays out widgets in rows, and starts a new row if there is no space left.

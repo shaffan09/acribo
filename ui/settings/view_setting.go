@@ -11,7 +11,6 @@ import (
 
 	"looz.ws/typstify/i18n"
 	"looz.ws/typstify/service"
-	"looz.ws/typstify/utils"
 	"looz.ws/typstify/widgets"
 )
 
@@ -91,7 +90,9 @@ func (sv *SettingsView) Layout(gtx layout.Context, th *theme.Theme) layout.Dimen
 			list.Axis = layout.Vertical
 			style := material.List(th.Theme, list)
 			style.AnchorStrategy = material.Overlay
-			style.ScrollbarStyle = utils.MakeScrollbar(th.Theme, &list.Scrollbar, widgets.LineColor(th))
+			style.Indicator.MinorWidth = unit.Dp(6)
+			style.Indicator.Color = widgets.LineColor(th)
+			style.Indicator.HoverColor = widgets.FaintColor(th)
 			return style.Layout(gtx, 1, func(gtx C, _ int) D {
 				inset := layout.Inset{Top: unit.Dp(20), Bottom: unit.Dp(40), Left: unit.Dp(16), Right: unit.Dp(24)}
 				return inset.Layout(gtx, func(gtx C) D { return sv.layoutPage(gtx, th) })

@@ -250,9 +250,8 @@ func (tn *FileTreeNav) LayoutHeader(gtx C, th *theme.Theme) D {
 
 	children := []layout.FlexChild{
 		layout.Flexed(1, func(gtx C) D {
-			gtx.Constraints.Min.X = 0
 			tn.projectMenu.Width = unit.Dp(300)
-			return tn.projectMenu.Layout(gtx, th, func(gtx C) D {
+			button := func(gtx C) D {
 				inset := layout.Inset{Top: unit.Dp(4), Bottom: unit.Dp(4), Left: unit.Dp(6), Right: unit.Dp(4)}
 				return widgets.Row(gtx, th, &tn.projectBtn, false, inset, func(gtx C) D {
 					return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
@@ -268,7 +267,10 @@ func (tn *FileTreeNav) LayoutHeader(gtx C, th *theme.Theme) D {
 						}),
 					)
 				})
-			}, tn.projectItems())
+			}
+			return widgets.Expand(gtx, func(gtx C) D {
+				return tn.projectMenu.Layout(gtx, th, button, tn.projectItems())
+			})
 		}),
 	}
 	if tn.tree != nil {
