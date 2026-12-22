@@ -62,7 +62,7 @@ func TestValidateRejectsKeysForTyping(t *testing.T) {
 }
 
 func TestBindTakesChordFromOtherCommand(t *testing.T) {
-	km := keymap.New(nil)
+	km := keymap.New(map[string][]string{"search.files": {"mod+p", "mod+k"}})
 	var saved map[string][]string
 	km.OnChange(func(overrides map[string][]string) error {
 		saved = overrides
@@ -147,7 +147,7 @@ func TestPressed(t *testing.T) {
 func TestTwoKeys(t *testing.T) {
 	var router input.Router
 	now := time.Now()
-	km := keymap.New(nil)
+	km := keymap.New(map[string][]string{"search.files": {"mod+p", "mod+k"}})
 	tag := new(int)
 	frame := func(events ...key.Event) (keymap.ID, []keymap.ID) {
 		for _, e := range events {
@@ -196,11 +196,20 @@ func TestTwoKeys(t *testing.T) {
 		}
 	}
 
-	// Without a second key, the first one is a shortcut.
+	// Without a second key, the first one is a shortcut if it is bound.
 	press("K", key.ModShortcut)
 	now = now.Add(time.Second)
 	if got, _ := frame(); got != keymap.SearchFiles {
 		t.Errorf("got %q after the timeout", got)
+	}
+	km.SetOverrides(nil)
+	press("K", key.ModShortcut)
+	now = now.Add(5 * time.Second)
+	if got, _ := frame(); got != "" {
+		t.Errorf("the first key runs %q by default", got)
+	}
+	if _, waiting := km.Waiting(); waiting {
+		t.Error("still waiting after the timeout")
 	}
 }
 

@@ -73,16 +73,18 @@ func TestShortcutsOpenPanels(t *testing.T) {
 		}
 	}
 
-	// Both common shortcuts open the search, and the same one closes it.
-	for _, name := range []key.Name{"P", "K"} {
-		a.press(name, key.ModShortcut)
-		a.advance(time.Second) // Cmd+K waits for a second key
-		a.paletteIs(search.Files)
-		a.press(name, key.ModShortcut)
-		a.advance(time.Second)
-		if _, visible := a.PaletteMode(); visible {
-			t.Fatalf("Mod+%s did not close the search", name)
-		}
+	// The same shortcut opens and closes the search.
+	a.press("P", key.ModShortcut)
+	a.paletteIs(search.Files)
+	a.press("P", key.ModShortcut)
+	if _, visible := a.PaletteMode(); visible {
+		t.Fatal("Mod+P did not close the search")
+	}
+	// Mod+K is only the first key of other shortcuts.
+	a.press("K", key.ModShortcut)
+	a.advance(5 * time.Second)
+	if _, visible := a.PaletteMode(); visible {
+		t.Fatal("Mod+K opened the search")
 	}
 	a.shortcut(keymap.CommandPalette)
 	a.paletteIs(search.Commands)

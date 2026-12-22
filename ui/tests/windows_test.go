@@ -58,6 +58,11 @@ func TestSecondKeyFallback(t *testing.T) {
 	a := newAppUI(t)
 	dir := a.openProject(thesis)
 	a.openFile("main.typ")
+	search1, search2 := keymap.Chord{Name: "P", Modifiers: key.ModShortcut}, keymap.Chord{Name: "K", Modifiers: key.ModShortcut}
+	if err := a.srv.Keymap().Bind(keymap.SearchFiles, search1, search2); err != nil {
+		t.Fatal(err)
+	}
+	a.frame()
 
 	// Search opens if no second key is pressed.
 	a.press("K", key.ModShortcut)

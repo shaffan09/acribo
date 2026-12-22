@@ -86,7 +86,7 @@ func wrapChord() string {
 }
 
 var commands = []Command{
-	{SearchFiles, "Search", "Search Files", Global, []string{"mod+p", "mod+k"}},
+	{SearchFiles, "Search", "Search Files", Global, []string{"mod+p"}},
 	{SearchText, "Search", "Search Text in Project", Global, []string{"mod+shift+f"}},
 	{CommandPalette, "Search", "Show All Commands", Global, []string{"mod+shift+p", "f1"}},
 

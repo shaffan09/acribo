@@ -33,7 +33,7 @@ Change both in *Settings > General*, with the menus of the panels, or with the c
 
 | Command | macOS | Windows and Linux |
 | --- | --- | --- |
-| Search files and text | `Cmd+P`, `Cmd+K` | `Ctrl+P`, `Ctrl+K` |
+| Search files and text | `Cmd+P` | `Ctrl+P` |
 | Search text in the project | `Cmd+Shift+F` | `Ctrl+Shift+F` |
 | Show all commands | `Cmd+Shift+P`, `F1` | `Ctrl+Shift+P`, `F1` |
 | Open a file or folder | `Cmd+O` | `Ctrl+O` |
@@ -48,7 +48,7 @@ Change both in *Settings > General*, with the menus of the panels, or with the c
 | Console | `Cmd+J` | `Ctrl+J` |
 | Settings | `Cmd+,` | `Ctrl+,` |
 
-Each window has its own project. A project which is already open in another window is shown there. As `Cmd+K` is also the first key of `Cmd+K F`, it opens the search after a short delay, while `Cmd+P` opens it immediately.
+Each window has its own project. A project which is already open in another window is shown there.
 
 All shortcuts can be changed in *Settings > Keyboard Shortcuts*. In the chat, press `Enter` to send a message and `Shift+Enter` to start a new line.
 

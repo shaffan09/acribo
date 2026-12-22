@@ -11,7 +11,7 @@ import (
 
 const (
 	// fallbackDelay is the time to wait for the second key if the first one is a shortcut
-	// too, like Cmd+K and Cmd+K F.
+	// too, e.g. if the user binds a command to Cmd+K in addition to Cmd+K F.
 	fallbackDelay = 500 * time.Millisecond
 	// secondKeyTimeout is the time to wait for the second key otherwise.
 	secondKeyTimeout = 3 * time.Second
