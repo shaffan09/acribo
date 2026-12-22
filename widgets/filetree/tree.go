@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	"gioui.org/f32"
 	"gioui.org/io/clipboard"
@@ -68,7 +69,7 @@ type TreeView struct {
 	// node currently being dropped to
 	currentDropTarget *FileNode
 
-	pendingRebuild bool
+	pendingRebuild atomic.Bool
 	pointerEntered bool
 	dndInited      bool
 	isEditingNode  bool
@@ -93,13 +94,14 @@ func NewTreeView(rootNode *FileNode) *TreeView {
 	}
 
 	t := &TreeView{
-		root:           rootNode,
-		states:         make(map[string]*NodeState),
-		visibleNodes:   make([]FlatNode, 0),
-		pendingRebuild: true,
-		contextMenu:    menu.NewContextMenu(),
-		fsWatcher:      fsWatcher,
+		root:         rootNode,
+		states:       make(map[string]*NodeState),
+		visibleNodes: make([]FlatNode, 0),
+		contextMenu:  menu.NewContextMenu(),
+		fsWatcher:    fsWatcher,
 	}
+
+	t.pendingRebuild.Store(true)
 
 	// Root should start expanded so children are visible initially.
 	rootState := t.GetState(rootNode.Path)
@@ -206,9 +208,8 @@ func (t *TreeView) droppable() bool {
 func (t *TreeView) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
 	t.update(gtx)
 
-	if t.pendingRebuild {
+	if t.pendingRebuild.Swap(false) {
 		t.Rebuild()
-		t.pendingRebuild = false
 	}
 
 	// drop target
@@ -274,7 +275,7 @@ func (t *TreeView) layout(gtx layout.Context, th *theme.Theme, dropTarget *FileN
 			t.statesLock.Lock()
 			t.states[flatNode.Node.Path] = state
 			t.statesLock.Unlock()
-			t.pendingRebuild = true
+			t.pendingRebuild.Store(true)
 
 			// Update tree selection to track the renamed node.
 			if t.selectedNode != nil && t.selectedNode != flatNode.Node {
@@ -500,7 +501,7 @@ func (t *TreeView) CreateChild(gtx layout.Context, parent *FileNode, kind explor
 	nodeState := t.GetState(parent.Path)
 	nodeState.Expanded = true
 	// Trigger a rebuild
-	t.pendingRebuild = true
+	t.pendingRebuild.Store(true)
 	return nil
 }
 
@@ -534,7 +535,7 @@ func (t *TreeView) Remove(node *FileNode) {
 	if t.selectedNode == node {
 		t.selectedNode = nil
 	}
-	t.pendingRebuild = true
+	t.pendingRebuild.Store(true)
 }
 
 // onPasteInit init the paste process by executing a clipboard.ReadCmd command,
@@ -600,7 +601,7 @@ func (t *TreeView) OnPaste(paths []string, dest *FileNode) error {
 		}
 
 		// trigger a rebuild
-		t.pendingRebuild = true
+		t.pendingRebuild.Store(true)
 	}
 
 	return nil
@@ -693,7 +694,7 @@ func (t *TreeView) expandSelected() {
 	}
 	if state := t.GetState(t.selectedNode.Path); !state.Expanded {
 		state.Expanded = true
-		t.pendingRebuild = true
+		t.pendingRebuild.Store(true)
 		return
 	}
 	t.moveSelection(1)
@@ -705,7 +706,7 @@ func (t *TreeView) collapseSelected() {
 	}
 	if state := t.GetState(t.selectedNode.Path); t.selectedNode.IsDir() && state.Expanded {
 		state.Expanded = false
-		t.pendingRebuild = true
+		t.pendingRebuild.Store(true)
 		return
 	}
 	if parent := t.selectedNode.Parent; parent != nil && parent != t.root {
@@ -723,7 +724,7 @@ func (t *TreeView) CollapseAll() {
 		state.Expanded = path == t.root.Path
 	}
 	t.statesLock.Unlock()
-	t.pendingRebuild = true
+	t.pendingRebuild.Store(true)
 }
 
 // Focus moves the keyboard focus to the tree.
@@ -751,7 +752,7 @@ func (t *TreeView) Reveal(path string) {
 	}
 
 	t.Rebuild()
-	t.pendingRebuild = false
+	t.pendingRebuild.Store(false)
 	t.setSelected(node)
 	if idx := t.selectedIndex(); idx >= 0 {
 		t.scrollTo(idx)
@@ -784,7 +785,7 @@ func (t *TreeView) OnSelect(fileNode *FileNode) {
 		state.Expanded = fileNode.IsDir() && !state.Expanded
 
 		if fileNode.IsDir() {
-			t.pendingRebuild = true
+			t.pendingRebuild.Store(true)
 		}
 
 		if !fileNode.IsDir() && t.OnFileSelectedFunc != nil {
@@ -885,14 +886,14 @@ func (t *TreeView) OnDropped(destNode *FileNode, sourcePath string) {
 		t.OnDropConfirmFunc(sourcePath, destNode, func() {
 			err := moveNode(sourcePath, destNode)
 			if err == nil {
-				t.pendingRebuild = true
+				t.pendingRebuild.Store(true)
 				t.deleteState(sourcePath)
 			}
 		})
 	} else {
 		err := moveNode(sourcePath, destNode)
 		if err == nil {
-			t.pendingRebuild = true
+			t.pendingRebuild.Store(true)
 			t.deleteState(sourcePath)
 		}
 	}
@@ -1000,19 +1001,19 @@ func (t *TreeView) watchFSEvents(onFsEvent func(fsnotify.Event)) {
 
 func (t *TreeView) handleFsEvent(event fsnotify.Event) {
 	if event.Op.Has(fsnotify.Create) {
-		t.pendingRebuild = true
+		t.pendingRebuild.Store(true)
 	}
 
 	if event.Op.Has(fsnotify.Remove) {
-		t.pendingRebuild = true
+		t.pendingRebuild.Store(true)
 	}
 
 	if event.Op.Has(fsnotify.Write) {
-		t.pendingRebuild = true
+		t.pendingRebuild.Store(true)
 	}
 
 	if event.Op.Has(fsnotify.Rename) {
-		t.pendingRebuild = true
+		t.pendingRebuild.Store(true)
 	}
 
 }
