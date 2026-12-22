@@ -18,6 +18,13 @@ func NewWebView() *WebView {
 func (wv *WebView) Navigate(url string) {
 }
 
+func (wv *WebView) Execute(script string) {
+}
+
+func (wv *WebView) Messages(gtx layout.Context) []string {
+	return nil
+}
+
 func (wv *WebView) Destroy(gtx layout.Context) {
 }
 

@@ -9,6 +9,7 @@ import (
 	"os"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/coder/acp-go-sdk"
@@ -49,6 +50,8 @@ type ServiceFacade struct {
 	mcpServer          *agent.McpServer // the built-in mcp server
 
 	currentProjectDir string
+	// sourceJump is the last click in the preview which is not handled yet.
+	sourceJump atomic.Pointer[lsp.SourceJump]
 
 	// Window layout metrics for native webview positioning.
 	// Set by the home view each frame.
@@ -242,6 +245,11 @@ func (s *ServiceFacade) SetProjectDir(dir string) {
 		client.SetServreLogStreamer(io.Discard)
 	}
 	client.OnCompileStatusChanged(s.RefreshWindow)
+	s.sourceJump.Store(nil)
+	client.OnSourceJump(func(jump lsp.SourceJump) {
+		s.sourceJump.Store(&jump)
+		s.RefreshWindow()
+	})
 
 	s.grammarSrv.Start(s.currentProjectDir, s.settings.Grammar())
 
@@ -285,6 +293,12 @@ func (s *ServiceFacade) RestartPreview(ctx context.Context, onFinish func()) {
 				PartialRender: s.settings.Lsp().EnablePartialRenderPreview,
 			}, onFinish)
 	}()
+}
+
+// TakeSourceJump returns the source position of the last click in the preview, or nil
+// if there is no new one.
+func (s *ServiceFacade) TakeSourceJump() *lsp.SourceJump {
+	return s.sourceJump.Swap(nil)
 }
 
 func (s *ServiceFacade) PreviewService() *lsp.PreviewService {

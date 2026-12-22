@@ -236,7 +236,8 @@ func (me *TextEditor) LayoutStatus(gtx C, th *theme.Theme, srv *service.ServiceF
 			return me.layoutGrammarStatus(gtx, th)
 		}),
 		layout.Rigid(func(gtx C) D {
-			return me.status.Layout(gtx, th, me, srv)
+			// It can be laid out before the first update of the editor.
+			return me.ensureStatus().Layout(gtx, th, me, srv)
 		}),
 	)
 }
@@ -640,6 +641,37 @@ func (me *TextEditor) SelectedText() string {
 func (me *TextEditor) NavigateToLine(line, col int) {
 	off, _ := me.state.ConvertPos(line, col)
 	me.state.SetCaret(off, off)
+}
+
+// RevealLine moves the caret like NavigateToLine. If the caret is outside of the visible
+// text, it is scrolled to one third of the height of the editor, or as close as the start
+// and the end of the text allow, so that the text around it can be read.
+func (me *TextEditor) RevealLine(line, col int) {
+	me.NavigateToLine(line, col)
+
+	view := me.state.TextView()
+	height := view.Viewport().Dy()
+	pos, ascent, descent := view.CaretInfo()
+	if pos.Y-ascent < 0 || pos.Y+descent > height {
+		view.ScrollRel(0, pos.Y-height/3)
+	}
+}
+
+// Text returns the content of the editor.
+func (me *TextEditor) Text() string {
+	return me.state.Text()
+}
+
+// TextAroundCaret returns up to size characters before and after the caret.
+func (me *TextEditor) TextAroundCaret(size int) (before, after string) {
+	caret, _ := me.state.Selection()
+	return me.state.ReadTextBetween(max(caret-size, 0), caret),
+		me.state.ReadTextBetween(caret, min(caret+size, me.state.Len()))
+}
+
+// Focus requests the keyboard focus for the editor.
+func (me *TextEditor) Focus(gtx layout.Context) {
+	gtx.Execute(key.FocusCmd{Tag: me.state})
 }
 
 // Let the LSP server(tinymist) detect the focused file.

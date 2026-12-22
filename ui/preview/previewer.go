@@ -2,12 +2,19 @@ package preview
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
 	"log"
+	"net/url"
 	"runtime"
+	"strings"
+	"time"
 
 	"gioui.org/f32"
 	"gioui.org/layout"
+	"gioui.org/op"
 	"gioui.org/unit"
+	"github.com/inkeliz/giohyperlink"
 	"github.com/oligo/gioview/theme"
 
 	"looz.ws/typstify/lsp"
@@ -29,6 +36,98 @@ type Previewer struct {
 	webview        *WebView
 	previewMode    lsp.PreviewMode
 	destroyPending bool // true when webview should be destroyed on next layout
+
+	// KeepPage prevents views from reloading the page when they are resumed. It is set
+	// while the view is switched because of a click in the preview.
+	KeepPage bool
+	// click is the last click in the preview, at clickedAt. It is waiting until Tinymist
+	// has reported the source position.
+	click     *clickMessage
+	clickedAt time.Time
+	waiting   bool
+}
+
+const (
+	// resolveTimeout is the time to wait for the source position of a click.
+	resolveTimeout = 400 * time.Millisecond
+	// clickLifetime limits how long a click is applied to reported positions.
+	clickLifetime = 2 * time.Second
+)
+
+// Update handles messages of the preview. It has to be called before ResolveJump.
+func (p *Previewer) Update(gtx layout.Context) {
+	if p.webview == nil {
+		return
+	}
+
+	for _, raw := range p.webview.Messages(gtx) {
+		var msg clickMessage
+		if err := json.Unmarshal([]byte(raw), &msg); err != nil {
+			log.Println("invalid message from preview: ", err)
+			continue
+		}
+		if msg.Type == messageOpen {
+			openURL(msg.URL)
+			continue
+		}
+		p.click = &msg
+		p.clickedAt = gtx.Now
+		p.waiting = msg.Type == messageClick
+	}
+
+	if !p.waiting {
+		return
+	}
+	if deadline := p.clickedAt.Add(resolveTimeout); gtx.Now.Before(deadline) {
+		gtx.Execute(op.InvalidateCmd{At: deadline})
+		return
+	}
+	// Let the page look for another text with a known source position.
+	p.waiting = false
+	p.webview.Execute(fmt.Sprintf("globalThis.__typstifySync?.unresolved(%d)", p.click.ID))
+	gtx.Execute(op.InvalidateCmd{})
+}
+
+// ResolveJump returns a function which refines the source position reported by
+// Tinymist to the position that was clicked.
+func (p *Previewer) ResolveJump(now time.Time, jump lsp.SourceJump) func(text string) (line, col int) {
+	p.waiting = false
+	click := p.click
+	if click == nil || now.Sub(p.clickedAt) > clickLifetime {
+		click = &clickMessage{Type: messageClick}
+	}
+
+	return func(text string) (int, int) {
+		return click.resolve(text, jump.Line, jump.Column)
+	}
+}
+
+// SetCaret shows the caret of the editor in the preview, given the text around it.
+// Tinymist has to be asked for its position too, see [lsp.PreviewService.ScrollToSource].
+func (p *Previewer) SetCaret(before, after string) {
+	if p.webview == nil {
+		return
+	}
+
+	args, err := json.Marshal([]string{before, after})
+	if err != nil {
+		return
+	}
+	p.webview.Execute(fmt.Sprintf("globalThis.__typstifySync?.setCaret(...%s)", args))
+}
+
+func openURL(link string) {
+	u, err := url.Parse(link)
+	if err != nil {
+		return
+	}
+
+	switch strings.ToLower(u.Scheme) {
+	case "http", "https", "mailto":
+		if err := giohyperlink.Open(link); err != nil {
+			log.Printf("error: opening hyperlink: %v, url: %s", err, link)
+		}
+	}
 }
 
 func NewPreviewer(srv *service.ServiceFacade) *Previewer {

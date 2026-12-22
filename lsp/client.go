@@ -42,6 +42,7 @@ type Client struct {
 
 	compileStatus   atomic.Pointer[CompileStatus]
 	onCompileStatus atomic.Pointer[func()]
+	onSourceJump    atomic.Pointer[func(SourceJump)]
 
 	// The hooks below customize the client for servers other than Tinymist. They must
 	// be set before the client is started, and are called from the LSP connection
@@ -178,12 +179,14 @@ func (c *Client) buildInitOptions(setting *settings.Settings) map[string]any {
 			"enabled": false,
 			"when":    "onType",
 		},
-		"compileStatus":  "enable",
-		"rootPath":       c.server.Workspace(),
-		"fontPaths":      fontPaths,
-		"systemFonts":    typstSettings.IgnoreSystemFonts == 0,
-		"syntaxOnly":     syntaxOnly,
-		"typstExtraArgs": typstExtraArgs,
+		"compileStatus": "enable",
+		// report clicks in the preview by rpcMethodScrollSource.
+		"customizedShowDocument": true,
+		"rootPath":               c.server.Workspace(),
+		"fontPaths":              fontPaths,
+		"systemFonts":            typstSettings.IgnoreSystemFonts == 0,
+		"syntaxOnly":             syntaxOnly,
+		"typstExtraArgs":         typstExtraArgs,
 	}
 
 	return opts
@@ -422,6 +425,21 @@ func (c *Client) Handle(ctx context.Context, req *jsonrpc2.Request) (interface{}
 		if fn := c.onCompileStatus.Load(); fn != nil {
 			(*fn)()
 		}
+	case rpcMethodScrollSource:
+		jump, err := parseScrollSource(req.Params)
+		if err != nil {
+			c.logger.Error("Failed to parse scrollSource", "error", err)
+			return nil, err
+		}
+		c.notifySourceJump(jump)
+	case protocol.RPCMethodShowDocument:
+		jump, err := parseShowDocument(req.Params)
+		if err != nil {
+			c.logger.Error("Failed to parse ShowDocumentParams", "error", err)
+			return nil, err
+		}
+		c.notifySourceJump(jump)
+		return protocol.ShowDocumentResult{Success: jump != nil}, nil
 	default:
 		c.logger.Debug("LSP notification not handled", "method", req.Method)
 	}

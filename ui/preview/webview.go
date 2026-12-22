@@ -3,6 +3,7 @@
 package preview
 
 import (
+	_ "embed"
 	"image"
 	"os"
 	"path/filepath"
@@ -18,10 +19,17 @@ import (
 	"github.com/oligo/gioview/theme"
 )
 
+//go:embed sync.js
+var syncScript string
+
 type WebView struct {
 	tag         int
 	currentURL  string
 	initialized bool // true after first frame with WebViewOp
+	installed   bool // true after syncScript is installed
+	messageTag  int
+	messages    []string
+	scripts     []string
 	once        sync.Once
 }
 
@@ -70,8 +78,39 @@ func (wv *WebView) Navigate(url string) {
 	wv.once = sync.Once{}
 }
 
+// Execute runs a script in the current page.
+func (wv *WebView) Execute(script string) {
+	wv.scripts = append(wv.scripts, script)
+}
+
+// Messages returns new messages sent by syncScript.
+func (wv *WebView) Messages(gtx layout.Context) []string {
+	for {
+		evt, ok := gioplugins.Event(gtx, giowebview.Filter{Target: &wv.messageTag})
+		if !ok {
+			break
+		}
+		if msg, ok := evt.(giowebview.MessageEvent); ok {
+			wv.messages = append(wv.messages, msg.Message)
+		}
+	}
+
+	messages := wv.messages
+	wv.messages = nil
+	return messages
+}
+
 func (wv *WebView) initialize(gtx layout.Context) {
 	if wv.currentURL == "" {
+		return
+	}
+
+	if !wv.installed {
+		// Scripts are installed asynchronously, so navigate in the next frame.
+		wv.installed = true
+		gioplugins.Execute(gtx, giowebview.MessageReceiverCmd{View: &wv.tag, Tag: &wv.messageTag, Name: "typstifySync"})
+		gioplugins.Execute(gtx, giowebview.InstallJavascriptCmd{View: &wv.tag, Script: syncScript})
+		gtx.Execute(op.InvalidateCmd{})
 		return
 	}
 
@@ -81,6 +120,11 @@ func (wv *WebView) initialize(gtx layout.Context) {
 			URL:  wv.currentURL,
 		})
 	})
+
+	for _, script := range wv.scripts {
+		gioplugins.Execute(gtx, giowebview.ExecuteJavascriptCmd{View: &wv.tag, Script: script})
+	}
+	wv.scripts = nil
 
 }
 
@@ -104,9 +148,15 @@ func (wv *WebView) Destroy(gtx layout.Context) {
 func (wv *WebView) Layout(gtx layout.Context, th *theme.Theme, absOffset f32.Point) layout.Dimensions {
 	// Drain webview events.
 	for {
-		_, ok := gioplugins.Event(gtx, giowebview.Filter{Target: &wv.tag})
+		evt, ok := gioplugins.Event(gtx, giowebview.Filter{Target: &wv.tag})
 		if !ok {
 			break
+		}
+		switch evt.(type) {
+		case giowebview.NavigationEvent, giowebview.TitleEvent:
+			// The page may have been loaded before the script was installed. The script
+			// does nothing if it is already loaded.
+			wv.Execute(syncScript)
 		}
 	}
 

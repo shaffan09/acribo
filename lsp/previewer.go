@@ -22,6 +22,9 @@ type PreviewOptions struct {
 	PartialRender bool
 }
 
+// previewTaskID is the default task id of the primary preview server.
+const previewTaskID = "default_preview"
+
 type previewTask struct {
 	opts       PreviewOptions
 	serverAddr string
@@ -40,6 +43,11 @@ type PreviewService struct {
 	// pinnedMainFile resolves the entry file pinned by the user, if any. It is
 	// queried every time a preview server is started.
 	pinnedMainFile func() string
+
+	// scrollMu guards the fields below, which are used by ScrollToSource.
+	scrollMu   sync.Mutex
+	nextScroll *SourceJump
+	scrolling  bool
 }
 
 func NewPreviwService(client *Client) *PreviewService {
@@ -221,7 +229,7 @@ func (p *PreviewService) killLspPreview(ctx context.Context) error {
 	// By design it accepts empty args which indicates killing all previews. But this 
 	// does not work, so we have to pass a task id here. The primary preview server has 
 	// the default task id 'default_preview'.
-	_, err := p.client.ExecuteCommand(ctx, "tinymist.doKillPreview", []any{"default_preview"})
+	_, err := p.client.ExecuteCommand(ctx, "tinymist.doKillPreview", []any{previewTaskID})
 	if err != nil {
 		log.Printf("kill preview failed: %v", err)
 		return err
@@ -231,25 +239,52 @@ func (p *PreviewService) killLspPreview(ctx context.Context) error {
 	return nil
 }
 
-func (p *PreviewService) scollLspPreview(ctx context.Context) error {
-	// With no arguments, this scroll all preview instances to the server’s inferred
-	// current cursor/focus position.
-	_, err := p.client.ExecuteCommand(ctx, "tinymist.scrollPreview", []any{})
-	if err != nil {
-		log.Println("scroll previewer failed: ", err)
-		return err
+// scrollArgs builds arguments of the tinymist.scrollPreview command. Without
+// arguments, Tinymist scrolls to the position of the last hover or completion request.
+func scrollArgs(pos SourceJump) []any {
+	return []any{
+		previewTaskID,
+		map[string]any{
+			"event":     "panelScrollTo",
+			"filepath":  pos.File,
+			"line":      pos.Line,
+			"character": pos.Column,
+		},
 	}
-
-	return nil
 }
 
-func (p *PreviewService) ScrollOnSelectionChange(ctx context.Context) {
+// ScrollToSource scrolls the preview to the element at the source position. It does
+// not block. If it is called repeatedly, positions which are outdated are skipped.
+func (p *PreviewService) ScrollToSource(pos SourceJump) {
 	if p.task == nil {
 		return
 	}
 
-	ctx, cancel := context.WithCancel(ctx)
-	defer cancel()
+	p.scrollMu.Lock()
+	defer p.scrollMu.Unlock()
 
-	p.scollLspPreview(ctx)
+	p.nextScroll = &pos
+	if p.scrolling {
+		return
+	}
+	p.scrolling = true
+
+	go func() {
+		for {
+			p.scrollMu.Lock()
+			next := p.nextScroll
+			p.nextScroll = nil
+			if next == nil {
+				p.scrolling = false
+				p.scrollMu.Unlock()
+				return
+			}
+			p.scrollMu.Unlock()
+
+			_, err := p.client.ExecuteCommand(context.Background(), "tinymist.scrollPreview", scrollArgs(*next))
+			if err != nil {
+				log.Println("scroll previewer failed: ", err)
+			}
+		}
+	}()
 }

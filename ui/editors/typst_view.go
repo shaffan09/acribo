@@ -31,6 +31,7 @@ import (
 	appIcons "looz.ws/typstify/widgets/icons"
 
 	"gioui.org/layout"
+	"gioui.org/op"
 	"gioui.org/unit"
 	"gioui.org/widget"
 	"gioui.org/widget/material"
@@ -47,6 +48,10 @@ var (
 	presentationIcon  = appIcons.NewSvgIcon(appIcons.Presentation)
 	chatIcon          = appIcons.NewSvgIcon(appIcons.Sparkles)
 )
+
+// caretContextSize is the number of characters around the caret which are used to find
+// it in the preview.
+const caretContextSize = 200
 
 type TypstEditor struct {
 	*view.BaseView
@@ -67,6 +72,12 @@ type TypstEditor struct {
 	symbolsDirty    atomic.Bool
 	symbolDebouncer *utils.Debouncer
 	lastCaretPos    gvcode.Position
+
+	// laidOut is set after the first layout of srcEditor. Positions of the text are not
+	// available before.
+	laidOut bool
+	// pendingGoTo resolves the requested caret position, see GoTo.
+	pendingGoTo func(text string) (line, col int)
 
 	// chat resizer (editor | chat split)
 	chatResizer *widgets.Resize
@@ -134,7 +145,46 @@ func (te *TypstEditor) OnResume() {
 	}
 
 	te.srcEditor.FocusLsp()
-	te.uiPreviewer.Navigate(serverAddr)
+	if !te.uiPreviewer.KeepPage {
+		te.uiPreviewer.Navigate(serverAddr)
+	}
+}
+
+// File returns the path of the edited file.
+func (te *TypstEditor) File() string {
+	return te.targetFile
+}
+
+// GoTo moves the caret to the position returned by resolve, and focuses the editor.
+// The position is resolved when the editor is ready, with its current text.
+func (te *TypstEditor) GoTo(resolve func(text string) (line, col int)) {
+	te.pendingGoTo = resolve
+	te.srv.RefreshWindow()
+}
+
+func (te *TypstEditor) handleGoTo(gtx C) {
+	if te.pendingGoTo == nil || !te.laidOut {
+		return
+	}
+
+	line, col := te.pendingGoTo(te.srcEditor.Text())
+	te.pendingGoTo = nil
+	te.srcEditor.RevealLine(line, col)
+	te.srcEditor.Focus(gtx)
+	te.lastCaretPos = gvcode.Position{Line: line, Column: col}
+}
+
+// syncPreview shows the position of the caret in the preview.
+func (te *TypstEditor) syncPreview(caret gvcode.Position) {
+	previewSrv := te.srv.PreviewService()
+	if previewSrv == nil {
+		return
+	}
+
+	if te.uiPreviewer != nil && te.uiPreviewer.IsVisible() {
+		te.uiPreviewer.SetCaret(te.srcEditor.TextAroundCaret(caretContextSize))
+	}
+	previewSrv.ScrollToSource(lsp.SourceJump{File: te.targetFile, Line: caret.Line, Column: caret.Column})
 }
 
 func (te *TypstEditor) setupEditor(path string) error {
@@ -149,15 +199,13 @@ func (te *TypstEditor) setupEditor(path string) error {
 	}
 
 	te.srcEditor = srcEditor
+	te.laidOut = false
 	te.srcEditor.SetupGrammar(te.srv.Grammar(), te.srv.RefreshWindow)
 	te.srcEditor.ApplyOptions(
 		editor.WithListeners(editor.EditorListeners{
 			OnSelectChange: func(p gvcode.Position) {
 				te.lastCaretPos = p
-				previewSrv := te.srv.PreviewService()
-				if previewSrv != nil {
-					previewSrv.ScrollOnSelectionChange(context.Background())
-				}
+				te.syncPreview(p)
 			},
 			OnOpenLink: te.openLink,
 			OnTextChange: func() {
@@ -208,10 +256,17 @@ func (te *TypstEditor) headerActions() []editorHeaderAction {
 
 func (te *TypstEditor) update(gtx C) {
 	te.setupLsp(gtx)
+	te.handleGoTo(gtx)
 }
 
 func (te *TypstEditor) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
 	te.update(gtx)
+	defer func() {
+		te.laidOut = true
+		if te.pendingGoTo != nil {
+			gtx.Execute(op.InvalidateCmd{})
+		}
+	}()
 
 	return layout.Inset{
 		Left:  unit.Dp(1),
