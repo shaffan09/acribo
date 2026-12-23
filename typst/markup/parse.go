@@ -66,7 +66,7 @@ const (
 	LineBreak
 	// InlineMath is a formula in the text.
 	InlineMath
-	// InlineCode is a raw text. Its content is Text.
+	// InlineCode is a raw text which can't be edited as text with the style Code.
 	InlineCode
 	// Reference is a reference to a label.
 	Reference
@@ -85,6 +85,8 @@ const (
 	Underline
 	Strike
 	Link
+	// Code is raw text in backticks.
+	Code
 )
 
 // Span is a part of the content of a block.
@@ -96,6 +98,9 @@ type Span struct {
 	Text string
 	// URL is the destination of a link.
 	URL string
+	// Open is set for the marker at the start of a style. Inner is the style after it.
+	Open  bool
+	Inner Style
 }
 
 // Document is a parsed file.
@@ -207,6 +212,9 @@ func (p *parser) block(start int) Block {
 	}
 	if kind != Paragraph {
 		content = p.skipSpaces(content)
+	}
+	if nested, _ := p.marker(content); b.Marker != "" && (nested != Paragraph || p.char(content) == '/' && isSpaceOrEnd(p.char(content+1))) {
+		return p.source(start) // a list in the same line
 	}
 	b.ContentStart = content
 
@@ -348,14 +356,14 @@ func (p *parser) equation(start, pos int) (Block, bool) {
 
 // label returns the end of a label like <name>, or 0.
 func (p *parser) label(pos int) int {
-	if p.char(pos) != '<' {
+	if p.char(pos) != '<' || !isWord(p.char(pos+1)) {
 		return 0
 	}
 	end := pos + 1
 	for isWord(p.char(end)) || p.char(end) == ':' || p.char(end) == '.' {
 		end++
 	}
-	if end == pos+1 || p.char(end) != '>' {
+	if p.char(end) != '>' {
 		return 0
 	}
 	return end + 1
@@ -394,9 +402,18 @@ func (in *inline) parse(pos int, style Style, url string, closing rune) (int, bo
 		in.add(Span{Kind: kind, Start: start, End: end, Style: style, Text: text, URL: url})
 	}
 
+	brackets := 0
 	for {
 		c := in.char(pos)
 		switch {
+		case c == '[':
+			brackets++
+			span(Text, pos, pos+1, "")
+			pos++
+		case c == ']' && brackets > 0:
+			brackets--
+			span(Text, pos, pos+1, "")
+			pos++
 		case pos >= len(in.src):
 			return pos, closing == 0
 		case c == '\n':
@@ -447,7 +464,7 @@ func (in *inline) parse(pos int, style Style, url string, closing rune) (int, bo
 			if style&added != 0 {
 				return 0, false
 			}
-			span(Marker, pos, pos+1, "")
+			in.add(Span{Kind: Marker, Start: pos, End: pos + 1, Style: style, URL: url, Open: true, Inner: style | added})
 			end, ok := in.parse(pos+1, style|added, url, c)
 			if !ok {
 				return 0, false
@@ -459,8 +476,17 @@ func (in *inline) parse(pos int, style Style, url string, closing rune) (int, bo
 			if end < 0 {
 				return 0, false
 			}
-			span(InlineCode, pos, end, strings.TrimSpace(strings.Trim(string(in.src[pos:end]), "`")))
+			if content := string(in.src[pos+1 : end-1]); content != "" && !strings.ContainsAny(content, "`\n") {
+				in.add(Span{Kind: Marker, Start: pos, End: pos + 1, Style: style, URL: url, Open: true, Inner: style | Code})
+				in.add(Span{Kind: Text, Start: pos + 1, End: end - 1, Style: style | Code, URL: url})
+				span(Marker, end-1, end, "")
+			} else {
+				span(InlineCode, pos, end, strings.TrimSpace(strings.Trim(content, "`")))
+			}
 			pos = end
+		case c == '~':
+			span(Escape, pos, pos+1, "\u00a0")
+			pos++
 		case c == '$':
 			end := in.math(pos, nil)
 			if end < 0 {
@@ -470,8 +496,11 @@ func (in *inline) parse(pos int, style Style, url string, closing rune) (int, bo
 			pos = end
 		case c == '/' && in.comment(pos) != 0:
 			return 0, false // Text which is typed after it would be a part of it.
-		case c == '<' && in.label(pos) > 0:
+		case c == '<' && isWord(in.char(pos+1)):
 			end := in.label(pos)
+			if end == 0 {
+				return 0, false // It is not closed.
+			}
 			span(Label, pos, end, string(in.src[pos+1:end-1]))
 			pos = end
 		case c == '@' && isWord(in.char(pos+1)):
@@ -487,8 +516,8 @@ func (in *inline) parse(pos int, style Style, url string, closing rune) (int, bo
 				return 0, false
 			}
 			pos = end
-		case c == ']' && closing != 0:
-			return 0, false // an open style in brackets
+		case c == ']':
+			return 0, false // It is an error without an opening bracket.
 		case c == 'h' && !unicode.IsLetter(in.char(pos-1)) && (in.at(pos, "https://") || in.at(pos, "http://")):
 			end := in.address(pos)
 			in.add(Span{Kind: Text, Start: pos, End: end, Style: style | Link, URL: string(in.src[pos:end])})
@@ -591,7 +620,7 @@ func (in *inline) call(pos int, style Style, url string) (int, bool) {
 	nameEnd := in.word(pos + 1)
 	name := string(in.src[pos+1 : nameEnd])
 	open := nameEnd
-	added := functionStyles[name]
+	added, outer := functionStyles[name], url
 	if name == "link" && in.at(nameEnd, `("`) {
 		if end := in.str(nameEnd + 1); end > 0 && in.char(end) == ')' && in.char(end+1) == '[' {
 			added, open = Link, end+1
@@ -600,13 +629,14 @@ func (in *inline) call(pos int, style Style, url string) (int, bool) {
 	}
 	if added != 0 && in.char(open) == '[' && style&added == 0 {
 		spans := len(in.block.Spans)
-		in.add(Span{Kind: Marker, Start: pos, End: open + 1, Style: style, URL: url})
+		in.add(Span{Kind: Marker, Start: pos, End: open + 1, Style: style, URL: outer, Open: true, Inner: style | added})
 		if end, ok := in.parse(open+1, style|added, url, ']'); ok && !in.isContinued(end+1) {
-			in.add(Span{Kind: Marker, Start: end, End: end + 1, Style: style, URL: url})
+			in.add(Span{Kind: Marker, Start: end, End: end + 1, Style: style, URL: outer})
 			return end + 1, true
 		}
 		in.block.Spans = in.block.Spans[:spans]
 	}
+	url = outer
 
 	end, statement := in.code(pos, nil)
 	if end < 0 || statement {

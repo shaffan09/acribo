@@ -69,7 +69,7 @@ func describe(doc *markup.Document) []string {
 				case markup.Reference, markup.Call, markup.Label, markup.InlineCode:
 					content = "{" + content + "}"
 				}
-				for style, name := range []string{"B", "I", "U", "S", "L"} {
+				for style, name := range []string{"B", "I", "U", "S", "L", "C"} {
 					if s.Style&(1<<style) != 0 {
 						content = name + "(" + content + ")"
 					}
@@ -92,7 +92,7 @@ func TestParse(t *testing.T) {
 		`src: #import "template.typ": *`,
 		"src: #set page(\n  paper: \"a4\",\n)",
 		"head1: Introduction {intro}",
-		"par: In this B(thesis) we I(measure) light, see {@newton[p. 7]}. It has $c = 3$ and {code}.",
+		"par: In this B(thesis) we I(measure) light, see {@newton[p. 7]}. It has $c = 3$ and C(code).",
 		"head2: The I(second) part",
 		"bullet1: one",
 		"bullet1: two with a second line",
@@ -124,7 +124,7 @@ func TestParse(t *testing.T) {
 
 func TestUncertainTextIsSource(t *testing.T) {
 	for _, src := range []string{
-		"an *open style", "a `raw", "a $x", "text // comment", "text #if x [a] else [b] more", "a #foo(", "#", "*a _b* c_", "#strong[a", "a # b",
+		"an *open style", "a `raw", "a $x", "text // comment", "text #if x [a] else [b] more", "a #foo(", "#", "*a _b* c_", "#strong[a", "a # b", "- - a", "a ] b", "a <b",
 	} {
 		for _, b := range markup.Parse([]rune(src)).Blocks {
 			if b.Kind != markup.Source {
