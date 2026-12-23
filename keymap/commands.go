@@ -63,6 +63,11 @@ const (
 	Italic ID = "visual.italic"
 
 	Underline ID = "visual.underline"
+	MoveUp    ID = "visual.moveUp"
+	MoveDown  ID = "visual.moveDown"
+	MoveLeft  ID = "visual.moveLeft"
+	MoveRight ID = "visual.moveRight"
+	Duplicate ID = "visual.duplicate"
 )
 
 // Command is an action which can be bound to shortcuts. Title and Category are
@@ -141,4 +146,9 @@ var commands = []Command{
 	{Bold, "Visual Editor", "Bold", Visual, []string{"mod+b"}},
 	{Italic, "Visual Editor", "Italic", Visual, []string{"mod+i"}},
 	{Underline, "Visual Editor", "Underline", Visual, []string{"mod+u"}},
+	{MoveUp, "Visual Editor", "Move Block or Row Up", Visual, []string{"mod+alt+up"}},
+	{MoveDown, "Visual Editor", "Move Block or Row Down", Visual, []string{"mod+alt+down"}},
+	{MoveLeft, "Visual Editor", "Move Column Left", Visual, []string{"mod+alt+left"}},
+	{MoveRight, "Visual Editor", "Move Column Right", Visual, []string{"mod+alt+right"}},
+	{Duplicate, "Visual Editor", "Duplicate Block or Row", Visual, []string{"mod+d"}},
 }

@@ -57,7 +57,6 @@ type TypstEditor struct {
 	visual     *visual.View
 	visualMode bool
 	focus      bool
-	findSource bool // show the search bar in the source mode
 	targetFile string
 	header     *editorHeader
 	lspReady   bool
@@ -216,6 +215,7 @@ func (te *TypstEditor) setupEditor(path string) error {
 		ChooseImage: te.chooseImage,
 		ResolvePath: te.resolvePath,
 		ShowSource:  te.showSource,
+		Citations:   te.citations,
 		Invalidate:  te.srv.RefreshWindow,
 	})
 	te.visualMode = te.srv.Settings().Layout().EditorMode == settings.VisualMode
@@ -298,7 +298,7 @@ func (te *TypstEditor) toggleVisual() {
 func (te *TypstEditor) runInVisual(gtx C, id keymap.ID) {
 	switch id {
 	case keymap.Find:
-		te.visualMode, te.findSource = false, true
+		te.visual.OpenFind()
 		te.srv.RefreshWindow()
 	case keymap.QuickFix, keymap.Suggest, keymap.ToggleWrap:
 		// They are only available for the source code.
@@ -320,10 +320,6 @@ func (te *TypstEditor) update(gtx C) {
 	if te.focus {
 		te.focus = false
 		te.Focus(gtx)
-	}
-	if te.findSource {
-		te.findSource = false
-		te.srcEditor.Run(gtx, keymap.Find)
 	}
 }
 
@@ -381,6 +377,7 @@ func (te *TypstEditor) LayoutStatus(gtx C, th *theme.Theme) D {
 		layout.Rigid(func(gtx C) D {
 			return te.layoutCompileStatus(gtx, th)
 		}),
+		layout.Rigid(func(gtx C) D { return te.layoutWords(gtx, th) }),
 		layout.Rigid(func(gtx C) D {
 			return te.srcEditor.LayoutStatus(gtx, th, te.srv)
 		}),

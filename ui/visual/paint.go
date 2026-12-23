@@ -131,6 +131,7 @@ func (v *View) paintBlock(gtx C, th *theme.Theme, l *blockLayout, index int, car
 		fill := misc.WithAlpha(th.Fg, 0x0a)
 		fillRect(gtx.Ops, 0, l.cardTop, float32(v.width), l.cardBottom, float32(gtx.Dp(unit.Dp(6))), fill)
 	}
+	v.paintMatches(gtx, l, index)
 	if !v.doc.IsPartSelected(caret, anchor, index) {
 		start, end := v.doc.Span(caret, anchor, index)
 		first, last := min(caret.Block, anchor.Block), max(caret.Block, anchor.Block)

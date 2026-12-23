@@ -53,6 +53,9 @@ type Host struct {
 	ResolvePath func(path string) string
 	// ShowSource shows the source code between two offsets.
 	ShowSource func(start, end int)
+	// Citations returns the entries of the bibliography for a document. It is called in the
+	// background.
+	Citations  func(source string) []Citation
 	Invalidate func()
 }
 
@@ -104,6 +107,17 @@ type View struct {
 	ime        ime
 	reported   report
 	toolbar    toolbar
+	suggest    suggest
+	citations  []suggestion
+	find       finder
+	context    contextMenu
+	// resizing is the column whose width is changed with the pointer.
+	resizing *resize
+	// actions are executed in the next update.
+	actions []func(gtx C)
+	// words is the number of words of wordsDoc.
+	words    int
+	wordsDoc *richdoc.Doc
 }
 
 type typing struct {
@@ -144,6 +158,14 @@ func (v *View) Focus() { v.focus = true }
 
 // Focused reports whether the view has the keyboard focus.
 func (v *View) Focused(gtx C) bool { return gtx.Focused(v) }
+
+// Words returns the number of words in the document.
+func (v *View) Words() int {
+	if v.wordsDoc != v.doc && v.doc != nil {
+		v.words, v.wordsDoc = v.doc.Words(), v.doc
+	}
+	return v.words
+}
 
 // Reveal scrolls to the caret.
 func (v *View) Reveal() { v.reveal = true }
@@ -482,6 +504,7 @@ func (v *View) Layout(gtx C, th *theme.Theme) D {
 	v.sync()
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
 		layout.Rigid(func(gtx C) D { return v.layoutToolbar(gtx, th) }),
+		layout.Rigid(func(gtx C) D { return v.layoutFind(gtx, th) }),
 		layout.Flexed(1, func(gtx C) D { return v.layoutDocument(gtx, th) }),
 	)
 }
@@ -496,6 +519,8 @@ func (v *View) layoutDocument(gtx C, th *theme.Theme) D {
 
 	v.update(gtx, th)
 	v.sync()
+	v.updateSuggest()
+	v.refreshFind()
 	if v.reveal {
 		v.reveal = false
 		v.scrollToCaret(gtx, th)
@@ -530,10 +555,16 @@ func (v *View) layoutDocument(gtx C, th *theme.Theme) D {
 		if l := v.painted[i]; l != nil {
 			stack := op.Offset(image.Pt(v.left, top)).Push(gtx.Ops)
 			v.paintGroup(gtx, th, l, i, caret, anchor, focused, float32(-top), float32(size.Y-top))
+			if r := v.resizing; r != nil && r.group == i && len(l.rows) > 0 {
+				line := float32(gtx.Dp(unit.Dp(2)))
+				fillRect(gtx.Ops, r.x-line/2, l.rows[0], r.x+line/2, l.rows[len(l.rows)-1], 0, th.ContrastBg)
+			}
 			stack.Pop()
 		}
 	}
 	scrollbar.Add(gtx.Ops)
+	v.layoutSuggest(gtx, th)
+	v.layoutContextMenu(gtx, th)
 	if focused {
 		v.reportInput(gtx, th)
 	}
@@ -632,6 +663,9 @@ func (v *View) setCursor(gtx C, th *theme.Theme) {
 	if len(v.tops) > 0 {
 		if _, ok := v.formulaAt(gtx, th, v.hover); ok {
 			cursor = pointer.CursorPointer
+		}
+		if _, ok := v.borderAt(gtx, v.hover); v.resizing != nil || ok && v.editor.CanEdit() {
+			cursor = pointer.CursorColResize
 		}
 	}
 	cursor.Add(gtx.Ops)

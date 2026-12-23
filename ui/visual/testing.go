@@ -33,6 +33,7 @@ func (v *View) ToolbarForTest(name string) {
 	t := &v.toolbar
 	map[string]interface{ Click() }{
 		"bold": &t.bold, "code": &t.code, "link": &t.link, "bullet": &t.bullet, "numbered": &t.numbered, "formula": &t.formula, "undo": &t.undo, "table": &t.table, "source": &t.element.source,
+		"merge": &t.element.merge, "split": &t.element.split, "next": &v.find.nextBtn, "case": &v.find.caseBtn, "replace": &v.find.replaceBtn, "replaceAll": &v.find.allBtn,
 	}[name].Click()
 }
 
@@ -48,4 +49,41 @@ func (v *View) ImageSizeForTest(block int) image.Point {
 		}
 	}
 	return image.Point{}
+}
+
+// SuggestionsForTest returns the titles in the list which is displayed while typing.
+func (v *View) SuggestionsForTest() []string {
+	var titles []string
+	for _, s := range v.suggest.shown {
+		titles = append(titles, s.title)
+	}
+	return titles
+}
+
+// BorderForTest returns a point at the right border of the column with a cell.
+func (v *View) BorderForTest(block int) f32.Point {
+	group := v.groupOf[block]
+	l := v.painted[group]
+	col := v.doc.Blocks[block].Part.Col
+	return f32.Pt(l.columns[col+1]+float32(v.left), float32(v.tops[group])+(l.rows[0]+l.rows[1])/2)
+}
+
+// ContextMenuForTest returns the labels of the context menu if it is open.
+func (v *View) ContextMenuForTest() []string {
+	if !v.context.menu.IsOpen() {
+		return nil
+	}
+	var labels []string
+	for _, it := range v.contextItems() {
+		if it.Label != "" {
+			labels = append(labels, it.Label)
+		}
+	}
+	return labels
+}
+
+// FindForTest sets the texts of the search bar, and returns the number of matches.
+func (v *View) FindForTest(replace string) int {
+	v.find.replace.SetText(replace)
+	return len(v.find.matches)
 }

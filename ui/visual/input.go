@@ -118,7 +118,13 @@ func (v *View) offsetsOf(r key.Range) (start, end int) {
 
 func (v *View) onEdit(evt key.EditEvent) {
 	start, end := v.offsetsOf(evt.Range)
-	v.typeText(start, end, evt.Text)
+	if start == end && v.finishReference(evt.Text) {
+		start, end = v.caret, v.caret
+	}
+	if v.typeText(start, end, evt.Text) {
+		v.openSuggest(evt.Text)
+	}
+	v.updateSuggest()
 	next := min(evt.Range.Start, evt.Range.End) + utf8.RuneCountInString(evt.Text)
 	v.updateIME()
 	v.ime.next = next
@@ -129,6 +135,11 @@ func (v *View) update(gtx C, th *theme.Theme) {
 		v.focus = false
 		gtx.Execute(key.FocusCmd{Tag: v})
 	}
+	for _, action := range v.actions {
+		action(gtx)
+	}
+	v.actions = nil
+	v.updateSuggestPointer(gtx)
 	v.updatePointer(gtx, th)
 
 	for _, id := range v.host.Keymap.Pressed(gtx, keymap.Visual, v) {
@@ -174,6 +185,8 @@ func (v *View) update(gtx C, th *theme.Theme) {
 			v.ime.next = -1
 			if evt.Focus {
 				gtx.Execute(key.SoftKeyboardCmd{Show: true})
+			} else {
+				v.suggest.close()
 			}
 		case key.EditEvent:
 			v.onEdit(evt)
@@ -188,7 +201,10 @@ func (v *View) update(gtx C, th *theme.Theme) {
 			}
 		case key.Event:
 			if evt.State == key.Press {
-				v.command(gtx, th, evt)
+				if !v.suggestKey(evt.Name) {
+					v.command(gtx, th, evt)
+					v.updateSuggest()
+				}
 				v.updateIME()
 				v.ime.next = -1
 			}
@@ -212,6 +228,14 @@ func (v *View) Run(id keymap.ID) {
 		v.toggleStyle(markup.Italic)
 	case keymap.Underline:
 		v.toggleStyle(markup.Underline)
+	case keymap.MoveUp, keymap.MoveDown:
+		v.move(id == keymap.MoveDown)
+	case keymap.MoveLeft:
+		v.moveColumn(-1)
+	case keymap.MoveRight:
+		v.moveColumn(1)
+	case keymap.Duplicate:
+		v.apply(v.doc.Duplicate(v.anchor, v.caret))
 	}
 }
 
@@ -315,19 +339,16 @@ func (v *View) command(gtx C, th *theme.Theme, evt key.Event) {
 	case key.NameDeleteForward:
 		v.apply(v.doc.DeleteForward(v.anchor, v.caret, byWord))
 	case key.NameEscape:
+		if v.find.open {
+			v.closeFind()
+			return
+		}
 		v.selectRange(v.caret, v.caret)
 
 	case "A":
 		v.selectAll(at)
 	case "C", "X":
-		if !selected {
-			return
-		}
-		source := v.doc.Selection(v.doc.PosAt(v.anchor), at)
-		gtx.Execute(clipboard.WriteCmd{Type: "application/text", Data: io.NopCloser(strings.NewReader(source))})
-		if evt.Name == "X" {
-			v.apply(v.doc.Delete(v.anchor, v.caret))
-		}
+		v.copy(gtx, evt.Name == "X")
 	case "V":
 		if v.editor.CanEdit() {
 			gtx.Execute(clipboard.ReadCmd{Tag: v})
@@ -467,12 +488,15 @@ func (v *View) updatePointer(gtx C, th *theme.Theme) {
 		return richdoc.Pos{Block: block, Index: min(index, v.doc.Len(block))}
 	}
 	for {
-		evt, ok := gtx.Event(pointer.Filter{Target: v, Kinds: pointer.Move | pointer.Leave})
+		evt, ok := gtx.Event(pointer.Filter{Target: v, Kinds: pointer.Move | pointer.Leave | pointer.Press})
 		if !ok {
 			break
 		}
 		if evt, ok := evt.(pointer.Event); ok {
 			v.hover = evt.Position
+			if evt.Kind == pointer.Press && evt.Buttons == pointer.ButtonSecondary {
+				v.openMenu(gtx, evt.Position, posAt(evt.Position))
+			}
 		}
 	}
 	for {
@@ -481,7 +505,16 @@ func (v *View) updatePointer(gtx C, th *theme.Theme) {
 			break
 		}
 		at := layout.FPt(evt.Position)
+		border, isBorder := v.borderAt(gtx, at)
+		isBorder = isBorder && v.editor.CanEdit()
 		switch {
+		case isBorder && evt.Kind == gesture.KindPress && evt.NumClicks == 1:
+			gtx.Execute(key.FocusCmd{Tag: v})
+			v.dragging, v.resizing = false, &border
+		case isBorder && evt.Kind == gesture.KindPress && evt.NumClicks == 2:
+			v.resizing = nil
+			v.changeColumn(border, "auto")
+		case isBorder:
 		case evt.Kind == gesture.KindClick && evt.NumClicks == 1 && v.caret == v.anchor && evt.Modifiers == 0:
 			if offset, ok := v.formulaAt(gtx, th, at); ok && v.editor.CanEdit() {
 				v.host.EditFormula(offset)
@@ -492,6 +525,10 @@ func (v *View) updatePointer(gtx C, th *theme.Theme) {
 			v.blinkStart, v.goalX = gtx.Now, -1
 			p := posAt(at)
 			if evt.Modifiers.Contain(key.ModShortcut) {
+				if v.followLabel(p) {
+					v.dragging = false
+					continue
+				}
 				if url := v.linkAt(p); url != "" {
 					v.host.OpenLink(url)
 					continue
@@ -519,11 +556,21 @@ func (v *View) updatePointer(gtx C, th *theme.Theme) {
 		}
 		switch evt.Kind {
 		case pointer.Drag:
+			if v.resizing != nil {
+				v.resizing.x = evt.Position.X - float32(v.left)
+				continue
+			}
 			if v.dragging && (v.caret != v.anchor || distance(evt.Position, v.pressed) > 3) {
 				v.moveTo(posAt(evt.Position), true)
 			}
 		case pointer.Release, pointer.Cancel:
 			v.dragging = false
+			if r := v.resizing; r != nil {
+				v.resizing = nil
+				if evt.Kind == pointer.Release && r.x != r.border {
+					v.setColumnWidth(gtx, *r)
+				}
+			}
 		}
 	}
 }

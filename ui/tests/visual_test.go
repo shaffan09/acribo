@@ -306,12 +306,10 @@ func TestVisualModeIsRemembered(t *testing.T) {
 	a.typeKeys("x")
 	a.checkText("xb\n")
 
-	// Find is only available for the source code.
+	// Find works in both modes.
 	a.shortcut(keymap.Find)
 	a.frame()
-	if _, visible := editors.VisualForTest(a.Home().CurrentView().(*editors.TypstEditor)); visible {
-		t.Error("the search is not displayed")
-	}
+	a.visual()
 	a.press(key.NameEscape, 0)
 	a.Home().Run(keymap.ToggleSidebar)
 	a.frame()

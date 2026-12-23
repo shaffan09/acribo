@@ -18,6 +18,7 @@ import (
 	"github.com/oligo/gioview/theme"
 
 	"looz.ws/typstify/i18n"
+	"looz.ws/typstify/keymap"
 	"looz.ws/typstify/typst/markup"
 	"looz.ws/typstify/typst/richdoc"
 	"looz.ws/typstify/widgets"
@@ -105,8 +106,10 @@ func (v *View) insertItems() []widgets.MenuItem {
 		{Label: i18n.Translate("Image"), Icon: imageIcon, OnClick: v.insertImage},
 		{Label: i18n.Translate("Formula"), Icon: formulaIcon, OnClick: func() { v.host.EditFormula(v.caret) }},
 		{Label: i18n.Translate("Code Block"), Icon: codeIcon, OnClick: source("```\n\n```")},
-		{Label: i18n.Translate("Quote"), OnClick: source("#quote(block: true)[]")},
+		{Label: i18n.Translate("Quote"), Icon: quoteIcon, OnClick: source("#quote(block: true)[]")},
 		{Label: i18n.Translate("Footnote"), OnClick: v.insertFootnote},
+		{Label: i18n.Translate("Reference"), Icon: linkIcon, Detail: "@", OnClick: v.insertReference},
+		{Label: i18n.Translate("Label"), OnClick: v.editLabel},
 		{},
 		{Label: i18n.Translate("Horizontal Line"), OnClick: source("#line(length: 100%)")},
 		{Label: i18n.Translate("Page Break"), OnClick: source("#pagebreak()")},
@@ -239,13 +242,17 @@ type elementMenus struct {
 	rowBtn, columnBtn, widthBtn textButton
 	rows, columns, widths       widgets.DropMenu
 
-	start, center, end, header, caption, language, source, remove widgets.IconButton
+	merge, split, start, center, end, header, caption, language, source, remove widgets.IconButton
 }
 
 func (v *View) rowItems(block, row int) []widgets.MenuItem {
 	return []widgets.MenuItem{
 		{Label: i18n.Translate("Insert Row Above"), OnClick: func() { v.applyAndFocus(v.doc.InsertRow(block, row, false)) }},
 		{Label: i18n.Translate("Insert Row Below"), OnClick: func() { v.applyAndFocus(v.doc.InsertRow(block, row, true)) }},
+		{},
+		{Label: i18n.Translate("Move Up"), Detail: v.host.Keymap.Label(keymap.MoveUp), OnClick: func() { v.applyAndFocus(v.doc.MoveRow(block, row, -1)) }},
+		{Label: i18n.Translate("Move Down"), Detail: v.host.Keymap.Label(keymap.MoveDown), OnClick: func() { v.applyAndFocus(v.doc.MoveRow(block, row, 1)) }},
+		{Label: i18n.Translate("Duplicate"), Detail: v.host.Keymap.Label(keymap.Duplicate), OnClick: func() { v.applyAndFocus(v.doc.Duplicate(v.caret, v.caret)) }},
 		{},
 		{Label: i18n.Translate("Delete Row"), OnClick: func() { v.applyAndFocus(v.doc.DeleteRow(block, row)) }},
 	}
@@ -255,6 +262,12 @@ func (v *View) columnItems(block, col int) []widgets.MenuItem {
 	return []widgets.MenuItem{
 		{Label: i18n.Translate("Insert Column Before"), OnClick: func() { v.applyAndFocus(v.doc.InsertColumn(block, col, false)) }},
 		{Label: i18n.Translate("Insert Column After"), OnClick: func() { v.applyAndFocus(v.doc.InsertColumn(block, col, true)) }},
+		{},
+		{Label: i18n.Translate("Move Left"), Detail: v.host.Keymap.Label(keymap.MoveLeft), OnClick: func() { v.applyAndFocus(v.doc.MoveColumn(block, col, -1)) }},
+		{Label: i18n.Translate("Move Right"), Detail: v.host.Keymap.Label(keymap.MoveRight), OnClick: func() { v.applyAndFocus(v.doc.MoveColumn(block, col, 1)) }},
+		{},
+		{Label: i18n.Translate("Fit Width to Content"), OnClick: func() { v.applyAndFocus(v.doc.SetColumnWidth(block, col, "auto")) }},
+		{Label: i18n.Translate("Same Width for All Columns"), OnClick: func() { v.applyAndFocus(v.doc.EqualColumns(block)) }},
 		{},
 		{Label: i18n.Translate("Delete Column"), OnClick: func() { v.applyAndFocus(v.doc.DeleteColumn(block, col)) }},
 	}

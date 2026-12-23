@@ -51,5 +51,10 @@ func CommandTexts() []string {
 		i18n.Translate("Bold"),
 		i18n.Translate("Italic"),
 		i18n.Translate("Underline"),
+		i18n.Translate("Move Block or Row Up"),
+		i18n.Translate("Move Block or Row Down"),
+		i18n.Translate("Move Column Left"),
+		i18n.Translate("Move Column Right"),
+		i18n.Translate("Duplicate Block or Row"),
 	}
 }

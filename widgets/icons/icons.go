@@ -325,3 +325,27 @@ var AlignEnd []byte
 
 //go:embed lucide/captions.svg
 var Captions []byte
+
+//go:embed lucide/table-cells-merge.svg
+var MergeCells []byte
+
+//go:embed lucide/table-cells-split.svg
+var SplitCells []byte
+
+//go:embed lucide/case-sensitive.svg
+var CaseSensitive []byte
+
+//go:embed lucide/replace.svg
+var Replace []byte
+
+//go:embed lucide/replace-all.svg
+var ReplaceAll []byte
+
+//go:embed lucide/heading.svg
+var Heading []byte
+
+//go:embed lucide/quote.svg
+var Quote []byte
+
+//go:embed lucide/book-open.svg
+var BookOpen []byte

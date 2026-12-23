@@ -46,6 +46,18 @@ var (
 	languageIcon    = icons.NewSvgIcon(icons.Tag)
 	sourceIcon      = icons.NewSvgIcon(icons.FileCode)
 	removeIcon      = icons.NewSvgIcon(icons.Trash)
+	mergeIcon       = icons.NewSvgIcon(icons.MergeCells)
+	splitIcon       = icons.NewSvgIcon(icons.SplitCells)
+
+	headingIcon    = icons.NewSvgIcon(icons.Heading)
+	quoteIcon      = icons.NewSvgIcon(icons.Quote)
+	citationIcon   = icons.NewSvgIcon(icons.BookOpen)
+	caseIcon       = icons.NewSvgIcon(icons.CaseSensitive)
+	upIcon         = icons.NewSvgIcon(icons.ArrowUp)
+	nextIcon       = icons.NewSvgIcon(icons.ArrowDown)
+	replaceIcon    = icons.NewSvgIcon(icons.Replace)
+	replaceAllIcon = icons.NewSvgIcon(icons.ReplaceAll)
+	closeIcon      = icons.NewSvgIcon(icons.X)
 )
 
 type toolbar struct {
@@ -237,6 +249,18 @@ func (v *View) layoutElementBar(gtx C, th *theme.Theme) D {
 		}
 		children = append(children, v.iconButton(th, btn, icon, tip, "", active))
 	}
+	addIf := func(enabled bool, btn *widgets.IconButton, icon *icons.SvgIcon, tip string, run func()) {
+		if enabled && btn.Clicked(gtx) {
+			run()
+		}
+		button := v.iconButton(th, btn, icon, tip, "", false)
+		children = append(children, func(gtx C) D {
+			if !enabled {
+				gtx = gtx.Disabled()
+			}
+			return button(gtx)
+		})
+	}
 	menu := func(btn *textButton, menu *widgets.DropMenu, label string, items []widgets.MenuItem) {
 		if btn.Clicked(gtx) {
 			menu.Toggle(gtx)
@@ -248,6 +272,9 @@ func (v *View) layoutElementBar(gtx C, th *theme.Theme) D {
 		row, col := b.Part.Row, b.Part.Col
 		menu(&m.rowBtn, &m.rows, i18n.Translate("Row"), v.rowItems(at, row))
 		menu(&m.columnBtn, &m.columns, i18n.Translate("Column"), v.columnItems(at, col))
+		canMerge, canSplit := v.doc.CanMerge(v.anchor, v.caret), b.Part.RowSpan*b.Part.ColSpan > 1
+		addIf(canMerge, &m.merge, mergeIcon, i18n.Translate("Merge Cells"), v.mergeCells)
+		addIf(canSplit, &m.split, splitIcon, i18n.Translate("Split Cell"), v.splitCell)
 		children = append(children, separator)
 		current := horizontal(e.Align(col))
 		align := func(name string) func() { return func() { v.apply(v.doc.SetAlign(at, col, name)) } }
