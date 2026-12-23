@@ -5,9 +5,11 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"unicode/utf8"
 
 	"gioui.org/io/key"
 	"github.com/oligo/gvcode"
+	protocol "looz.ws/typstify/lsp/protocol"
 
 	"looz.ws/typstify/editor"
 	"looz.ws/typstify/keymap"
@@ -103,6 +105,40 @@ func TestVisualTyping(t *testing.T) {
 	if got := a.source().Text(); !strings.Contains(got, "- two") {
 		t.Errorf("got %q after redo", got)
 	}
+}
+
+// TestVisualComposition replaces the marked text like an input method.
+func TestVisualComposition(t *testing.T) {
+	a := newAppUI(t)
+	a.openVisual("= One\n\nSome *bold* te|xt.\n")
+	compose := func(steps ...string) {
+		t.Helper()
+		start := a.router.EditorState().Selection.Range.Start
+		length := 0
+		for _, step := range steps {
+			end := start + utf8.RuneCountInString(step)
+			a.router.Queue(key.EditEvent{Range: key.Range{Start: start, End: start + length}, Text: step})
+			a.router.Queue(key.CompositionEvent{Start: start, End: end})
+			a.router.Queue(key.SelectionEvent{Start: end, End: end})
+			a.frame()
+			length = end - start
+		}
+		a.router.Queue(key.CompositionEvent{Start: -1, End: -1})
+		a.frame()
+	}
+	compose("n", "に", "にh", "にほ", "にほn", "日本")
+	a.checkCaret("= One\n\nSome *bold* te日本|xt.\n")
+	compose("´", "é")
+	a.checkCaret("= One\n\nSome *bold* te日本é|xt.\n")
+
+	// The text is escaped, so its source is longer than the marked text.
+	compose("#", "#a", "#")
+	a.typeKeys("b")
+	a.checkCaret("= One\n\nSome *bold* te日本é\\#b|xt.\n")
+
+	// An abandoned composition leaves nothing.
+	compose("n", "ni", "")
+	a.checkCaret("= One\n\nSome *bold* te日本é\\#b|xt.\n")
 }
 
 func TestVisualSelection(t *testing.T) {
@@ -317,5 +353,31 @@ func TestVisualAppearance(t *testing.T) {
 		a.source().SetSelection(len([]rune(visualSample))-2, len([]rune(visualSample))-2)
 		a.frame()
 		a.shot("visual-" + theme + "-end")
+	}
+}
+
+// The preview and the outline follow the caret, and jump to a position in the visual editor.
+func TestVisualFollowsPositions(t *testing.T) {
+	a := newAppUI(t)
+	a.openVisual("|= One\n\nText\n\n= Two\n\n" + strings.Repeat("More text\n\n", 200) + "= Last\n")
+	te := a.Home().CurrentView().(*editors.TypstEditor)
+	a.press(key.NameDownArrow, 0)
+	a.press(key.NameDownArrow, 0)
+	for range 20 {
+		a.frame()
+	}
+	if got := te.CaretLine(); got != 4 {
+		t.Errorf("the caret is in the line %d", got)
+	}
+	te.OnOutlineSymbolSelected(protocol.DocumentSymbol{SelectionRange: protocol.Range{Start: protocol.Position{Line: 406, Character: 2}}})
+	for range 20 {
+		a.frame()
+	}
+	if _, visible := a.visual().PointForTest(richdoc.Pos{Block: 203}); !visible {
+		t.Error("the heading is not visible")
+	}
+	a.typeKeys("x")
+	if got := a.source().Text(); !strings.HasSuffix(got, "= xLast\n") {
+		t.Errorf("got %q", got[len(got)-20:])
 	}
 }
