@@ -35,9 +35,12 @@ type openStyle struct {
 	function bool
 }
 
-var styleOrder = []markup.Style{markup.Link, markup.Bold, markup.Italic, markup.Underline, markup.Strike, markup.Code}
+var styleOrder = []markup.Style{markup.Link, markup.Bold, markup.Italic, markup.Underline, markup.Strike, markup.Highlight, markup.Super, markup.Sub, markup.Code}
 
-var styleFunctions = map[markup.Style]string{markup.Bold: "strong", markup.Italic: "emph", markup.Underline: "underline", markup.Strike: "strike"}
+var styleFunctions = map[markup.Style]string{
+	markup.Bold: "strong", markup.Italic: "emph", markup.Underline: "underline", markup.Strike: "strike",
+	markup.Highlight: "highlight", markup.Super: "super", markup.Sub: "sub",
+}
 
 func hasStyle(it Item, o openStyle) bool {
 	return it.Style&o.style != 0 && (o.style != markup.Link || it.URL == o.url)
@@ -86,7 +89,7 @@ func (w *writer) openStyle(o openStyle) {
 		o.function = true
 		marker = `#link("` + o.url + `")[`
 	default:
-		o.function = w.functions || o.style == markup.Underline || o.style == markup.Strike
+		o.function = w.functions || o.style != markup.Bold && o.style != markup.Italic
 		marker = map[markup.Style]string{markup.Bold: "*", markup.Italic: "_"}[o.style]
 		if o.function {
 			marker = "#" + styleFunctions[o.style] + "["

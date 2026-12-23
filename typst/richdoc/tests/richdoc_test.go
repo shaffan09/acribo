@@ -100,6 +100,7 @@ func TestEdits(t *testing.T) {
 		{"replace across styles", "a *b«c* d»e", typed("x"), "a #strong[bx|]e"},
 		{"ignore a space at the start", "|a", typed(" "), "|a"},
 
+		{"underline a paragraph", "«ab»\n\nc", style(markup.Underline, true, ""), "#underline[ab|]\n\nc"},
 		{"delete a character", "ab|c", backspace, "a|c"},
 		{"delete a bold character", "a *b|* c", backspace, "a | c"},
 		{"delete a formula", "a $x$| b", backspace, "a | b"},
@@ -208,6 +209,7 @@ const sample = "#import \"a.typ\"\n\n= Title <t>\nSome *bold _text_* and $x^2$ w
 // FuzzEdits runs random edits. They must only change the text they are made for.
 func FuzzEdits(f *testing.F) {
 	f.Add(sample, []byte{0, 10, 20, 1, 30, 30, 5, 60, 60, 7, 40, 80})
+	f.Add(elementSample, []byte{12, 0, 60, 17, 30, 30, 5, 60, 60, 20, 40, 80})
 	f.Add("a *b* c\n\n- d", []byte{1, 2, 5, 3, 4, 4, 4, 4, 4})
 	f.Fuzz(func(t *testing.T, src string, ops []byte) {
 		d := richdoc.New([]rune(src))
@@ -218,7 +220,7 @@ func FuzzEdits(f *testing.F) {
 			atStyle, url := d.StyleAt(start)
 			var edit richdoc.Edit
 			var ok bool
-			switch op := ops[0] % 12; op {
+			switch op := ops[0] % 32; op {
 			case 0:
 				edit, ok = d.Type(start, end, text, atStyle, url)
 			case 1:
@@ -243,6 +245,8 @@ func FuzzEdits(f *testing.F) {
 				edit, ok = d.Paste(start, end, "*p*\n\n- q")
 			case 11:
 				edit, ok = d.Backspace(start, start, true)
+			default:
+				edit, ok = randomElementEdit(d, int(op)-12, int(ops[1])*size/256, int(ops[2])*size/256)
 			}
 			if !ok {
 				continue

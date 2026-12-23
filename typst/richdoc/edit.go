@@ -38,6 +38,8 @@ type part struct {
 	old  int
 	// reindent is set if the lines need another indentation.
 	reindent bool
+	// brackets is set for a cell which replaces an expression.
+	brackets bool
 }
 
 func (d *Doc) part(block int) part {
@@ -76,10 +78,12 @@ func (p part) write(d *Doc, w writer) string {
 	switch {
 	case p.keep:
 		return d.Source(p.old)
+	case p.kind == Cell && p.brackets:
+		return "[]"
 	case !p.kind.IsText():
 		return p.source
 	}
-	w.oneLine = p.kind == Heading
+	w.oneLine = p.kind == Heading || p.kind == Cell || p.kind == Caption || p.kind == Quote
 	w.newLine = p.reindent
 	if p.kind.IsList() {
 		w.indent = p.indent + len(p.marker) + 1
@@ -91,7 +95,9 @@ func (p part) write(d *Doc, w writer) string {
 // change is a replacement of blocks.
 type change struct {
 	first, last int
-	parts       []part
+	// whole is set if elements are replaced, instead of the content of their parts.
+	whole bool
+	parts []part
 	// caret and anchor are positions in the parts.
 	caret, anchor Pos
 	// raw are possible source codes, which are tried first.
@@ -111,6 +117,9 @@ func needed(a, b Kind) int {
 
 // gapBetween returns the space between two parts.
 func (d *Doc) gapBetween(a, b part) string {
+	if a.old >= 0 && b.old == a.old+1 && (d.Blocks[a.old].Element != nil || d.Blocks[b.old].Element != nil) {
+		return d.Text(d.Blocks[a.old].End, d.Blocks[b.old].Start)
+	}
 	if a.old >= 0 && b.old == a.old+1 && a.kind == d.Blocks[a.old].Kind && b.kind == d.Blocks[b.old].Kind {
 		return d.Text(d.Blocks[a.old].End, d.Blocks[b.old].Start)
 	}
@@ -123,11 +132,14 @@ func (d *Doc) apply(c change) (Edit, bool) {
 		c.normalize(i)
 	}
 	start, end := d.Blocks[c.first].Start, d.Blocks[c.last].End
+	if c.whole {
+		start, end = d.outerStart(c.first), d.outerEnd(c.last)
+	}
 	before, after := d.padding(c)
 
 	try := func(text string) (Edit, bool) {
 		src := slices.Concat(d.Src[:start], []rune(text), d.Src[end:])
-		next := New(src)
+		next := NewWithSource(src, d.keep)
 		if !d.matches(next, c) {
 			return Edit{}, false
 		}
@@ -216,52 +228,23 @@ func (d *Doc) padding(c change) (before, after string) {
 		}
 		return strings.Repeat("\n", max(needed(a, b)-count, 0))
 	}
-	if kind := c.parts[0].kind; c.first > 0 && kind != d.Blocks[c.first].Kind {
-		prev := &d.Blocks[c.first-1]
-		before = pad(prev.Kind, kind, prev.End, d.Blocks[c.first].Start)
+	if kind := c.parts[0].kind; c.first > 0 && kind != d.Blocks[c.first].Kind && (c.whole || d.Blocks[c.first].Element == nil) {
+		before = pad(d.Blocks[c.first-1].Kind, kind, d.outerEnd(c.first-1), d.outerStart(c.first))
 	}
-	if kind := c.parts[len(c.parts)-1].kind; c.last+1 < len(d.Blocks) && (kind != d.Blocks[c.last].Kind || kind == Empty) {
+	if kind := c.parts[len(c.parts)-1].kind; c.last+1 < len(d.Blocks) && (kind != d.Blocks[c.last].Kind || kind == Empty) && (c.whole || d.Blocks[c.last].Element == nil) {
 		next := &d.Blocks[c.last+1]
 		if next.Kind == Empty && next.Start == len(d.Src) {
 			return before, ""
 		}
-		after = pad(kind, next.Kind, d.Blocks[c.last].End, next.Start)
+		after = pad(kind, next.Kind, d.outerEnd(c.last), d.outerStart(c.last+1))
 	}
 	return before, after
 }
 
 // matches reports whether the new document has the intended blocks, and no other changes.
 func (d *Doc) matches(next *Doc, c change) bool {
-	removed := c.last - c.first + 1
-	count := len(d.Blocks) - removed + len(c.parts)
-	isEnd := func(doc *Doc, i int) bool { return doc.Blocks[i].Kind == Empty && doc.Blocks[i].Start == len(doc.Src) }
-	switch len(next.Blocks) {
-	case count:
-	case count + 1: // The place at the end was added.
-		if !isEnd(next, count) {
-			return false
-		}
-	case count - 1:
-		if c.last == len(d.Blocks)-1 || !isEnd(d, len(d.Blocks)-1) {
-			return false
-		}
-		count--
-	default:
+	if !d.sameAround(next, c.first, c.last, len(c.parts)) {
 		return false
-	}
-
-	for i := range c.first {
-		a, b := &d.Blocks[i], &next.Blocks[i]
-		if a.Kind != b.Kind || a.Start != b.Start || a.End != b.End {
-			return false
-		}
-	}
-	delta := len(next.Src) - len(d.Src)
-	for i := c.first + len(c.parts); i < count; i++ {
-		a, b := &d.Blocks[i+removed-len(c.parts)], &next.Blocks[i]
-		if a.Kind != b.Kind || a.Start+delta != b.Start || a.End+delta != b.End || a.Level != b.Level && a.Kind == Heading {
-			return false
-		}
 	}
 	for i, p := range c.parts {
 		b := &next.Blocks[c.first+i]
@@ -275,6 +258,43 @@ func (d *Doc) matches(next *Doc, c change) bool {
 			continue
 		}
 		if !slices.EqualFunc(next.Items(c.first+i), p.items, sameItem) || !p.keep && hasEmptyStyle(b.spans) {
+			return false
+		}
+	}
+	return true
+}
+
+// sameAround reports whether the blocks from first to last are replaced with count blocks, and
+// all other ones are the same.
+func (d *Doc) sameAround(next *Doc, first, last, inserted int) bool {
+	removed := last - first + 1
+	count := len(d.Blocks) - removed + inserted
+	isEnd := func(doc *Doc, i int) bool { return doc.Blocks[i].Kind == Empty && doc.Blocks[i].Start == len(doc.Src) }
+	switch len(next.Blocks) {
+	case count:
+	case count + 1: // The place at the end was added.
+		if !isEnd(next, count) {
+			return false
+		}
+	case count - 1:
+		if last == len(d.Blocks)-1 || !isEnd(d, len(d.Blocks)-1) {
+			return false
+		}
+		count--
+	default:
+		return false
+	}
+
+	for i := range first {
+		a, b := &d.Blocks[i], &next.Blocks[i]
+		if a.Kind != b.Kind || a.Start != b.Start || a.End != b.End {
+			return false
+		}
+	}
+	delta := len(next.Src) - len(d.Src)
+	for i := first + inserted; i < count; i++ {
+		a, b := &d.Blocks[i+removed-inserted], &next.Blocks[i]
+		if a.Kind != b.Kind || a.Start+delta != b.Start || a.End+delta != b.End || a.Level != b.Level && a.Kind == Heading {
 			return false
 		}
 	}
@@ -320,7 +340,27 @@ func (d *Doc) shorten(e *Edit) {
 // rawEdit changes the source code without checking the result.
 func (d *Doc) rawEdit(start, end int, text string, caret int) Edit {
 	src := slices.Concat(d.Src[:start], []rune(text), d.Src[end:])
-	return Edit{Start: start, End: end, Text: text, Caret: caret, Anchor: caret, Doc: New(src)}
+	keep := -1
+	if b := &d.Blocks[d.PosAt(start).Block]; b.Kind == Source {
+		keep = b.Start // It is displayed as code until it is left.
+	}
+	return Edit{Start: start, End: end, Text: text, Caret: caret, Anchor: caret, Doc: NewWithSource(src, keep)}
+}
+
+// codeEdit changes the source code of a block. In an element the change must not have an
+// effect on anything else.
+func (d *Doc) codeEdit(block, start, end int, text string, caret int) (Edit, bool) {
+	e := d.rawEdit(start, end, text, caret)
+	if b := &d.Blocks[block]; b.Element != nil {
+		if !d.sameAround(e.Doc, block, block, 1) {
+			return Edit{}, false
+		}
+		next := &e.Doc.Blocks[block]
+		if next.Element == nil || next.Start != b.Start || next.End != b.End+len([]rune(text))-(end-start) {
+			return Edit{}, false
+		}
+	}
+	return e, true
 }
 
 // Replace replaces source code, for example of a formula. The caret is placed after it.
@@ -349,8 +389,15 @@ func newItems(text string, style markup.Style, url string) []Item {
 // splice replaces the selection with other parts. The first and the last one are joined with
 // the text around the selection.
 func (d *Doc) splice(from, to Pos, insert []part) change {
-	c := change{first: from.Block, last: to.Block}
+	from, to, whole := d.expand(from, to)
+	c := change{first: from.Block, last: to.Block, whole: whole}
 	a, b := d.part(from.Block), d.part(to.Block)
+	if whole && d.Blocks[from.Block].Element != nil {
+		a, from.Index = part{kind: Empty, old: -1}, 0
+	}
+	if whole && d.Blocks[to.Block].Element != nil {
+		b, to.Index = part{kind: Empty, old: -1}, 0
+	}
 	left, right := part{kind: Empty, old: -1}, part{kind: Empty, old: -1}
 
 	switch {
@@ -358,7 +405,7 @@ func (d *Doc) splice(from, to Pos, insert []part) change {
 		left = a.with(slices.Clone(a.items[:from.Index]))
 	case a.kind == Math && from.Index > 0:
 		c.parts = append(c.parts, a)
-	case a.kind == Source && from.Index > 0:
+	case a.kind.IsCode() && from.Index > 0:
 		source := string([]rune(a.source)[:from.Index])
 		c.parts = append(c.parts, part{kind: Source, source: strings.TrimRight(source, " \n"), old: -1})
 	}
@@ -372,7 +419,7 @@ func (d *Doc) splice(from, to Pos, insert []part) change {
 		}
 	case b.kind == Math && to.Index == 0:
 		tail = append(tail, b)
-	case b.kind == Source && to.Index < len([]rune(b.source)):
+	case b.kind.IsCode() && to.Index < len([]rune(b.source)):
 		source := string([]rune(b.source)[to.Index:])
 		tail = append(tail, part{kind: Source, source: strings.TrimLeft(source, " \n"), old: -1})
 	}
@@ -384,7 +431,7 @@ func (d *Doc) splice(from, to Pos, insert []part) change {
 	}
 	if len(insert) == 0 {
 		index := len(left.items)
-		if index == 0 && a.kind == Empty && right.kind != Empty && from.Block != to.Block {
+		if index == 0 && a.kind == Empty && right.kind != Empty && (from.Block != to.Block || whole) {
 			left = right
 		} else {
 			left = join(left, right.items)
@@ -425,7 +472,7 @@ func (d *Doc) splice(from, to Pos, insert []part) change {
 // the selection is replaced.
 func (d *Doc) patches(from, to Pos, offset int, texts ...string) []string {
 	a, b := &d.Blocks[from.Block], &d.Blocks[to.Block]
-	if !a.Kind.IsText() || !b.Kind.IsText() || a.Kind == Empty && from.Block != to.Block {
+	if !a.Kind.IsText() || !b.Kind.IsText() || a.Kind == Empty && from.Block != to.Block || from.Block != to.Block && (a.Element != nil || b.Element != nil) {
 		return nil
 	}
 	end := offset
@@ -461,8 +508,11 @@ func escapeText(text string) string {
 // Type replaces the selection between two offsets with text of a style.
 func (d *Doc) Type(start, end int, text string, style markup.Style, url string) (Edit, bool) {
 	from, to := d.PosAt(min(start, end)), d.PosAt(max(start, end))
-	if a := &d.Blocks[from.Block]; a.Kind == Source && from.Block == to.Block {
-		return d.typeCode(a.Start+from.Index, a.Start+to.Index, text), true
+	if a := &d.Blocks[from.Block]; a.Kind.IsCode() && from.Block == to.Block {
+		return d.typeCode(from.Block, a.Start+from.Index, a.Start+to.Index, text)
+	}
+	if d.SelectedCells(from, to) {
+		return d.clear(from, to, newItems(text, style, url))
 	}
 	if text == "" {
 		return d.Delete(start, end)
@@ -504,7 +554,7 @@ func (d *Doc) Type(start, end int, text string, style markup.Style, url string) 
 
 // typeCode edits a source block. Brackets are closed automatically, as everything after an
 // open one belongs to it.
-func (d *Doc) typeCode(start, end int, text string) Edit {
+func (d *Doc) typeCode(block, start, end int, text string) (Edit, bool) {
 	next := rune(0)
 	if end < len(d.Src) {
 		next = d.Src[end]
@@ -512,14 +562,14 @@ func (d *Doc) typeCode(start, end int, text string) Edit {
 	if len(text) == 1 && start == end {
 		r := rune(text[0])
 		if next == r && strings.ContainsRune(")]}\"$", r) {
-			return Edit{Caret: end + 1, Anchor: end + 1, Doc: d}
+			return Edit{Caret: end + 1, Anchor: end + 1, Doc: d}, true
 		}
 		closing := map[rune]string{'(': ")", '[': "]", '{': "}", '"': `"`, '$': "$"}[r]
 		if closing != "" && (next == 0 || unicode.IsSpace(next) || strings.ContainsRune(")]},;", next)) {
-			return d.rawEdit(start, end, text+closing, start+1)
+			return d.codeEdit(block, start, end, text+closing, start+1)
 		}
 	}
-	return d.rawEdit(start, end, text, start+len([]rune(text)))
+	return d.codeEdit(block, start, end, text, start+len([]rune(text)))
 }
 
 // autoFormat creates a list, a heading or code if its marker is typed.
@@ -568,11 +618,42 @@ func (d *Doc) Delete(start, end int) (Edit, bool) {
 }
 
 func (d *Doc) delete(from, to Pos) (Edit, bool) {
-	if a := &d.Blocks[from.Block]; a.Kind == Source && from.Block == to.Block && (from.Index > 0 || to.Index < d.Len(to.Block)) {
-		return d.rawEdit(a.Start+from.Index, a.Start+to.Index, "", a.Start+from.Index), true
+	a := &d.Blocks[from.Block]
+	isPart := from.Index > 0 || to.Index < d.Len(to.Block) || a.Part != nil && a.Part.Kind == markup.CodePart
+	if a.Kind.IsCode() && from.Block == to.Block && isPart {
+		return d.codeEdit(from.Block, a.Start+from.Index, a.Start+to.Index, "", a.Start+from.Index)
+	}
+	if a.Part != nil && a.Part.RowSpan > 0 && from.Block == to.Block && !a.Kind.IsText() || d.SelectedCells(from, to) {
+		return d.clear(from, to, nil)
 	}
 	c := d.splice(from, to, nil)
 	c.raw = d.patches(from, to, 0, "")
+	return d.apply(c)
+}
+
+// clear removes the content of the selected parts of an element. The first one gets other
+// content.
+func (d *Doc) clear(from, to Pos, items []Item) (Edit, bool) {
+	from, to, _ = d.expand(from, to)
+	c := change{first: from.Block, last: to.Block}
+	isFirst := true
+	for i := from.Block; i <= to.Block; i++ {
+		p := d.part(i)
+		if b := &d.Blocks[i]; d.inRectangle(from.Block, to.Block, i) {
+			if p.kind.IsText() {
+				p = p.with(nil)
+				if isFirst {
+					p = p.with(items)
+					c.caret = Pos{len(c.parts), len(items)}
+				}
+				isFirst = false
+			} else if b.Part.RowSpan > 0 {
+				p = part{kind: Cell, brackets: true, old: i}
+			}
+		}
+		c.parts = append(c.parts, p)
+	}
+	c.anchor = c.caret
 	return d.apply(c)
 }
 
@@ -590,8 +671,15 @@ func (d *Doc) Backspace(start, end int, word bool) (Edit, bool) {
 		return d.delete(d.Prev(at), at)
 	}
 	b := &d.Blocks[at.Block]
-	if b.Kind == Heading || b.Kind.IsList() {
+	switch {
+	case b.Kind == Heading || b.Kind.IsList():
 		return d.SetKind(start, end, Paragraph, 0)
+	case b.Kind == Quote:
+		return d.ToggleQuote(start)
+	case b.Kind == Code && b.Part.Kind == markup.CodePart && b.Start == b.End:
+		return d.RemoveElement(at.Block)
+	case b.Element != nil && b.Kind != Object:
+		return Edit{}, false
 	}
 	if at.Block == 0 {
 		if b.Kind == Empty && len(d.Blocks) > 1 {
@@ -600,14 +688,15 @@ func (d *Doc) Backspace(start, end int, word bool) (Edit, bool) {
 		return Edit{}, false
 	}
 	prev := d.Prev(at)
+	before := &d.Blocks[prev.Block]
 	switch {
-	case d.Blocks[prev.Block].Kind.IsText() && b.Kind.IsText():
+	case before.Kind.IsText() && b.Kind.IsText() && before.Element == nil:
 		return d.delete(prev, at)
-	case d.Blocks[prev.Block].Kind == Empty:
+	case before.Kind == Empty:
 		return d.removeEmpty(prev.Block, at)
 	case b.Kind == Empty && b.Start < len(d.Src):
 		return d.removeEmpty(at.Block, prev)
-	case d.Blocks[prev.Block].Kind == Math:
+	case before.Kind.IsAtom():
 		return d.moveTo(prev, Pos{prev.Block, 0}), true
 	}
 	return d.moveTo(prev, prev), true
@@ -615,6 +704,28 @@ func (d *Doc) Backspace(start, end int, word bool) (Edit, bool) {
 
 // removeEmpty removes an empty paragraph next to another block, and moves the caret there.
 func (d *Doc) removeEmpty(block int, caret Pos) (Edit, bool) {
+	if d.Blocks[caret.Block].Element != nil {
+		// Remove the space before it, or after it.
+		start, end, gap := 0, d.outerStart(block+min(1, len(d.Blocks)-1-block)), "\n\n"
+		if block > 0 {
+			start = d.outerEnd(block - 1)
+		}
+		if block == 0 {
+			gap = ""
+		} else if block == len(d.Blocks)-1 {
+			end, gap = len(d.Src), "\n"
+		}
+		next := d.rawEdit(start, end, gap, start)
+		if len(next.Doc.Blocks) != len(d.Blocks)-1 {
+			return Edit{}, false
+		}
+		if block < caret.Block {
+			caret.Block--
+		}
+		next.Caret = next.Doc.Offset(caret)
+		next.Anchor = next.Caret
+		return next, true
+	}
 	c := change{first: min(block, caret.Block), last: max(block, caret.Block), parts: []part{d.part(caret.Block)}}
 	c.caret = Pos{0, caret.Index}
 	c.anchor = c.caret
@@ -635,13 +746,13 @@ func (d *Doc) DeleteForward(start, end int, word bool) (Edit, bool) {
 	}
 	next := Pos{at.Block + 1, 0}
 	switch {
-	case next.Block == len(d.Blocks):
+	case next.Block == len(d.Blocks) || d.Blocks[at.Block].Element != nil && d.Blocks[at.Block].Kind != Object:
 		return Edit{}, false
-	case d.Blocks[at.Block].Kind.IsText() && d.Blocks[next.Block].Kind.IsText():
+	case d.Blocks[at.Block].Kind.IsText() && d.Blocks[next.Block].Kind.IsText() && d.Blocks[next.Block].Element == nil:
 		return d.delete(at, next)
 	case d.Blocks[at.Block].Kind == Empty:
 		return d.removeEmpty(at.Block, next)
-	case d.Blocks[next.Block].Kind == Math:
+	case d.Blocks[next.Block].Kind.IsAtom():
 		return d.moveTo(Pos{next.Block, 1}, next), true
 	}
 	return d.moveTo(next, next), true
@@ -652,6 +763,12 @@ func (d *Doc) Enter(offset int) (Edit, bool) {
 	at := d.PosAt(offset)
 	b := &d.Blocks[at.Block]
 	size := d.Len(at.Block)
+	if b.Element != nil {
+		return d.enterPart(at, offset)
+	}
+	if edit, ok := d.startCode(at); ok {
+		return edit, true
+	}
 	kept := d.part(at.Block)
 	empty := part{kind: Empty, old: -1}
 	c := change{first: at.Block, last: at.Block, caret: Pos{Block: 1}, anchor: Pos{Block: 1}}
@@ -666,7 +783,7 @@ func (d *Doc) Enter(offset int) (Edit, bool) {
 				return edit, true
 			}
 		}
-		return d.codeLine(b.Start + at.Index), true
+		return d.codeLine(at.Block, b.Start+at.Index)
 	case b.Kind == Empty || at.Index == 0 && size > 0 && !b.Kind.IsList():
 		c.parts = []part{empty, kept}
 	case b.Kind == Math:
@@ -696,7 +813,7 @@ func (d *Doc) Enter(offset int) (Edit, bool) {
 }
 
 // codeLine starts a new line of code with the same indentation.
-func (d *Doc) codeLine(offset int) Edit {
+func (d *Doc) codeLine(block, offset int) (Edit, bool) {
 	start := offset
 	for start > 0 && d.Src[start-1] != '\n' {
 		start--
@@ -715,7 +832,7 @@ func (d *Doc) codeLine(offset int) Edit {
 	if caret == 0 {
 		caret = len(text)
 	}
-	return d.rawEdit(offset, offset, text, offset+caret)
+	return d.codeEdit(block, offset, offset, text, offset+caret)
 }
 
 // blocks returns the parts for all blocks of a selection, with the selection in them.
@@ -739,7 +856,7 @@ func (d *Doc) SetKind(start, end int, kind Kind, level int) (Edit, bool) {
 	c, _, _ := d.blocks(start, end)
 	for i := range c.parts {
 		p := &c.parts[i]
-		if !p.kind.IsText() || p.kind == Empty && len(c.parts) > 1 {
+		if !p.kind.IsText() || p.kind == Empty && len(c.parts) > 1 || d.Blocks[c.first+i].Element != nil {
 			continue
 		}
 		wasList := p.kind.IsList()
@@ -797,8 +914,7 @@ func (d *Doc) HasStyle(start, end int, style markup.Style) bool {
 	found := false
 	for i, p := range c.parts {
 		for index, it := range p.items {
-			at := Pos{c.first + i, index}
-			if at.before(from) || !at.before(to) || !it.IsText() {
+			if start, end := d.Span(from, to, c.first+i); index < start || index >= end || !it.IsText() {
 				continue
 			}
 			if it.Style&style == 0 {
@@ -821,11 +937,9 @@ func (d *Doc) SetStyle(start, end int, style markup.Style, on bool, url string) 
 		}
 		items := slices.Clone(p.items)
 		changed := false
-		for index := range items {
-			at, it := Pos{c.first + i, index}, &items[index]
-			if at.before(from) || !at.before(to) {
-				continue
-			}
+		start, end := d.Span(from, to, c.first+i)
+		for index := start; index < end; index++ {
+			it := &items[index]
 			if style == markup.Code && (!it.IsText() || it.Text == "`") {
 				continue
 			}
@@ -833,6 +947,9 @@ func (d *Doc) SetStyle(start, end int, style markup.Style, on bool, url string) 
 			it.Style &^= style
 			if on {
 				it.Style |= style
+				if style == markup.Super || style == markup.Sub {
+					it.Style &^= markup.Super | markup.Sub ^ style
+				}
 			}
 			if style == markup.Link {
 				it.URL = url
@@ -851,18 +968,21 @@ func (d *Doc) SetStyle(start, end int, style markup.Style, on bool, url string) 
 // for an own line becomes a block.
 func (d *Doc) InsertFormula(start, end int, source string, display bool) (Edit, bool) {
 	from, to := d.PosAt(min(start, end)), d.PosAt(max(start, end))
-	if b := &d.Blocks[from.Block]; b.Kind == Source && from.Block == to.Block {
-		return d.Replace(b.Start+from.Index, b.Start+to.Index, source), true
+	if b := &d.Blocks[from.Block]; b.Kind.IsCode() && from.Block == to.Block {
+		return d.codeEdit(from.Block, b.Start+from.Index, b.Start+to.Index, source, b.Start+from.Index+len([]rune(source)))
 	}
 	inline := part{kind: Paragraph, old: -1, items: []Item{{Kind: markup.InlineMath, Text: source, source: source}}}
 	if display {
-		if kind := d.Blocks[from.Block].Kind; kind == Paragraph || !kind.IsText() || kind == Empty {
+		if b := &d.Blocks[from.Block]; b.Element == nil && (b.Kind == Paragraph || !b.Kind.IsText() || b.Kind == Empty) {
 			if edit, ok := d.apply(d.splice(from, to, []part{{kind: Math, source: source, old: -1}})); ok {
 				return edit, true
 			}
 		}
 	} else if style, url := d.StyleAt(start); from == to {
 		inline.items[0].Style, inline.items[0].URL = style&^markup.Code, url
+	}
+	if d.SelectedCells(from, to) {
+		return d.clear(from, to, inline.items)
 	}
 	return d.apply(d.splice(from, to, []part{inline}))
 }
@@ -871,8 +991,11 @@ func (d *Doc) InsertFormula(start, end int, source string, display bool) (Edit, 
 func (d *Doc) Paste(start, end int, text string) (Edit, bool) {
 	text = strings.ReplaceAll(strings.ReplaceAll(text, "\r\n", "\n"), "\r", "\n")
 	from, to := d.PosAt(min(start, end)), d.PosAt(max(start, end))
-	if b := &d.Blocks[from.Block]; b.Kind == Source && from.Block == to.Block {
-		return d.Replace(b.Start+from.Index, b.Start+to.Index, text), true
+	if b := &d.Blocks[from.Block]; b.Kind.IsCode() && from.Block == to.Block {
+		return d.codeEdit(from.Block, b.Start+from.Index, b.Start+to.Index, text, b.Start+from.Index+len([]rune(text)))
+	}
+	if edit, ok := d.pasteTable(from, to, text); ok {
+		return edit, true
 	}
 	if strings.TrimSpace(text) == "" {
 		text = " "
@@ -885,6 +1008,12 @@ func (d *Doc) Paste(start, end int, text string) (Edit, bool) {
 	}
 	for i := range pasted.Blocks {
 		p := pasted.part(i)
+		if b := &pasted.Blocks[i]; b.Element != nil {
+			if i > b.Element.First {
+				continue
+			}
+			p = part{kind: Source, source: pasted.Text(b.Element.Start, b.Element.End)}
+		}
 		if p.kind == Source && !isCode(p.source) {
 			parts = nil
 			break
@@ -906,5 +1035,33 @@ func (d *Doc) Paste(start, end int, text string) (Edit, bool) {
 	if len(parts) == 0 {
 		return Edit{}, false
 	}
+	if d.Blocks[from.Block].Element != nil && d.Blocks[from.Block].Element == d.Blocks[to.Block].Element {
+		items := joinParts(parts)
+		if from.Block != to.Block {
+			return d.clear(from, to, items)
+		}
+		parts = []part{{kind: Paragraph, old: -1, items: items}}
+	} else if slices.ContainsFunc(pasted.Blocks, func(b Block) bool { return b.Element != nil }) {
+		return d.pasteElements(from, to, parts)
+	}
 	return d.apply(d.splice(from, to, parts))
+}
+
+// joinParts returns the content of blocks for a place which can only contain one paragraph.
+func joinParts(parts []part) []Item {
+	var items []Item
+	for _, p := range parts {
+		if len(items) > 0 {
+			items = append(items, Item{Kind: markup.LineBreak, Text: "\n"})
+		}
+		switch p.kind {
+		case Math:
+			items = append(items, Item{Kind: markup.InlineMath, Text: p.source, source: p.source})
+		case Source:
+			items = append(items, newItems(strings.TrimSpace(p.source), 0, "")...)
+		default:
+			items = append(items, p.items...)
+		}
+	}
+	return items
 }

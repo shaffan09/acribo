@@ -26,6 +26,8 @@ const (
 	Source
 	// Blank is the space between two blocks.
 	Blank
+	// Container is an element with parts which can be edited, like a table.
+	Container
 )
 
 // IsText reports whether the block consists of spans.
@@ -48,6 +50,8 @@ type Block struct {
 	Equation Equation
 	// Label is the label after a formula with its angle brackets.
 	Label string
+	// Element is the element of a Container block.
+	Element *Element
 }
 
 // SpanKind is the type of a span.
@@ -77,7 +81,7 @@ const (
 )
 
 // Style is a set of styles.
-type Style uint8
+type Style uint16
 
 const (
 	Bold Style = 1 << iota
@@ -87,6 +91,9 @@ const (
 	Link
 	// Code is raw text in backticks.
 	Code
+	Highlight
+	Super
+	Sub
 )
 
 // Span is a part of the content of a block.
@@ -114,11 +121,19 @@ type parser struct {
 	blocks []Block
 	// indents are the indentations of the current list items.
 	indents []int
+	// nested is set while the parts of an element are parsed.
+	nested bool
+	// keep is the start of a block which is not parsed as an element.
+	keep int
 }
 
 // Parse splits a document into blocks.
-func Parse(src []rune) *Document {
-	p := &parser{scanner: scanner{src}}
+func Parse(src []rune) *Document { return ParseKeep(src, -1) }
+
+// ParseKeep is like Parse, but an element which starts in the line at keep is a block with
+// source code. This is used while its code is edited.
+func ParseKeep(src []rune, keep int) *Document {
+	p := &parser{scanner: scanner{src}, keep: keep}
 	for pos := 0; pos < len(src); {
 		b := p.block(pos)
 		p.blocks = append(p.blocks, b)
@@ -244,10 +259,18 @@ func (p *parser) special(start, pos int) (Block, bool) {
 			return Block{}, false
 		}
 	case p.at(pos, "```"):
-		end = p.raw(pos)
+		if end = p.raw(pos); end > 0 && p.isBlank(end) {
+			if b, ok := p.element(start, pos, end, 0); ok {
+				return b, true
+			}
+		}
 	case c == '$':
 		return p.equation(start, pos)
 	case c == '#':
+		name := string(p.src[pos+1 : p.word(pos+1)])
+		if next := pos + 1 + len([]rune(name)); functionStyles[name] != 0 && p.char(next) == '[' || name == "link" && p.at(next, `("`) {
+			return Block{}, false // It is styled text.
+		}
 		var statement bool
 		if end, statement = p.code(pos, nil); statement {
 			if end < 0 || p.isBlank(end) {
@@ -256,7 +279,16 @@ func (p *parser) special(start, pos int) (Block, bool) {
 			return p.source(start), true
 		}
 		if end > 0 {
-			if labelEnd := p.label(p.skipSpaces(end)); labelEnd > 0 && p.isBlank(labelEnd) {
+			labelEnd := p.label(p.skipSpaces(end))
+			if labelEnd > 0 && !p.isBlank(labelEnd) {
+				labelEnd = 0
+			}
+			if labelEnd > 0 || p.isBlank(end) {
+				if b, ok := p.element(start, pos, end, labelEnd); ok {
+					return b, true
+				}
+			}
+			if labelEnd > 0 {
 				end = labelEnd // a figure
 			}
 		}
@@ -376,7 +408,9 @@ type inline struct {
 	depth int
 }
 
-var functionStyles = map[string]Style{"strong": Bold, "emph": Italic, "underline": Underline, "strike": Strike}
+var functionStyles = map[string]Style{
+	"strong": Bold, "emph": Italic, "underline": Underline, "strike": Strike, "highlight": Highlight, "super": Super, "sub": Sub,
+}
 
 func (in *inline) add(s Span) {
 	spans := in.block.Spans

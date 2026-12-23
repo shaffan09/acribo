@@ -44,7 +44,7 @@ and a snake_case word, 2*3*4.
 `
 
 var kindNames = map[markup.BlockKind]string{
-	markup.Paragraph: "par", markup.Heading: "head", markup.Bullet: "bullet", markup.Numbered: "num", markup.Math: "math", markup.Source: "src", markup.Blank: "blank",
+	markup.Paragraph: "par", markup.Heading: "head", markup.Bullet: "bullet", markup.Numbered: "num", markup.Math: "math", markup.Source: "src", markup.Blank: "blank", markup.Container: "element",
 }
 
 // describe returns the kinds and the displayed content of all blocks except of blank ones.
@@ -101,7 +101,7 @@ func TestParse(t *testing.T) {
 		"num1: third",
 		"math: $ integral_0^1 x dif x $",
 		"par: A L(link), L(https://example.com/a_b). And B(bold )I(B(both)).",
-		"src: ```rust\nfn main() {}\n\nlet x = 1;\n```",
+		"element: ```rust\nfn main() {}\n\nlet x = 1;\n```",
 		"src: / Term: description",
 		"src: #figure(\n  image(\"a.png\"),\n  caption: [The *spectrum* of $E$\n\n  in color],\n) <fig>",
 		"src: // a comment",
@@ -146,18 +146,31 @@ func checkLossless(t *testing.T, src string) {
 			t.Fatalf("%q: block %d has the content %d-%d in %d-%d", src, i, b.ContentStart, b.ContentEnd, b.Start, b.End)
 		}
 		pos = b.End
-		if !b.Kind.IsText() {
-			continue
-		}
-		at := b.ContentStart
-		for _, s := range b.Spans {
-			if s.Start != at || s.End <= s.Start {
-				t.Fatalf("%q: a span of block %d is at %d-%d, want %d", src, i, s.Start, s.End, at)
+		checkSpans := func(spans []markup.Span, start, end int) {
+			for _, s := range spans {
+				if s.Start != start || s.End <= s.Start {
+					t.Fatalf("%q: a span of block %d is at %d-%d, want %d", src, i, s.Start, s.End, start)
+				}
+				start = s.End
 			}
-			at = s.End
+			if start != end {
+				t.Fatalf("%q: the spans of block %d end at %d, want %d", src, i, start, end)
+			}
 		}
-		if at != b.ContentEnd {
-			t.Fatalf("%q: the spans of block %d end at %d, want %d", src, i, at, b.ContentEnd)
+		if b.Kind.IsText() {
+			checkSpans(b.Spans, b.ContentStart, b.ContentEnd)
+		}
+		if b.Element != nil {
+			at := b.Element.Start
+			for _, part := range b.Element.Parts {
+				if part.Start < at || part.End < part.Start || part.End > b.Element.End {
+					t.Fatalf("%q: a part of block %d is at %d-%d", src, i, part.Start, part.End)
+				}
+				at = part.End
+				if !part.IsCode && part.Kind != markup.ObjectPart {
+					checkSpans(part.Spans, part.Start, part.End)
+				}
+			}
 		}
 	}
 	if pos != len(doc.Src) {
@@ -176,6 +189,9 @@ func TestLossless(t *testing.T) {
 func FuzzLossless(f *testing.F) {
 	for _, part := range strings.Split(document, "\n\n") {
 		f.Add(part)
+	}
+	for src := range elements {
+		f.Add(src)
 	}
 	f.Fuzz(func(t *testing.T, src string) {
 		checkLossless(t, src)

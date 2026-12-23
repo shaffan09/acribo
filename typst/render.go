@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"image/color"
 	"os"
+	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 )
@@ -30,11 +32,6 @@ func RenderFormula(ctx context.Context, formula string, opts FormulaOptions) ([]
 	if err != nil {
 		return nil, err
 	}
-	cmd := cmdBuilder.Build(ctx, "compile", "--root", root, "--format", "png", "--ppi", "72", "-", "-")
-	if cmd == nil {
-		return nil, errors.New("the Typst compiler is not installed")
-	}
-
 	padding := ""
 	if opts.Display {
 		padding = " "
@@ -42,6 +39,25 @@ func RenderFormula(ctx context.Context, formula string, opts FormulaOptions) ([]
 	source := fmt.Sprintf("#set page(width: auto, height: auto, margin: %.2fpt, fill: none)\n#set text(size: %.2fpt, fill: rgb(%q))\n$%s$\n",
 		opts.Size*0.15, opts.Size, fmt.Sprintf("#%02x%02x%02x", opts.Color.R, opts.Color.G, opts.Color.B), padding+formula+padding)
 
+	return renderPNG(ctx, root, source, "72")
+}
+
+// ImageScale is the number of pixels for a point in the images of RenderImage.
+const ImageScale = 2
+
+// RenderImage renders the first page of a file which can be used as an image in Typst.
+func RenderImage(ctx context.Context, path string) ([]byte, error) {
+	name := strings.NewReplacer(`\`, `\\`, `"`, `\"`).Replace(filepath.Base(path))
+	source := fmt.Sprintf("#set page(width: auto, height: auto, margin: 0pt, fill: none)\n#image(\"/%s\")\n", name)
+	return renderPNG(ctx, filepath.Dir(path), source, strconv.Itoa(72*ImageScale))
+}
+
+// renderPNG compiles a document with one page. It can only access files in root.
+func renderPNG(ctx context.Context, root, source, ppi string) ([]byte, error) {
+	cmd := cmdBuilder.Build(ctx, "compile", "--root", root, "--format", "png", "--ppi", ppi, "-", "-")
+	if cmd == nil {
+		return nil, errors.New("the Typst compiler is not installed")
+	}
 	var out, stderr bytes.Buffer
 	cmd.Dir = root
 	cmd.Stdin = strings.NewReader(source)
