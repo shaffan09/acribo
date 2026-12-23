@@ -101,9 +101,12 @@ func (m *DropMenu) update(gtx C, items []MenuItem) {
 			case key.NameDownArrow:
 				m.moveFocus(items, 1)
 			case key.NameReturn, key.NameEnter:
-				if m.focused >= 0 && m.focused < len(items) {
-					m.clicks[m.focused].Click()
+				// A click of the row would be dropped by its layout in this frame.
+				if m.focused >= 0 && m.focused < len(items) && items[m.focused].OnClick != nil {
+					m.open = false
+					items[m.focused].OnClick()
 					gtx.Execute(op.InvalidateCmd{})
+					return
 				}
 			}
 		}
