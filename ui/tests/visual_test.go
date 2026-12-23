@@ -69,6 +69,28 @@ func (a *appUI) clickAt(p richdoc.Pos) {
 	a.click(float32(a.size.X-width)+at.X/a.scale, float32(a.size.Y-statusBar-height)+at.Y/a.scale)
 }
 
+// The mode belongs to the document, so the shortcut doesn't depend on the focus.
+func TestToggleVisualWithoutFocus(t *testing.T) {
+	a := newAppUI(t)
+	a.openProject(map[string]string{"main.typ": "= Title\n"})
+	a.OpenPath(filepath.Join(a.Service().CurrentProjectDir(), "main.typ")) // like a click in the explorer
+	a.wait("the document", func() bool {
+		_, ok := a.Home().CurrentView().(*editors.TypstEditor)
+		return ok
+	})
+	for _, want := range []bool{true, false, true} {
+		a.shortcut(keymap.ToggleVisual)
+		a.frame()
+		if _, visible := editors.VisualForTest(a.Home().CurrentView().(*editors.TypstEditor)); visible != want {
+			t.Fatalf("visual editor is displayed: %v, want %v", visible, want)
+		}
+	}
+	a.typeKeys("x") // Switching moves the focus to the text.
+	if got := a.source().Text(); got != "x= Title\n" && got != "= xTitle\n" {
+		t.Errorf("typed text is missing: %q", got)
+	}
+}
+
 func TestVisualTyping(t *testing.T) {
 	a := newAppUI(t)
 	dir := a.openVisual("#set text(red)\n\n= Title|\n\nSome *bold* text.\n")

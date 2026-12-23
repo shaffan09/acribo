@@ -434,10 +434,6 @@ func (me *TextEditor) run(gtx layout.Context, id keymap.ID) {
 	case keymap.InsertFormula:
 		caret, _ := me.state.Selection()
 		me.editFormula(caret)
-	case keymap.ToggleVisual:
-		if me.listeners.OnToggleVisual != nil {
-			me.listeners.OnToggleVisual()
-		}
 	}
 }
 

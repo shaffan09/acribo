@@ -73,6 +73,10 @@ func (hv *HomeView) Run(id keymap.ID) {
 		if hv.srv.CurrentProjectDir() != "" {
 			hv.previewer.Toggle()
 		}
+	case keymap.ToggleVisual:
+		if vw, ok := hv.CurrentView().(visualToggler); ok {
+			vw.ToggleVisual()
+		}
 	case keymap.ToggleConsole:
 		hv.consolePanel.ShowConsole = !hv.consolePanel.ShowConsole
 	case keymap.OpenPackages:

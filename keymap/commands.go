@@ -141,7 +141,7 @@ var commands = []Command{
 	{ToggleWrap, "Editor", "Toggle Line Wrap", Editor, []string{wrapChord()}},
 	{ToggleLock, "Editor", "Toggle Read-Only", Editor, nil},
 	{InsertFormula, "Editor", "Insert or Edit Formula", Editor, []string{"mod+shift+m"}},
-	{ToggleVisual, "Editor", "Switch between Source and Visual Editor", Editor, []string{"mod+alt+e"}},
+	{ToggleVisual, "Editor", "Switch between Source and Visual Editor", Global, []string{"mod+alt+e"}},
 
 	{Bold, "Visual Editor", "Bold", Visual, []string{"mod+b"}},
 	{Italic, "Visual Editor", "Italic", Visual, []string{"mod+i"}},

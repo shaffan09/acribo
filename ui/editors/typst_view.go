@@ -199,8 +199,7 @@ func (te *TypstEditor) setupEditor(path string) error {
 			OnTextChange: func() {
 				te.symbolsDirty.Store(true)
 			},
-			OnEditFormula:  te.editFormula,
-			OnToggleVisual: te.toggleVisual,
+			OnEditFormula: te.editFormula,
 		}),
 	)
 	te.visual = visual.New(srcEditor, visual.Host{
@@ -248,7 +247,7 @@ func (te *TypstEditor) headerActions() []editorHeaderAction {
 			Shortcut:  func() string { return te.srv.Keymap().Label(keymap.ToggleVisual) },
 			Icon:      visualIcon,
 			Active:    func() bool { return te.visualMode },
-			OnClicked: func(gtx C) { te.toggleVisual() },
+			OnClicked: func(gtx C) { te.ToggleVisual() },
 		},
 		{
 			Name:     i18n.Translate("Insert or Edit Formula"),
@@ -276,9 +275,9 @@ func (te *TypstEditor) headerActions() []editorHeaderAction {
 	}
 }
 
-// toggleVisual switches between the source code and the visual editor. The position of the
+// ToggleVisual switches between the source code and the visual editor. The position of the
 // caret is kept.
-func (te *TypstEditor) toggleVisual() {
+func (te *TypstEditor) ToggleVisual() {
 	te.visualMode = !te.visualMode
 	te.focus = true
 	te.visual.Reveal()

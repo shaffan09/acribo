@@ -79,6 +79,11 @@ type shortcutReplacer interface {
 	ReplacesShortcuts(gtx C) []keymap.Scope
 }
 
+// visualToggler is implemented by views which can switch to the visual editor and back.
+type visualToggler interface {
+	ToggleVisual()
+}
+
 // HomeView is the content of the window. The activity rail and the explorer are at one
 // side, the assistant can be docked at any side, and the remaining space is used by the
 // tabs with the preview and the console.
