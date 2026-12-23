@@ -148,18 +148,6 @@ type GrammarService struct {
 	docs      map[string]*grammarDoc
 	// cancelStart aborts starting the server, if it is in progress.
 	cancelStart context.CancelFunc
-
-	install       InstallState
-	cancelInstall context.CancelFunc
-	// installHarper installs the executable.
-	installHarper func(ctx context.Context, onProgress func(ratio float32)) error
-}
-
-// InstallState is the progress of installing Harper.
-type InstallState struct {
-	Running  bool
-	Progress float32 // 0 to 1
-	Err      error   // why the last installation has failed
 }
 
 type grammarConfig struct {
@@ -217,8 +205,6 @@ func NewGrammarService(onChange func()) *GrammarService {
 		onChange: onChange,
 		buildCmd: harperCmdBuilder,
 		docs:     make(map[string]*grammarDoc),
-
-		installHarper: InstallHarper,
 	}
 }
 
@@ -266,7 +252,8 @@ func (g *GrammarService) Start(workspace string, st *settings.GrammarSettings) {
 	}
 }
 
-// Configure applies the changed settings to the current workspace.
+// Configure applies the changed settings to the current workspace. It also starts Harper
+// after it is installed.
 func (g *GrammarService) Configure(st *settings.GrammarSettings) {
 	g.mu.Lock()
 	workspace := g.workspace
@@ -289,60 +276,6 @@ func (g *GrammarService) Stop() {
 	g.restartMu.Lock()
 	defer g.restartMu.Unlock()
 	g.stopSession(GrammarStopped, nil)
-}
-
-// Install downloads and installs Harper in background, and starts it afterwards.
-func (g *GrammarService) Install() {
-	g.mu.Lock()
-	defer g.mu.Unlock()
-	if g.install.Running {
-		return
-	}
-
-	ctx, cancel := context.WithCancel(context.Background())
-	g.install = InstallState{Running: true}
-	g.cancelInstall = cancel
-
-	go func() {
-		defer cancel()
-		err := g.installHarper(ctx, func(ratio float32) {
-			g.mu.Lock()
-			g.install.Progress = ratio
-			g.mu.Unlock()
-			g.notifyChange()
-		})
-		if errors.Is(err, context.Canceled) {
-			err = nil
-		} else if err != nil {
-			slog.Error("install Harper failed", "error", err)
-		}
-
-		g.mu.Lock()
-		g.install = InstallState{Err: err}
-		start := err == nil && g.status != GrammarReady && g.workspace != ""
-		g.mu.Unlock()
-
-		g.notifyChange()
-		if start {
-			g.restart()
-		}
-	}()
-}
-
-// CancelInstall aborts the installation.
-func (g *GrammarService) CancelInstall() {
-	g.mu.Lock()
-	defer g.mu.Unlock()
-	if g.cancelInstall != nil {
-		g.cancelInstall()
-	}
-}
-
-// InstallState returns the progress of the installation.
-func (g *GrammarService) InstallState() InstallState {
-	g.mu.Lock()
-	defer g.mu.Unlock()
-	return g.install
 }
 
 // Status returns the state of the grammar checker, and the reason if it has failed.

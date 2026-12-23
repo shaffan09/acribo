@@ -15,15 +15,18 @@ cd acribo
 go run .
 ```
 
-To run the app locally, you must 
-* Place the executables `typst` and `tinymist` (or `tyspt.exe` and `tinymist.exe`) in the root folder, 
+Acribo needs the Typst compiler `typst` and the language server `tinymist`. At the start, it offers to install the ones which are missing, together with [Harper](https://github.com/automattic/harper) for the grammar check. They are downloaded from GitHub, verified, and stored in the data folder of Acribo. *Install Components* in the command palette or *Settings > General* opens this dialog again.
+
+You can also provide them yourself:
+* Place the executables `typst` and `tinymist` (or `typst.exe` and `tinymist.exe`) in the root folder, or in a folder of the `PATH`.
 * Or set custom executable paths for Typst and Tinymist in the setting page.
 
+A new user gets a short tour of the window. To see it again, use *Take the Tour* on the welcome page or *Show Tour* in the command palette.
 
 ### Grammar check
 
 Spelling and grammar of English text in `.typ`, `.md` and `.txt` files is checked by [Harper](https://github.com/automattic/harper), which runs locally.
-To enable it, install Harper in *Settings > Grammar*, or provide the `harper-ls` executable in the same ways as `tinymist`.
+To enable it, install Harper at the first start or in *Settings > Grammar*, or provide the `harper-ls` executable in the same ways as `tinymist`.
 Hover over an underlined word, or press `Ctrl+.` (`Cmd+.` on macOS) to see the suggestions.
 
 ### Formulas and symbols

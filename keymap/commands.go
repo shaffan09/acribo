@@ -49,6 +49,9 @@ const (
 	AssistantTab   ID = "layout.assistant.tab"
 	NewChat        ID = "assistant.newChat"
 
+	ShowTour          ID = "help.tour"
+	InstallComponents ID = "help.components"
+
 	Save       ID = "editor.save"
 	Find       ID = "editor.find"
 	QuickFix   ID = "editor.quickFix"
@@ -133,6 +136,9 @@ var commands = []Command{
 	{AssistantRight, "Layout", "Dock AI Assistant Right", Global, nil},
 	{AssistantTab, "Layout", "Open AI Assistant as Tab", Global, nil},
 	{NewChat, "Layout", "New AI Assistant Chat", Global, nil},
+
+	{ShowTour, "Help", "Show Tour", Global, nil},
+	{InstallComponents, "Help", "Install Components", Global, nil},
 
 	{Save, "Editor", "Save", Editor, []string{"mod+s"}},
 	{Find, "Editor", "Find and Replace", Editor, []string{"mod+f"}},

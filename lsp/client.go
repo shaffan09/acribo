@@ -770,8 +770,12 @@ func (c *Client) DocumentSymbols(ctx context.Context, filePath string) ([]protoc
 }
 
 func (c *Client) SetServreLogStreamer(dest io.Writer) {
+	logs := c.server.LogReader()
+	if logs == nil {
+		return // The server is not installed.
+	}
 	go func() {
-		io.Copy(dest, c.server.LogReader())
+		io.Copy(dest, logs)
 		c.logger.Info("LSP server log stream ended!")
 	}()
 }

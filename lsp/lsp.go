@@ -3,11 +3,11 @@ package lsp
 import (
 	"context"
 	"log"
-	"runtime"
 	"strings"
 	"sync"
 
 	"acribo/service/settings"
+	"acribo/toolchain"
 	"acribo/utils"
 )
 
@@ -17,27 +17,29 @@ var (
 	clientsMu  sync.Mutex
 	version    string
 	cmdBuilder utils.CmdBuilder
+	available  bool
 )
 
-// use init function to setup PATH.
+// SetupCmdBuilder looks up Tinymist. It has to be called again after it is installed.
 func SetupCmdBuilder(externalExe string) {
-	exists, isDir := utils.CheckFileExists(externalExe)
-	if exists && !isDir {
-		cmdBuilder.Path = externalExe
-	} else {
-		var exeName = "tinymist"
-		if runtime.GOOS == "windows" {
-			exeName = "tinymist.exe"
-		}
-		cmdBuilder.Path = exeName
+	tinymist := toolchain.Get(toolchain.Tinymist)
+	path := tinymist.Find(externalExe)
+	available = path != ""
+	if !available {
+		path = tinymist.ExeName()
 	}
-
-	cmdBuilder.DefaultArgs = []string{}
-	cmdBuilder.Check()
+	if path != cmdBuilder.Path {
+		cmdBuilder = utils.CmdBuilder{Path: path}
+		version = ""
+	}
 }
 
+// Available reports whether Tinymist was found by SetupCmdBuilder.
+func Available() bool { return available }
+
 // GetLspClient returns the client of a project. It is started if necessary, and runs until
-// StopLsp is called. It returns nil if no project is open or if it cannot be started.
+// StopLsp is called. If it cannot be started, the returned client is not connected, and
+// StartLsp can be used to try again. It returns nil if no project is open.
 func GetLspClient(workspace string, setting *settings.Settings) *Client {
 	if workspace == "" {
 		return nil
@@ -51,14 +53,29 @@ func GetLspClient(workspace string, setting *settings.Settings) *Client {
 
 	lspClient := newTinymistClient(workspace)
 	clients[workspace] = lspClient
-	err := lspClient.Start(context.Background(), setting)
-	if err != nil {
+	if err := lspClient.Start(context.Background(), setting); err != nil {
 		log.Println("LSP client setup failed: ", err)
-		return nil
+	} else {
+		log.Println("LSP client is setup")
 	}
-
-	log.Println("LSP client is setup")
 	return lspClient
+}
+
+// StartLsp starts the client of a project if it is not running, for example after the server
+// is installed. The documents opened in the meantime are sent to the server. It reports
+// whether the client has been started.
+func StartLsp(workspace string, setting *settings.Settings) bool {
+	clientsMu.Lock()
+	defer clientsMu.Unlock()
+	client := clients[workspace]
+	if client == nil || client.server.IsRunning() {
+		return false
+	}
+	if err := client.Start(context.Background(), setting); err != nil {
+		log.Println("LSP client setup failed: ", err)
+		return false
+	}
+	return true
 }
 
 // StopLsp stops the client of a project.

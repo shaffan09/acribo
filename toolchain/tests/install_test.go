@@ -7,6 +7,7 @@ import (
 	"compress/gzip"
 	"context"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"net/http"
 	"net/http/httptest"
@@ -15,8 +16,14 @@ import (
 	"strconv"
 	"testing"
 
-	"acribo/lsp"
+	"acribo/toolchain"
 )
+
+// exe is the name of the executable in the archives.
+const exe = "tool"
+
+// xzArchive contains tool-1.0/README and tool-1.0/tool, there is no encoder in Go.
+const xzArchive = "/Td6WFoAAATm1rRGAgAhARYAAAB0L+Wj4A3/AI1dADob7NgtDUV6GXua/L4ae3TSoq3YKr2Wf6U1/ZT+IT5cKt8UzUFg3gHHBIo0rNgp4lOQvuARoHV6YSRqegSJJhE98sGRirl8/hNfVfN3vUNg9yM1R0SHXv0bDHL7WZz6B2+a7ZB4rYDOICa7H0pxfzYxObfNV2mQSkGjfggGXJRXfKLCjBL2J25b51I5AAAAAABdVRYGFUcB9wABqQGAHAAAZFFDOLHEZ/sCAAAAAARZWg=="
 
 type archiveEntry struct{ name, content string }
 
@@ -26,7 +33,7 @@ func newTarGz(t *testing.T, entries ...archiveEntry) []byte {
 	gz := gzip.NewWriter(&buf)
 	tw := tar.NewWriter(gz)
 	// A link with the expected name must be skipped.
-	if err := tw.WriteHeader(&tar.Header{Name: lsp.HarperExeNameForTest(), Typeflag: tar.TypeSymlink, Linkname: "/etc/passwd"}); err != nil {
+	if err := tw.WriteHeader(&tar.Header{Name: exe, Typeflag: tar.TypeSymlink, Linkname: "/etc/passwd"}); err != nil {
 		t.Fatal(err)
 	}
 	for _, e := range entries {
@@ -60,11 +67,15 @@ func checksum(b []byte) string {
 	return hex.EncodeToString(sum[:])
 }
 
-func TestInstallHarper(t *testing.T) {
-	exe := lsp.HarperExeNameForTest()
+func TestInstall(t *testing.T) {
 	good := newTarGz(t, archiveEntry{"README", "docs"}, archiveEntry{"../../" + exe, "binary"})
 	withoutExe := newTarGz(t, archiveEntry{"README", "docs"})
 	zipped := newZip(t, archiveEntry{"docs/README", "docs"}, archiveEntry{exe, "binary"})
+
+	xzipped, err := base64.StdEncoding.DecodeString(xzArchive)
+	if err != nil {
+		t.Fatal(err)
+	}
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
@@ -76,6 +87,8 @@ func TestInstallHarper(t *testing.T) {
 	serve("good.tar.gz", good)
 	serve("empty.tar.gz", withoutExe)
 	serve("good.zip", zipped)
+	serve("good.tar.xz", xzipped)
+	serve("truncated.tar.xz", xzipped[:len(xzipped)/2])
 	mux.HandleFunc("/truncated.tar.gz", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Length", strconv.Itoa(len(good)))
 		w.Write(good[:len(good)/2])
@@ -96,6 +109,8 @@ func TestInstallHarper(t *testing.T) {
 	}{
 		{"good.tar.gz", checksum(good), context.Background(), true},
 		{"good.zip", checksum(zipped), context.Background(), true},
+		{"good.tar.xz", checksum(xzipped), context.Background(), true},
+		{"truncated.tar.xz", checksum(xzipped[:len(xzipped)/2]), context.Background(), false},
 		{"good.tar.gz", checksum(zipped), context.Background(), false},
 		{"empty.tar.gz", checksum(withoutExe), context.Background(), false},
 		{"truncated.tar.gz", checksum(good), context.Background(), false},
@@ -104,9 +119,9 @@ func TestInstallHarper(t *testing.T) {
 	} {
 		t.Run(tt.file, func(t *testing.T) {
 			root := t.TempDir()
-			dest := filepath.Join(root, "bin", "harper", "1.0", exe)
+			dest := filepath.Join(root, "bin", "tool", "1.0", exe)
 			var progress float32
-			err := lsp.InstallHarperForTest(tt.ctx, server.Client(), server.URL+"/"+tt.file, tt.file, tt.sha256, dest,
+			err := toolchain.InstallForTest(tt.ctx, server.Client(), server.URL+"/"+tt.file, toolchain.Asset{Name: tt.file, SHA256: tt.sha256}, dest,
 				func(ratio float32) { progress = ratio })
 			if (err == nil) != tt.ok {
 				t.Fatalf("unexpected error: %v", err)

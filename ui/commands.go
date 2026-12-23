@@ -103,6 +103,11 @@ func (hv *HomeView) Run(id keymap.ID) {
 	case keymap.NewChat:
 		hv.showAssistant()
 		hv.assistant.NewChat()
+
+	case keymap.ShowTour:
+		hv.startTour()
+	case keymap.InstallComponents:
+		hv.showSetup()
 	}
 	hv.Invalidate()
 }

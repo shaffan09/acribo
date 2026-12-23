@@ -163,6 +163,11 @@ func (p *Previewer) Hide() {
 	p.visible = false
 }
 
+// InBrowser reports whether the preview is opened in an external browser instead of the panel.
+func (p *Previewer) InBrowser() bool {
+	return p.srv.Settings().Lsp().OpenPreviewInBrowser != 0 || runtime.GOOS == "linux"
+}
+
 // Show makes the preview panel visible. When the preview is configured to open
 // in an external browser, the preview URL is opened instead and no panel is
 // shown.
@@ -173,8 +178,7 @@ func (p *Previewer) Show() {
 	}
 
 	serverAddr := previewSrv.Address()
-	openInBrowser := p.srv.Settings().Lsp().OpenPreviewInBrowser != 0
-	if openInBrowser || runtime.GOOS == "linux" {
+	if p.InBrowser() {
 		if serverAddr == "" {
 			log.Println("preview ERR: no preview server address")
 			return

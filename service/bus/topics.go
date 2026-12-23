@@ -10,10 +10,17 @@ const (
 	TopicGitBranchChanged     = "git.branch.changed"
 	TopicGitFileStaged        = "git.file.staged"
 	TopicPreviewToggle        = "preview.toggle" // for agent tool
+	// an executable is installed, or that has failed. The data is a ComponentEvent.
+	TopicComponentInstalled = "component.installed"
 )
 
 type FileChangedEvent struct {
 	Path string
+}
+
+type ComponentEvent struct {
+	ID  string // see the toolchain package
+	Err error
 }
 
 var allTopics = []string{
@@ -25,4 +32,5 @@ var allTopics = []string{
 	TopicGitBranchChanged,
 	TopicGitFileStaged,
 	TopicPreviewToggle,
+	TopicComponentInstalled,
 }

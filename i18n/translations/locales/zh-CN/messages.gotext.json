@@ -335,8 +335,8 @@
             "translation": "粘贴"
         },
         {
-            "id": "Find \u0026 Replace",
-            "message": "Find \u0026 Replace",
+            "id": "Find & Replace",
+            "message": "Find & Replace",
             "translation": "查找与替换"
         },
         {
@@ -506,6 +506,21 @@
             "translation": "关闭"
         },
         {
+            "id": "{Name} is installed.",
+            "message": "{Name} is installed.",
+            "translation": "{Name} 已安装。",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
+        },
+        {
             "id": "Search files and text",
             "message": "Search files and text",
             "translation": "搜索文件和文本"
@@ -549,6 +564,11 @@
             "id": "Recent Projects",
             "message": "Recent Projects",
             "translation": "最近的项目"
+        },
+        {
+            "id": "Take the Tour",
+            "message": "Take the Tour",
+            "translation": "开始导览"
         },
         {
             "id": "About TPIX",
@@ -1275,6 +1295,94 @@
             "translation": "没有可写的命名空间"
         },
         {
+            "id": "Set Up Acribo",
+            "message": "Set Up Acribo",
+            "translation": "设置 Acribo"
+        },
+        {
+            "id": "Acribo works with these programs. Missing ones are downloaded from GitHub into the data folder of Acribo, nothing else on your computer is changed.",
+            "message": "Acribo works with these programs. Missing ones are downloaded from GitHub into the data folder of Acribo, nothing else on your computer is changed.",
+            "translation": "Acribo 需要使用以下程序。缺少的程序会从 GitHub 下载到 Acribo 的数据文件夹，不会更改您电脑上的其他内容。"
+        },
+        {
+            "id": "Optional",
+            "message": "Optional",
+            "translation": "可选"
+        },
+        {
+            "id": "Required",
+            "message": "Required",
+            "translation": "必需"
+        },
+        {
+            "id": "There is no download for this computer. Please install it yourself, and set its path in the settings if it is not found.",
+            "message": "There is no download for this computer. Please install it yourself, and set its path in the settings if it is not found.",
+            "translation": "没有适用于此电脑的下载。请自行安装，如果未能找到，请在设置中指定其路径。"
+        },
+        {
+            "id": "Installed",
+            "message": "Installed",
+            "translation": "已安装"
+        },
+        {
+            "id": "Version {Version}, {Size} MB",
+            "message": "Version {Version}, {Size} MB",
+            "translation": "版本 {Version}，{Size} MB",
+            "placeholders": [
+                {
+                    "id": "Version",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "row.component.Version"
+                },
+                {
+                    "id": "Size",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "megabytes(row.asset.Size)"
+                }
+            ]
+        },
+        {
+            "id": "Continue",
+            "message": "Continue",
+            "translation": "继续"
+        },
+        {
+            "id": "Continue in Background",
+            "message": "Continue in Background",
+            "translation": "在后台继续"
+        },
+        {
+            "id": "Not Now",
+            "message": "Not Now",
+            "translation": "以后再说"
+        },
+        {
+            "id": "Install",
+            "message": "Install",
+            "translation": "安装"
+        },
+        {
+            "id": "Exports your documents as PDF and draws formulas.",
+            "message": "Exports your documents as PDF and draws formulas.",
+            "translation": "将文档导出为 PDF，并绘制公式。"
+        },
+        {
+            "id": "Shows the live preview, suggestions and errors while you write.",
+            "message": "Shows the live preview, suggestions and errors while you write.",
+            "translation": "在您写作时显示实时预览、建议和错误。"
+        },
+        {
+            "id": "Checks English spelling and grammar. Your documents are never uploaded.",
+            "message": "Checks English spelling and grammar. Your documents are never uploaded.",
+            "translation": "检查英文拼写和语法。绝不会上传您的文档。"
+        },
+        {
             "id": "{Words} words",
             "message": "{Words} words",
             "translation": "{Words} 个词",
@@ -1628,6 +1736,11 @@
             "id": "Collapse Folders",
             "message": "Collapse Folders",
             "translation": "折叠文件夹"
+        },
+        {
+            "id": "Tinymist is missing, so there is no preview. Use the command “Install Components” to install it.",
+            "message": "Tinymist is missing, so there is no preview. Use the command “Install Components” to install it.",
+            "translation": "缺少 Tinymist，因此无法预览。请使用命令“安装组件”进行安装。"
         },
         {
             "id": "Open a folder to see its files here.",
@@ -1991,6 +2104,21 @@
             "id": "New AI Assistant Chat",
             "message": "New AI Assistant Chat",
             "translation": "新建 AI 助手对话"
+        },
+        {
+            "id": "Help",
+            "message": "Help",
+            "translation": "帮助"
+        },
+        {
+            "id": "Show Tour",
+            "message": "Show Tour",
+            "translation": "显示导览"
+        },
+        {
+            "id": "Install Components",
+            "message": "Install Components",
+            "translation": "安装组件"
         },
         {
             "id": "Editor",
@@ -2378,17 +2506,17 @@
             "translation": "安装 Harper"
         },
         {
-            "id": "Version {HarperVersion}, about 16 MB, downloaded from GitHub",
-            "message": "Version {HarperVersion}, about 16 MB, downloaded from GitHub",
-            "translation": "版本 {HarperVersion}，约 16 MB，从 GitHub 下载",
+            "id": "Version {Version}, about 16 MB, downloaded from GitHub",
+            "message": "Version {Version}, about 16 MB, downloaded from GitHub",
+            "translation": "版本 {Version}，约 16 MB，从 GitHub 下载",
             "placeholders": [
                 {
-                    "id": "HarperVersion",
+                    "id": "Version",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "lsp.HarperVersion"
+                    "expr": "harper.Version"
                 }
             ]
         },
@@ -2578,6 +2706,16 @@
             "translation": "标签页"
         },
         {
+            "id": "Components",
+            "message": "Components",
+            "translation": "组件"
+        },
+        {
+            "id": "The Typst compiler, the language server and the grammar checker. Missing ones can be downloaded.",
+            "message": "The Typst compiler, the language server and the grammar checker. Missing ones can be downloaded.",
+            "translation": "Typst 编译器、语言服务器和语法检查器。缺少的组件可以下载。"
+        },
+        {
             "id": "External Typst Compiler Path",
             "message": "External Typst Compiler Path",
             "translation": "外部 Typst 编译器路径"
@@ -2763,8 +2901,8 @@
             "translation": "粘贴 TPIX 服务器签发的 API 密钥以开始使用 TPIX 服务。"
         },
         {
-            "id": "TPIX is a cloud service that you can use to find \u0026 manage personal or team packages, and even bibliographies.",
-            "message": "TPIX is a cloud service that you can use to find \u0026 manage personal or team packages, and even bibliographies.",
+            "id": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
+            "message": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
             "translation": "TPIX 是一项云服务，可用于查找和管理个人或团队的包，甚至参考文献。"
         },
         {
@@ -2804,6 +2942,131 @@
                     "expr": "err"
                 }
             ]
+        },
+        {
+            "id": "Welcome to Acribo",
+            "message": "Welcome to Acribo",
+            "translation": "欢迎使用 Acribo"
+        },
+        {
+            "id": "Write documents with Typst and see the result while you type. This short tour shows you the most important parts of the window.",
+            "message": "Write documents with Typst and see the result while you type. This short tour shows you the most important parts of the window.",
+            "translation": "使用 Typst 编写文档，边输入边查看结果。这个简短的导览将为您介绍窗口中最重要的部分。"
+        },
+        {
+            "id": "Your project",
+            "message": "Your project",
+            "translation": "您的项目"
+        },
+        {
+            "id": "A project is a folder with your documents, images and bibliographies. Its files are listed here. The bar at the side switches to the outline of the document.",
+            "message": "A project is a folder with your documents, images and bibliographies. Its files are listed here. The bar at the side switches to the outline of the document.",
+            "translation": "项目是包含文档、图片和参考文献的文件夹，其中的文件列在这里。通过侧边的工具栏可以切换到文档大纲。"
+        },
+        {
+            "id": "Write here",
+            "message": "Write here",
+            "translation": "在这里写作"
+        },
+        {
+            "id": "A line starting with = is a heading, *stars* make text bold and $dollar signs$ enclose formulas. Suggestions appear while you type, and your changes are saved automatically.",
+            "message": "A line starting with = is a heading, *stars* make text bold and $dollar signs$ enclose formulas. Suggestions appear while you type, and your changes are saved automatically.",
+            "translation": "以 = 开头的行是标题，*星号*使文本加粗，$美元符号$包围公式。输入时会显示建议，您的更改会自动保存。"
+        },
+        {
+            "id": "Without code",
+            "message": "Without code",
+            "translation": "无需代码"
+        },
+        {
+            "id": "The button with the pen opens the visual editor. It shows headings, tables, images and formulas instead of their code. Switch whenever you like, both edit the same text.",
+            "message": "The button with the pen opens the visual editor. It shows headings, tables, images and formulas instead of their code. Switch whenever you like, both edit the same text.",
+            "translation": "带有笔形图标的按钮可打开可视化编辑器。它直接显示标题、表格、图片和公式，而不是代码。您可以随时切换，两者编辑的是同一文本。"
+        },
+        {
+            "id": "Live preview",
+            "message": "Live preview",
+            "translation": "实时预览"
+        },
+        {
+            "id": "The pages are updated while you type. Click on a text in the preview to jump to its place in the editor.",
+            "message": "The pages are updated while you type. Click on a text in the preview to jump to its place in the editor.",
+            "translation": "页面会在您输入时更新。点击预览中的文本，即可跳转到编辑器中的对应位置。"
+        },
+        {
+            "id": "This button shows the pages of your document, which are updated while you type.",
+            "message": "This button shows the pages of your document, which are updated while you type.",
+            "translation": "此按钮显示文档的页面，页面会在您输入时更新。"
+        },
+        {
+            "id": "Find everything",
+            "message": "Find everything",
+            "translation": "查找一切"
+        },
+        {
+            "id": "Search for files and text in your project.",
+            "message": "Search for files and text in your project.",
+            "translation": "在项目中搜索文件和文本。"
+        },
+        {
+            "id": "The same window lists all commands of Acribo.",
+            "message": "The same window lists all commands of Acribo.",
+            "translation": "同一窗口还会列出 Acribo 的所有命令。"
+        },
+        {
+            "id": "Export and get help",
+            "message": "Export and get help",
+            "translation": "导出和获取帮助"
+        },
+        {
+            "id": "Export your document as PDF or images.",
+            "message": "Export your document as PDF or images.",
+            "translation": "将文档导出为 PDF 或图片。"
+        },
+        {
+            "id": "The AI assistant answers questions and edits your documents. It is only started when you open it.",
+            "message": "The AI assistant answers questions and edits your documents. It is only started when you open it.",
+            "translation": "AI 助手可以回答问题并编辑文档。只有在您打开它时才会启动。"
+        },
+        {
+            "id": "Make it yours",
+            "message": "Make it yours",
+            "translation": "个性化设置"
+        },
+        {
+            "id": "Change the theme, the fonts and all keyboard shortcuts in the settings.",
+            "message": "Change the theme, the fonts and all keyboard shortcuts in the settings.",
+            "translation": "在设置中更改主题、字体和所有键盘快捷键。"
+        },
+        {
+            "id": "You can repeat this tour from the welcome page or with the command “Show Tour”.",
+            "message": "You can repeat this tour from the welcome page or with the command “Show Tour”.",
+            "translation": "您可以从欢迎页面或使用命令“显示导览”再次查看此导览。"
+        },
+        {
+            "id": "Skip",
+            "message": "Skip",
+            "translation": "跳过"
+        },
+        {
+            "id": "Back",
+            "message": "Back",
+            "translation": "上一步"
+        },
+        {
+            "id": "Next",
+            "message": "Next",
+            "translation": "下一步"
+        },
+        {
+            "id": "Start Writing",
+            "message": "Start Writing",
+            "translation": "开始写作"
+        },
+        {
+            "id": "Show Me Around",
+            "message": "Show Me Around",
+            "translation": "带我看看"
         },
         {
             "id": "Width: {X}, Height: {Y}",

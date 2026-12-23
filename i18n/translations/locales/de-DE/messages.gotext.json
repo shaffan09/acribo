@@ -335,9 +335,9 @@
             "translation": "Einfügen"
         },
         {
-            "id": "Find \u0026 Replace",
-            "message": "Find \u0026 Replace",
-            "translation": "Suchen \u0026 Ersetzen"
+            "id": "Find & Replace",
+            "message": "Find & Replace",
+            "translation": "Suchen & Ersetzen"
         },
         {
             "id": "Lock",
@@ -506,6 +506,21 @@
             "translation": "Schließen"
         },
         {
+            "id": "{Name} is installed.",
+            "message": "{Name} is installed.",
+            "translation": "{Name} ist installiert.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ]
+        },
+        {
             "id": "Search files and text",
             "message": "Search files and text",
             "translation": "Dateien und Text suchen"
@@ -549,6 +564,11 @@
             "id": "Recent Projects",
             "message": "Recent Projects",
             "translation": "Letzte Projekte"
+        },
+        {
+            "id": "Take the Tour",
+            "message": "Take the Tour",
+            "translation": "Tour starten"
         },
         {
             "id": "About TPIX",
@@ -1275,6 +1295,94 @@
             "translation": "Keine beschreibbaren Namespaces"
         },
         {
+            "id": "Set Up Acribo",
+            "message": "Set Up Acribo",
+            "translation": "Acribo einrichten"
+        },
+        {
+            "id": "Acribo works with these programs. Missing ones are downloaded from GitHub into the data folder of Acribo, nothing else on your computer is changed.",
+            "message": "Acribo works with these programs. Missing ones are downloaded from GitHub into the data folder of Acribo, nothing else on your computer is changed.",
+            "translation": "Acribo arbeitet mit diesen Programmen. Fehlende werden von GitHub in den Datenordner von Acribo heruntergeladen, sonst wird auf Ihrem Computer nichts geändert."
+        },
+        {
+            "id": "Optional",
+            "message": "Optional",
+            "translation": "Optional"
+        },
+        {
+            "id": "Required",
+            "message": "Required",
+            "translation": "Erforderlich"
+        },
+        {
+            "id": "There is no download for this computer. Please install it yourself, and set its path in the settings if it is not found.",
+            "message": "There is no download for this computer. Please install it yourself, and set its path in the settings if it is not found.",
+            "translation": "Für diesen Computer gibt es keinen Download. Bitte installieren Sie es selbst und geben Sie den Pfad in den Einstellungen an, falls es nicht gefunden wird."
+        },
+        {
+            "id": "Installed",
+            "message": "Installed",
+            "translation": "Installiert"
+        },
+        {
+            "id": "Version {Version}, {Size} MB",
+            "message": "Version {Version}, {Size} MB",
+            "translation": "Version {Version}, {Size} MB",
+            "placeholders": [
+                {
+                    "id": "Version",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "row.component.Version"
+                },
+                {
+                    "id": "Size",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "megabytes(row.asset.Size)"
+                }
+            ]
+        },
+        {
+            "id": "Continue",
+            "message": "Continue",
+            "translation": "Weiter"
+        },
+        {
+            "id": "Continue in Background",
+            "message": "Continue in Background",
+            "translation": "Im Hintergrund fortsetzen"
+        },
+        {
+            "id": "Not Now",
+            "message": "Not Now",
+            "translation": "Nicht jetzt"
+        },
+        {
+            "id": "Install",
+            "message": "Install",
+            "translation": "Installieren"
+        },
+        {
+            "id": "Exports your documents as PDF and draws formulas.",
+            "message": "Exports your documents as PDF and draws formulas.",
+            "translation": "Exportiert Ihre Dokumente als PDF und zeichnet Formeln."
+        },
+        {
+            "id": "Shows the live preview, suggestions and errors while you write.",
+            "message": "Shows the live preview, suggestions and errors while you write.",
+            "translation": "Zeigt beim Schreiben die Live-Vorschau, Vorschläge und Fehler."
+        },
+        {
+            "id": "Checks English spelling and grammar. Your documents are never uploaded.",
+            "message": "Checks English spelling and grammar. Your documents are never uploaded.",
+            "translation": "Prüft englische Rechtschreibung und Grammatik. Ihre Dokumente werden nie hochgeladen."
+        },
+        {
             "id": "{Words} words",
             "message": "{Words} words",
             "translation": "{Words} Wörter",
@@ -1628,6 +1736,11 @@
             "id": "Collapse Folders",
             "message": "Collapse Folders",
             "translation": "Ordner einklappen"
+        },
+        {
+            "id": "Tinymist is missing, so there is no preview. Use the command “Install Components” to install it.",
+            "message": "Tinymist is missing, so there is no preview. Use the command “Install Components” to install it.",
+            "translation": "Tinymist fehlt, daher gibt es keine Vorschau. Installieren Sie es mit dem Befehl „Komponenten installieren“."
         },
         {
             "id": "Open a folder to see its files here.",
@@ -1991,6 +2104,21 @@
             "id": "New AI Assistant Chat",
             "message": "New AI Assistant Chat",
             "translation": "Neue Unterhaltung mit dem KI-Assistenten"
+        },
+        {
+            "id": "Help",
+            "message": "Help",
+            "translation": "Hilfe"
+        },
+        {
+            "id": "Show Tour",
+            "message": "Show Tour",
+            "translation": "Tour anzeigen"
+        },
+        {
+            "id": "Install Components",
+            "message": "Install Components",
+            "translation": "Komponenten installieren"
         },
         {
             "id": "Editor",
@@ -2378,17 +2506,17 @@
             "translation": "Harper installieren"
         },
         {
-            "id": "Version {HarperVersion}, about 16 MB, downloaded from GitHub",
-            "message": "Version {HarperVersion}, about 16 MB, downloaded from GitHub",
-            "translation": "Version {HarperVersion}, etwa 16 MB, wird von GitHub heruntergeladen",
+            "id": "Version {Version}, about 16 MB, downloaded from GitHub",
+            "message": "Version {Version}, about 16 MB, downloaded from GitHub",
+            "translation": "Version {Version}, etwa 16 MB, wird von GitHub heruntergeladen",
             "placeholders": [
                 {
-                    "id": "HarperVersion",
+                    "id": "Version",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "lsp.HarperVersion"
+                    "expr": "harper.Version"
                 }
             ]
         },
@@ -2578,6 +2706,16 @@
             "translation": "Tab"
         },
         {
+            "id": "Components",
+            "message": "Components",
+            "translation": "Komponenten"
+        },
+        {
+            "id": "The Typst compiler, the language server and the grammar checker. Missing ones can be downloaded.",
+            "message": "The Typst compiler, the language server and the grammar checker. Missing ones can be downloaded.",
+            "translation": "Der Typst-Compiler, der Sprachserver und die Grammatikprüfung. Fehlende können heruntergeladen werden."
+        },
+        {
             "id": "External Typst Compiler Path",
             "message": "External Typst Compiler Path",
             "translation": "Externer Typst-Compiler-Pfad"
@@ -2763,8 +2901,8 @@
             "translation": "Fügen Sie Ihren vom TPIX-Server ausgestellten API-Schlüssel ein, um den TPIX-Dienst zu nutzen."
         },
         {
-            "id": "TPIX is a cloud service that you can use to find \u0026 manage personal or team packages, and even bibliographies.",
-            "message": "TPIX is a cloud service that you can use to find \u0026 manage personal or team packages, and even bibliographies.",
+            "id": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
+            "message": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
             "translation": "TPIX ist ein Cloud-Dienst, mit dem Sie persönliche oder Team-Pakete und sogar Bibliografien finden und verwalten können."
         },
         {
@@ -2804,6 +2942,131 @@
                     "expr": "err"
                 }
             ]
+        },
+        {
+            "id": "Welcome to Acribo",
+            "message": "Welcome to Acribo",
+            "translation": "Willkommen bei Acribo"
+        },
+        {
+            "id": "Write documents with Typst and see the result while you type. This short tour shows you the most important parts of the window.",
+            "message": "Write documents with Typst and see the result while you type. This short tour shows you the most important parts of the window.",
+            "translation": "Schreiben Sie Dokumente mit Typst und sehen Sie das Ergebnis schon beim Tippen. Diese kurze Tour zeigt Ihnen die wichtigsten Teile des Fensters."
+        },
+        {
+            "id": "Your project",
+            "message": "Your project",
+            "translation": "Ihr Projekt"
+        },
+        {
+            "id": "A project is a folder with your documents, images and bibliographies. Its files are listed here. The bar at the side switches to the outline of the document.",
+            "message": "A project is a folder with your documents, images and bibliographies. Its files are listed here. The bar at the side switches to the outline of the document.",
+            "translation": "Ein Projekt ist ein Ordner mit Ihren Dokumenten, Bildern und Literaturverzeichnissen. Hier sehen Sie seine Dateien. Über die Leiste am Rand wechseln Sie zur Gliederung des Dokuments."
+        },
+        {
+            "id": "Write here",
+            "message": "Write here",
+            "translation": "Hier schreiben Sie"
+        },
+        {
+            "id": "A line starting with = is a heading, *stars* make text bold and $dollar signs$ enclose formulas. Suggestions appear while you type, and your changes are saved automatically.",
+            "message": "A line starting with = is a heading, *stars* make text bold and $dollar signs$ enclose formulas. Suggestions appear while you type, and your changes are saved automatically.",
+            "translation": "Eine Zeile, die mit = beginnt, ist eine Überschrift, *Sterne* machen Text fett und $Dollarzeichen$ umschließen Formeln. Beim Tippen erscheinen Vorschläge, und Ihre Änderungen werden automatisch gespeichert."
+        },
+        {
+            "id": "Without code",
+            "message": "Without code",
+            "translation": "Ohne Code"
+        },
+        {
+            "id": "The button with the pen opens the visual editor. It shows headings, tables, images and formulas instead of their code. Switch whenever you like, both edit the same text.",
+            "message": "The button with the pen opens the visual editor. It shows headings, tables, images and formulas instead of their code. Switch whenever you like, both edit the same text.",
+            "translation": "Die Schaltfläche mit dem Stift öffnet den visuellen Editor. Er zeigt Überschriften, Tabellen, Bilder und Formeln statt ihres Codes. Wechseln Sie jederzeit, beide bearbeiten denselben Text."
+        },
+        {
+            "id": "Live preview",
+            "message": "Live preview",
+            "translation": "Live-Vorschau"
+        },
+        {
+            "id": "The pages are updated while you type. Click on a text in the preview to jump to its place in the editor.",
+            "message": "The pages are updated while you type. Click on a text in the preview to jump to its place in the editor.",
+            "translation": "Die Seiten werden beim Tippen aktualisiert. Klicken Sie in der Vorschau auf einen Text, um zu seiner Stelle im Editor zu springen."
+        },
+        {
+            "id": "This button shows the pages of your document, which are updated while you type.",
+            "message": "This button shows the pages of your document, which are updated while you type.",
+            "translation": "Diese Schaltfläche zeigt die Seiten Ihres Dokuments, die beim Tippen aktualisiert werden."
+        },
+        {
+            "id": "Find everything",
+            "message": "Find everything",
+            "translation": "Alles finden"
+        },
+        {
+            "id": "Search for files and text in your project.",
+            "message": "Search for files and text in your project.",
+            "translation": "Suchen Sie nach Dateien und Text in Ihrem Projekt."
+        },
+        {
+            "id": "The same window lists all commands of Acribo.",
+            "message": "The same window lists all commands of Acribo.",
+            "translation": "Dasselbe Fenster listet alle Befehle von Acribo auf."
+        },
+        {
+            "id": "Export and get help",
+            "message": "Export and get help",
+            "translation": "Exportieren und Hilfe erhalten"
+        },
+        {
+            "id": "Export your document as PDF or images.",
+            "message": "Export your document as PDF or images.",
+            "translation": "Exportieren Sie Ihr Dokument als PDF oder als Bilder."
+        },
+        {
+            "id": "The AI assistant answers questions and edits your documents. It is only started when you open it.",
+            "message": "The AI assistant answers questions and edits your documents. It is only started when you open it.",
+            "translation": "Der KI-Assistent beantwortet Fragen und bearbeitet Ihre Dokumente. Er wird erst gestartet, wenn Sie ihn öffnen."
+        },
+        {
+            "id": "Make it yours",
+            "message": "Make it yours",
+            "translation": "Ganz nach Ihrem Geschmack"
+        },
+        {
+            "id": "Change the theme, the fonts and all keyboard shortcuts in the settings.",
+            "message": "Change the theme, the fonts and all keyboard shortcuts in the settings.",
+            "translation": "Ändern Sie das Design, die Schriftarten und alle Tastenkürzel in den Einstellungen."
+        },
+        {
+            "id": "You can repeat this tour from the welcome page or with the command “Show Tour”.",
+            "message": "You can repeat this tour from the welcome page or with the command “Show Tour”.",
+            "translation": "Sie können diese Tour auf der Willkommensseite oder mit dem Befehl „Tour anzeigen“ wiederholen."
+        },
+        {
+            "id": "Skip",
+            "message": "Skip",
+            "translation": "Überspringen"
+        },
+        {
+            "id": "Back",
+            "message": "Back",
+            "translation": "Zurück"
+        },
+        {
+            "id": "Next",
+            "message": "Next",
+            "translation": "Weiter"
+        },
+        {
+            "id": "Start Writing",
+            "message": "Start Writing",
+            "translation": "Jetzt schreiben"
+        },
+        {
+            "id": "Show Me Around",
+            "message": "Show Me Around",
+            "translation": "Tour beginnen"
         },
         {
             "id": "Width: {X}, Height: {Y}",

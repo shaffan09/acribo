@@ -16,16 +16,20 @@ type App struct {
 	windows  sync.WaitGroup
 	// opened is set after the first window is opened.
 	opened bool
+	// onboard is set if the first window introduces Acribo to new users.
+	onboard bool
 	// run shows the window until it is closed.
 	run func(ui *UI)
 }
 
 func NewApp(ctx context.Context, services *service.Application) *App {
-	return newApp(services, func(ui *UI) {
+	a := newApp(services, func(ui *UI) {
 		if err := ui.Loop(ctx); err != nil {
 			log.Println(err)
 		}
 	})
+	a.onboard = true
+	return a
 }
 
 func newApp(services *service.Application, run func(ui *UI)) *App {
@@ -40,6 +44,9 @@ func (a *App) Open(path string) {
 	ui.first = !a.opened
 	a.opened = true
 	ui.registerViews()
+	if ui.first && a.onboard {
+		ui.vm.startOnboarding()
+	}
 	if path != "" {
 		ui.vm.queue.Post(func() { ui.vm.sidebar.Explorer().OpenPath(path) })
 	}

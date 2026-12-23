@@ -656,6 +656,23 @@
             "fuzzy": true
         },
         {
+            "id": "{Name} is installed.",
+            "message": "{Name} is installed.",
+            "translation": "{Name} is installed.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Name",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "name"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "Search files and text",
             "message": "Search files and text",
             "translation": "Search files and text",
@@ -715,6 +732,13 @@
             "id": "Recent Projects",
             "message": "Recent Projects",
             "translation": "Recent Projects",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Take the Tour",
+            "message": "Take the Tour",
+            "translation": "Take the Tour",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1655,6 +1679,122 @@
             "fuzzy": true
         },
         {
+            "id": "Set Up Acribo",
+            "message": "Set Up Acribo",
+            "translation": "Set Up Acribo",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Acribo works with these programs. Missing ones are downloaded from GitHub into the data folder of Acribo, nothing else on your computer is changed.",
+            "message": "Acribo works with these programs. Missing ones are downloaded from GitHub into the data folder of Acribo, nothing else on your computer is changed.",
+            "translation": "Acribo works with these programs. Missing ones are downloaded from GitHub into the data folder of Acribo, nothing else on your computer is changed.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Optional",
+            "message": "Optional",
+            "translation": "Optional",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Required",
+            "message": "Required",
+            "translation": "Required",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "There is no download for this computer. Please install it yourself, and set its path in the settings if it is not found.",
+            "message": "There is no download for this computer. Please install it yourself, and set its path in the settings if it is not found.",
+            "translation": "There is no download for this computer. Please install it yourself, and set its path in the settings if it is not found.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Installed",
+            "message": "Installed",
+            "translation": "Installed",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Version {Version}, {Size} MB",
+            "message": "Version {Version}, {Size} MB",
+            "translation": "Version {Version}, {Size} MB",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Version",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "row.component.Version"
+                },
+                {
+                    "id": "Size",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "megabytes(row.asset.Size)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Continue",
+            "message": "Continue",
+            "translation": "Continue",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Continue in Background",
+            "message": "Continue in Background",
+            "translation": "Continue in Background",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Not Now",
+            "message": "Not Now",
+            "translation": "Not Now",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Install",
+            "message": "Install",
+            "translation": "Install",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Exports your documents as PDF and draws formulas.",
+            "message": "Exports your documents as PDF and draws formulas.",
+            "translation": "Exports your documents as PDF and draws formulas.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Shows the live preview, suggestions and errors while you write.",
+            "message": "Shows the live preview, suggestions and errors while you write.",
+            "translation": "Shows the live preview, suggestions and errors while you write.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Checks English spelling and grammar. Your documents are never uploaded.",
+            "message": "Checks English spelling and grammar. Your documents are never uploaded.",
+            "translation": "Checks English spelling and grammar. Your documents are never uploaded.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "{Words} words",
             "message": "{Words} words",
             "translation": "{Words} words",
@@ -2032,6 +2172,13 @@
             "id": "Collapse Folders",
             "message": "Collapse Folders",
             "translation": "Collapse Folders",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Tinymist is missing, so there is no preview. Use the command “Install Components” to install it.",
+            "message": "Tinymist is missing, so there is no preview. Use the command “Install Components” to install it.",
+            "translation": "Tinymist is missing, so there is no preview. Use the command “Install Components” to install it.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2513,6 +2660,27 @@
             "id": "New AI Assistant Chat",
             "message": "New AI Assistant Chat",
             "translation": "New AI Assistant Chat",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Help",
+            "message": "Help",
+            "translation": "Help",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Show Tour",
+            "message": "Show Tour",
+            "translation": "Show Tour",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Install Components",
+            "message": "Install Components",
+            "translation": "Install Components",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3040,18 +3208,18 @@
             "fuzzy": true
         },
         {
-            "id": "Version {HarperVersion}, about 16 MB, downloaded from GitHub",
-            "message": "Version {HarperVersion}, about 16 MB, downloaded from GitHub",
-            "translation": "Version {HarperVersion}, about 16 MB, downloaded from GitHub",
+            "id": "Version {Version}, about 16 MB, downloaded from GitHub",
+            "message": "Version {Version}, about 16 MB, downloaded from GitHub",
+            "translation": "Version {Version}, about 16 MB, downloaded from GitHub",
             "translatorComment": "Copied from source.",
             "placeholders": [
                 {
-                    "id": "HarperVersion",
+                    "id": "Version",
                     "string": "%[1]s",
                     "type": "string",
                     "underlyingType": "string",
                     "argNum": 1,
-                    "expr": "lsp.HarperVersion"
+                    "expr": "harper.Version"
                 }
             ],
             "fuzzy": true
@@ -3308,6 +3476,20 @@
             "id": "Tab",
             "message": "Tab",
             "translation": "Tab",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Components",
+            "message": "Components",
+            "translation": "Components",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The Typst compiler, the language server and the grammar checker. Missing ones can be downloaded.",
+            "message": "The Typst compiler, the language server and the grammar checker. Missing ones can be downloaded.",
+            "translation": "The Typst compiler, the language server and the grammar checker. Missing ones can be downloaded.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3621,6 +3803,181 @@
                     "expr": "err"
                 }
             ],
+            "fuzzy": true
+        },
+        {
+            "id": "Welcome to Acribo",
+            "message": "Welcome to Acribo",
+            "translation": "Welcome to Acribo",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Write documents with Typst and see the result while you type. This short tour shows you the most important parts of the window.",
+            "message": "Write documents with Typst and see the result while you type. This short tour shows you the most important parts of the window.",
+            "translation": "Write documents with Typst and see the result while you type. This short tour shows you the most important parts of the window.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Your project",
+            "message": "Your project",
+            "translation": "Your project",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "A project is a folder with your documents, images and bibliographies. Its files are listed here. The bar at the side switches to the outline of the document.",
+            "message": "A project is a folder with your documents, images and bibliographies. Its files are listed here. The bar at the side switches to the outline of the document.",
+            "translation": "A project is a folder with your documents, images and bibliographies. Its files are listed here. The bar at the side switches to the outline of the document.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Write here",
+            "message": "Write here",
+            "translation": "Write here",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "A line starting with = is a heading, *stars* make text bold and $dollar signs$ enclose formulas. Suggestions appear while you type, and your changes are saved automatically.",
+            "message": "A line starting with = is a heading, *stars* make text bold and $dollar signs$ enclose formulas. Suggestions appear while you type, and your changes are saved automatically.",
+            "translation": "A line starting with = is a heading, *stars* make text bold and $dollar signs$ enclose formulas. Suggestions appear while you type, and your changes are saved automatically.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Without code",
+            "message": "Without code",
+            "translation": "Without code",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The button with the pen opens the visual editor. It shows headings, tables, images and formulas instead of their code. Switch whenever you like, both edit the same text.",
+            "message": "The button with the pen opens the visual editor. It shows headings, tables, images and formulas instead of their code. Switch whenever you like, both edit the same text.",
+            "translation": "The button with the pen opens the visual editor. It shows headings, tables, images and formulas instead of their code. Switch whenever you like, both edit the same text.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Live preview",
+            "message": "Live preview",
+            "translation": "Live preview",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The pages are updated while you type. Click on a text in the preview to jump to its place in the editor.",
+            "message": "The pages are updated while you type. Click on a text in the preview to jump to its place in the editor.",
+            "translation": "The pages are updated while you type. Click on a text in the preview to jump to its place in the editor.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "This button shows the pages of your document, which are updated while you type.",
+            "message": "This button shows the pages of your document, which are updated while you type.",
+            "translation": "This button shows the pages of your document, which are updated while you type.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Find everything",
+            "message": "Find everything",
+            "translation": "Find everything",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Search for files and text in your project.",
+            "message": "Search for files and text in your project.",
+            "translation": "Search for files and text in your project.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The same window lists all commands of Acribo.",
+            "message": "The same window lists all commands of Acribo.",
+            "translation": "The same window lists all commands of Acribo.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Export and get help",
+            "message": "Export and get help",
+            "translation": "Export and get help",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Export your document as PDF or images.",
+            "message": "Export your document as PDF or images.",
+            "translation": "Export your document as PDF or images.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The AI assistant answers questions and edits your documents. It is only started when you open it.",
+            "message": "The AI assistant answers questions and edits your documents. It is only started when you open it.",
+            "translation": "The AI assistant answers questions and edits your documents. It is only started when you open it.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Make it yours",
+            "message": "Make it yours",
+            "translation": "Make it yours",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Change the theme, the fonts and all keyboard shortcuts in the settings.",
+            "message": "Change the theme, the fonts and all keyboard shortcuts in the settings.",
+            "translation": "Change the theme, the fonts and all keyboard shortcuts in the settings.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "You can repeat this tour from the welcome page or with the command “Show Tour”.",
+            "message": "You can repeat this tour from the welcome page or with the command “Show Tour”.",
+            "translation": "You can repeat this tour from the welcome page or with the command “Show Tour”.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Skip",
+            "message": "Skip",
+            "translation": "Skip",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Back",
+            "message": "Back",
+            "translation": "Back",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Next",
+            "message": "Next",
+            "translation": "Next",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Start Writing",
+            "message": "Start Writing",
+            "translation": "Start Writing",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Show Me Around",
+            "message": "Show Me Around",
+            "translation": "Show Me Around",
+            "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {

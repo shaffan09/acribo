@@ -623,6 +623,7 @@ func TestRealHarper(t *testing.T) {
 	t.Logf("checking %d bytes took %s", lsp.MaxGrammarFileSizeForTest, time.Since(start))
 }
 
+// It is started after Harper is installed.
 func TestGrammarServiceInstall(t *testing.T) {
 	g := newFakeGrammarService(t)
 	exe, err := os.Executable()
@@ -634,37 +635,11 @@ func TestGrammarServiceInstall(t *testing.T) {
 	status := func(want lsp.GrammarStatus) func() bool {
 		return func() bool { got, _ := g.Status(); return got == want }
 	}
-	idle := func() bool { return !g.InstallState().Running }
-
 	g.Start(t.TempDir(), testGrammarSettings())
 	waitFor(t, "the status", status(lsp.GrammarNotInstalled))
 
-	g.SetInstallHarper(func(context.Context, func(float32)) error { return errors.New("offline") })
-	g.Install()
-	waitFor(t, "the failure", idle)
-	if err := g.InstallState().Err; err == nil || err.Error() != "offline" {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	g.SetInstallHarper(func(ctx context.Context, onProgress func(float32)) error {
-		onProgress(0.5)
-		<-ctx.Done()
-		return ctx.Err()
-	})
-	g.Install()
-	waitFor(t, "the progress", func() bool { return g.InstallState().Progress == 0.5 })
-	g.CancelInstall()
-	waitFor(t, "the cancellation", idle)
-	if err := g.InstallState().Err; err != nil {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	// It is started after the installation.
-	g.SetInstallHarper(func(context.Context, func(float32)) error {
-		g.SetBuildCmd(func(string) *utils.CmdBuilder { return &utils.CmdBuilder{Path: exe} })
-		return nil
-	})
-	g.Install()
+	g.SetBuildCmd(func(string) *utils.CmdBuilder { return &utils.CmdBuilder{Path: exe} })
+	g.Configure(testGrammarSettings())
 	waitFor(t, "the start", status(lsp.GrammarReady))
 }
 

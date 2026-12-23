@@ -25,6 +25,7 @@ var (
 	_ Model = (*GrammarSettings)(nil)
 	_ Model = (*LayoutSettings)(nil)
 	_ Model = (*ShortcutSettings)(nil)
+	_ Model = (*OnboardingSettings)(nil)
 )
 
 var (

@@ -19,6 +19,7 @@ import (
 	"acribo/service/bus"
 	"acribo/service/mcp"
 	"acribo/service/settings"
+	"acribo/toolchain"
 	"acribo/typst"
 	"acribo/typst/pkg"
 	"acribo/widgets/console"
@@ -169,7 +170,6 @@ func (s *ServiceFacade) Close(ctx context.Context) {
 	s.workspaceSrv.Close()
 	s.windowSrv.Shutdown()
 	s.windowSrv.Wait()
-	s.grammarSrv.CancelInstall()
 	if s.closed != nil {
 		s.closed()
 	}
@@ -256,11 +256,7 @@ func (s *ServiceFacade) SetProjectDir(dir string) {
 
 	// connect to LSP server in an eager way.
 	client := lsp.GetLspClient(s.currentProjectDir, s.Settings())
-	if s.settings.Lsp().EnableLSPLogs != 0 {
-		client.SetServreLogStreamer(s.consoleState)
-	} else {
-		client.SetServreLogStreamer(io.Discard)
-	}
+	s.streamServerLog(client)
 	client.OnCompileStatusChanged(s.RefreshWindow)
 	s.sourceJump.Store(nil)
 	client.OnSourceJump(func(jump lsp.SourceJump) {
@@ -293,6 +289,49 @@ func (s *ServiceFacade) SetProjectDir(dir string) {
 			s.RefreshWindow()
 		}
 	}()
+}
+
+// streamServerLog reads the log of the language server, which must not fill up its pipe.
+func (s *ServiceFacade) streamServerLog(client *lsp.Client) {
+	if s.settings.Lsp().EnableLSPLogs != 0 {
+		client.SetServreLogStreamer(s.consoleState)
+	} else {
+		client.SetServreLogStreamer(io.Discard)
+	}
+}
+
+// Installer installs the executables Acribo depends on.
+func (s *ServiceFacade) Installer() *toolchain.Installer { return s.app.installer }
+
+// FindComponent returns the path of an executable, or an empty string if it is missing.
+func (s *ServiceFacade) FindComponent(id toolchain.ID) string {
+	custom := ""
+	switch id {
+	case toolchain.Typst:
+		custom = s.settings.General().ExternalTypst
+	case toolchain.Tinymist:
+		custom = s.settings.General().ExternalTinymist
+	case toolchain.Harper:
+		custom = s.settings.Grammar().HarperPath
+	}
+	return toolchain.Get(id).Find(custom)
+}
+
+// UseComponent starts to use an executable after it is installed. It has to be called by the
+// UI goroutine.
+func (s *ServiceFacade) UseComponent(id toolchain.ID) {
+	switch id {
+	case toolchain.Typst:
+		typst.SetupCmdBuilder(s.settings.General().ExternalTypst)
+	case toolchain.Tinymist:
+		lsp.SetupCmdBuilder(s.settings.General().ExternalTinymist)
+		if lsp.StartLsp(s.currentProjectDir, s.settings) {
+			s.streamServerLog(lsp.GetLspClient(s.currentProjectDir, s.settings))
+			s.RestartPreview(context.Background(), s.RefreshWindow)
+		}
+	case toolchain.Harper:
+		s.grammarSrv.Configure(s.settings.Grammar())
+	}
 }
 
 func (s *ServiceFacade) RestartPreview(ctx context.Context, onFinish func()) {

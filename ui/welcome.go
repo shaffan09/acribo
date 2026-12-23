@@ -30,6 +30,7 @@ var (
 	newFileIcon       = icons.NewSvgIcon(icons.FilePlus)
 	keyboardIcon      = icons.NewSvgIcon(icons.Keyboard)
 	linkIcon          = icons.NewSvgIcon(icons.ExternalLink)
+	tourIcon          = icons.NewSvgIcon(icons.ChevronRight)
 	appIcon           = gvimg.ImageFromBuf(version.AppIcon)
 )
 
@@ -42,6 +43,7 @@ type WelcomeView struct {
 	actions [6]widget.Clickable
 	recent  []widget.Clickable
 	tpix    widget.Clickable
+	tour    widget.Clickable
 }
 
 type welcomeAction struct {
@@ -136,8 +138,14 @@ func (vw *WelcomeView) layoutContent(gtx C, th *theme.Theme) D {
 	children = append(children,
 		layout.Rigid(layout.Spacer{Height: unit.Dp(24)}.Layout),
 		layout.Rigid(func(gtx C) D {
+			if vw.tour.Clicked(gtx) {
+				vw.run(keymap.ShowTour)
+			}
 			return layout.Flex{}.Layout(gtx,
-				layout.Rigid(func(gtx C) D { return layoutLink(gtx, th, &vw.tpix, i18n.Translate("About TPIX")) }),
+				layout.Rigid(func(gtx C) D {
+					return layoutLink(gtx, th, &vw.tour, i18n.Translate("Take the Tour"), tourIcon)
+				}),
+				layout.Rigid(func(gtx C) D { return layoutLink(gtx, th, &vw.tpix, i18n.Translate("About TPIX"), linkIcon) }),
 			)
 		}),
 	)
@@ -195,7 +203,7 @@ func (vw *WelcomeView) layoutAction(gtx C, th *theme.Theme, click *widget.Clicka
 	})
 }
 
-func layoutLink(gtx C, th *theme.Theme, click *widget.Clickable, text string) D {
+func layoutLink(gtx C, th *theme.Theme, click *widget.Clickable, text string, icon *icons.SvgIcon) D {
 	return widgets.Row(gtx, th, click, false, layout.UniformInset(unit.Dp(8)), func(gtx C) D {
 		return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(5))}.Layout(gtx,
 			layout.Rigid(func(gtx C) D {
@@ -203,7 +211,7 @@ func layoutLink(gtx C, th *theme.Theme, click *widget.Clickable, text string) D 
 				lb.Color = widgets.MutedColor(th)
 				return lb.Layout(gtx)
 			}),
-			layout.Rigid(func(gtx C) D { return linkIcon.Layout(gtx, widgets.FaintColor(th), th.TextSize*0.9) }),
+			layout.Rigid(func(gtx C) D { return icon.Layout(gtx, widgets.FaintColor(th), th.TextSize*0.9) }),
 		)
 	})
 }

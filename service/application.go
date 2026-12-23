@@ -12,6 +12,7 @@ import (
 	"acribo/keymap"
 	"acribo/service/bus"
 	"acribo/service/settings"
+	"acribo/toolchain"
 	"acribo/utils"
 )
 
@@ -22,6 +23,8 @@ type Application struct {
 	ctx      context.Context
 	settings *settings.Settings
 	store    *workspaceStore
+	// installer downloads the executables. A component is installed for all windows.
+	installer *toolchain.Installer
 
 	mu       sync.Mutex
 	services []*ServiceFacade
@@ -38,10 +41,11 @@ func NewApplication(ctx context.Context) *Application {
 
 func newApplication(ctx context.Context, eventbus *bus.EventBus, st *settings.Settings) *Application {
 	app := &Application{
-		ctx:      ctx,
-		settings: st,
-		store:    newWorkspaceStore(st.General().RootDir),
-		projects: make(map[string]*ServiceFacade),
+		ctx:       ctx,
+		settings:  st,
+		store:     newWorkspaceStore(st.General().RootDir),
+		installer: toolchain.NewInstaller(),
+		projects:  make(map[string]*ServiceFacade),
 	}
 
 	// The settings can be changed in any window.
@@ -50,6 +54,18 @@ func newApplication(ctx context.Context, eventbus *bus.EventBus, st *settings.Se
 			s.eventbus.Emit(topic, data)
 		}
 	})
+	app.installer.OnChange = func() {
+		for _, s := range app.windows() {
+			if s.vm != nil {
+				s.RefreshWindow()
+			}
+		}
+	}
+	app.installer.OnFinished = func(id toolchain.ID, err error) {
+		for _, s := range app.windows() {
+			s.eventbus.Emit(bus.TopicComponentInstalled, bus.ComponentEvent{ID: string(id), Err: err})
+		}
+	}
 	return app
 }
 
@@ -154,6 +170,7 @@ func (app *Application) OpenWindow(path string) {
 
 // Close releases the shared state. All windows have to be closed before.
 func (app *Application) Close() {
+	app.installer.Close()
 	gvimage.ClearCache()
 	app.store.Close()
 }

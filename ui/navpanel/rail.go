@@ -36,6 +36,9 @@ type Rail struct {
 
 	explorer, outline, search   widgets.IconButton
 	packages, account, settings widgets.IconButton
+
+	// SettingsArea is the position of the button for the settings in the rail.
+	SettingsArea image.Rectangle
 }
 
 func NewRail(srv *service.ServiceFacade, run RunCommand, openAccount func()) *Rail {
@@ -79,6 +82,9 @@ func (r *Rail) Layout(gtx C, th *theme.Theme, right, visible bool, current Secti
 		account = r.srv.Settings().Tpix().Username
 	}
 
+	// It is the last button.
+	bottom, btnSize := size.Y-gtx.Dp(unit.Dp(8)), gtx.Dp(unit.Dp(32))
+	r.SettingsArea = image.Rect((size.X-btnSize)/2, bottom-btnSize, (size.X+btnSize)/2, bottom)
 	layout.Inset{Top: unit.Dp(4), Bottom: unit.Dp(8)}.Layout(gtx, func(gtx C) D {
 		return layout.Flex{Axis: layout.Vertical, Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(4))}.Layout(gtx,
 			button(&r.explorer, explorerIcon, i18n.Translate("File Explorer"), keymap.ToggleExplorer, visible && current == ExplorerSection),

@@ -134,6 +134,7 @@ func (ui *UI) registerViews() {
 	vm.Register(viewer.ImgViewerViewID, viewer.NewImgViewerView)
 	vm.Register(st.SettingViewID, func() view.View { return st.NewSettingsView(ui.srv) })
 	vm.Register(pkgmgmt.PkgListViewID, func() view.View { return pkgmgmt.NewPkgListView(ui.srv, vm) })
+	vm.Register(dialog.SetupDialogViewID, func() view.View { return dialog.NewSetupDialog(ui.srv) })
 	vm.Register(dialog.CreateProjectDialogViewID, func() view.View { return dialog.NewCreateProjectDialog(ui.srv) })
 	vm.Register(dialog.ExportDialogViewID, func() view.View { return dialog.NewExportDialog(ui.srv) })
 	vm.Register(dialog.DeleteFileDialogViewID, func() view.View { return dialog.NewDeleteFileDialog() })

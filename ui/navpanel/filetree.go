@@ -9,8 +9,10 @@ import (
 
 	"acribo/i18n"
 	"acribo/keymap"
+	"acribo/lsp"
 	"acribo/service"
 	"acribo/service/bus"
+	"acribo/toolchain"
 	"acribo/ui/dialog"
 	"acribo/ui/editors"
 	"acribo/ui/statusbar"
@@ -355,6 +357,9 @@ func (tn *FileTreeNav) Update(gtx C) {
 	tn.queue.Run()
 	if tn.newRoot != "" {
 		tn.switchRoot()
+		if !lsp.Available() && !tn.srv.Installer().State(toolchain.Tinymist).Running {
+			tn.notify(i18n.Translate("Tinymist is missing, so there is no preview. Use the command “Install Components” to install it."), 1)
+		}
 		tn.newRoot = ""
 		tn.revealed = ""
 		gtx.Execute(op.InvalidateCmd{})

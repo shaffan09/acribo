@@ -153,3 +153,48 @@ func TestMigrateAppDataInvalidSettings(t *testing.T) {
 		t.Errorf("an incomplete copy is left: %v", entries)
 	}
 }
+
+func TestTourIsPendingAtFirstStart(t *testing.T) {
+	base := t.TempDir()
+	legacy := filepath.Join(base, "typstify")
+	writeFile(t, filepath.Join(legacy, "settings.json"), settingsJSON(t, legacy), 0o600)
+	used := filepath.Join(base, "used")
+	writeFile(t, filepath.Join(used, "settings.json"), settingsJSON(t, used), 0o600)
+
+	for _, tt := range []struct{ name, legacy, dir, want string }{
+		{"new", filepath.Join(base, "missing"), filepath.Join(base, "new"), settings.TourPending},
+		{"from Typstify", legacy, filepath.Join(base, "migrated"), settings.TourPending},
+		{"used before", legacy, used, ""},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			st, err := settings.OpenSettingsForTest(tt.legacy, tt.dir)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := st.Onboarding().Tour; got != tt.want {
+				t.Fatalf("got tour %q, want %q", got, tt.want)
+			}
+			if tt.legacy == legacy && st.General().Theme != "Nord Dark" {
+				t.Errorf("the settings are lost: %+v", st.General())
+			}
+
+			// It stays pending until it is finished.
+			st, err = settings.OpenSettingsForTest(tt.legacy, tt.dir)
+			if err != nil {
+				t.Fatal(err)
+			}
+			onboarding := st.Onboarding()
+			if onboarding.Tour != tt.want {
+				t.Fatalf("got tour %q at the second start, want %q", onboarding.Tour, tt.want)
+			}
+			onboarding.Tour = settings.TourDone
+			if err := onboarding.Save(); err != nil {
+				t.Fatal(err)
+			}
+			st, err = settings.OpenSettingsForTest(tt.legacy, tt.dir)
+			if err != nil || st.Onboarding().Tour != settings.TourDone {
+				t.Fatalf("got tour %q, %v after it is finished", st.Onboarding().Tour, err)
+			}
+		})
+	}
+}

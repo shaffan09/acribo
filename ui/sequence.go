@@ -31,7 +31,7 @@ func (hv *HomeView) runShortcuts(gtx C) {
 		hv.Run(id)
 	}
 
-	if hv.hasModal {
+	if hv.hasModal || hv.tour.IsVisible() {
 		km.Cancel()
 		return
 	}

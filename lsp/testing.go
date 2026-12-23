@@ -1,9 +1,7 @@
 package lsp
 
 import (
-	"context"
 	"encoding/json"
-	"net/http"
 	"os"
 	"time"
 
@@ -32,12 +30,6 @@ func ScrollArgsForTest(pos SourceJump) []any { return scrollArgs(pos) }
 // HarperConfigForTest returns the configuration sent to Harper.
 func HarperConfigForTest(dialect string, spellCheck, onlyCheckEnglish bool) map[string]any {
 	return grammarConfig{dialect: dialect, spellCheck: spellCheck, onlyCheckEnglish: onlyCheckEnglish}.lspConfig()
-}
-
-func HarperExeNameForTest() string { return harperExeName() }
-
-func InstallHarperForTest(ctx context.Context, client *http.Client, url, name, sha256, dest string, onProgress func(float32)) error {
-	return installHarper(ctx, client, url, harperAsset{name: name, sha256: sha256}, dest, onProgress)
 }
 
 // NewGrammarActionForTest returns an action which runs a command of Harper.
@@ -79,13 +71,6 @@ func (g GrammarServiceForTest) SetBuildCmd(build func(customPath string) *utils.
 	g.mu.Lock()
 	defer g.mu.Unlock()
 	g.buildCmd = build
-}
-
-// SetInstallHarper replaces the function which installs Harper.
-func (g GrammarServiceForTest) SetInstallHarper(install func(context.Context, func(float32)) error) {
-	g.mu.Lock()
-	defer g.mu.Unlock()
-	g.installHarper = install
 }
 
 // Documents returns the number of open documents.

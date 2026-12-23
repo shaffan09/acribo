@@ -1,6 +1,8 @@
 package settings
 
 import (
+	"errors"
+	"io/fs"
 	"log"
 	"os"
 	"path/filepath"
@@ -12,15 +14,16 @@ type Settings struct {
 	store    *settingsStore
 	eventbus *bus.EventBus
 
-	general  *GeneralSettings
-	editor   *EditorSettings
-	typst    *TypstSettings
-	lsp      *LspSettings
-	tpix     *TpixSettings
-	acpAgent *AcpAgentSettings
-	grammar  *GrammarSettings
-	layout   *LayoutSettings
-	shortcut *ShortcutSettings
+	general    *GeneralSettings
+	editor     *EditorSettings
+	typst      *TypstSettings
+	lsp        *LspSettings
+	tpix       *TpixSettings
+	acpAgent   *AcpAgentSettings
+	grammar    *GrammarSettings
+	layout     *LayoutSettings
+	shortcut   *ShortcutSettings
+	onboarding *OnboardingSettings
 }
 
 const (
@@ -47,14 +50,34 @@ func userConfigDir() string {
 }
 
 func NewSettings(bus *bus.EventBus) *Settings {
-	root := ConfigRoot()
-	if err := migrateAppData(filepath.Join(userConfigDir(), legacyAppDirName), root); err != nil {
+	st, err := openSettings(filepath.Join(userConfigDir(), legacyAppDirName), ConfigRoot(), bus)
+	if err != nil {
+		log.Fatalln("init failed: ", err)
+	}
+	return st
+}
+
+// openSettings creates root if necessary, with the data of legacyDir if that exists. The tour
+// is shown to everyone who starts Acribo for the first time.
+func openSettings(legacyDir, root string, bus *bus.EventBus) (*Settings, error) {
+	_, err := os.Lstat(root)
+	isNew := errors.Is(err, fs.ErrNotExist)
+	if err := migrateAppData(legacyDir, root); err != nil {
 		log.Printf("copy the data of Typstify failed: %v", err)
 	}
 	if err := os.MkdirAll(root, 0700); err != nil {
-		log.Fatalln("init failed: ", err)
+		return nil, err
 	}
-	return newSettings(root, bus)
+
+	st := newSettings(root, bus)
+	if isNew {
+		onboarding := st.Onboarding()
+		onboarding.Tour = TourPending
+		if err := onboarding.Save(); err != nil {
+			log.Printf("save settings failed: %v", err)
+		}
+	}
+	return st, nil
 }
 
 func newSettings(rootDir string, bus *bus.EventBus) *Settings {
@@ -166,6 +189,17 @@ func (s *Settings) Shortcuts() *ShortcutSettings {
 
 	s.shortcut.Load()
 	return s.shortcut
+}
+
+func (s *Settings) Onboarding() *OnboardingSettings {
+	if s.onboarding == nil {
+		s.onboarding = &OnboardingSettings{
+			baseModel: s.initModel("onboarding"),
+		}
+	}
+
+	s.onboarding.Load()
+	return s.onboarding
 }
 
 func (s *Settings) initModel(name string) baseModel {

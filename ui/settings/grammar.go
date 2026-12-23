@@ -10,6 +10,7 @@ import (
 	"acribo/i18n"
 	"acribo/lsp"
 	"acribo/service/settings"
+	"acribo/toolchain"
 	"gioui.org/layout"
 	"gioui.org/text"
 	"gioui.org/unit"
@@ -24,6 +25,8 @@ import (
 type GrammarSettingsView struct {
 	setting *settings.GrammarSettings
 	grammar *lsp.GrammarService
+	// installer is shared by all windows.
+	installer *toolchain.Installer
 
 	enabled          widget.Bool
 	spellCheck       widget.Bool
@@ -93,10 +96,10 @@ func (g *GrammarSettingsView) update(gtx C) {
 	}
 
 	if g.installBtn.Clicked(gtx) {
-		g.grammar.Install()
+		g.installer.Install(toolchain.Harper)
 	}
 	if g.cancelBtn.Clicked(gtx) {
-		g.grammar.CancelInstall()
+		g.installer.Cancel(toolchain.Harper)
 	}
 }
 
@@ -104,7 +107,7 @@ func (g *GrammarSettingsView) update(gtx C) {
 func (g *GrammarSettingsView) loadInfo() {
 	status, _ := g.grammar.Status()
 	customPath := g.setting.HarperPath
-	key := fmt.Sprintf("%d|%t|%s", status, g.grammar.InstallState().Running, customPath)
+	key := fmt.Sprintf("%d|%t|%s", status, g.installer.State(toolchain.Harper).Running, customPath)
 	if key == g.infoKey || !g.infoLoading.CompareAndSwap(false, true) {
 		return
 	}
@@ -182,7 +185,9 @@ func (g *GrammarSettingsView) Layout(gtx C, th *theme.Theme) D {
 }
 
 func (g *GrammarSettingsView) layoutInstall(gtx C, th *theme.Theme) D {
-	state := g.grammar.InstallState()
+	state := g.installer.State(toolchain.Harper)
+	harper := toolchain.Get(toolchain.Harper)
+	_, canInstall := harper.Asset()
 	status, statusErr := g.grammar.Status()
 	info := g.info.Load()
 
@@ -214,11 +219,11 @@ func (g *GrammarSettingsView) layoutInstall(gtx C, th *theme.Theme) D {
 			version = info.path
 		}
 		children = append(children, label(version))
-	case lsp.CanInstallHarper():
+	case canInstall:
 		children = append(children,
 			button(&g.installBtn, i18n.Translate("Install Harper")),
 			spacer,
-			label(i18n.Translate("Version %s, about 16 MB, downloaded from GitHub", lsp.HarperVersion)))
+			label(i18n.Translate("Version %s, about 16 MB, downloaded from GitHub", harper.Version)))
 	default:
 		children = append(children, label(i18n.Translate("There is no Harper download for this platform. Please set the path of the harper-ls executable below.")))
 	}

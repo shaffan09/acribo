@@ -18,6 +18,9 @@ var (
 	headerChevronIcon = appIcons.NewSvgIcon(appIcons.ChevronRight)
 )
 
+// HeaderHeight is the height of the bar above the text.
+const HeaderHeight = unit.Dp(28)
+
 type editorHeaderAction struct {
 	Name      string
 	Shortcut  func() string
@@ -62,7 +65,7 @@ func (eh *editorHeader) SetCurrentPath(path string) {
 }
 
 func (eh *editorHeader) Layout(gtx C, th *theme.Theme) D {
-	size := image.Pt(gtx.Constraints.Max.X, gtx.Dp(unit.Dp(28)))
+	size := image.Pt(gtx.Constraints.Max.X, gtx.Dp(HeaderHeight))
 	gtx.Constraints = layout.Exact(size)
 	defer clip.Rect{Max: size}.Push(gtx.Ops).Pop()
 

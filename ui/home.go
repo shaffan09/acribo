@@ -11,6 +11,7 @@ import (
 	"acribo/keymap"
 	"acribo/lsp"
 	"acribo/service"
+	"acribo/service/bus"
 	"acribo/service/settings"
 	"acribo/ui/assistant"
 	"acribo/ui/dialog"
@@ -20,6 +21,7 @@ import (
 	"acribo/ui/search"
 	st "acribo/ui/settings"
 	"acribo/ui/statusbar"
+	"acribo/ui/tour"
 	"acribo/utils"
 	"acribo/widgets"
 	"acribo/widgets/console"
@@ -100,6 +102,11 @@ type HomeView struct {
 	assistant *assistant.Panel
 	palette   *search.Palette
 	welcome   *WelcomeView
+	tour      *tour.Tour
+	// areas are the positions of the parts of the window in the last frame.
+	areas map[tour.Target]image.Rectangle
+	// tourAfterSetup is set while the dialog to install components is shown at the start.
+	tourAfterSetup bool
 
 	explorerDock  widgets.Dock
 	assistantDock widgets.Dock
@@ -144,6 +151,7 @@ func (hv *HomeView) update(gtx C) {
 
 	// A key is delivered to the first one asking for it, so this has to be done before any
 	// widget is updated.
+	hv.tour.Update(gtx)
 	hv.runShortcuts(gtx)
 	wasVisible := hv.palette.IsVisible()
 	hv.palette.Update(gtx)
@@ -193,6 +201,7 @@ func (hv *HomeView) Layout(gtx C, th *theme.Theme, deco *widget.Decorations, tit
 
 	hv.palette.Layout(gtx, th)
 	hv.layoutModals(gtx, th)
+	hv.tour.Layout(gtx, th, hv.areas)
 
 	if hv.focusEditor {
 		hv.focusEditor = false
@@ -228,6 +237,9 @@ func (hv *HomeView) layoutModals(gtx C, th *theme.Theme) {
 	for modal := range hv.ModalViews() {
 		modal.Halted = true
 		modal.MaxWidth = unit.Dp(960)
+		if modal.ID() == dialog.SetupDialogViewID {
+			modal.MaxWidth = unit.Dp(640)
+		}
 		modal.MaxHeight = 0.8
 		modal.Radius = widgets.RadiusLarge
 		modal.Padding = layout.Inset{Top: unit.Dp(24), Bottom: unit.Dp(24), Left: unit.Dp(20), Right: unit.Dp(20)}
@@ -245,6 +257,9 @@ func (hv *HomeView) layoutModals(gtx C, th *theme.Theme) {
 			hv.FinishModalView()
 			if id := modal.ID(); id == formula.DialogViewID || id == dialog.LinkDialogViewID {
 				hv.focusEditor = true
+			} else if id == dialog.SetupDialogViewID && hv.tourAfterSetup {
+				hv.tourAfterSetup = false
+				hv.startPendingTour()
 			}
 			gtx.Execute(op.InvalidateCmd{})
 		} else {
@@ -304,6 +319,13 @@ func (hv *HomeView) layoutPanels(gtx C, th *theme.Theme) D {
 	if !assistantRight {
 		mainX += assistantWidth
 	}
+	clear(hv.areas)
+	railX, sidebar := 0, image.Rect(0, 0, gtx.Dp(navpanel.RailWidth)+explorerWidth, size.Y)
+	if explorerRight {
+		railX = size.X - gtx.Dp(navpanel.RailWidth)
+		sidebar = sidebar.Add(image.Pt(size.X-sidebar.Dx(), 0))
+	}
+	hv.areas[tour.Sidebar] = sidebar
 	mainArea := layout.Flexed(1, func(gtx C) D { return hv.layoutMain(gtx, th, mainX) })
 
 	// The explorer is at the edge of the window.
@@ -322,6 +344,7 @@ func (hv *HomeView) layoutPanels(gtx C, th *theme.Theme) D {
 		children = append(children, layout.Rigid(explorer), layout.Rigid(rail))
 	}
 	layout.Flex{}.Layout(gtx, children...)
+	hv.areas[tour.SettingsButton] = hv.rail.SettingsArea.Add(image.Pt(railX, 0))
 	return D{Size: size}
 }
 
@@ -332,7 +355,7 @@ func (hv *HomeView) layoutMain(gtx C, th *theme.Theme, originX int) D {
 	defer clip.Rect{Max: gtx.Constraints.Max}.Push(gtx.Ops).Pop()
 
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
-		layout.Rigid(func(gtx C) D { return hv.layoutTabStrip(gtx, th) }),
+		layout.Rigid(func(gtx C) D { return hv.layoutTabStrip(gtx, th, originX) }),
 		layout.Flexed(1, func(gtx C) D {
 			origin := image.Pt(originX, gtx.Dp(widgets.HeaderHeight))
 			if !hv.consolePanel.ShowConsole {
@@ -347,8 +370,11 @@ func (hv *HomeView) layoutMain(gtx C, th *theme.Theme, originX int) D {
 	)
 }
 
+// actionsInset is the space at both sides of the buttons next to the tabs.
+const actionsInset = unit.Dp(8)
+
 // layoutTabStrip lays out the tabs, and the actions of the project next to them.
-func (hv *HomeView) layoutTabStrip(gtx C, th *theme.Theme) D {
+func (hv *HomeView) layoutTabStrip(gtx C, th *theme.Theme, originX int) D {
 	size := image.Pt(gtx.Constraints.Max.X, gtx.Dp(widgets.HeaderHeight))
 	paint.FillShape(gtx.Ops, th.Bg2, clip.Rect{Max: size}.Op())
 	line := max(1, gtx.Dp(unit.Dp(1)))
@@ -356,22 +382,29 @@ func (hv *HomeView) layoutTabStrip(gtx C, th *theme.Theme) D {
 	gtx.Constraints = layout.Exact(size)
 
 	km := hv.srv.Keymap()
+	var widths [4]int
+	next := 0
 	action := func(btn *widgets.IconButton, icon *icons.SvgIcon, tip string, id keymap.ID, active, enabled bool) layout.FlexChild {
+		i := next
+		next++
 		return layout.Rigid(func(gtx C) D {
 			if !enabled {
 				gtx = gtx.Disabled()
 			}
 			// The preview covers everything below the tabs, so the tips are at the side.
-			return btn.Layout(gtx, th, widgets.IconButtonStyle{Icon: icon, Tip: tip, Shortcut: km.Label(id), TipSide: layout.W, Active: active})
+			dims := btn.Layout(gtx, th, widgets.IconButtonStyle{Icon: icon, Tip: tip, Shortcut: km.Label(id), TipSide: layout.W, Active: active})
+			widths[i] = dims.Size.X
+			return dims
 		})
 	}
 	hasProject := hv.srv.CurrentProjectDir() != ""
 
+	defer func() { hv.markActions(gtx, originX+size.X, widths) }()
 	return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
 		layout.Flexed(1, func(gtx C) D { return hv.tabbar.Layout(gtx, th) }),
 		layout.Rigid(func(gtx C) D {
 			gtx.Constraints.Min = image.Point{}
-			return layout.Inset{Left: unit.Dp(8), Right: unit.Dp(8)}.Layout(gtx, func(gtx C) D {
+			return layout.Inset{Left: actionsInset, Right: actionsInset}.Layout(gtx, func(gtx C) D {
 				return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(4))}.Layout(gtx,
 					action(&hv.searchBtn, searchIcon, i18n.Translate("Search"), keymap.SearchFiles, false, true),
 					action(&hv.previewBtn, previewIcon, i18n.Translate("Preview"), keymap.TogglePreview, hv.previewer.IsVisible(), hasProject),
@@ -439,13 +472,18 @@ func (hv *HomeView) layoutView(gtx C, th *theme.Theme, origin image.Point) D {
 
 	// The preview belongs to the project instead of the active view, so it stays visible
 	// while switching tabs.
+	size := gtx.Constraints.Max
 	if !hv.previewer.IsVisible() || hv.srv.CurrentProjectDir() == "" {
+		hv.markMain(gtx, origin, size, 0)
 		return current(gtx)
 	}
 
-	width := gtx.Constraints.Max.X
+	width := size.X
 	return hv.previewResizer.Layout(gtx, current,
-		func(gtx C) D { return hv.layoutPreview(gtx, th, origin.Add(image.Pt(width-gtx.Constraints.Max.X, 0))) },
+		func(gtx C) D {
+			hv.markMain(gtx, origin, size, gtx.Constraints.Max.X)
+			return hv.layoutPreview(gtx, th, origin.Add(image.Pt(width-gtx.Constraints.Max.X, 0)))
+		},
 		func(gtx C) D { return hv.previewBar.Layout(gtx, th) },
 	)
 }
@@ -475,7 +513,7 @@ func (hv *HomeView) layoutPreview(gtx C, th *theme.Theme, origin image.Point) D 
 		}),
 		layout.Flexed(1, func(gtx C) D {
 			// The native webview covers everything, so it is hidden below other layers.
-			if hv.hasModal || hv.palette.IsVisible() {
+			if hv.hidesPreview() {
 				widgets.FillBackground(gtx, th.Bg2)
 				return D{Size: gtx.Constraints.Max}
 			}
@@ -532,6 +570,7 @@ func newHome(window *app.Window, srv *service.ServiceFacade) *HomeView {
 		previewBar:     widgets.NewResizeBar(layout.Vertical),
 		explorerDock:   widgets.Dock{Width: unit.Dp(places.ExplorerWidth), MinWidth: minExplorerWidth, MaxWidth: maxExplorerWidth},
 		hideSidebar:    places.HideSidebar == "true",
+		areas:          make(map[tour.Target]image.Rectangle),
 		assistantDock:  widgets.Dock{Width: unit.Dp(places.AssistantWidth), MinWidth: minAssistantWidth, MaxWidth: maxAssistantWidth},
 	}
 	hv.queue.Invalidate = vm.Invalidate
@@ -541,5 +580,7 @@ func newHome(window *app.Window, srv *service.ServiceFacade) *HomeView {
 	hv.assistant.OpenSettings = func() { hv.request(st.Intent(st.AgentTab)) }
 	hv.palette = search.NewPalette(paletteHost{hv}, srv.Keymap(), vm.Invalidate)
 	hv.welcome = &WelcomeView{srv: srv, run: hv.Run}
+	hv.tour = tour.New(tourHost{hv}, srv.Keymap())
+	srv.EventBus().Subscribe(hv, "home.onComponentInstalled", bus.TopicComponentInstalled, hv.onComponentInstalled)
 	return hv
 }

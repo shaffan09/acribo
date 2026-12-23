@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"log"
 	"regexp"
-	"runtime"
 	"strconv"
 	"strings"
 
+	"acribo/toolchain"
 	"acribo/utils"
 )
 
@@ -18,21 +18,18 @@ var (
 	cmdBuilder utils.CmdBuilder
 )
 
-// use init function to setup PATH.
+// SetupCmdBuilder looks up the Typst compiler. It has to be called again after it is
+// installed.
 func SetupCmdBuilder(externalExe string) {
-	exists, isDir := utils.CheckFileExists(externalExe)
-	if exists && !isDir {
-		cmdBuilder.Path = externalExe
-	} else {
-		exeName := "typst"
-		if runtime.GOOS == "windows" {
-			exeName = "typst.exe"
-		}
-		cmdBuilder.Path = exeName
+	typst := toolchain.Get(toolchain.Typst)
+	path := typst.Find(externalExe)
+	if path == "" {
+		path = typst.ExeName()
 	}
-
-	cmdBuilder.DefaultArgs = []string{"--color=never"}
-	cmdBuilder.Check()
+	if path != cmdBuilder.Path {
+		cmdBuilder = utils.CmdBuilder{Path: path, DefaultArgs: []string{"--color=never"}}
+		versionKnown = false
+	}
 }
 
 func InitCmd(template string, dir string, opts *InitCmdOptions) error {
@@ -162,11 +159,14 @@ func VersionCmd() string {
 
 var (
 	version string
+	// versionKnown is set even if the version is empty, as the editor asks for it in every
+	// frame while the compiler is missing.
+	versionKnown bool
 )
 
 func CurrentVersion() string {
-	if version == "" {
-		version = VersionCmd()
+	if !versionKnown {
+		version, versionKnown = VersionCmd(), true
 	}
 
 	return version

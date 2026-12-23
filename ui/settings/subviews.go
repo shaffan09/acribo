@@ -44,8 +44,11 @@ type GeneralView struct {
 
 	externalTypstInput    gvwidget.TextField
 	externalTinymistInput gvwidget.TextField
-	isInitialized         bool
-	lastErr               error
+	// showSetup opens the dialog to install components.
+	showSetup     func()
+	setupBtn      widget.Clickable
+	isInitialized bool
+	lastErr       error
 }
 
 type EditorView struct {
@@ -298,6 +301,18 @@ func (g *GeneralView) Layout(gtx C, th *theme.Theme) D {
 						choice{settings.PlaceRight, i18n.Translate("Right")},
 						choice{settings.PlaceTab, i18n.Translate("Tab")},
 					)
+				})
+		}),
+
+		layout.Rigid(func(gtx C) D {
+			if g.setupBtn.Clicked(gtx) {
+				g.showSetup()
+			}
+			return settingItem{}.Layout(gtx, th, i18n.Translate("Components"),
+				i18n.Translate("The Typst compiler, the language server and the grammar checker. Missing ones can be downloaded."),
+				func(gtx C) D {
+					gtx.Constraints.Min.X = 0
+					return widgets.ButtonStyle{Text: i18n.Translate("Install Components")}.Layout(gtx, th, &g.setupBtn)
 				})
 		}),
 

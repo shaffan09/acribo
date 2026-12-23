@@ -1,11 +1,15 @@
 package ui
 
 import (
+	"image"
+
 	"gioui.org/widget"
 	"github.com/coder/acp-go-sdk"
+	"github.com/oligo/gioview/view"
 
 	"acribo/service"
 	"acribo/ui/search"
+	"acribo/ui/tour"
 )
 
 // UIForTest runs the content of the window without a window. It exposes internals to the
@@ -69,3 +73,27 @@ func (ui *UIForTest) AnswerPermission(id acp.PermissionOptionId) {
 
 // IsDark reports whether a dark theme is used.
 func (ui *UIForTest) IsDark() bool { return ui.theme.Bg.R < 128 }
+
+// StartOnboarding does what is done in the first window of the application.
+func (ui *UIForTest) StartOnboarding() { ui.vm.startOnboarding() }
+
+// Modal returns the topmost dialog, or nil.
+func (ui *UIForTest) Modal() view.View {
+	var top view.View
+	for modal := range ui.vm.ModalViews() {
+		top = modal.View
+	}
+	return top
+}
+
+// TourTarget returns the part of the window which is explained, and its area.
+func (ui *UIForTest) TourTarget() (target tour.Target, area image.Rectangle, visible bool) {
+	return ui.vm.tour.Target(), ui.vm.areas[ui.vm.tour.Target()], ui.vm.tour.IsVisible()
+}
+
+// TourCovers reports whether the card of the tour is above of the area.
+func (ui *UIForTest) TourCovers(area image.Rectangle) bool { return ui.vm.tour.Covers(area) }
+
+func (ui *UIForTest) PreviewVisible() bool {
+	return ui.vm.previewer.IsVisible() && !ui.vm.hidesPreview()
+}

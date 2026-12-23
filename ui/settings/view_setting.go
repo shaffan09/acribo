@@ -11,6 +11,7 @@ import (
 
 	"acribo/i18n"
 	"acribo/service"
+	"acribo/ui/dialog"
 	"acribo/widgets"
 )
 
@@ -151,14 +152,16 @@ func NewSettingsView(srv *service.ServiceFacade) *SettingsView {
 	editor := srv.Settings().Editor()
 
 	subSettings := []SubSettingView{
-		GeneralTab:   &GeneralView{setting: general, layout: srv.Settings().Layout()},
+		GeneralTab: &GeneralView{setting: general, layout: srv.Settings().Layout(), showSetup: func() {
+			srv.RequestSwitch(view.Intent{Target: dialog.SetupDialogViewID, ShowAsModal: true})
+		}},
 		EditorTab:    &EditorView{setting: editor},
 		ShortcutsTab: NewShortcutsView(srv.Keymap()),
 		TypstTab:     &TypstSettingsView{setting: srv.Settings().Typst()},
 		LspTab:       &LspSettingsView{setting: srv.Settings().Lsp()},
 		TpixTab:      &TpixSettingsView{srv: srv},
 		AgentTab:     &AgentView{setting: srv.Settings().AcpAgent()},
-		GrammarTab:   &GrammarSettingsView{setting: srv.Settings().Grammar(), grammar: srv.Grammar()},
+		GrammarTab:   &GrammarSettingsView{setting: srv.Settings().Grammar(), grammar: srv.Grammar(), installer: srv.Installer()},
 		AboutTab:     &HelpView{},
 	}
 
