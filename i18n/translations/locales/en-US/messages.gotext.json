@@ -2590,6 +2590,13 @@
             "translation": "Italic"
         },
         {
+            "id": "Underline",
+            "message": "Underline",
+            "translation": "Underline",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Files",
             "message": "Files",
             "translation": "Files",
@@ -3677,6 +3684,216 @@
             "fuzzy": true
         },
         {
+            "id": "Page Break",
+            "message": "Page Break",
+            "translation": "Page Break",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Table of Contents",
+            "message": "Table of Contents",
+            "translation": "Table of Contents",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Table {Number}:",
+            "message": "Table {Number}:",
+            "translation": "Table {Number}:",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Number",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "number"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Listing {Number}:",
+            "message": "Listing {Number}:",
+            "translation": "Listing {Number}:",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Number",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "number"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Figure {Number}:",
+            "message": "Figure {Number}:",
+            "translation": "Figure {Number}:",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Number",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "number"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "{Path} can't be displayed",
+            "message": "{Path} can't be displayed",
+            "translation": "{Path} can't be displayed",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "p.Path"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Footnote",
+            "message": "Footnote",
+            "translation": "Footnote",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The text of the footnote, or empty to remove it",
+            "message": "The text of the footnote, or empty to remove it",
+            "translation": "The text of the footnote, or empty to remove it",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The language of the code, for example python",
+            "message": "The language of the code, for example python",
+            "translation": "The language of the code, for example python",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Image",
+            "message": "Image",
+            "translation": "Image",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Formula",
+            "message": "Formula",
+            "translation": "Formula"
+        },
+        {
+            "id": "Code Block",
+            "message": "Code Block",
+            "translation": "Code Block",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Quote",
+            "message": "Quote",
+            "translation": "Quote",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Horizontal Line",
+            "message": "Horizontal Line",
+            "translation": "Horizontal Line",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "{Y} rows, {X} columns",
+            "message": "{Y} rows, {X} columns",
+            "translation": "{Y} rows, {X} columns",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Y",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "t.hover.Y"
+                },
+                {
+                    "id": "X",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "t.hover.X"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Insert Row Above",
+            "message": "Insert Row Above",
+            "translation": "Insert Row Above",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Insert Row Below",
+            "message": "Insert Row Below",
+            "translation": "Insert Row Below",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete Row",
+            "message": "Delete Row",
+            "translation": "Delete Row",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Insert Column Before",
+            "message": "Insert Column Before",
+            "translation": "Insert Column Before",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Insert Column After",
+            "message": "Insert Column After",
+            "translation": "Insert Column After",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete Column",
+            "message": "Delete Column",
+            "translation": "Delete Column",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Original Size",
+            "message": "Original Size",
+            "translation": "Original Size",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Write, or type = for a heading, - for a list, or # for code.",
             "message": "Write, or type = for a heading, - for a list, or # for code.",
             "translation": "Write, or type = for a heading, - for a list, or # for code."
@@ -3685,6 +3902,27 @@
             "id": "Heading",
             "message": "Heading",
             "translation": "Heading"
+        },
+        {
+            "id": "Caption",
+            "message": "Caption",
+            "translation": "Caption",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Table",
+            "message": "Table",
+            "translation": "Table",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Divider",
+            "message": "Divider",
+            "translation": "Divider",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
         },
         {
             "id": "Heading {Level}",
@@ -3712,19 +3950,35 @@
             "translation": "Numbered List"
         },
         {
-            "id": "Formula",
-            "message": "Formula",
-            "translation": "Formula"
-        },
-        {
             "id": "Typst Code",
             "message": "Typst Code",
             "translation": "Typst Code"
         },
         {
+            "id": "Strikethrough",
+            "message": "Strikethrough",
+            "translation": "Strikethrough",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Highlight",
+            "message": "Highlight",
+            "translation": "Highlight",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Code",
             "message": "Code",
             "translation": "Code"
+        },
+        {
+            "id": "Insert Table",
+            "message": "Insert Table",
+            "translation": "Insert Table",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
         },
         {
             "id": "Undo",
@@ -3735,6 +3989,79 @@
             "id": "Redo",
             "message": "Redo",
             "translation": "Redo"
+        },
+        {
+            "id": "Row",
+            "message": "Row",
+            "translation": "Row",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Column",
+            "message": "Column",
+            "translation": "Column",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Align Column Left",
+            "message": "Align Column Left",
+            "translation": "Align Column Left",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Center Column",
+            "message": "Center Column",
+            "translation": "Center Column",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Align Column Right",
+            "message": "Align Column Right",
+            "translation": "Align Column Right",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Header Row",
+            "message": "Header Row",
+            "translation": "Header Row",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Width: {Label}",
+            "message": "Width: {Label}",
+            "translation": "Width: {Label}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "label"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Edit Typst Code",
+            "message": "Edit Typst Code",
+            "translation": "Edit Typst Code",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete",
+            "message": "Delete",
+            "translation": "Delete",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
         },
         {
             "id": "Open File Location",

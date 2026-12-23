@@ -36,8 +36,14 @@ The Typst code of the formula is shown below it and can be edited too.
 ### Visual editor
 
 Switch between the source code and the visual editor with the button above the document, or with `Ctrl+Alt+E` (`Cmd+Option+E` on macOS).
-The visual editor shows headings, paragraphs, lists, links and formulas without their markup. Everything else, such as `#set` rules, tables and figures, is displayed as Typst code which can be edited in place.
+The visual editor shows headings, paragraphs, lists, links, formulas, tables, figures, images, quotes, code blocks and footnotes without their markup. Everything else, such as `#set` rules, is displayed as Typst code which can be edited in place.
 Both edit the same text, and what you don't change stays exactly as it is.
+
+- Add tables, images and more with the *Insert* menu. A second toolbar shows what can be changed at the caret, such as the rows and columns of a table, the width of an image, or the caption.
+- In a table, `Tab` and `Shift+Tab` go to the next and the previous cell, and `Tab` in the last cell adds a row. Drag to select several cells. Cells copied from a spreadsheet are pasted into the cells of a table, or as a new table.
+- `Ctrl+Enter` (`Cmd+Enter` on macOS) adds a paragraph after a table or a figure, and with `Shift` before it.
+- Images from other folders are copied next to the document.
+- *Edit Typst Code* shows the code of a table or a figure until the caret leaves it. Use it for what the toolbar doesn't offer, such as merged cells.
 
 ### Layout and keyboard shortcuts
 
@@ -62,7 +68,7 @@ Change both in *Settings > General*, with the menus of the panels, or with the c
 | Settings | `Cmd+,` | `Ctrl+,` |
 | Insert or edit a formula | `Cmd+Shift+M` | `Ctrl+Shift+M` |
 | Switch between source and visual editor | `Cmd+Option+E` | `Ctrl+Alt+E` |
-| Bold and italic in the visual editor | `Cmd+B`, `Cmd+I` | `Ctrl+B`, `Ctrl+I` |
+| Bold, italic and underlined text in the visual editor | `Cmd+B`, `Cmd+I`, `Cmd+U` | `Ctrl+B`, `Ctrl+I`, `Ctrl+U` |
 
 Each window has its own project. A project which is already open in another window is shown there.
 

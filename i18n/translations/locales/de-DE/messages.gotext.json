@@ -2048,6 +2048,11 @@
             "translation": "Kursiv"
         },
         {
+            "id": "Underline",
+            "message": "Underline",
+            "translation": "Unterstrichen"
+        },
+        {
             "id": "Files",
             "message": "Files",
             "translation": "Dateien"
@@ -2849,6 +2854,174 @@
             "translation": "Vorschau in einem separaten Fenster anzeigen"
         },
         {
+            "id": "Page Break",
+            "message": "Page Break",
+            "translation": "Seitenumbruch"
+        },
+        {
+            "id": "Table of Contents",
+            "message": "Table of Contents",
+            "translation": "Inhaltsverzeichnis"
+        },
+        {
+            "id": "Table {Number}:",
+            "message": "Table {Number}:",
+            "translation": "Tabelle {Number}:",
+            "placeholders": [
+                {
+                    "id": "Number",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "number"
+                }
+            ]
+        },
+        {
+            "id": "Listing {Number}:",
+            "message": "Listing {Number}:",
+            "translation": "Listing {Number}:",
+            "placeholders": [
+                {
+                    "id": "Number",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "number"
+                }
+            ]
+        },
+        {
+            "id": "Figure {Number}:",
+            "message": "Figure {Number}:",
+            "translation": "Abbildung {Number}:",
+            "placeholders": [
+                {
+                    "id": "Number",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "number"
+                }
+            ]
+        },
+        {
+            "id": "{Path} can't be displayed",
+            "message": "{Path} can't be displayed",
+            "translation": "{Path} kann nicht angezeigt werden",
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "p.Path"
+                }
+            ]
+        },
+        {
+            "id": "Footnote",
+            "message": "Footnote",
+            "translation": "Fußnote"
+        },
+        {
+            "id": "The text of the footnote, or empty to remove it",
+            "message": "The text of the footnote, or empty to remove it",
+            "translation": "Der Text der Fußnote, oder leer, um sie zu entfernen"
+        },
+        {
+            "id": "The language of the code, for example python",
+            "message": "The language of the code, for example python",
+            "translation": "Die Sprache des Codes, zum Beispiel python"
+        },
+        {
+            "id": "Image",
+            "message": "Image",
+            "translation": "Bild"
+        },
+        {
+            "id": "Formula",
+            "message": "Formula",
+            "translation": "Formel"
+        },
+        {
+            "id": "Code Block",
+            "message": "Code Block",
+            "translation": "Codeblock"
+        },
+        {
+            "id": "Quote",
+            "message": "Quote",
+            "translation": "Zitat"
+        },
+        {
+            "id": "Horizontal Line",
+            "message": "Horizontal Line",
+            "translation": "Horizontale Linie"
+        },
+        {
+            "id": "{Y} rows, {X} columns",
+            "message": "{Y} rows, {X} columns",
+            "translation": "{Y} Zeilen, {X} Spalten",
+            "placeholders": [
+                {
+                    "id": "Y",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "t.hover.Y"
+                },
+                {
+                    "id": "X",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "t.hover.X"
+                }
+            ]
+        },
+        {
+            "id": "Insert Row Above",
+            "message": "Insert Row Above",
+            "translation": "Zeile oberhalb einfügen"
+        },
+        {
+            "id": "Insert Row Below",
+            "message": "Insert Row Below",
+            "translation": "Zeile unterhalb einfügen"
+        },
+        {
+            "id": "Delete Row",
+            "message": "Delete Row",
+            "translation": "Zeile löschen"
+        },
+        {
+            "id": "Insert Column Before",
+            "message": "Insert Column Before",
+            "translation": "Spalte davor einfügen"
+        },
+        {
+            "id": "Insert Column After",
+            "message": "Insert Column After",
+            "translation": "Spalte danach einfügen"
+        },
+        {
+            "id": "Delete Column",
+            "message": "Delete Column",
+            "translation": "Spalte löschen"
+        },
+        {
+            "id": "Original Size",
+            "message": "Original Size",
+            "translation": "Originalgröße"
+        },
+        {
             "id": "Write, or type = for a heading, - for a list, or # for code.",
             "message": "Write, or type = for a heading, - for a list, or # for code.",
             "translation": "Schreiben Sie, oder tippen Sie = für eine Überschrift, - für eine Liste oder # für Code."
@@ -2857,6 +3030,21 @@
             "id": "Heading",
             "message": "Heading",
             "translation": "Überschrift"
+        },
+        {
+            "id": "Caption",
+            "message": "Caption",
+            "translation": "Beschriftung"
+        },
+        {
+            "id": "Table",
+            "message": "Table",
+            "translation": "Tabelle"
+        },
+        {
+            "id": "Divider",
+            "message": "Divider",
+            "translation": "Trennlinie"
         },
         {
             "id": "Heading {Level}",
@@ -2884,19 +3072,29 @@
             "translation": "Nummerierte Liste"
         },
         {
-            "id": "Formula",
-            "message": "Formula",
-            "translation": "Formel"
-        },
-        {
             "id": "Typst Code",
             "message": "Typst Code",
             "translation": "Typst-Code"
         },
         {
+            "id": "Strikethrough",
+            "message": "Strikethrough",
+            "translation": "Durchgestrichen"
+        },
+        {
+            "id": "Highlight",
+            "message": "Highlight",
+            "translation": "Hervorheben"
+        },
+        {
             "id": "Code",
             "message": "Code",
             "translation": "Code"
+        },
+        {
+            "id": "Insert Table",
+            "message": "Insert Table",
+            "translation": "Tabelle einfügen"
         },
         {
             "id": "Undo",
@@ -2907,6 +3105,61 @@
             "id": "Redo",
             "message": "Redo",
             "translation": "Wiederholen"
+        },
+        {
+            "id": "Row",
+            "message": "Row",
+            "translation": "Zeile"
+        },
+        {
+            "id": "Column",
+            "message": "Column",
+            "translation": "Spalte"
+        },
+        {
+            "id": "Align Column Left",
+            "message": "Align Column Left",
+            "translation": "Spalte linksbündig ausrichten"
+        },
+        {
+            "id": "Center Column",
+            "message": "Center Column",
+            "translation": "Spalte zentrieren"
+        },
+        {
+            "id": "Align Column Right",
+            "message": "Align Column Right",
+            "translation": "Spalte rechtsbündig ausrichten"
+        },
+        {
+            "id": "Header Row",
+            "message": "Header Row",
+            "translation": "Kopfzeile"
+        },
+        {
+            "id": "Width: {Label}",
+            "message": "Width: {Label}",
+            "translation": "Breite: {Label}",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "label"
+                }
+            ]
+        },
+        {
+            "id": "Edit Typst Code",
+            "message": "Edit Typst Code",
+            "translation": "Typst-Code bearbeiten"
+        },
+        {
+            "id": "Delete",
+            "message": "Delete",
+            "translation": "Löschen"
         },
         {
             "id": "Open File Location",

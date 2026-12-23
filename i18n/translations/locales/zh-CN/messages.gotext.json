@@ -2048,6 +2048,11 @@
             "translation": "斜体"
         },
         {
+            "id": "Underline",
+            "message": "Underline",
+            "translation": "下划线"
+        },
+        {
             "id": "Files",
             "message": "Files",
             "translation": "文件"
@@ -2849,6 +2854,174 @@
             "translation": "弹出并在独立窗口中显示预览"
         },
         {
+            "id": "Page Break",
+            "message": "Page Break",
+            "translation": "分页符"
+        },
+        {
+            "id": "Table of Contents",
+            "message": "Table of Contents",
+            "translation": "目录"
+        },
+        {
+            "id": "Table {Number}:",
+            "message": "Table {Number}:",
+            "translation": "表 {Number}：",
+            "placeholders": [
+                {
+                    "id": "Number",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "number"
+                }
+            ]
+        },
+        {
+            "id": "Listing {Number}:",
+            "message": "Listing {Number}:",
+            "translation": "代码 {Number}：",
+            "placeholders": [
+                {
+                    "id": "Number",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "number"
+                }
+            ]
+        },
+        {
+            "id": "Figure {Number}:",
+            "message": "Figure {Number}:",
+            "translation": "图 {Number}：",
+            "placeholders": [
+                {
+                    "id": "Number",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "number"
+                }
+            ]
+        },
+        {
+            "id": "{Path} can't be displayed",
+            "message": "{Path} can't be displayed",
+            "translation": "无法显示 {Path}",
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "p.Path"
+                }
+            ]
+        },
+        {
+            "id": "Footnote",
+            "message": "Footnote",
+            "translation": "脚注"
+        },
+        {
+            "id": "The text of the footnote, or empty to remove it",
+            "message": "The text of the footnote, or empty to remove it",
+            "translation": "脚注的文本，留空则删除脚注"
+        },
+        {
+            "id": "The language of the code, for example python",
+            "message": "The language of the code, for example python",
+            "translation": "代码的语言，例如 python"
+        },
+        {
+            "id": "Image",
+            "message": "Image",
+            "translation": "图片"
+        },
+        {
+            "id": "Formula",
+            "message": "Formula",
+            "translation": "公式"
+        },
+        {
+            "id": "Code Block",
+            "message": "Code Block",
+            "translation": "代码块"
+        },
+        {
+            "id": "Quote",
+            "message": "Quote",
+            "translation": "引用"
+        },
+        {
+            "id": "Horizontal Line",
+            "message": "Horizontal Line",
+            "translation": "水平线"
+        },
+        {
+            "id": "{Y} rows, {X} columns",
+            "message": "{Y} rows, {X} columns",
+            "translation": "{Y} 行，{X} 列",
+            "placeholders": [
+                {
+                    "id": "Y",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "t.hover.Y"
+                },
+                {
+                    "id": "X",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "t.hover.X"
+                }
+            ]
+        },
+        {
+            "id": "Insert Row Above",
+            "message": "Insert Row Above",
+            "translation": "在上方插入行"
+        },
+        {
+            "id": "Insert Row Below",
+            "message": "Insert Row Below",
+            "translation": "在下方插入行"
+        },
+        {
+            "id": "Delete Row",
+            "message": "Delete Row",
+            "translation": "删除行"
+        },
+        {
+            "id": "Insert Column Before",
+            "message": "Insert Column Before",
+            "translation": "在前面插入列"
+        },
+        {
+            "id": "Insert Column After",
+            "message": "Insert Column After",
+            "translation": "在后面插入列"
+        },
+        {
+            "id": "Delete Column",
+            "message": "Delete Column",
+            "translation": "删除列"
+        },
+        {
+            "id": "Original Size",
+            "message": "Original Size",
+            "translation": "原始大小"
+        },
+        {
             "id": "Write, or type = for a heading, - for a list, or # for code.",
             "message": "Write, or type = for a heading, - for a list, or # for code.",
             "translation": "开始书写，或输入 = 创建标题、- 创建列表、# 插入代码。"
@@ -2857,6 +3030,21 @@
             "id": "Heading",
             "message": "Heading",
             "translation": "标题"
+        },
+        {
+            "id": "Caption",
+            "message": "Caption",
+            "translation": "题注"
+        },
+        {
+            "id": "Table",
+            "message": "Table",
+            "translation": "表格"
+        },
+        {
+            "id": "Divider",
+            "message": "Divider",
+            "translation": "分隔线"
         },
         {
             "id": "Heading {Level}",
@@ -2884,19 +3072,29 @@
             "translation": "编号列表"
         },
         {
-            "id": "Formula",
-            "message": "Formula",
-            "translation": "公式"
-        },
-        {
             "id": "Typst Code",
             "message": "Typst Code",
             "translation": "Typst 代码"
         },
         {
+            "id": "Strikethrough",
+            "message": "Strikethrough",
+            "translation": "删除线"
+        },
+        {
+            "id": "Highlight",
+            "message": "Highlight",
+            "translation": "突出显示"
+        },
+        {
             "id": "Code",
             "message": "Code",
             "translation": "代码"
+        },
+        {
+            "id": "Insert Table",
+            "message": "Insert Table",
+            "translation": "插入表格"
         },
         {
             "id": "Undo",
@@ -2907,6 +3105,61 @@
             "id": "Redo",
             "message": "Redo",
             "translation": "重做"
+        },
+        {
+            "id": "Row",
+            "message": "Row",
+            "translation": "行"
+        },
+        {
+            "id": "Column",
+            "message": "Column",
+            "translation": "列"
+        },
+        {
+            "id": "Align Column Left",
+            "message": "Align Column Left",
+            "translation": "列左对齐"
+        },
+        {
+            "id": "Center Column",
+            "message": "Center Column",
+            "translation": "列居中"
+        },
+        {
+            "id": "Align Column Right",
+            "message": "Align Column Right",
+            "translation": "列右对齐"
+        },
+        {
+            "id": "Header Row",
+            "message": "Header Row",
+            "translation": "标题行"
+        },
+        {
+            "id": "Width: {Label}",
+            "message": "Width: {Label}",
+            "translation": "宽度：{Label}",
+            "placeholders": [
+                {
+                    "id": "Label",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "label"
+                }
+            ]
+        },
+        {
+            "id": "Edit Typst Code",
+            "message": "Edit Typst Code",
+            "translation": "编辑 Typst 代码"
+        },
+        {
+            "id": "Delete",
+            "message": "Delete",
+            "translation": "删除"
         },
         {
             "id": "Open File Location",
