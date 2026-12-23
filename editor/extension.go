@@ -21,6 +21,10 @@ type EditorListeners struct {
 
 	// Listener for link clicking in the editor and hover tips.
 	OnOpenLink func(link string, external bool)
+
+	// Listener for editing the formula at an offset, or inserting one there. It is nil if
+	// the file has no formulas.
+	OnEditFormula func(offset int)
 }
 
 // TextEditorOption defines options to configure various aspects of the editor.
@@ -79,7 +83,7 @@ func WithBracketPairs(bracketPairs map[rune]rune) TextEditorOption {
 	}
 }
 
-// WithQuotePairs configures quote pairs (e.g. '"', ''', '`') for auto-completion.
+// WithQuotePairs configures quote pairs (e.g. '"', ”', '`') for auto-completion.
 // When the left half of a pair is entered, the right half is automatically inserted.
 func WithQuotePairs(quotePairs map[rune]rune) TextEditorOption {
 	return func(editor *TextEditor) {

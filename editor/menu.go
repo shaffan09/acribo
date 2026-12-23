@@ -20,6 +20,18 @@ import (
 
 func EditorMenuOptions(gtx C, editor *TextEditor) [][]menu.MenuOption {
 	options := editorMenuOptions(gtx, editor)
+	if editor.listeners.OnEditFormula != nil {
+		options[0] = append(options[0], menu.MenuOption{
+			OnClicked: func() error {
+				editor.editFormula(editor.offsetAt(editor.contextClickPos))
+				return nil
+			},
+
+			Layout: func(gtx C, th *theme.Theme) D {
+				return layoutOption(gtx, th, i18n.Translate("Insert or Edit Formula"), editor.keymap().Label(keymap.InsertFormula))
+			},
+		})
+	}
 	if editor.grammar != nil {
 		options[0] = append(options[0], menu.MenuOption{
 			OnClicked: func() error {

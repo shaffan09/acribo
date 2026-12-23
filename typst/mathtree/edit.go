@@ -481,9 +481,9 @@ func (e *Editor) typeRune(r rune) {
 	case '/':
 		e.typeFraction()
 	case '^':
-		e.typeScript(Sup)
+		e.AddScripts(false, true)
 	case '_':
-		e.typeScript(Sub)
+		e.AddScripts(true, false)
 	case '\'':
 		e.typePrime()
 	case '(', '[', '{':
@@ -709,16 +709,29 @@ func (e *Editor) typeFraction() {
 	e.fill(n, nil)
 }
 
-func (e *Editor) typeScript(slot int) {
+// AddScripts adds scripts to the node before the caret, and moves the caret into the first
+// one.
+func (e *Editor) AddScripts(sub, sup bool) {
 	e.save()
 	row, _, to := e.Selection()
 	e.setCaret(row, to)
 
 	script := e.scriptAtCaret()
-	if script.Slots[slot] == nil {
-		script.setSlot(slot, &Row{})
+	var target *Row
+	for slot, add := range []bool{Sub: sub, Sup: sup} {
+		if !add {
+			continue
+		}
+		if script.Slots[slot] == nil {
+			script.setSlot(slot, &Row{})
+		}
+		if target == nil || !target.empty() {
+			target = script.Slots[slot]
+		}
 	}
-	e.setCaret(script.Slots[slot], len(script.Slots[slot].Nodes))
+	if target != nil {
+		e.setCaret(target, len(target.Nodes))
+	}
 }
 
 // scriptAtCaret returns the script of the node before the caret. It is created if needed.
@@ -947,4 +960,32 @@ func (e *Editor) DeleteColumn() bool {
 	target := n.Slots[cell/(n.Cols+1)*n.Cols+max(0, col-1)]
 	e.setCaret(target, len(target.Nodes))
 	return true
+}
+
+// UndoDepth returns the number of edits which can be undone.
+func (e *Editor) UndoDepth() int { return len(e.undo) }
+
+// InsertStructure inserts the nodes of a row, and moves the selection into the first empty
+// slot. The caret is moved to the next one.
+func (e *Editor) InsertStructure(row *Row) {
+	nodes := cloneNodes(row.Nodes)
+	if len(nodes) == 0 {
+		return
+	}
+	e.save()
+	selected := e.takeSelection()
+	e.insert(nodes...)
+	for _, n := range nodes {
+		if slots := n.order(); len(slots) > 0 {
+			if n.isScript() && len(selected) > 0 {
+				// The selection follows, e.g. the terms of a sum.
+				e.insert(selected...)
+				e.setCaret(slots[0], 0)
+				return
+			}
+			e.fill(n, selected)
+			return
+		}
+	}
+	e.insert(selected...)
 }

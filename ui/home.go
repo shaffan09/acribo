@@ -15,6 +15,7 @@ import (
 	"looz.ws/typstify/service"
 	"looz.ws/typstify/service/settings"
 	"looz.ws/typstify/ui/assistant"
+	"looz.ws/typstify/ui/formula"
 	"looz.ws/typstify/ui/navpanel"
 	"looz.ws/typstify/ui/preview"
 	"looz.ws/typstify/ui/search"
@@ -230,6 +231,9 @@ func (hv *HomeView) layoutModals(gtx C, th *theme.Theme) {
 		if modal.IsClosed(gtx) {
 			// It is the top most view.
 			hv.FinishModalView()
+			if modal.ID() == formula.DialogViewID {
+				hv.focusEditor = true
+			}
 			gtx.Execute(op.InvalidateCmd{})
 		} else {
 			modal.Layout(gtx, th)

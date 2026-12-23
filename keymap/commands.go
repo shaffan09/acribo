@@ -52,6 +52,8 @@ const (
 	Suggest    ID = "editor.suggest"
 	ToggleWrap ID = "editor.toggleWrap"
 	ToggleLock ID = "editor.toggleLock"
+
+	InsertFormula ID = "editor.formula"
 )
 
 // Command is an action which can be bound to shortcuts. Title and Category are
@@ -124,4 +126,5 @@ var commands = []Command{
 	{Suggest, "Editor", "Trigger Suggestions", Editor, []string{"ctrl+space"}},
 	{ToggleWrap, "Editor", "Toggle Line Wrap", Editor, []string{wrapChord()}},
 	{ToggleLock, "Editor", "Toggle Read-Only", Editor, nil},
+	{InsertFormula, "Editor", "Insert or Edit Formula", Editor, []string{"mod+shift+m"}},
 }

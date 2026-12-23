@@ -38,6 +38,7 @@ type (
 var (
 	TypstEditorViewID = view.NewViewID("TypstEditor")
 	searchIcon        = appIcons.NewSvgIcon(appIcons.Search)
+	formulaIcon       = appIcons.NewSvgIcon(appIcons.SquareFunction)
 )
 
 // caretContextSize is the number of characters around the caret which are used to find
@@ -189,6 +190,7 @@ func (te *TypstEditor) setupEditor(path string) error {
 			OnTextChange: func() {
 				te.symbolsDirty.Store(true)
 			},
+			OnEditFormula: te.editFormula,
 		}),
 	)
 
@@ -215,6 +217,17 @@ func (te *TypstEditor) setupLsp(gtx layout.Context) {
 
 func (te *TypstEditor) headerActions() []editorHeaderAction {
 	return []editorHeaderAction{
+		{
+			Name:     i18n.Translate("Insert or Edit Formula"),
+			Shortcut: func() string { return te.srv.Keymap().Label(keymap.InsertFormula) },
+			Icon:     formulaIcon,
+			OnClicked: func(gtx C) {
+				if te.srcEditor.CanEdit() {
+					caret, _ := te.srcEditor.Selection()
+					te.editFormula(caret)
+				}
+			},
+		},
 		{
 			Name:     i18n.Translate("Find & Replace"),
 			Shortcut: func() string { return te.srv.Keymap().Label(keymap.Find) },

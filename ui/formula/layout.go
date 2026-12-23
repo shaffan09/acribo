@@ -158,8 +158,8 @@ func (l level) fraction() level {
 	return l.script()
 }
 
-// context is inherited by the slots of a node.
-type context struct {
+// scope is inherited by the slots of a node.
+type scope struct {
 	level   level
 	variant variant
 }
@@ -173,7 +173,7 @@ type engine struct {
 // Layout lays out a formula.
 func (f *Fonts) Layout(shaper *text.Shaper, row *mathtree.Row, style Style) *Layout {
 	e := &engine{fonts: f, shaper: shaper, style: style}
-	ctx := context{level: textLevel}
+	ctx := scope{level: textLevel}
 	if style.Display {
 		ctx.level = displayLevel
 	}
@@ -216,12 +216,12 @@ func (f *Fonts) Layout(shaper *text.Shaper, row *mathtree.Row, style Style) *Lay
 	return l
 }
 
-func (e *engine) size(ctx context) float32 { return e.style.Size * levelScale[ctx.level] }
+func (e *engine) size(ctx scope) float32 { return e.style.Size * levelScale[ctx.level] }
 
 // axis is the height of the center of fractions and operators.
-func (e *engine) axis(ctx context) float32 { return 0.25 * e.size(ctx) }
+func (e *engine) axis(ctx scope) float32 { return 0.25 * e.size(ctx) }
 
-func (e *engine) rule(ctx context) float32 { return max(1, 0.05*e.size(ctx)) }
+func (e *engine) rule(ctx scope) float32 { return max(1, 0.05*e.size(ctx)) }
 
 func (e *engine) text(s string, size float32) box {
 	r := e.fonts.shape(e.shaper, s, size, false)
@@ -232,7 +232,7 @@ func (e *engine) text(s string, size float32) box {
 }
 
 // aligned lays out lines of a row with the same positions of their alignment points.
-func (e *engine) aligned(row *mathtree.Row, lines [][]*mathtree.Node, ctx context) []box {
+func (e *engine) aligned(row *mathtree.Row, lines [][]*mathtree.Node, ctx scope) []box {
 	rows := make([]*mathtree.Row, len(lines))
 	for i := range rows {
 		rows[i] = row
@@ -241,7 +241,7 @@ func (e *engine) aligned(row *mathtree.Row, lines [][]*mathtree.Node, ctx contex
 }
 
 // alignedRows is like aligned for rows of a grid. All parts are left-aligned if left is set.
-func (e *engine) alignedRows(rows []*mathtree.Row, lines [][]*mathtree.Node, left bool, ctx context) []box {
+func (e *engine) alignedRows(rows []*mathtree.Row, lines [][]*mathtree.Node, left bool, ctx scope) []box {
 	segments := make([][]box, len(lines))
 	var widths []float32
 	for i, nodes := range lines {
@@ -294,14 +294,14 @@ func (e *engine) alignedRows(rows []*mathtree.Row, lines [][]*mathtree.Node, lef
 }
 
 // slot lays out a row, or a placeholder if it is empty.
-func (e *engine) slot(row *mathtree.Row, ctx context) box {
+func (e *engine) slot(row *mathtree.Row, ctx scope) box {
 	if len(row.Nodes) == 0 {
 		return e.placeholder(row, ctx)
 	}
 	return e.alignedRows([]*mathtree.Row{row}, [][]*mathtree.Node{row.Nodes}, false, ctx)[0]
 }
 
-func (e *engine) placeholder(row *mathtree.Row, ctx context) box {
+func (e *engine) placeholder(row *mathtree.Row, ctx scope) box {
 	size := e.size(ctx)
 	b := box{width: 0.6 * size, ascent: 0.65 * size, descent: 0.1 * size}
 	b.items = []item{{pos: f32.Pt(0.05*size, -0.62*size), size: f32.Pt(0.5*size, 0.69*size), stroke: max(1, 0.04*size), tone: accentTone}}
@@ -312,7 +312,7 @@ func (e *engine) placeholder(row *mathtree.Row, ctx context) box {
 }
 
 // nodes lays out a part of a row without line breaks and alignment points.
-func (e *engine) nodes(row *mathtree.Row, nodes []*mathtree.Node, from int, ctx context) box {
+func (e *engine) nodes(row *mathtree.Row, nodes []*mathtree.Node, from int, ctx scope) box {
 	size := e.size(ctx)
 	var b box
 	line := Line{Row: row, From: from, Stops: []float32{0}}
@@ -381,7 +381,7 @@ func (e *engine) nodes(row *mathtree.Row, nodes []*mathtree.Node, from int, ctx 
 	return b
 }
 
-func (e *engine) node(n *mathtree.Node, ctx context) box {
+func (e *engine) node(n *mathtree.Node, ctx scope) box {
 	size := e.size(ctx)
 	switch n.Kind {
 	case mathtree.Symbol:
@@ -439,10 +439,10 @@ func (e *engine) node(n *mathtree.Node, ctx context) box {
 	return box{}
 }
 
-func (ctx context) variantText(s string) string { return strings.ReplaceAll(s, "\n", " ") }
+func (ctx scope) variantText(s string) string { return strings.ReplaceAll(s, "\n", " ") }
 
 // quoted marks a text while editing.
-func (e *engine) quoted(b box, ctx context) box {
+func (e *engine) quoted(b box, ctx scope) box {
 	size := e.size(ctx)
 	bg := box{}
 	bg.rect(0, -0.8*size, b.width, 1.05*size, fillTone)
@@ -451,7 +451,7 @@ func (e *engine) quoted(b box, ctx context) box {
 	return bg
 }
 
-func (e *engine) symbol(char string, ctx context) box {
+func (e *engine) symbol(char string, ctx scope) box {
 	size := e.size(ctx)
 	c := classOf(char)
 	if c == largeOperator {
@@ -481,7 +481,7 @@ func (e *engine) symbol(char string, ctx context) box {
 	return b
 }
 
-func (e *engine) opaque(src string, ctx context) box {
+func (e *engine) opaque(src string, ctx scope) box {
 	size := e.size(ctx)
 	src = strings.Join(strings.Fields(src), " ")
 	if runes := []rune(src); len(runes) > 40 {
@@ -495,7 +495,7 @@ func (e *engine) opaque(src string, ctx context) box {
 	return b
 }
 
-func (e *engine) fraction(n *mathtree.Node, ctx context, bar bool) box {
+func (e *engine) fraction(n *mathtree.Node, ctx scope, bar bool) box {
 	size, axis, rule := e.size(ctx), e.axis(ctx), e.rule(ctx)
 	inner := ctx
 	inner.level = ctx.level.fraction()
@@ -518,7 +518,7 @@ func (e *engine) fraction(n *mathtree.Node, ctx context, bar bool) box {
 }
 
 // script adds the scripts to a base. It also returns the end of the base.
-func (e *engine) script(base box, n *mathtree.Node, ctx context) (box, float32) {
+func (e *engine) script(base box, n *mathtree.Node, ctx scope) (box, float32) {
 	size := e.size(ctx)
 	inner := ctx
 	inner.level = ctx.level.script()
@@ -577,7 +577,7 @@ func (e *engine) script(base box, n *mathtree.Node, ctx context) (box, float32) 
 	return b, base.width
 }
 
-func (e *engine) root(n *mathtree.Node, ctx context) box {
+func (e *engine) root(n *mathtree.Node, ctx scope) box {
 	size, rule := e.size(ctx), e.rule(ctx)
 	body := e.slot(n.Slots[0], ctx)
 	body.ascent = max(body.ascent, 0.65*size)
@@ -609,7 +609,7 @@ func (e *engine) root(n *mathtree.Node, ctx context) box {
 }
 
 // enclose puts delimiters around a box, which are as high as it.
-func (e *engine) enclose(open, close string, body box, ctx context) box {
+func (e *engine) enclose(open, close string, body box, ctx scope) box {
 	half := max(body.ascent-e.axis(ctx), body.descent+e.axis(ctx))
 	left, right := e.delimiter(open, half, ctx), e.delimiter(close, half, ctx)
 	var b box
@@ -621,7 +621,7 @@ func (e *engine) enclose(open, close string, body box, ctx context) box {
 }
 
 // delimiter returns a delimiter with the given distance of its ends from the axis.
-func (e *engine) delimiter(char string, half float32, ctx context) box {
+func (e *engine) delimiter(char string, half float32, ctx scope) box {
 	if char == "" {
 		return box{}
 	}
@@ -681,7 +681,7 @@ func (e *engine) delimiter(char string, half float32, ctx context) box {
 	return b
 }
 
-func (e *engine) grid(n *mathtree.Node, ctx context) box {
+func (e *engine) grid(n *mathtree.Node, ctx scope) box {
 	size := e.size(ctx)
 	inner := ctx
 	inner.level = max(ctx.level, textLevel)
@@ -778,7 +778,7 @@ func gridDelimiters(n *mathtree.Node) (open, close string) {
 	return strings.ReplaceAll(open, "||", "‖"), strings.ReplaceAll(close, "||", "‖")
 }
 
-func (e *engine) accent(n *mathtree.Node, ctx context) box {
+func (e *engine) accent(n *mathtree.Node, ctx scope) box {
 	size := e.size(ctx)
 	body := e.slot(n.Slots[0], ctx)
 	char := n.Text
@@ -806,7 +806,7 @@ func (e *engine) accent(n *mathtree.Node, ctx context) box {
 	return b
 }
 
-func (e *engine) over(n *mathtree.Node, ctx context) box {
+func (e *engine) over(n *mathtree.Node, ctx scope) box {
 	size, rule := e.size(ctx), e.rule(ctx)
 	body := e.slot(n.Slots[0], ctx)
 	above := strings.HasPrefix(n.Name, "over")
@@ -862,7 +862,7 @@ func (e *engine) over(n *mathtree.Node, ctx context) box {
 	return b
 }
 
-func (e *engine) styled(n *mathtree.Node, ctx context) box {
+func (e *engine) styled(n *mathtree.Node, ctx scope) box {
 	inner := ctx
 	switch n.Name {
 	case "bold":

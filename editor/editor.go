@@ -101,6 +101,11 @@ type TextEditor struct {
 	srv                   *service.ServiceFacade
 
 	listeners EditorListeners
+
+	// revision is raised with every change of the text.
+	revision int
+	// laidOut is set after the first layout. The text can't be edited before.
+	laidOut bool
 }
 
 func (me *TextEditor) File() string {
@@ -112,10 +117,6 @@ func (me *TextEditor) Layout(gtx layout.Context, th *theme.Theme, settings *sett
 		me.contextMenu = menu.NewContextMenu(EditorMenuOptions(gtx, me), false)
 		// me.contextMenu.Background = misc.WithAlpha(th.Fg, th.HoverAlpha)
 		me.contextMenu.MaxWidth = min(unit.Dp(230), unit.Dp(gtx.Constraints.Max.X/int(gtx.Metric.PxPerDp)))
-	}
-
-	if me.searchbar == nil {
-		me.searchbar = &TextSearchBar{editor: me.state}
 	}
 
 	me.update(gtx, th)
@@ -156,6 +157,7 @@ func (me *TextEditor) layoutEditor(gtx C, th *theme.Theme, settings *settings.Ed
 							)
 
 							dims := me.state.Layout(gtx, th.Shaper)
+							me.laidOut = true
 							me.layoutSwipe(gtx, dims.Size)
 
 							// draw overlay
@@ -327,15 +329,7 @@ func (me *TextEditor) handleEvents(gtx layout.Context) {
 
 		switch evt := event.(type) {
 		case gvcode.ChangeEvent:
-			me.onTextChanged()
-			me.highlighter.Highlight(me.state)
-			me.searchbar.ReSearch()
-			if me.lspClient != nil {
-				me.lspClient.OnEditorUpdated(me.filename, me.state.GetReader())
-			}
-			me.onGrammarTextChanged()
-
-			me.updateDiff()
+			me.handleTextChange()
 
 		case gvcode.HoverEvent:
 			if me.lspClient == nil && me.grammar == nil {
@@ -395,6 +389,19 @@ func (me *TextEditor) handleEvents(gtx layout.Context) {
 
 }
 
+// handleTextChange updates everything which depends on the text.
+func (me *TextEditor) handleTextChange() {
+	me.revision++
+	me.onTextChanged()
+	me.highlighter.Highlight(me.state)
+	me.searchbar.ReSearch()
+	if me.lspClient != nil {
+		me.lspClient.OnEditorUpdated(me.filename, me.state.GetReader())
+	}
+	me.onGrammarTextChanged()
+	me.updateDiff()
+}
+
 // defaultKeymap is used by editors which are not bound to the services of the application.
 var defaultKeymap = keymap.New(nil)
 
@@ -422,6 +429,16 @@ func (me *TextEditor) run(gtx layout.Context, id keymap.ID) {
 		me.toggleLock()
 	case keymap.ToggleWrap:
 		me.toggleWrap()
+	case keymap.InsertFormula:
+		caret, _ := me.state.Selection()
+		me.editFormula(caret)
+	}
+}
+
+// editFormula edits the formula at the offset, or inserts a new one.
+func (me *TextEditor) editFormula(offset int) {
+	if me.listeners.OnEditFormula != nil && me.CanEdit() {
+		me.listeners.OnEditFormula(offset)
 	}
 }
 
@@ -655,11 +672,10 @@ func (me *TextEditor) reloadContent(content []byte, hash string) error {
 	}
 	me.state.SetCaret(start, end)
 
+	me.revision++
 	me.originalHash = hash
 	me.highlighter.Highlight(me.state)
-	if me.searchbar != nil {
-		me.searchbar.ReSearch()
-	}
+	me.searchbar.ReSearch()
 	me.updateDiff()
 
 	if me.lspClient != nil {
@@ -880,6 +896,8 @@ func NewTextEditor(path string, showDiff bool, settings *settings.EditorSettings
 		gvcode.WithGutter(providers.NewLineNumberProvider()),
 		gvcode.WithGutter(ed.diffProvider),
 	)
+
+	ed.searchbar = &TextSearchBar{editor: ed.state}
 
 	// Initialize overview ruler colors
 	ed.overviewRuler.UseDefaultColors()
