@@ -70,8 +70,6 @@ type FileTreeNav struct {
 	moreBtn       widgets.IconButton
 	openBtn       widget.Clickable
 	createBtn     widget.Clickable
-	recentBtns    []widget.Clickable
-	recentList    widget.List
 	headerWidth   int
 	createPending bool
 	focusPending  bool
@@ -306,7 +304,7 @@ func (tn *FileTreeNav) LayoutHeader(gtx C, th *theme.Theme) D {
 	return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(2))}.Layout(gtx, children...)
 }
 
-// projectItems returns the menu to switch between projects.
+// projectItems returns the menu to open and close projects, and to move the explorer.
 func (tn *FileTreeNav) projectItems() []widgets.MenuItem {
 	if !tn.projectMenu.IsOpen() {
 		return nil
@@ -320,10 +318,6 @@ func (tn *FileTreeNav) projectItems() []widgets.MenuItem {
 	}
 	if tn.tree != nil {
 		items = append(items, widgets.MenuItem{Label: i18n.Translate("Close Project"), Detail: km.Label(keymap.CloseProject), Icon: closeProjectIcon, OnClick: func() { tn.run(keymap.CloseProject) }})
-	}
-	if recent := RecentProjects(tn.srv, 20); len(recent) > 0 {
-		items = append(items, widgets.MenuItem{}, widgets.MenuItem{Label: i18n.Translate("Recent Projects")})
-		items = append(items, recent...)
 	}
 	return items
 }
@@ -409,55 +403,25 @@ func (tn *FileTreeNav) layoutEmpty(gtx C, th *theme.Theme) D {
 		tn.run(keymap.NewProject)
 	}
 
-	recent := RecentProjects(tn.srv, 12)
-	for len(tn.recentBtns) < len(recent) {
-		tn.recentBtns = append(tn.recentBtns, widget.Clickable{})
-	}
-
-	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
-		layout.Rigid(func(gtx C) D {
-			return layout.UniformInset(unit.Dp(12)).Layout(gtx, func(gtx C) D {
-				return layout.Flex{Axis: layout.Vertical, Gap: gtx.Dp(unit.Dp(10))}.Layout(gtx,
-					layout.Rigid(func(gtx C) D {
-						lb := material.Label(th.Theme, th.TextSize, i18n.Translate("Open a folder to see its files here."))
-						lb.Color = widgets.MutedColor(th)
-						return lb.Layout(gtx)
-					}),
-					layout.Rigid(func(gtx C) D {
-						return widgets.Flow{Gap: unit.Dp(8)}.Layout(gtx,
-							func(gtx C) D {
-								return widgets.ButtonStyle{Text: i18n.Translate("Open"), Icon: openFolder, Primary: true}.Layout(gtx, th, &tn.openBtn)
-							},
-							func(gtx C) D {
-								return widgets.ButtonStyle{Text: i18n.Translate("New Project"), Icon: newFolder}.Layout(gtx, th, &tn.createBtn)
-							},
-						)
-					}),
-				)
-			})
-		}),
-		layout.Rigid(func(gtx C) D {
-			if len(recent) == 0 {
-				return D{}
-			}
-			return layout.Inset{Left: unit.Dp(12), Top: unit.Dp(8), Bottom: unit.Dp(4)}.Layout(gtx, func(gtx C) D {
-				lb := material.Label(th.Theme, th.TextSize*0.85, i18n.Translate("Recent Projects"))
-				lb.Color = widgets.FaintColor(th)
+	return layout.UniformInset(unit.Dp(12)).Layout(gtx, func(gtx C) D {
+		return layout.Flex{Axis: layout.Vertical, Gap: gtx.Dp(unit.Dp(10))}.Layout(gtx,
+			layout.Rigid(func(gtx C) D {
+				lb := material.Label(th.Theme, th.TextSize, i18n.Translate("Open a folder to see its files here."))
+				lb.Color = widgets.MutedColor(th)
 				return lb.Layout(gtx)
-			})
-		}),
-		layout.Flexed(1, func(gtx C) D {
-			tn.recentList.Axis = layout.Vertical
-			return tn.recentList.List.Layout(gtx, len(recent), func(gtx C, i int) D {
-				if tn.recentBtns[i].Clicked(gtx) {
-					recent[i].OnClick()
-				}
-				return layout.Inset{Left: unit.Dp(6), Right: unit.Dp(6)}.Layout(gtx, func(gtx C) D {
-					return LayoutProject(gtx, th, &tn.recentBtns[i], recent[i])
-				})
-			})
-		}),
-	)
+			}),
+			layout.Rigid(func(gtx C) D {
+				return widgets.Flow{Gap: unit.Dp(8)}.Layout(gtx,
+					func(gtx C) D {
+						return widgets.ButtonStyle{Text: i18n.Translate("Open"), Icon: openFolder, Primary: true}.Layout(gtx, th, &tn.openBtn)
+					},
+					func(gtx C) D {
+						return widgets.ButtonStyle{Text: i18n.Translate("New Project"), Icon: newFolder}.Layout(gtx, th, &tn.createBtn)
+					},
+				)
+			}),
+		)
+	})
 }
 
 // LayoutProject lays out a row to open a recent project.

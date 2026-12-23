@@ -29,7 +29,6 @@ func RecentProjects(srv *service.ServiceFacade, limit int) []widgets.MenuItem {
 			Label:   filepath.Base(path),
 			Detail:  parent,
 			Icon:    folderIcon,
-			Checked: path == srv.CurrentProjectDir(),
 			OnClick: func() { openRecent(srv, path) },
 		})
 	}
