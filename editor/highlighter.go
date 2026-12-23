@@ -12,6 +12,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"acribo/utils"
 	"github.com/alecthomas/chroma/v2"
 	"github.com/alecthomas/chroma/v2/lexers"
 	"github.com/alecthomas/chroma/v2/styles"
@@ -19,7 +20,6 @@ import (
 	gvcolor "github.com/oligo/gvcode/color"
 	"github.com/oligo/gvcode/textstyle/syntax"
 	"github.com/saintfish/chardet"
-	"looz.ws/typstify/utils"
 )
 
 var camelCaseRe = regexp.MustCompile(`([A-Z]+)`)

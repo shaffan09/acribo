@@ -23,7 +23,7 @@ type FormulaOptions struct {
 }
 
 // isolatedDir is an empty directory, so that a formula can't access any files.
-var isolatedDir = sync.OnceValues(func() (string, error) { return os.MkdirTemp("", "typstify-formula") })
+var isolatedDir = sync.OnceValues(func() (string, error) { return os.MkdirTemp("", "acribo-formula") })
 
 // RenderFormula renders a formula, given without the dollar signs, as a PNG image. If Typst
 // reports an error, its message is returned.

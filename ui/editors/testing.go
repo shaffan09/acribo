@@ -1,8 +1,8 @@
 package editors
 
 import (
-	"looz.ws/typstify/editor"
-	"looz.ws/typstify/ui/visual"
+	"acribo/editor"
+	"acribo/ui/visual"
 )
 
 // SourceEditorForTest gives access to the text of a view.

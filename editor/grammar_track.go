@@ -4,7 +4,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"looz.ws/typstify/lsp"
+	"acribo/lsp"
 )
 
 // maxGrammarEdits limits how many edits are remembered.

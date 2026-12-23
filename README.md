@@ -1,17 +1,17 @@
-[![license](https://img.shields.io/badge/license-Apache%20V2-green)](https://github.com/typstify/typstify/blob/main/LICENSE)
+[![license](https://img.shields.io/badge/license-Apache%20V2-green)](./LICENSE)
 
 <p align="center"><img src="version/appicon.png" width="100" /></p>
 
-# Typstify
+# Acribo
 
-The cross-platform desktop editor for Typst. Unlock the power of Typst with Typstify. Get the professional power of LaTeX with a modern, intuitive editor designed for seamless typesetting and development.
+The cross-platform desktop editor for Typst. Unlock the power of Typst with Acribo. Get the professional power of LaTeX with a modern, intuitive editor designed for seamless typesetting and development.
 
 
 ## Run
 
 ```sh
-git clone https://github.com/typstify/typstify.git
-cd typstify
+git clone https://github.com/shaffan09/typstify.git acribo
+cd acribo
 go run .
 ```
 
@@ -82,15 +82,19 @@ All shortcuts can be changed in *Settings > Keyboard Shortcuts*. In the chat, pr
 This project uses [Gio](https://gioui.org/) to build the UI. To build a binary release, you have to install and use the gogio tool, please 
 refer to [gio-cmd](https://git.sr.ht/~eliasnaur/gio-cmd) to learn more. Also CGO must be enabled to build it.
 
-**Important:** The typstify project is distributed as source code only. For pre-compiled binary releases, please download from the [official website](https://typstify.com/download)
+```sh
+gogio -target macos -icon version/appicon.png -o Acribo.app .
+```
+
+The icon is drawn in `version/appicon.svg`. Render it to `version/appicon.png` with 1024×1024 pixels after changing it.
 
 ## Contribute
 
 Please feel free to contribute by filing issues or creating pull requests. 
 
-## Explore Further
+## Coming from Typstify
 
--	[Official Website](https://typstify.com)
+Acribo is based on [Typstify](https://github.com/typstify/typstify). At the first start, it copies the settings and the recent projects of Typstify, and the first time a project is opened, its `.typstify` folder to `.acribo`. The original files are not changed.
 
 ## License
 

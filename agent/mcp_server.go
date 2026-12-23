@@ -11,13 +11,13 @@ import (
 	"sync/atomic"
 	"time"
 
+	"acribo/version"
 	"github.com/google/uuid"
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
-	"looz.ws/typstify/version"
 )
 
 const (
-	ServerName = "Typstify"
+	ServerName = "Acribo"
 )
 
 type McpServer struct {
@@ -42,12 +42,12 @@ func NewMcpServer(port int) *McpServer {
 		port: port,
 		mcpServer: mcpsdk.NewServer(
 			&mcpsdk.Implementation{
-				Name:    "typstify-mcp-server",
+				Name:    "acribo-mcp-server",
 				Title:   ServerName,
 				Version: version.BinVersion,
 			},
 			&mcpsdk.ServerOptions{
-				Instructions: "Use this server when you need to use exported tools and resources of the Typstify editor environment. Show preview result before editing the typst files if possible.",
+				Instructions: "Use this server when you need to use exported tools and resources of the Acribo editor environment. Show preview result before editing the typst files if possible.",
 				Logger:       slog.Default(),
 				PageSize:     mcpsdk.DefaultPageSize,
 				GetSessionID: func() string {

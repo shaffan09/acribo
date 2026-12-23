@@ -13,7 +13,7 @@ import (
 
 	"github.com/go-text/typesetting/segmenter"
 
-	"looz.ws/typstify/typst/markup"
+	"acribo/typst/markup"
 )
 
 // Kind is the type of a block.

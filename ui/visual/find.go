@@ -14,9 +14,9 @@ import (
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/typst/richdoc"
-	"looz.ws/typstify/widgets"
+	"acribo/i18n"
+	"acribo/typst/richdoc"
+	"acribo/widgets"
 )
 
 // finder searches the displayed text, and replaces it.

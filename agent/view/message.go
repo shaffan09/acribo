@@ -1,9 +1,9 @@
 package view
 
 import (
+	"acribo/agent"
 	"gioui.org/widget"
 	"github.com/coder/acp-go-sdk"
-	"looz.ws/typstify/agent"
 )
 
 type msgKind int

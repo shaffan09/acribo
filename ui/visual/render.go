@@ -18,8 +18,8 @@ import (
 	"golang.org/x/image/draw"
 	_ "golang.org/x/image/webp"
 
-	"looz.ws/typstify/typst"
-	"looz.ws/typstify/utils"
+	"acribo/typst"
+	"acribo/utils"
 )
 
 // renderer creates images in the background: the ones of the document, and formulas with

@@ -40,13 +40,11 @@ type GeneralSettings struct {
 	baseModel
 
 	// root dir for user data
-	RootDir     string  `key:"rootDir" json:"rootDir"`
-	Language    string  `key:"language" json:"language"`
-	TextSize    float32 `key:"textSize" json:"textSize"`
-	TypeFace    string  `key:"fontType" json:"fontType"`
-	Theme       string  `key:"theme" json:"theme"`
-	CheckUpdate string  `key:"checkUpdate" json:"checkUpdate"`
-	DeviceID    string  `key:"deviceId" json:"deviceId"`
+	RootDir  string  `key:"rootDir" json:"rootDir"`
+	Language string  `key:"language" json:"language"`
+	TextSize float32 `key:"textSize" json:"textSize"`
+	TypeFace string  `key:"fontType" json:"fontType"`
+	Theme    string  `key:"theme" json:"theme"`
 
 	ExternalTypst    string `key:"externalTypst" json:"externalTypst"`       // typst executable path
 	ExternalTinymist string `key:"externalTinymist" json:"externalTinymist"` // tinymist executable path
@@ -180,11 +178,6 @@ func (g *GeneralSettings) Validate() error {
 		if g.Language == "" {
 			return fmt.Errorf("Language is not set")
 		}
-	}
-
-	// DeviceID is read-only, always validate
-	if g.DeviceID == "" {
-		return fmt.Errorf("DeviceID is missing")
 	}
 
 	// Validate ExternalTypst if changed
@@ -359,13 +352,11 @@ func (l *LspSettings) Load() error {
 func init() {
 	// do a initialize here:
 	defaultGeneralSettings = &GeneralSettings{
-		RootDir:     configRoot(),
-		Language:    "en-US",
-		DeviceID:    genDeviceID(),
-		Theme:       "Default Light",
-		TextSize:    13,
-		TypeFace:    "",
-		CheckUpdate: "true",
+		RootDir:  ConfigRoot(),
+		Language: "en-US",
+		Theme:    "Default Light",
+		TextSize: 13,
+		TypeFace: "",
 	}
 
 	defaultEditorSettings = &EditorSettings{

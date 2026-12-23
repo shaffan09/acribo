@@ -7,7 +7,7 @@ import (
 
 	"gioui.org/io/system"
 
-	"looz.ws/typstify/service"
+	"acribo/service"
 )
 
 // App manages the windows of the application.

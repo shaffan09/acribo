@@ -6,6 +6,12 @@ import (
 	"strconv"
 	"strings"
 
+	"acribo/i18n"
+	"acribo/service/settings"
+	"acribo/typst"
+	"acribo/ui/palette"
+	"acribo/ui/settings/form"
+	"acribo/widgets"
 	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/text"
@@ -15,12 +21,6 @@ import (
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 	gvwidget "github.com/oligo/gioview/widget"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/typst"
-	"looz.ws/typstify/ui/palette"
-	"looz.ws/typstify/ui/settings/form"
-	"looz.ws/typstify/widgets"
 )
 
 type SubSettingView interface {
@@ -41,7 +41,6 @@ type GeneralView struct {
 	textSizeInput *form.FloatBinder
 	typeface      gvwidget.TextField
 	themeChoice   widget.Enum
-	checkUpdate   widget.Bool
 
 	externalTypstInput    gvwidget.TextField
 	externalTinymistInput gvwidget.TextField
@@ -140,7 +139,6 @@ func (g *GeneralView) Layout(gtx C, th *theme.Theme) D {
 		g.textSizeInput = form.NewFloatBinder(float32(g.setting.TextSize), []float32{10, 18})
 		g.typeface.SetText(string(g.setting.TypeFace))
 		g.themeChoice.Value = string(g.setting.Theme)
-		g.checkUpdate = widget.Bool{Value: g.setting.CheckUpdate == "true"}
 
 		g.isInitialized = true
 	} else {
@@ -163,15 +161,6 @@ func (g *GeneralView) Layout(gtx C, th *theme.Theme) D {
 
 		if g.themeChoice.Update(gtx) {
 			g.setting.Theme = g.themeChoice.Value
-			doUpdate = true
-		}
-
-		if g.checkUpdate.Update(gtx) {
-			if g.checkUpdate.Value {
-				g.setting.CheckUpdate = "true"
-			} else {
-				g.setting.CheckUpdate = "false"
-			}
 			doUpdate = true
 		}
 
@@ -327,19 +316,6 @@ func (g *GeneralView) Layout(gtx C, th *theme.Theme) D {
 				func(gtx C) D {
 					g.externalTinymistInput.Alignment = text.Start
 					return g.externalTinymistInput.Layout(gtx, th, "")
-				})
-		}),
-
-		layout.Rigid(func(gtx C) D {
-			return settingItem{}.Layout(gtx, th, i18n.Translate("Check Update"),
-				i18n.Translate("Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes."),
-				func(gtx C) D {
-					return layout.Flex{
-						Axis:      layout.Horizontal,
-						Alignment: layout.Middle,
-					}.Layout(gtx,
-						layout.Rigid(material.Switch(th.Theme, &g.checkUpdate, "Check for updates on app startup").Layout),
-					)
 				})
 		}),
 	)

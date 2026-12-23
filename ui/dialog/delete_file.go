@@ -3,13 +3,13 @@ package dialog
 import (
 	"errors"
 
+	"acribo/i18n"
 	"gioui.org/layout"
 	"gioui.org/text"
 	"gioui.org/unit"
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
-	"looz.ws/typstify/i18n"
 )
 
 var DeleteFileDialogViewID = view.NewViewID("DeleteFileDialogView")

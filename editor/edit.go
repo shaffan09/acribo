@@ -8,7 +8,7 @@ import (
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gvcode"
 
-	"looz.ws/typstify/service/settings"
+	"acribo/service/settings"
 )
 
 // This file has the functions to change the text by other views, like the visual editor. The

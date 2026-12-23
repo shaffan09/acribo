@@ -19,11 +19,11 @@ import (
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/typst/markup"
-	"looz.ws/typstify/typst/richdoc"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
+	"acribo/i18n"
+	"acribo/typst/markup"
+	"acribo/typst/richdoc"
+	"acribo/widgets"
+	"acribo/widgets/icons"
 )
 
 // Citation is an entry of the bibliography.

@@ -22,9 +22,9 @@ import (
 	"github.com/oligo/gioview/misc"
 	gvwidget "github.com/oligo/gioview/widget"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/widgets"
+	"acribo/i18n"
+	"acribo/service/settings"
+	"acribo/widgets"
 
 	"github.com/oligo/gioview/theme"
 )
@@ -383,7 +383,7 @@ func (v *AgentView) layoutInstallGuide(gtx C, th *theme.Theme, entry *settings.A
 		statusColor := color.NRGBA{R: 0x40, G: 0xa0, B: 0x40, A: 0xff}
 		fallback := ""
 		if !ok {
-			status = i18n.Translate("Requires Node.js. Install from https://nodejs.org, then restart Typstify.")
+			status = i18n.Translate("Requires Node.js. Install from https://nodejs.org, then restart Acribo.")
 			statusColor = color.NRGBA{R: 0xc0, G: 0x40, B: 0x40, A: 0xff}
 		} else {
 			pkg := entry.Distribution.Npx
@@ -419,7 +419,7 @@ func (v *AgentView) layoutInstallGuide(gtx C, th *theme.Theme, entry *settings.A
 		statusColor := color.NRGBA{R: 0x40, G: 0xa0, B: 0x40, A: 0xff}
 		fallback := ""
 		if !ok {
-			status = i18n.Translate("Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Typstify.")
+			status = i18n.Translate("Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Acribo.")
 			statusColor = color.NRGBA{R: 0xc0, G: 0x40, B: 0x40, A: 0xff}
 		} else {
 			pkg := entry.Distribution.Uvx

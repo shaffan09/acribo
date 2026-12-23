@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"strings"
 
+	"acribo/widgets"
+	"acribo/widgets/icons"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
 )
 
 var (

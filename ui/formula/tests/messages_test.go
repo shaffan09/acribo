@@ -4,8 +4,8 @@ import (
 	"slices"
 	"testing"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/ui/formula"
+	"acribo/i18n"
+	"acribo/ui/formula"
 )
 
 // The names in the palette are variables, so gotext can not find missing ones.

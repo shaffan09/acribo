@@ -23,9 +23,9 @@ import (
 	"gioui.org/op"
 	"gioui.org/unit"
 
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/ui"
+	"acribo/keymap"
+	"acribo/service"
+	"acribo/ui"
 )
 
 func TestMain(m *testing.M) {
@@ -155,10 +155,10 @@ func (a *appUI) click(x, y float32) {
 	}
 }
 
-// shot saves a screenshot if TYPSTIFY_SCREENSHOTS is the path of a directory.
+// shot saves a screenshot if ACRIBO_SCREENSHOTS is the path of a directory.
 func (a *appUI) shot(name string) {
 	a.t.Helper()
-	dir := os.Getenv("TYPSTIFY_SCREENSHOTS")
+	dir := os.Getenv("ACRIBO_SCREENSHOTS")
 	if dir == "" {
 		return
 	}

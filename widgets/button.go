@@ -4,6 +4,7 @@ import (
 	"image"
 	"image/color"
 
+	"acribo/widgets/icons"
 	"gioui.org/font"
 	"gioui.org/io/pointer"
 	"gioui.org/io/semantic"
@@ -17,7 +18,6 @@ import (
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/widgets/icons"
 )
 
 // IconButton is a button with an icon and a tooltip.

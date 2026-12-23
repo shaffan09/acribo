@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"looz.ws/typstify/typst/mathtree"
+	"acribo/typst/mathtree"
 )
 
 // formulas are valid in Typst, and use all kinds of nodes.

@@ -4,6 +4,11 @@ import (
 	"fmt"
 	"image/color"
 
+	"acribo/i18n"
+	"acribo/lsp/protocol"
+	"acribo/utils"
+	"acribo/widgets"
+	"acribo/widgets/icons"
 	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/op"
@@ -12,11 +17,6 @@ import (
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/lsp/protocol"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
 )
 
 // OutlineProvider is implemented by views that support showing a document outline.

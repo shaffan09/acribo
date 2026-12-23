@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	"looz.ws/typstify/lsp/protocol"
+	"acribo/lsp/protocol"
 )
 
 // rpcMethodScrollSource is a custom notification. Tinymist sends it if the preview is

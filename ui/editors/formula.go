@@ -4,9 +4,9 @@ import (
 	"errors"
 	"slices"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/typst/markup"
-	"looz.ws/typstify/ui/formula"
+	"acribo/i18n"
+	"acribo/typst/markup"
+	"acribo/ui/formula"
 )
 
 // editFormula opens the dialog for the formula at the offset. If there is none, a new one is

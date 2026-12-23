@@ -4,8 +4,8 @@ import (
 	"gioui.org/widget"
 	"github.com/coder/acp-go-sdk"
 
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/ui/search"
+	"acribo/service"
+	"acribo/ui/search"
 )
 
 // UIForTest runs the content of the window without a window. It exposes internals to the

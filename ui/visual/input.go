@@ -16,9 +16,9 @@ import (
 	"gioui.org/layout"
 	"github.com/oligo/gioview/theme"
 
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/typst/markup"
-	"looz.ws/typstify/typst/richdoc"
+	"acribo/keymap"
+	"acribo/typst/markup"
+	"acribo/typst/richdoc"
 )
 
 // ime is the text which is known by the input method. It is the visible text of the block

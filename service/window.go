@@ -5,15 +5,15 @@ import (
 	"log"
 	"sync"
 
+	"acribo/fonts"
+	"acribo/service/settings"
+	"acribo/ui/palette"
 	"gioui.org/app"
 	"gioui.org/io/system"
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/unit"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/fonts"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/ui/palette"
 )
 
 // Application keeps track of all the windows and global state.

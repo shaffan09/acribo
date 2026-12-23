@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"looz.ws/typstify/typst/markup"
-	"looz.ws/typstify/typst/richdoc"
+	"acribo/typst/markup"
+	"acribo/typst/richdoc"
 )
 
 type blockEdit func(d *richdoc.Doc, block int) (richdoc.Edit, bool)

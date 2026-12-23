@@ -4,6 +4,7 @@ import (
 	"image"
 	"image/color"
 
+	"acribo/widgets/menu"
 	"gioui.org/f32"
 	"gioui.org/io/event"
 	"gioui.org/io/key"
@@ -14,7 +15,6 @@ import (
 	"gioui.org/x/component"
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/widgets/menu"
 )
 
 type PopupWidget interface {

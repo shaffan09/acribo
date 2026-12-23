@@ -551,19 +551,14 @@
             "translation": "最近的项目"
         },
         {
-            "id": "About Typstify",
-            "message": "About Typstify",
-            "translation": "关于 Typstify"
-        },
-        {
             "id": "About TPIX",
             "message": "About TPIX",
             "translation": "关于 TPIX"
         },
         {
-            "id": "Typstify",
-            "message": "Typstify",
-            "translation": "Typstify"
+            "id": "Acribo",
+            "message": "Acribo",
+            "translation": "Acribo"
         },
         {
             "id": "Crafting Typst documents at the speed of thought.",
@@ -1100,9 +1095,9 @@
             "translation": "PDF 版本"
         },
         {
-            "id": "PDF version that Typstify will enforce conformance with.",
-            "message": "PDF version that Typstify will enforce conformance with.",
-            "translation": "Typstify 将强制遵循的 PDF 版本。"
+            "id": "PDF version that Acribo will enforce conformance with.",
+            "message": "PDF version that Acribo will enforce conformance with.",
+            "translation": "Acribo 将强制遵循的 PDF 版本。"
         },
         {
             "id": "PDF Standards",
@@ -1110,9 +1105,9 @@
             "translation": "PDF 标准"
         },
         {
-            "id": "PDF standards that Typstify will enforce conformance with.",
-            "message": "PDF standards that Typstify will enforce conformance with.",
-            "translation": "Typstify 将强制遵循的 PDF 标准。"
+            "id": "PDF standards that Acribo will enforce conformance with.",
+            "message": "PDF standards that Acribo will enforce conformance with.",
+            "translation": "Acribo 将强制遵循的 PDF 标准。"
         },
         {
             "id": "Disable PDF Tags",
@@ -1755,31 +1750,6 @@
             "translation": "设置"
         },
         {
-            "id": "A new version is avaliable: {LatestVersion}",
-            "message": "A new version is avaliable: {LatestVersion}",
-            "translation": "有新版本可用: {LatestVersion}",
-            "placeholders": [
-                {
-                    "id": "LatestVersion",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "ut.latestVersion"
-                }
-            ]
-        },
-        {
-            "id": "Later",
-            "message": "Later",
-            "translation": "稍后"
-        },
-        {
-            "id": "Download",
-            "message": "Download",
-            "translation": "下载"
-        },
-        {
             "id": "Cached",
             "message": "Cached",
             "translation": "已缓存"
@@ -2203,9 +2173,9 @@
             "translation": "就绪 — 系统可用 npx。"
         },
         {
-            "id": "Requires Node.js. Install from https://nodejs.org, then restart Typstify.",
-            "message": "Requires Node.js. Install from https://nodejs.org, then restart Typstify.",
-            "translation": "需要 Node.js。请从 https://nodejs.org 安装，然后重启 Typstify。"
+            "id": "Requires Node.js. Install from https://nodejs.org, then restart Acribo.",
+            "message": "Requires Node.js. Install from https://nodejs.org, then restart Acribo.",
+            "translation": "需要 Node.js。请从 https://nodejs.org 安装，然后重启 Acribo。"
         },
         {
             "id": "If the agent fails to start, try installing manually: npm install -g {Package}",
@@ -2233,9 +2203,9 @@
             "translation": "就绪 — 系统可用 uvx。"
         },
         {
-            "id": "Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Typstify.",
-            "message": "Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Typstify.",
-            "translation": "需要 uvx。请通过 `pip install uv` 或 https://docs.astral.sh/uv 安装，然后重启 Typstify。"
+            "id": "Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Acribo.",
+            "message": "Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Acribo.",
+            "translation": "需要 uvx。请通过 `pip install uv` 或 https://docs.astral.sh/uv 安装，然后重启 Acribo。"
         },
         {
             "id": "If the agent fails to start, try installing manually: uv pip install {Package}",
@@ -2333,9 +2303,9 @@
             "translation": "语法检查器"
         },
         {
-            "id": "Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
-            "message": "Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
-            "translation": "Typstify 使用 Harper 检查 Typst、Markdown 和文本文件中的英文拼写和语法。它在您的电脑上运行，绝不会上传您的文档。"
+            "id": "Acribo uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
+            "message": "Acribo uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
+            "translation": "Acribo 使用 Harper 检查 Typst、Markdown 和文本文件中的英文拼写和语法。它在您的电脑上运行，绝不会上传您的文档。"
         },
         {
             "id": "Enable Grammar Check",
@@ -2628,16 +2598,6 @@
             "translation": "指定您自己的 Tinymist 版本路径。留空则使用内置版本。切换前请检查兼容性。需要重启才能生效。"
         },
         {
-            "id": "Check Update",
-            "message": "Check Update",
-            "translation": "检查更新"
-        },
-        {
-            "id": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
-            "message": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
-            "translation": "应用启动时检查更新。请启用以保持获取最新功能和错误修复。"
-        },
-        {
             "id": "General",
             "message": "General",
             "translation": "通用"
@@ -2811,26 +2771,6 @@
             "id": "To learn more about TPIX, go to",
             "message": "To learn more about TPIX, go to",
             "translation": "了解更多 TPIX 信息，请访问"
-        },
-        {
-            "id": "Check new version",
-            "message": "Check new version",
-            "translation": "检查新版本"
-        },
-        {
-            "id": "Changelog",
-            "message": "Changelog",
-            "translation": "更新日志"
-        },
-        {
-            "id": "Release Time",
-            "message": "Release Time",
-            "translation": "发布时间"
-        },
-        {
-            "id": "Go to download",
-            "message": "Go to download",
-            "translation": "前往下载"
         },
         {
             "id": "About",

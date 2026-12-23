@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"testing"
 
+	"acribo/lsp"
+	"acribo/lsp/protocol"
 	"golang.org/x/exp/jsonrpc2"
-	"looz.ws/typstify/lsp"
-	"looz.ws/typstify/lsp/protocol"
 )
 
 func publish(t *testing.T, c *lsp.Client, params string) {

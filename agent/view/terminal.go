@@ -1,6 +1,10 @@
 package view
 
 import (
+	"acribo/agent"
+	"acribo/i18n"
+	"acribo/utils"
+	"acribo/widgets/console"
 	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/unit"
@@ -11,10 +15,6 @@ import (
 	"github.com/oligo/gvcode"
 	"github.com/oligo/gvcode/color"
 	"github.com/oligo/gvcode/textstyle/syntax"
-	"looz.ws/typstify/agent"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/widgets/console"
 )
 
 type TerminalStyle struct {

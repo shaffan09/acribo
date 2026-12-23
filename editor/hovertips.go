@@ -9,6 +9,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"acribo/utils"
 	"gioui.org/f32"
 	"gioui.org/font"
 	"gioui.org/gesture"
@@ -26,7 +27,6 @@ import (
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gvcode"
 	"github.com/oligo/gvcode/textstyle/syntax"
-	"looz.ws/typstify/utils"
 )
 
 var (

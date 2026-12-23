@@ -8,11 +8,11 @@ import (
 	"strings"
 	"sync"
 
+	"acribo/agent"
+	"acribo/typst/pkg"
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 	tpix "github.com/typstify/tpix-cli"
 	"github.com/typstify/tpix-cli/api"
-	"looz.ws/typstify/agent"
-	"looz.ws/typstify/typst/pkg"
 )
 
 var _ agent.McpToolProvider = (*PackageMcpService)(nil)
@@ -58,7 +58,7 @@ func (ps *PackageMcpService) ensureIndexCached() (string, error) {
 		return "", err
 	}
 
-	f, err := os.CreateTemp("", "typstify-package-index-*.md")
+	f, err := os.CreateTemp("", "acribo-package-index-*.md")
 	if err != nil {
 		return "", err
 	}
@@ -151,7 +151,7 @@ func (ps *PackageMcpService) SearchPackages(ctx context.Context, queries []strin
 }
 
 func (ps *PackageMcpService) PublishPackage(ctx context.Context, pkgDir string, targetNamespace string) error {
-	tmpPkgBundleDir, err := os.MkdirTemp("", "typstify-bundle-*")
+	tmpPkgBundleDir, err := os.MkdirTemp("", "acribo-bundle-*")
 	if err != nil {
 		return err
 	}

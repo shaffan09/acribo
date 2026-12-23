@@ -1,4 +1,4 @@
-module looz.ws/typstify
+module acribo
 
 go 1.26.0
 
@@ -8,8 +8,6 @@ require (
 	github.com/alecthomas/chroma/v2 v2.15.0
 	github.com/apstndb/go-lsp-export v0.0.0-20250111110713-da502b65ef68
 	github.com/coder/acp-go-sdk v0.13.5
-	github.com/denisbrodbeck/machineid v1.0.1
-	github.com/dustin/go-humanize v1.0.1
 	github.com/fsnotify/fsnotify v1.7.0
 	github.com/gioui-plugins/gio-plugins v0.9.2
 	github.com/google/go-cmp v0.7.0
@@ -42,6 +40,7 @@ require (
 	github.com/apstndb/gotoolsdiff v0.29.0 // indirect
 	github.com/bmatcuk/doublestar/v4 v4.10.0 // indirect
 	github.com/dlclark/regexp2 v1.11.4 // indirect
+	github.com/dustin/go-humanize v1.0.1 // indirect
 	github.com/ebitengine/purego v0.8.0 // indirect
 	github.com/go-ole/go-ole v1.2.6 // indirect
 	github.com/go-text/typesetting v0.3.5

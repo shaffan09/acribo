@@ -7,6 +7,11 @@ import (
 	"sync"
 	"sync/atomic"
 
+	"acribo/i18n"
+	"acribo/service"
+	"acribo/service/bus"
+	"acribo/ui/statusbar"
+	"acribo/widgets"
 	"gioui.org/layout"
 	"gioui.org/text"
 	"gioui.org/widget/material"
@@ -16,11 +21,6 @@ import (
 	gw "github.com/oligo/gioview/widget"
 	cli "github.com/typstify/tpix-cli"
 	"github.com/typstify/tpix-cli/api"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/ui/statusbar"
-	"looz.ws/typstify/widgets"
 )
 
 type SyncBibDialog struct {

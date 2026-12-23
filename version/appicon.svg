@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- The letter A as the nib of a fountain pen. appicon.png is rendered from this file. -->
+  <defs>
+    <linearGradient id="ink" x1="0" y1="100" x2="0" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2F62F0"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#ink)"/>
+  <!-- The slit ends in the breather hole, the opening below separates the legs. -->
+  <path fill="#FFFFFF" d="M498 226L498 484A58 58 0 1 0 526 484L526 226C566 340 616 452 672 568L782 786L638 786L596 700C578 664 552 650 512 650C472 650 446 664 428 700L386 786L242 786L352 568C408 452 458 340 498 226Z"/>
+</svg>

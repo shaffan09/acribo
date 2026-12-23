@@ -11,12 +11,12 @@ import (
 
 	"gioui.org/io/key"
 
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/lsp"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/ui"
-	"looz.ws/typstify/ui/search"
-	st "looz.ws/typstify/ui/settings"
+	"acribo/keymap"
+	"acribo/lsp"
+	"acribo/service"
+	"acribo/ui"
+	"acribo/ui/search"
+	st "acribo/ui/settings"
 )
 
 // advance lets time pass for the window.

@@ -12,6 +12,9 @@ import (
 	"sync"
 	"sync/atomic"
 
+	"acribo/utils"
+	"acribo/widgets"
+	"acribo/widgets/menu"
 	"gioui.org/f32"
 	"gioui.org/io/clipboard"
 	"gioui.org/io/event"
@@ -29,9 +32,6 @@ import (
 	"github.com/oligo/gioview/explorer"
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/menu"
 )
 
 var (

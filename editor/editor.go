@@ -40,14 +40,14 @@ import (
 	"github.com/oligo/gvcode/textstyle/decoration"
 	"github.com/oligo/gvcode/textstyle/syntax"
 
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/lsp"
-	"looz.ws/typstify/lsp/protocol"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/typst"
-	"looz.ws/typstify/utils"
+	"acribo/keymap"
+	"acribo/lsp"
+	"acribo/lsp/protocol"
+	"acribo/service"
+	"acribo/service/bus"
+	"acribo/service/settings"
+	"acribo/typst"
+	"acribo/utils"
 )
 
 type (

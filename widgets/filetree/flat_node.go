@@ -7,6 +7,7 @@ import (
 	"math"
 	"strings"
 
+	"acribo/widgets"
 	"gioui.org/f32"
 	"gioui.org/io/event"
 	"gioui.org/io/pointer"
@@ -20,7 +21,6 @@ import (
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/widgets"
 )
 
 const (

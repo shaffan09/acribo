@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/typst/pkg"
+	"acribo/service/settings"
+	"acribo/typst/pkg"
 )
 
 // The application must start if the folder of the package cache is missing.

@@ -15,9 +15,9 @@ import (
 	"gioui.org/op/paint"
 	"github.com/oligo/gioview/theme"
 
-	"looz.ws/typstify/fonts"
-	"looz.ws/typstify/typst/mathtree"
-	"looz.ws/typstify/ui/formula"
+	"acribo/fonts"
+	"acribo/typst/mathtree"
+	"acribo/ui/formula"
 )
 
 var gallery = []string{
@@ -93,9 +93,9 @@ func TestVertical(t *testing.T) {
 	}
 }
 
-// TestGallery saves a picture if TYPSTIFY_SCREENSHOTS is the path of a directory.
+// TestGallery saves a picture if ACRIBO_SCREENSHOTS is the path of a directory.
 func TestGallery(t *testing.T) {
-	dir := os.Getenv("TYPSTIFY_SCREENSHOTS")
+	dir := os.Getenv("ACRIBO_SCREENSHOTS")
 	if dir == "" {
 		t.Skip("no directory for screenshots")
 	}
@@ -106,7 +106,7 @@ func TestGallery(t *testing.T) {
 	var ops op.Ops
 	paint.Fill(&ops, color.NRGBA{R: 255, G: 255, B: 255, A: 255})
 	colors := formula.Colors{
-		Text: color.NRGBA{A: 255}, Muted: color.NRGBA{A: 120}, Accent: color.NRGBA{R: 0x6A, G: 0x3D, B: 0xE8, A: 160}, Fill: color.NRGBA{R: 0x6A, G: 0x3D, B: 0xE8, A: 24},
+		Text: color.NRGBA{A: 255}, Muted: color.NRGBA{A: 120}, Accent: color.NRGBA{R: 0x1D, G: 0x4E, B: 0xD8, A: 160}, Fill: color.NRGBA{R: 0x1D, G: 0x4E, B: 0xD8, A: 24},
 	}
 	size := image.Pt(1400, 1300)
 	for i, src := range gallery {

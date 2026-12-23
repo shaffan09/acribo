@@ -7,6 +7,13 @@ import (
 	"path/filepath"
 	"strings"
 
+	"acribo/i18n"
+	"acribo/service"
+	"acribo/service/bus"
+	"acribo/typst"
+	"acribo/typst/export"
+	"acribo/ui/settings/form"
+	"acribo/ui/statusbar"
 	"gioui.org/layout"
 	"gioui.org/text"
 	"gioui.org/unit"
@@ -17,13 +24,6 @@ import (
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
 	gw "github.com/oligo/gioview/widget"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/typst"
-	"looz.ws/typstify/typst/export"
-	"looz.ws/typstify/ui/settings/form"
-	"looz.ws/typstify/ui/statusbar"
 )
 
 var ExportDialogViewID = view.NewViewID("ExportDialogView")
@@ -222,7 +222,7 @@ func (d *ExportDialog) LayoutBody(gtx C, th *theme.Theme) D {
 			}
 
 			return formItem{Axis: layout.Vertical}.Layout(gtx, th, i18n.Translate("PDF Versions"),
-				i18n.Translate("PDF version that Typstify will enforce conformance with."),
+				i18n.Translate("PDF version that Acribo will enforce conformance with."),
 				func(gtx C) D {
 					return d.pdfVersionFlow.Layout(gtx, len(typst.PdfVersions), func(gtx C, i int) D {
 						radio := material.RadioButton(th.Theme, &d.pdfVersion, string(typst.PdfVersions[i]), string(typst.PdfVersions[i]))
@@ -237,7 +237,7 @@ func (d *ExportDialog) LayoutBody(gtx C, th *theme.Theme) D {
 			}
 
 			return formItem{Axis: layout.Vertical}.Layout(gtx, th, i18n.Translate("PDF Standards"),
-				i18n.Translate("PDF standards that Typstify will enforce conformance with."),
+				i18n.Translate("PDF standards that Acribo will enforce conformance with."),
 				func(gtx C) D {
 					return layout.Flex{
 						Axis:      layout.Horizontal,

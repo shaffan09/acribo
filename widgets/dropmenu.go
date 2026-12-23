@@ -3,6 +3,7 @@ package widgets
 import (
 	"image"
 
+	"acribo/widgets/icons"
 	"gioui.org/io/event"
 	"gioui.org/io/key"
 	"gioui.org/io/pointer"
@@ -15,7 +16,6 @@ import (
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/widgets/icons"
 )
 
 var checkIcon = icons.NewSvgIcon(icons.Check)

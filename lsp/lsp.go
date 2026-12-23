@@ -7,8 +7,8 @@ import (
 	"strings"
 	"sync"
 
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/utils"
+	"acribo/service/settings"
+	"acribo/utils"
 )
 
 var (

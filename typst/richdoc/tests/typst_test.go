@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"looz.ws/typstify/typst/markup"
-	"looz.ws/typstify/typst/richdoc"
+	"acribo/typst/markup"
+	"acribo/typst/richdoc"
 )
 
 // program describes the content of all documents. Styles are written like (strong:text).

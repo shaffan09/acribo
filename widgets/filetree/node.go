@@ -3,11 +3,11 @@ package filetree
 import (
 	"image/color"
 
+	"acribo/widgets"
+	"acribo/widgets/icons"
 	"gioui.org/unit"
 	"gioui.org/widget"
 	"github.com/oligo/gioview/explorer"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
 )
 
 // FileNode is the data representation of the file system node.

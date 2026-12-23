@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"looz.ws/typstify/typst/markup"
+	"acribo/typst/markup"
 )
 
 // replacement is a change of the source code. If several of them overlap, for example because

@@ -3,6 +3,11 @@ package editor
 import (
 	"image"
 
+	"acribo/i18n"
+	"acribo/service"
+	"acribo/ui/dialog"
+	"acribo/widgets"
+	"acribo/widgets/icons"
 	"gioui.org/layout"
 	"gioui.org/unit"
 	"gioui.org/widget"
@@ -11,11 +16,6 @@ import (
 	"github.com/oligo/gioview/view"
 	"github.com/oligo/gvcode"
 	"github.com/rivo/uniseg"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/ui/dialog"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
 )
 
 var (

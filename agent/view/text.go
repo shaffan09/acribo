@@ -4,6 +4,9 @@ import (
 	"image"
 	"image/color"
 
+	"acribo/i18n"
+	"acribo/widgets"
+	"acribo/widgets/icons"
 	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/unit"
@@ -11,9 +14,6 @@ import (
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
 )
 
 var (

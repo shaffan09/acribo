@@ -18,18 +18,18 @@ import (
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
 
-	"looz.ws/typstify/fonts"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/ui/assistant"
-	"looz.ws/typstify/ui/dialog"
-	"looz.ws/typstify/ui/editors"
-	"looz.ws/typstify/ui/formula"
-	"looz.ws/typstify/ui/palette"
-	"looz.ws/typstify/ui/pkgmgmt"
-	st "looz.ws/typstify/ui/settings"
-	"looz.ws/typstify/ui/viewer"
+	"acribo/fonts"
+	"acribo/i18n"
+	"acribo/service"
+	"acribo/service/settings"
+	"acribo/ui/assistant"
+	"acribo/ui/dialog"
+	"acribo/ui/editors"
+	"acribo/ui/formula"
+	"acribo/ui/palette"
+	"acribo/ui/pkgmgmt"
+	st "acribo/ui/settings"
+	"acribo/ui/viewer"
 )
 
 type (
@@ -54,7 +54,7 @@ type UI struct {
 func (ui *UI) Loop(ctx context.Context) error {
 	width, height := ui.getWindowSize()
 	ui.window.Option(
-		app.Title("Typstify"),
+		app.Title("Acribo"),
 		app.Decorated(true),
 		app.MinSize(unit.Dp(960), unit.Dp(640)),
 		app.Size(width, height),

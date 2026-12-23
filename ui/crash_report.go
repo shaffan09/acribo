@@ -6,6 +6,10 @@ import (
 	"os/exec"
 	"path/filepath"
 
+	"acribo/i18n"
+	"acribo/logger"
+	"acribo/service/settings"
+	"acribo/widgets/icons"
 	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/op/clip"
@@ -18,9 +22,6 @@ import (
 	"github.com/oligo/gvcode"
 	gvcolor "github.com/oligo/gvcode/color"
 	"github.com/oligo/gvcode/textstyle/syntax"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/logger"
-	"looz.ws/typstify/widgets/icons"
 )
 
 var (
@@ -72,7 +73,7 @@ func (cr *CrashReport) Layout(gtx C, th *theme.Theme) D {
 					}),
 					layout.Rigid(layout.Spacer{Width: unit.Dp(8)}.Layout),
 					layout.Rigid(func(gtx C) D {
-						header := material.H5(th.Theme, "Typstify Crashed!")
+						header := material.H5(th.Theme, "Acribo Crashed!")
 						header.Alignment = text.Middle
 						return header.Layout(gtx)
 					}),
@@ -139,13 +140,8 @@ func configureEditor(editor *gvcode.Editor, th *material.Theme) {
 }
 
 func recoverFromPanics(r interface{}, stack []byte) {
-	path, err := os.UserConfigDir()
-	if err != nil {
-		path, _ = os.UserHomeDir()
-	}
-
-	log := logger.NewFileLogger(filepath.Join(path, "/typstify/crash.log"))
-	log.Printf("typstify panics: %v, stack trace: \n%s", r, string(stack))
+	log := logger.NewFileLogger(filepath.Join(settings.ConfigRoot(), "crash.log"))
+	log.Printf("acribo panics: %v, stack trace: \n%s", r, string(stack))
 	log.Close()
 }
 

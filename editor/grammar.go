@@ -14,6 +14,10 @@ import (
 	"sync/atomic"
 	"time"
 
+	"acribo/i18n"
+	"acribo/lsp"
+	"acribo/utils"
+	"acribo/widgets/menu"
 	"gioui.org/f32"
 	"gioui.org/io/key"
 	"gioui.org/layout"
@@ -26,10 +30,6 @@ import (
 	"github.com/oligo/gvcode"
 	gvcolor "github.com/oligo/gvcode/color"
 	"github.com/oligo/gvcode/textstyle/decoration"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/lsp"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/widgets/menu"
 )
 
 const (

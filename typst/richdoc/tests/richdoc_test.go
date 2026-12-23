@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"looz.ws/typstify/typst/markup"
-	"looz.ws/typstify/typst/richdoc"
+	"acribo/typst/markup"
+	"acribo/typst/richdoc"
 )
 
 // parse returns the document and the selection, which is marked by | or by « and ».

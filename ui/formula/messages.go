@@ -1,6 +1,6 @@
 package formula
 
-import "looz.ws/typstify/i18n"
+import "acribo/i18n"
 
 // PaletteTexts returns the translated names of the structures and the categories of symbols.
 // They are translated by variables elsewhere, so gotext finds them only here.

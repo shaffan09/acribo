@@ -17,9 +17,9 @@ import (
 	"github.com/inkeliz/giohyperlink"
 	"github.com/oligo/gioview/theme"
 
-	"looz.ws/typstify/lsp"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/utils"
+	"acribo/lsp"
+	"acribo/service"
+	"acribo/utils"
 )
 
 type Previewer struct {
@@ -84,7 +84,7 @@ func (p *Previewer) Update(gtx layout.Context) {
 	}
 	// Let the page look for another text with a known source position.
 	p.waiting = false
-	p.webview.Execute(fmt.Sprintf("globalThis.__typstifySync?.unresolved(%d)", p.click.ID))
+	p.webview.Execute(fmt.Sprintf("globalThis.__acriboSync?.unresolved(%d)", p.click.ID))
 	gtx.Execute(op.InvalidateCmd{})
 }
 
@@ -113,7 +113,7 @@ func (p *Previewer) SetCaret(before, after string) {
 	if err != nil {
 		return
 	}
-	p.webview.Execute(fmt.Sprintf("globalThis.__typstifySync?.setCaret(...%s)", args))
+	p.webview.Execute(fmt.Sprintf("globalThis.__acriboSync?.setCaret(...%s)", args))
 }
 
 func openURL(link string) {

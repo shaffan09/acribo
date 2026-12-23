@@ -7,6 +7,14 @@ import (
 	"log"
 	"time"
 
+	"acribo/i18n"
+	"acribo/keymap"
+	"acribo/service"
+	"acribo/service/bus"
+	"acribo/utils"
+	"acribo/widgets"
+	"acribo/widgets/icons"
+	"acribo/widgets/menu"
 	"gioui.org/f32"
 	"gioui.org/layout"
 	"gioui.org/op"
@@ -19,14 +27,6 @@ import (
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
-	"looz.ws/typstify/widgets/menu"
 )
 
 type (

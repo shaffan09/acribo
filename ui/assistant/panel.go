@@ -8,6 +8,16 @@ import (
 	"path/filepath"
 	"sync"
 
+	"acribo/agent"
+	agentview "acribo/agent/view"
+	"acribo/i18n"
+	"acribo/keymap"
+	"acribo/service"
+	"acribo/service/settings"
+	"acribo/ui/preview"
+	"acribo/utils"
+	"acribo/widgets"
+	"acribo/widgets/icons"
 	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/op"
@@ -16,16 +26,6 @@ import (
 	"gioui.org/widget"
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/agent"
-	agentview "looz.ws/typstify/agent/view"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/ui/preview"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
 )
 
 type (

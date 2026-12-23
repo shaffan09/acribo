@@ -163,17 +163,17 @@
   // ---------------------------------------------------------------------------
   // Page integration.
 
-  if (root.__typstifySync) return;
-  const sync = (root.__typstifySync = {});
+  if (root.__acriboSync) return;
+  const sync = (root.__acriboSync = {});
 
   let container; // #typst-container, tinymist stores its state in this element.
   let app; // #typst-app, root of the rendered document.
 
   function post(message) {
     try {
-      root.callback.typstifySync(JSON.stringify(message));
+      root.callback.acriboSync(JSON.stringify(message));
     } catch (e) {
-      console.warn("typstify: cannot reach the editor", e);
+      console.warn("acribo: cannot reach the editor", e);
     }
   }
 
@@ -692,8 +692,8 @@
   }
 
   function attachSocket(socket) {
-    if (!socket || socket.__typstifySync) return;
-    socket.__typstifySync = true;
+    if (!socket || socket.__acriboSync) return;
+    socket.__acriboSync = true;
     socket.addEventListener("message", onSocketMessage);
     socket.addEventListener("message", () => {
       // In slide mode, tinymist only switches the page.
@@ -746,11 +746,11 @@
 
     // Links look like text until they can be followed.
     const style = document.createElement("style");
-    style.textContent = "#typst-app:not(.typstify-follow) .pseudo-link { cursor: text; }";
+    style.textContent = "#typst-app:not(.acribo-follow) .pseudo-link { cursor: text; }";
     document.head.appendChild(style);
-    const updateFollow = (e) => app.classList.toggle("typstify-follow", Boolean(e.metaKey || e.ctrlKey));
+    const updateFollow = (e) => app.classList.toggle("acribo-follow", Boolean(e.metaKey || e.ctrlKey));
     for (const name of ["mousemove", "keydown", "keyup"]) document.addEventListener(name, updateFollow, true);
-    root.addEventListener("blur", () => app.classList.remove("typstify-follow"));
+    root.addEventListener("blur", () => app.classList.remove("acribo-follow"));
   }
 
   if (document.readyState === "loading") {

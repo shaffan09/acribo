@@ -7,10 +7,10 @@ import (
 
 	"gioui.org/io/key"
 
-	"looz.ws/typstify/editor"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/ui/editors"
-	"looz.ws/typstify/ui/formula"
+	"acribo/editor"
+	"acribo/keymap"
+	"acribo/ui/editors"
+	"acribo/ui/formula"
 )
 
 func (a *appUI) source() *editor.TextEditor {

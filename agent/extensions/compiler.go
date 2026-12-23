@@ -4,10 +4,10 @@ import (
 	"bytes"
 	"encoding/json"
 
-	"looz.ws/typstify/agent"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/typst"
-	"looz.ws/typstify/typst/export"
+	"acribo/agent"
+	"acribo/service/settings"
+	"acribo/typst"
+	"acribo/typst/export"
 )
 
 type CompileParams struct {

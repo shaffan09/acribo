@@ -12,10 +12,10 @@ import (
 	"gioui.org/io/key"
 	"gioui.org/io/pointer"
 
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/typst/richdoc"
-	"looz.ws/typstify/ui/editors"
-	"looz.ws/typstify/ui/visual"
+	"acribo/keymap"
+	"acribo/typst/richdoc"
+	"acribo/ui/editors"
+	"acribo/ui/visual"
 )
 
 // inWindow returns the position of a point of the document.

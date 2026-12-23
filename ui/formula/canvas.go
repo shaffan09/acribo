@@ -26,8 +26,8 @@ import (
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 
-	"looz.ws/typstify/typst/mathtree"
-	"looz.ws/typstify/widgets"
+	"acribo/typst/mathtree"
+	"acribo/widgets"
 )
 
 type (

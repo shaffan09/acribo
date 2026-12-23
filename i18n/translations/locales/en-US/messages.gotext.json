@@ -719,13 +719,6 @@
             "fuzzy": true
         },
         {
-            "id": "About Typstify",
-            "message": "About Typstify",
-            "translation": "About Typstify",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "About TPIX",
             "message": "About TPIX",
             "translation": "About TPIX",
@@ -733,9 +726,9 @@
             "fuzzy": true
         },
         {
-            "id": "Typstify",
-            "message": "Typstify",
-            "translation": "Typstify",
+            "id": "Acribo",
+            "message": "Acribo",
+            "translation": "Acribo",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1430,9 +1423,9 @@
             "fuzzy": true
         },
         {
-            "id": "PDF version that Typstify will enforce conformance with.",
-            "message": "PDF version that Typstify will enforce conformance with.",
-            "translation": "PDF version that Typstify will enforce conformance with.",
+            "id": "PDF version that Acribo will enforce conformance with.",
+            "message": "PDF version that Acribo will enforce conformance with.",
+            "translation": "PDF version that Acribo will enforce conformance with.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1444,9 +1437,9 @@
             "fuzzy": true
         },
         {
-            "id": "PDF standards that Typstify will enforce conformance with.",
-            "message": "PDF standards that Typstify will enforce conformance with.",
-            "translation": "PDF standards that Typstify will enforce conformance with.",
+            "id": "PDF standards that Acribo will enforce conformance with.",
+            "message": "PDF standards that Acribo will enforce conformance with.",
+            "translation": "PDF standards that Acribo will enforce conformance with.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2199,37 +2192,6 @@
             "fuzzy": true
         },
         {
-            "id": "A new version is avaliable: {LatestVersion}",
-            "message": "A new version is avaliable: {LatestVersion}",
-            "translation": "A new version is avaliable: {LatestVersion}",
-            "translatorComment": "Copied from source.",
-            "placeholders": [
-                {
-                    "id": "LatestVersion",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "ut.latestVersion"
-                }
-            ],
-            "fuzzy": true
-        },
-        {
-            "id": "Later",
-            "message": "Later",
-            "translation": "Later",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Download",
-            "message": "Download",
-            "translation": "Download",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Cached",
             "message": "Cached",
             "translation": "Cached",
@@ -2803,9 +2765,9 @@
             "fuzzy": true
         },
         {
-            "id": "Requires Node.js. Install from https://nodejs.org, then restart Typstify.",
-            "message": "Requires Node.js. Install from https://nodejs.org, then restart Typstify.",
-            "translation": "Requires Node.js. Install from https://nodejs.org, then restart Typstify.",
+            "id": "Requires Node.js. Install from https://nodejs.org, then restart Acribo.",
+            "message": "Requires Node.js. Install from https://nodejs.org, then restart Acribo.",
+            "translation": "Requires Node.js. Install from https://nodejs.org, then restart Acribo.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2841,9 +2803,9 @@
             "fuzzy": true
         },
         {
-            "id": "Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Typstify.",
-            "message": "Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Typstify.",
-            "translation": "Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Typstify.",
+            "id": "Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Acribo.",
+            "message": "Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Acribo.",
+            "translation": "Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Acribo.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2977,9 +2939,9 @@
             "fuzzy": true
         },
         {
-            "id": "Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
-            "message": "Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
-            "translation": "Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
+            "id": "Acribo uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
+            "message": "Acribo uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
+            "translation": "Acribo uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3378,20 +3340,6 @@
             "fuzzy": true
         },
         {
-            "id": "Check Update",
-            "message": "Check Update",
-            "translation": "Check Update",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
-            "message": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
-            "translation": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "General",
             "message": "General",
             "translation": "General",
@@ -3633,34 +3581,6 @@
             "id": "To learn more about TPIX, go to",
             "message": "To learn more about TPIX, go to",
             "translation": "To learn more about TPIX, go to",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Check new version",
-            "message": "Check new version",
-            "translation": "Check new version",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Changelog",
-            "message": "Changelog",
-            "translation": "Changelog",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Release Time",
-            "message": "Release Time",
-            "translation": "Release Time",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Go to download",
-            "message": "Go to download",
-            "translation": "Go to download",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },

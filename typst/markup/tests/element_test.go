@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"looz.ws/typstify/typst/markup"
+	"acribo/typst/markup"
 )
 
 // elements are elements with their parts, or an empty string for source code.

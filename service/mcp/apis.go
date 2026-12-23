@@ -1,8 +1,8 @@
 package mcp
 
 import (
-	"looz.ws/typstify/lsp/protocol"
-	"looz.ws/typstify/typst"
+	"acribo/lsp/protocol"
+	"acribo/typst"
 
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 )
@@ -12,7 +12,7 @@ type CompileParams struct {
 	Pages       string            `json:"pages,omitempty" jsonschema:"Which pages to export.Valid value can be comma seperated page numbers and page ranges, for example, 1,3,5,6-9. When unspecified, all pages are exported"`
 	PPI         int               `json:"ppi,omitempty" jsonschema:"The PPI (pixels per inch) to use for PNG export."`
 	PdfVersion  typst.PdfVersion  `json:"pdf_version,omitempty" jsonschema:"PDF version that the compiler will enforce conformance with."`
-	PdfStandard typst.PdfStandard `json:"pdf_standard,omitempty" jsonschema:"PDF standards that Typstify will enforce conformance with."`
+	PdfStandard typst.PdfStandard `json:"pdf_standard,omitempty" jsonschema:"PDF standards that Acribo will enforce conformance with."`
 	NoPdfTags   bool              `json:"no_pdf_tags,omitempty" jsonschema:"Disable PDF tags"`
 	Format      typst.OutFormat   `json:"format" jsonschema:"Compiler output format, must be one of pdf, png, svg, html"`
 	InputFile   string            `json:"input_file" jsonschema:"The source typst file"`
@@ -214,12 +214,12 @@ var userProfileResource = &mcpsdk.Resource{
 	Name:        "user-profile",
 	Description: "The current logged-in user's TPIX profile",
 	Title:       "User Profile",
-	URI:         "typstify://user-profile",
+	URI:         "acribo://user-profile",
 }
 
 var activeDocumentResource = &mcpsdk.Resource{
 	Name:        "active-document",
 	Description: "The active document being edited",
 	Title:       "Active-Document",
-	URI:         "typstify://active-document",
+	URI:         "acribo://active-document",
 }

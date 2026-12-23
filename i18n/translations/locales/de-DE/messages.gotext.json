@@ -551,19 +551,14 @@
             "translation": "Letzte Projekte"
         },
         {
-            "id": "About Typstify",
-            "message": "About Typstify",
-            "translation": "Über Typstify"
-        },
-        {
             "id": "About TPIX",
             "message": "About TPIX",
             "translation": "Über TPIX"
         },
         {
-            "id": "Typstify",
-            "message": "Typstify",
-            "translation": "Typstify"
+            "id": "Acribo",
+            "message": "Acribo",
+            "translation": "Acribo"
         },
         {
             "id": "Crafting Typst documents at the speed of thought.",
@@ -1100,9 +1095,9 @@
             "translation": "PDF-Versionen"
         },
         {
-            "id": "PDF version that Typstify will enforce conformance with.",
-            "message": "PDF version that Typstify will enforce conformance with.",
-            "translation": "PDF-Version, deren Konformität Typstify erzwingt."
+            "id": "PDF version that Acribo will enforce conformance with.",
+            "message": "PDF version that Acribo will enforce conformance with.",
+            "translation": "PDF-Version, deren Konformität Acribo erzwingt."
         },
         {
             "id": "PDF Standards",
@@ -1110,9 +1105,9 @@
             "translation": "PDF-Standards"
         },
         {
-            "id": "PDF standards that Typstify will enforce conformance with.",
-            "message": "PDF standards that Typstify will enforce conformance with.",
-            "translation": "PDF-Standards, deren Konformität Typstify erzwingt."
+            "id": "PDF standards that Acribo will enforce conformance with.",
+            "message": "PDF standards that Acribo will enforce conformance with.",
+            "translation": "PDF-Standards, deren Konformität Acribo erzwingt."
         },
         {
             "id": "Disable PDF Tags",
@@ -1755,31 +1750,6 @@
             "translation": "Einstellungen"
         },
         {
-            "id": "A new version is avaliable: {LatestVersion}",
-            "message": "A new version is avaliable: {LatestVersion}",
-            "translation": "Eine neue Version ist verfügbar: {LatestVersion}",
-            "placeholders": [
-                {
-                    "id": "LatestVersion",
-                    "string": "%[1]s",
-                    "type": "string",
-                    "underlyingType": "string",
-                    "argNum": 1,
-                    "expr": "ut.latestVersion"
-                }
-            ]
-        },
-        {
-            "id": "Later",
-            "message": "Later",
-            "translation": "Später"
-        },
-        {
-            "id": "Download",
-            "message": "Download",
-            "translation": "Herunterladen"
-        },
-        {
             "id": "Cached",
             "message": "Cached",
             "translation": "Zwischengespeichert"
@@ -2203,9 +2173,9 @@
             "translation": "Bereit — npx ist auf Ihrem System verfügbar."
         },
         {
-            "id": "Requires Node.js. Install from https://nodejs.org, then restart Typstify.",
-            "message": "Requires Node.js. Install from https://nodejs.org, then restart Typstify.",
-            "translation": "Erfordert Node.js. Installieren Sie es von https://nodejs.org und starten Sie dann Typstify neu."
+            "id": "Requires Node.js. Install from https://nodejs.org, then restart Acribo.",
+            "message": "Requires Node.js. Install from https://nodejs.org, then restart Acribo.",
+            "translation": "Erfordert Node.js. Installieren Sie es von https://nodejs.org und starten Sie dann Acribo neu."
         },
         {
             "id": "If the agent fails to start, try installing manually: npm install -g {Package}",
@@ -2233,9 +2203,9 @@
             "translation": "Bereit — uvx ist auf Ihrem System verfügbar."
         },
         {
-            "id": "Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Typstify.",
-            "message": "Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Typstify.",
-            "translation": "Erfordert uvx. Installieren Sie es über `pip install uv` oder https://docs.astral.sh/uv und starten Sie dann Typstify neu."
+            "id": "Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Acribo.",
+            "message": "Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Acribo.",
+            "translation": "Erfordert uvx. Installieren Sie es über `pip install uv` oder https://docs.astral.sh/uv und starten Sie dann Acribo neu."
         },
         {
             "id": "If the agent fails to start, try installing manually: uv pip install {Package}",
@@ -2333,9 +2303,9 @@
             "translation": "Grammatikprüfung"
         },
         {
-            "id": "Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
-            "message": "Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
-            "translation": "Typstify verwendet Harper, um englische Rechtschreibung und Grammatik in Typst-, Markdown- und Textdateien zu prüfen. Harper läuft auf Ihrem Computer, Ihre Dokumente werden niemals hochgeladen."
+            "id": "Acribo uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
+            "message": "Acribo uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.",
+            "translation": "Acribo verwendet Harper, um englische Rechtschreibung und Grammatik in Typst-, Markdown- und Textdateien zu prüfen. Harper läuft auf Ihrem Computer, Ihre Dokumente werden niemals hochgeladen."
         },
         {
             "id": "Enable Grammar Check",
@@ -2628,16 +2598,6 @@
             "translation": "Gibt einen Pfad zu Ihrer eigenen Version von Tinymist an. Lassen Sie das Feld leer, um die integrierte Version zu verwenden. Bitte überprüfen Sie die Kompatibilität vor dem Wechsel. Ein Neustart ist erforderlich."
         },
         {
-            "id": "Check Update",
-            "message": "Check Update",
-            "translation": "Update prüfen"
-        },
-        {
-            "id": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
-            "message": "Check for updates on app startup. Please enable it to keep up to date for new features and bugfixes.",
-            "translation": "Beim App-Start nach Updates suchen. Bitte aktivieren Sie dies, um über neue Funktionen und Fehlerbehebungen auf dem Laufenden zu bleiben."
-        },
-        {
             "id": "General",
             "message": "General",
             "translation": "Allgemein"
@@ -2811,26 +2771,6 @@
             "id": "To learn more about TPIX, go to",
             "message": "To learn more about TPIX, go to",
             "translation": "Um mehr über TPIX zu erfahren, besuchen Sie"
-        },
-        {
-            "id": "Check new version",
-            "message": "Check new version",
-            "translation": "Neue Version prüfen"
-        },
-        {
-            "id": "Changelog",
-            "message": "Changelog",
-            "translation": "Änderungsprotokoll"
-        },
-        {
-            "id": "Release Time",
-            "message": "Release Time",
-            "translation": "Veröffentlichungszeit"
-        },
-        {
-            "id": "Go to download",
-            "message": "Go to download",
-            "translation": "Zum Download"
         },
         {
             "id": "About",

@@ -7,25 +7,25 @@ import (
 	"slices"
 	"sync/atomic"
 
+	"acribo/i18n"
+	"acribo/keymap"
+	"acribo/lsp"
+	"acribo/service"
+	"acribo/service/settings"
+	"acribo/ui/assistant"
+	"acribo/ui/dialog"
+	"acribo/ui/formula"
+	"acribo/ui/navpanel"
+	"acribo/ui/preview"
+	"acribo/ui/search"
+	st "acribo/ui/settings"
+	"acribo/ui/statusbar"
+	"acribo/utils"
+	"acribo/widgets"
+	"acribo/widgets/console"
+	"acribo/widgets/icons"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/lsp"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/ui/assistant"
-	"looz.ws/typstify/ui/dialog"
-	"looz.ws/typstify/ui/formula"
-	"looz.ws/typstify/ui/navpanel"
-	"looz.ws/typstify/ui/preview"
-	"looz.ws/typstify/ui/search"
-	st "looz.ws/typstify/ui/settings"
-	"looz.ws/typstify/ui/statusbar"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/console"
-	"looz.ws/typstify/widgets/icons"
 
 	"gioui.org/app"
 	"gioui.org/font"
@@ -206,7 +206,7 @@ func (hv *HomeView) Layout(gtx C, th *theme.Theme, deco *widget.Decorations, tit
 
 // updateTitle shows the file and the project in the title, to tell the windows apart.
 func (hv *HomeView) updateTitle() {
-	title := "Typstify"
+	title := "Acribo"
 	if project := hv.srv.CurrentProjectDir(); project != "" {
 		title = filepath.Base(project)
 	}

@@ -13,9 +13,9 @@ import (
 	"sync"
 	"time"
 
+	"acribo/utils"
 	"github.com/typstify/tpix-cli"
 	"github.com/typstify/tpix-cli/api"
-	"looz.ws/typstify/utils"
 )
 
 type BibliographyExportMeta struct {
@@ -54,18 +54,15 @@ func NewBibliographyService(workspacePath string, tpixClient *tpix.TpixSdk) *Bib
 }
 
 // saveLocked serializes managed bibliographies to json and writes them to
-// $projectDir/.typstify/bibliography.json. bs.mu must be held.
+// $projectDir/.acribo/bibliography.json. bs.mu must be held.
 func (bs *BibliographyService) saveLocked(bib Bibliographies) {
 	if bs.workspacePath == "" {
 		return
 	}
 
-	typstifyDir := filepath.Join(bs.workspacePath, ".typstify")
-	bibFile := filepath.Join(typstifyDir, "bibliography.json")
-
-	err := os.MkdirAll(typstifyDir, 0755)
+	bibFile, err := projectDataFile(bs.workspacePath, "bibliography.json")
 	if err != nil {
-		log.Printf("create .typstify directory failed: %v", err)
+		log.Printf("create .acribo directory failed: %v", err)
 		return
 	}
 
@@ -115,12 +112,9 @@ func (bs *BibliographyService) readBibliographies(projectDir string) Bibliograph
 		return nil
 	}
 
-	typstifyDir := filepath.Join(projectDir, ".typstify")
-	bibFile := filepath.Join(typstifyDir, "bibliography.json")
-
-	err := os.MkdirAll(typstifyDir, 0755)
+	bibFile, err := projectDataFile(projectDir, "bibliography.json")
 	if err != nil {
-		log.Printf("create .typstify directory failed: %v", err)
+		log.Printf("create .acribo directory failed: %v", err)
 		return nil
 	}
 

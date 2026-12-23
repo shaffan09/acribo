@@ -6,7 +6,7 @@ import (
 	"slices"
 	"sync"
 
-	"looz.ws/typstify/lsp/protocol"
+	"acribo/lsp/protocol"
 )
 
 type DocReader func() string

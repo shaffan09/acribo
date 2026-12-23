@@ -7,6 +7,10 @@ import (
 	"strings"
 	"time"
 
+	"acribo/agent"
+	"acribo/i18n"
+	"acribo/widgets"
+	"acribo/widgets/icons"
 	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/text"
@@ -16,10 +20,6 @@ import (
 	"github.com/oligo/gioview/theme"
 	gvwidget "github.com/oligo/gioview/widget"
 	"github.com/sahilm/fuzzy"
-	"looz.ws/typstify/agent"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
 )
 
 var searchIcon = icons.NewSvgIcon(icons.Search)

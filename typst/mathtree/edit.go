@@ -5,7 +5,7 @@ import (
 	"strings"
 	"unicode"
 
-	"looz.ws/typstify/typst/symbols"
+	"acribo/typst/symbols"
 )
 
 const maxUndo = 500

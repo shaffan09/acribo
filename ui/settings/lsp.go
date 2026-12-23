@@ -1,14 +1,14 @@
 package settings
 
 import (
+	"acribo/i18n"
+	"acribo/lsp"
+	"acribo/service/settings"
 	"gioui.org/layout"
 	"gioui.org/widget"
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/lsp"
-	"looz.ws/typstify/service/settings"
 )
 
 type LspSettingsView struct {

@@ -19,10 +19,10 @@ import (
 	"gioui.org/text"
 	"golang.org/x/image/math/fixed"
 
-	"looz.ws/typstify/typst/markup"
-	"looz.ws/typstify/typst/mathtree"
-	"looz.ws/typstify/typst/richdoc"
-	"looz.ws/typstify/ui/formula"
+	"acribo/typst/markup"
+	"acribo/typst/mathtree"
+	"acribo/typst/richdoc"
+	"acribo/ui/formula"
 )
 
 const codeFace = "Hack, monospace"

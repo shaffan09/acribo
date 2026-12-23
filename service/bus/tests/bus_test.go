@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"looz.ws/typstify/service/bus"
+	"acribo/service/bus"
 )
 
 func TestEmit(t *testing.T) {

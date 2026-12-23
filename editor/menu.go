@@ -4,6 +4,9 @@ import (
 	"io"
 	"strings"
 
+	"acribo/i18n"
+	"acribo/keymap"
+	"acribo/widgets"
 	"gioui.org/io/clipboard"
 	"gioui.org/io/key"
 	"gioui.org/layout"
@@ -13,9 +16,6 @@ import (
 	"github.com/oligo/gioview/menu"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gvcode"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/widgets"
 )
 
 func EditorMenuOptions(gtx C, editor *TextEditor) [][]menu.MenuOption {

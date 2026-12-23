@@ -13,7 +13,7 @@ import (
 
 	bolt "go.etcd.io/bbolt"
 
-	"looz.ws/typstify/utils"
+	"acribo/utils"
 )
 
 const (

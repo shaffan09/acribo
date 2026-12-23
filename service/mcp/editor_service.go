@@ -12,13 +12,13 @@ import (
 
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"looz.ws/typstify/agent"
-	"looz.ws/typstify/lsp"
-	"looz.ws/typstify/lsp/protocol"
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/typst"
-	"looz.ws/typstify/typst/export"
+	"acribo/agent"
+	"acribo/lsp"
+	"acribo/lsp/protocol"
+	"acribo/service/bus"
+	"acribo/service/settings"
+	"acribo/typst"
+	"acribo/typst/export"
 )
 
 var _ agent.McpToolProvider = (*EditorMcpService)(nil)

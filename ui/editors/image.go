@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"strings"
 
-	"looz.ws/typstify/ui/dialog"
+	"acribo/ui/dialog"
 )
 
 var imageExtensions = []string{".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".pdf"}

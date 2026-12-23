@@ -8,10 +8,10 @@ import (
 	"slices"
 	"strings"
 
+	"acribo/lsp/protocol"
 	"gioui.org/io/key"
 	"github.com/oligo/gvcode"
 	"github.com/sahilm/fuzzy"
-	"looz.ws/typstify/lsp/protocol"
 )
 
 type LspAutoCompletor struct {

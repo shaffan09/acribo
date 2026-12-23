@@ -6,6 +6,9 @@ import (
 	"sync"
 	"sync/atomic"
 
+	"acribo/i18n"
+	"acribo/service"
+	"acribo/widgets/icons"
 	"gioui.org/layout"
 	"gioui.org/text"
 	"gioui.org/unit"
@@ -15,9 +18,6 @@ import (
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 	gvwidget "github.com/oligo/gioview/widget"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/widgets/icons"
 )
 
 const (

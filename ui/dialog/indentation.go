@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strconv"
 
+	"acribo/i18n"
 	"gioui.org/layout"
 	"gioui.org/text"
 	"gioui.org/widget"
@@ -13,7 +14,6 @@ import (
 	"github.com/oligo/gioview/view"
 	gw "github.com/oligo/gioview/widget"
 	"github.com/oligo/gvcode"
-	"looz.ws/typstify/i18n"
 )
 
 var ChangeIndentationDialogViewID = view.NewViewID("ChangeIndentationDialogViewID")

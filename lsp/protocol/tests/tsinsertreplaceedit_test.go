@@ -8,8 +8,8 @@ import (
 	"encoding/json"
 	"testing"
 
+	"acribo/lsp/protocol"
 	"github.com/google/go-cmp/cmp"
-	"looz.ws/typstify/lsp/protocol"
 )
 
 func TestInsertReplaceEdit_UnmarshalJSON(t *testing.T) {

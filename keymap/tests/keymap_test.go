@@ -6,12 +6,12 @@ import (
 	"testing"
 	"time"
 
+	"acribo/keymap"
 	"gioui.org/io/event"
 	"gioui.org/io/input"
 	"gioui.org/io/key"
 	"gioui.org/layout"
 	"gioui.org/op"
-	"looz.ws/typstify/keymap"
 )
 
 func chord(t *testing.T, s string) keymap.Chord {

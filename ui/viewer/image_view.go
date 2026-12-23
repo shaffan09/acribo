@@ -6,12 +6,12 @@ import (
 	"path/filepath"
 	"strings"
 
+	"acribo/i18n"
 	"gioui.org/layout"
 	"gioui.org/unit"
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
-	"looz.ws/typstify/i18n"
 )
 
 type (

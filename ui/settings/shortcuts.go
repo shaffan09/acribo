@@ -20,10 +20,10 @@ import (
 	"github.com/oligo/gioview/theme"
 	gvwidget "github.com/oligo/gioview/widget"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
+	"acribo/i18n"
+	"acribo/keymap"
+	"acribo/widgets"
+	"acribo/widgets/icons"
 )
 
 var (

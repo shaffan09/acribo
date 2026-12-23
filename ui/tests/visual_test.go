@@ -11,18 +11,18 @@ import (
 	"time"
 	"unicode/utf8"
 
+	protocol "acribo/lsp/protocol"
 	"gioui.org/f32"
 	"gioui.org/io/key"
 	"gioui.org/io/pointer"
 	"github.com/oligo/gvcode"
-	protocol "looz.ws/typstify/lsp/protocol"
 
-	"looz.ws/typstify/editor"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/typst/richdoc"
-	"looz.ws/typstify/ui/editors"
-	"looz.ws/typstify/ui/visual"
+	"acribo/editor"
+	"acribo/keymap"
+	"acribo/service/settings"
+	"acribo/typst/richdoc"
+	"acribo/ui/editors"
+	"acribo/ui/visual"
 )
 
 func (a *appUI) visual() *visual.View {

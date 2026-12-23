@@ -23,9 +23,9 @@ import (
 	"github.com/oligo/gvcode/textstyle/syntax"
 	"github.com/sahilm/fuzzy"
 
-	"looz.ws/typstify/agent"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/widgets"
+	"acribo/agent"
+	"acribo/i18n"
+	"acribo/widgets"
 )
 
 type InputBox struct {

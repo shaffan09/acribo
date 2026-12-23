@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"sync"
 
+	"acribo/service/bus"
 	"github.com/fsnotify/fsnotify"
-	"looz.ws/typstify/service/bus"
 )
 
 type WorkspaceFileWatcher struct {

@@ -1,14 +1,14 @@
 package view
 
 import (
+	"acribo/i18n"
+	"acribo/widgets"
 	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/unit"
 	"gioui.org/widget/material"
 	"github.com/coder/acp-go-sdk"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/widgets"
 )
 
 // PermissionGrantPopup asks the user whether the agent may run a tool.

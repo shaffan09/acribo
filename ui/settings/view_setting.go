@@ -9,9 +9,9 @@ import (
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/widgets"
+	"acribo/i18n"
+	"acribo/service"
+	"acribo/widgets"
 )
 
 var (
@@ -159,7 +159,7 @@ func NewSettingsView(srv *service.ServiceFacade) *SettingsView {
 		TpixTab:      &TpixSettingsView{srv: srv},
 		AgentTab:     &AgentView{setting: srv.Settings().AcpAgent()},
 		GrammarTab:   &GrammarSettingsView{setting: srv.Settings().Grammar(), grammar: srv.Grammar()},
-		AboutTab:     &HelpView{updateCheck: &UpdateCheck{srv: srv}},
+		AboutTab:     &HelpView{},
 	}
 
 	return &SettingsView{

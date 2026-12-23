@@ -5,10 +5,10 @@ package preview
 import (
 	_ "embed"
 	"image"
+	"log"
 	"os"
 	"path/filepath"
 	"runtime"
-	"log"
 	"sync"
 
 	"gioui.org/f32"
@@ -50,10 +50,10 @@ func ensureWebView2UserDataFolder() {
 	candidates := []string{}
 
 	if cacheDir, err := os.UserCacheDir(); err == nil && cacheDir != "" {
-		candidates = append(candidates, filepath.Join(cacheDir, "Typstify", "WebView2"))
+		candidates = append(candidates, filepath.Join(cacheDir, "Acribo", "WebView2"))
 	}
 	candidates = append(candidates,
-		filepath.Join(os.TempDir(), "Typstify", "WebView2"),
+		filepath.Join(os.TempDir(), "Acribo", "WebView2"),
 		os.TempDir(),
 	)
 
@@ -108,7 +108,7 @@ func (wv *WebView) initialize(gtx layout.Context) {
 	if !wv.installed {
 		// Scripts are installed asynchronously, so navigate in the next frame.
 		wv.installed = true
-		gioplugins.Execute(gtx, giowebview.MessageReceiverCmd{View: &wv.tag, Tag: &wv.messageTag, Name: "typstifySync"})
+		gioplugins.Execute(gtx, giowebview.MessageReceiverCmd{View: &wv.tag, Tag: &wv.messageTag, Name: "acriboSync"})
 		gioplugins.Execute(gtx, giowebview.InstallJavascriptCmd{View: &wv.tag, Script: syncScript})
 		gtx.Execute(op.InvalidateCmd{})
 		return

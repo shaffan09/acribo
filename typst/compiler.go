@@ -268,7 +268,7 @@ func (t *Compiler) mkTempDir() {
 		return
 	}
 
-	tempDir, err := os.MkdirTemp("", "typstify-"+filepath.Base(t.workDir))
+	tempDir, err := os.MkdirTemp("", "acribo-"+filepath.Base(t.workDir))
 	if err != nil {
 		panic(err)
 	}

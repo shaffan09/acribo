@@ -1,21 +1,9 @@
 package navpanel
 
 import (
-	"log"
 	"os"
-	"sync"
 
-	"gioui.org/layout"
-	"gioui.org/text"
-	"gioui.org/unit"
-	"gioui.org/widget"
-	"gioui.org/widget/material"
-	"github.com/inkeliz/giohyperlink"
-	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/widgets"
-	appicons "looz.ws/typstify/widgets/icons"
+	appicons "acribo/widgets/icons"
 )
 
 var (
@@ -30,83 +18,6 @@ var (
 	variableIcon = appicons.NewSvgIcon(appicons.Variable)
 	classIcon    = appicons.NewSvgIcon(appicons.Package)
 )
-
-type UpdateTips struct {
-	srv           *service.ServiceFacade
-	once          sync.Once
-	latestVersion string
-	hide          bool
-	confirmBtn    widget.Clickable
-	cancelBtn     widget.Clickable
-}
-
-func (ut *UpdateTips) Layout(gtx C, th *theme.Theme) D {
-	if ut.srv.Settings().General().CheckUpdate != "true" || ut.hide {
-		return D{}
-	}
-
-	ut.once.Do(func() {
-		go func() {
-			releaseInfo := ut.srv.CheckUpdate()
-			if releaseInfo != nil {
-				ut.latestVersion = releaseInfo.AppVersion
-			}
-		}()
-	})
-
-	if ut.cancelBtn.Clicked(gtx) {
-		ut.hide = true
-	}
-	if ut.confirmBtn.Clicked(gtx) {
-		err := giohyperlink.Open("https://typstify.com/download")
-		if err != nil {
-			log.Printf("error: opening hyperlink: %v", err)
-		}
-		ut.hide = true
-	}
-
-	if ut.latestVersion == "" {
-		return D{}
-	}
-
-	return layout.UniformInset(unit.Dp(8)).Layout(gtx, func(gtx C) D {
-		return widget.Border{Width: unit.Dp(1), CornerRadius: unit.Dp(8), Color: widgets.LineColor(th)}.Layout(gtx, func(gtx C) D {
-			return layout.UniformInset(unit.Dp(12)).Layout(gtx, func(gtx C) D {
-				return layout.Flex{
-					Axis:      layout.Vertical,
-					Alignment: layout.Middle,
-				}.Layout(gtx,
-					layout.Rigid(func(gtx C) D {
-						return infoIcon.Layout(gtx, th.Fg, th.TextSize)
-					}),
-					layout.Rigid(layout.Spacer{Height: unit.Dp(4)}.Layout),
-					layout.Rigid(func(gtx C) D {
-						lb := material.Label(th.Theme, th.TextSize*0.8, i18n.Translate("A new version is avaliable: %s", ut.latestVersion))
-						lb.Alignment = text.Middle
-						return lb.Layout(gtx)
-					}),
-
-					layout.Rigid(layout.Spacer{Height: unit.Dp(8)}.Layout),
-					layout.Rigid(func(gtx C) D {
-						return layout.Flex{
-							Axis:    layout.Horizontal,
-							Spacing: layout.SpaceBetween,
-						}.Layout(gtx,
-							layout.Rigid(func(gtx C) D {
-								return widgets.ButtonStyle{Text: i18n.Translate("Later")}.Layout(gtx, th, &ut.cancelBtn)
-							}),
-							layout.Rigid(func(gtx C) D {
-								return widgets.ButtonStyle{Text: i18n.Translate("Download"), Primary: true}.Layout(gtx, th, &ut.confirmBtn)
-							}),
-						)
-
-					}),
-				)
-			})
-		})
-	})
-
-}
 
 func dirExists(path string) bool {
 	st, err := os.Stat(path)

@@ -13,19 +13,18 @@ import (
 	"sync/atomic"
 	"time"
 
+	"acribo/agent"
+	"acribo/keymap"
+	"acribo/lsp"
+	"acribo/service/bus"
+	"acribo/service/mcp"
+	"acribo/service/settings"
+	"acribo/typst"
+	"acribo/typst/pkg"
+	"acribo/widgets/console"
 	"github.com/coder/acp-go-sdk"
 	"github.com/oligo/gioview/explorer"
 	"github.com/oligo/gioview/view"
-	"looz.ws/typstify/agent"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/lsp"
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/service/mcp"
-	"looz.ws/typstify/service/net"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/typst"
-	"looz.ws/typstify/typst/pkg"
-	"looz.ws/typstify/widgets/console"
 )
 
 const (
@@ -176,10 +175,6 @@ func (s *ServiceFacade) Close(ctx context.Context) {
 	}
 	log.Println("service down")
 }
-
-// CheckUpdate returns the latest release if it is newer than the application. It is
-// requested only once.
-func (s *ServiceFacade) CheckUpdate() *net.ReleaseInfo { return s.app.update() }
 
 // OnShow sets the function which brings the window to the front, and opens a file or a
 // folder in it.
@@ -536,7 +531,7 @@ func (s *ServiceFacade) startAcpSessionManager(ctx context.Context) error {
 
 	mgr := agent.NewSessionManager(listMcpServer(server))
 
-	// Setting env ACP_DEBUG=1 will turn Typstify into ACP debug mode.
+	// Setting env ACP_DEBUG=1 will turn Acribo into ACP debug mode.
 	acpDebug := os.Getenv("ACP_DEBUG") == "1"
 	agentConfig := s.buildAgentConfig()
 

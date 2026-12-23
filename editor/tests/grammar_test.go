@@ -11,6 +11,10 @@ import (
 	"testing"
 	"time"
 
+	"acribo/editor"
+	"acribo/lsp"
+	"acribo/service/settings"
+	"acribo/typst"
 	"gioui.org/f32"
 	"gioui.org/font/gofont"
 	"gioui.org/io/input"
@@ -23,10 +27,6 @@ import (
 	"gioui.org/x/component"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gvcode"
-	"looz.ws/typstify/editor"
-	"looz.ws/typstify/lsp"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/typst"
 )
 
 // fakeGrammar reports every "bad" as an issue.

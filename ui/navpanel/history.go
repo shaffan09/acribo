@@ -5,12 +5,12 @@ import (
 	"path/filepath"
 	"time"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/ui/statusbar"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
+	"acribo/i18n"
+	"acribo/service"
+	"acribo/service/bus"
+	"acribo/ui/statusbar"
+	"acribo/widgets"
+	"acribo/widgets/icons"
 )
 
 var folderIcon = icons.NewSvgIcon(icons.Folder)

@@ -9,11 +9,11 @@ import (
 	"path/filepath"
 	"sync"
 
+	"acribo/service/settings"
 	tpix "github.com/typstify/tpix-cli"
 	"github.com/typstify/tpix-cli/api"
 	"github.com/typstify/tpix-cli/deps"
 	"github.com/typstify/tpix-cli/storage"
-	"looz.ws/typstify/service/settings"
 )
 
 type TypstPkg struct {

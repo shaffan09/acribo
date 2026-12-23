@@ -6,7 +6,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"looz.ws/typstify/typst/markup"
+	"acribo/typst/markup"
 )
 
 // writer creates the source code for items.

@@ -10,7 +10,7 @@ import (
 
 	"github.com/rivo/uniseg"
 
-	"looz.ws/typstify/typst/symbols"
+	"acribo/typst/symbols"
 )
 
 // shorthands are replaced by a single symbol. Longer ones are first.

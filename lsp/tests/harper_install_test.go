@@ -15,7 +15,7 @@ import (
 	"strconv"
 	"testing"
 
-	"looz.ws/typstify/lsp"
+	"acribo/lsp"
 )
 
 type archiveEntry struct{ name, content string }

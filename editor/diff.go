@@ -14,10 +14,10 @@ import (
 	"sync/atomic"
 	"time"
 
+	"acribo/utils"
 	"github.com/oligo/gvcode"
 	"github.com/oligo/gvcode/gutter/providers"
 	"github.com/rogpeppe/go-internal/diff"
-	"looz.ws/typstify/utils"
 )
 
 var (

@@ -5,6 +5,7 @@ import (
 	"image/color"
 	"strings"
 
+	"acribo/widgets"
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/op/clip"
@@ -16,7 +17,6 @@ import (
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 	"github.com/rogpeppe/go-internal/diff"
-	"looz.ws/typstify/widgets"
 )
 
 // diffView shows the changes of a file, with colored lines.

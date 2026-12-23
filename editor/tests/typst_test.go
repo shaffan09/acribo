@@ -4,13 +4,13 @@ import (
 	"image"
 	"testing"
 
+	"acribo/editor"
 	"gioui.org/io/key"
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/text"
 	"github.com/oligo/gvcode"
 	"github.com/oligo/gvcode/textstyle/syntax"
-	"looz.ws/typstify/editor"
 )
 
 func newMathDelimiters(t *testing.T, content string, caret int) *editor.MathDelimitersForTest {

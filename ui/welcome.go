@@ -3,6 +3,13 @@ package ui
 import (
 	"log"
 
+	"acribo/i18n"
+	"acribo/keymap"
+	"acribo/service"
+	"acribo/ui/navpanel"
+	"acribo/version"
+	"acribo/widgets"
+	"acribo/widgets/icons"
 	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/unit"
@@ -11,19 +18,9 @@ import (
 	"github.com/inkeliz/giohyperlink"
 	gvimg "github.com/oligo/gioview/image"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/ui/navpanel"
-	"looz.ws/typstify/version"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
 )
 
-const (
-	typstifyUrl = "https://typstify.com"
-	tpixUrl     = "https://tpix.typstify.com"
-)
+const tpixUrl = "https://tpix.typstify.com"
 
 var (
 	openFolderIcon    = icons.NewSvgIcon(icons.FolderOpen)
@@ -44,7 +41,7 @@ type WelcomeView struct {
 	list    widget.List
 	actions [6]widget.Clickable
 	recent  []widget.Clickable
-	links   [2]widget.Clickable
+	tpix    widget.Clickable
 }
 
 type welcomeAction struct {
@@ -74,12 +71,9 @@ func (vw *WelcomeView) welcomeActions() []welcomeAction {
 }
 
 func (vw *WelcomeView) Layout(gtx C, th *theme.Theme) D {
-	urls := [...]string{typstifyUrl, tpixUrl}
-	for i := range vw.links {
-		if vw.links[i].Clicked(gtx) {
-			if err := giohyperlink.Open(urls[i]); err != nil {
-				log.Printf("error: opening hyperlink: %v", err)
-			}
+	if vw.tpix.Clicked(gtx) {
+		if err := giohyperlink.Open(tpixUrl); err != nil {
+			log.Printf("error: opening hyperlink: %v", err)
 		}
 	}
 
@@ -142,9 +136,8 @@ func (vw *WelcomeView) layoutContent(gtx C, th *theme.Theme) D {
 	children = append(children,
 		layout.Rigid(layout.Spacer{Height: unit.Dp(24)}.Layout),
 		layout.Rigid(func(gtx C) D {
-			return layout.Flex{Gap: gtx.Dp(unit.Dp(8))}.Layout(gtx,
-				layout.Rigid(func(gtx C) D { return layoutLink(gtx, th, &vw.links[0], i18n.Translate("About Typstify")) }),
-				layout.Rigid(func(gtx C) D { return layoutLink(gtx, th, &vw.links[1], i18n.Translate("About TPIX")) }),
+			return layout.Flex{}.Layout(gtx,
+				layout.Rigid(func(gtx C) D { return layoutLink(gtx, th, &vw.tpix, i18n.Translate("About TPIX")) }),
 			)
 		}),
 	)
@@ -162,7 +155,7 @@ func (vw *WelcomeView) layoutTitle(gtx C, th *theme.Theme) D {
 		layout.Flexed(1, func(gtx C) D {
 			return layout.Flex{Axis: layout.Vertical, Gap: gtx.Dp(unit.Dp(2))}.Layout(gtx,
 				layout.Rigid(func(gtx C) D {
-					lb := material.Label(th.Theme, th.TextSize*1.7, i18n.Translate("Typstify"))
+					lb := material.Label(th.Theme, th.TextSize*1.7, i18n.Translate("Acribo"))
 					lb.Font.Weight = font.SemiBold
 					return lb.Layout(gtx)
 				}),

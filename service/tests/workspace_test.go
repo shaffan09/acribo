@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/service/bus"
+	"acribo/service"
+	"acribo/service/bus"
 )
 
 func newTestWorkspace(t *testing.T) *service.WorkspaceService {
@@ -151,5 +151,44 @@ func TestEntryFileRemovedFromDisk(t *testing.T) {
 	ws.SwitchWorkspace(projectDir)
 	if got := ws.EntryFile(); got != "" {
 		t.Fatalf("expected a deleted entry file to be ignored, got %q", got)
+	}
+}
+
+func TestLegacyProjectDataIsCopied(t *testing.T) {
+	projectDir := t.TempDir()
+	entryFile := writeTypFile(t, projectDir, "main.typ")
+	other := writeTypFile(t, projectDir, "other.typ")
+	legacyFile := filepath.Join(projectDir, ".typstify", "settings.json")
+	legacy := `{"preview_mode":"slide","entry_file":"main.typ"}`
+	if err := os.MkdirAll(filepath.Dir(legacyFile), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(legacyFile, []byte(legacy), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	ws := newTestWorkspace(t)
+	ws.SwitchWorkspace(projectDir)
+	if got := ws.EntryFile(); got != entryFile {
+		t.Fatalf("expected entry file %q, got %q", entryFile, got)
+	}
+	if got := ws.LoadWorkspaceSettings().PreviewMode; got != "slide" {
+		t.Fatalf("unexpected preview mode %q", got)
+	}
+
+	// Changes are stored in the new directory only, and are not overwritten by the old data.
+	if err := ws.SetEntryFile("other.typ"); err != nil {
+		t.Fatal(err)
+	}
+	ws = newTestWorkspace(t)
+	ws.SwitchWorkspace(projectDir)
+	if got := ws.EntryFile(); got != other {
+		t.Fatalf("expected entry file %q, got %q", other, got)
+	}
+	if data, err := os.ReadFile(legacyFile); err != nil || string(data) != legacy {
+		t.Fatalf("the old settings were changed: %s, %v", data, err)
+	}
+	if dirs, _ := filepath.Glob(filepath.Join(projectDir, ".acribo-*")); len(dirs) > 0 {
+		t.Fatalf("temporary directories are left: %v", dirs)
 	}
 }

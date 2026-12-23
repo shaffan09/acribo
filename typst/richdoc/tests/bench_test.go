@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"looz.ws/typstify/typst/richdoc"
+	"acribo/typst/richdoc"
 )
 
 // BenchmarkType types into the middle of a document with about 300 pages.

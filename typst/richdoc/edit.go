@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode"
 
-	"looz.ws/typstify/typst/markup"
+	"acribo/typst/markup"
 )
 
 // Edit is a change of the source code.

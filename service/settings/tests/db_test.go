@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"looz.ws/typstify/service/settings"
+	"acribo/service/settings"
 )
 
 func TestModelSave(t *testing.T) {
@@ -16,6 +16,7 @@ func TestModelSave(t *testing.T) {
 
 	t.Log("general: ", general)
 
+	general.RootDir = root
 	general.Language = "cn/zh"
 
 	err := general.Save()

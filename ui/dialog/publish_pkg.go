@@ -6,6 +6,11 @@ import (
 	"sync/atomic"
 	"time"
 
+	"acribo/i18n"
+	"acribo/service"
+	"acribo/service/bus"
+	"acribo/ui/statusbar"
+	"acribo/widgets"
 	"gioui.org/layout"
 	"gioui.org/text"
 	"gioui.org/unit"
@@ -14,11 +19,6 @@ import (
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/ui/statusbar"
-	"looz.ws/typstify/widgets"
 )
 
 type PublishPkgDialog struct {

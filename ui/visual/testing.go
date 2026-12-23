@@ -5,7 +5,7 @@ import (
 
 	"gioui.org/f32"
 
-	"looz.ws/typstify/typst/richdoc"
+	"acribo/typst/richdoc"
 )
 
 // DocForTest returns the displayed document.

@@ -12,8 +12,8 @@ import (
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/widgets"
+	"acribo/i18n"
+	"acribo/widgets"
 )
 
 var LinkDialogViewID = view.NewViewID("LinkDialogView")

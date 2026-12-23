@@ -16,14 +16,14 @@ import (
 	"testing"
 	"time"
 
+	"acribo/lsp"
+	"acribo/lsp/protocol"
+	"acribo/service/settings"
+	"acribo/utils"
 	"golang.org/x/exp/jsonrpc2"
-	"looz.ws/typstify/lsp"
-	"looz.ws/typstify/lsp/protocol"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/utils"
 )
 
-const fakeHarperEnv = "TYPSTIFY_FAKE_HARPER"
+const fakeHarperEnv = "ACRIBO_FAKE_HARPER"
 
 func TestMain(m *testing.M) {
 	if os.Getenv(fakeHarperEnv) != "" {
@@ -474,12 +474,12 @@ func TestParseGrammarIssues(t *testing.T) {
 	}
 }
 
-// TestRealHarper runs against the Harper executable set by TYPSTIFY_TEST_HARPER. Harper
+// TestRealHarper runs against the Harper executable set by ACRIBO_TEST_HARPER. Harper
 // keeps its dictionaries in the home directory, so HOME is changed for the test.
 func TestRealHarper(t *testing.T) {
-	exe := os.Getenv("TYPSTIFY_TEST_HARPER")
+	exe := os.Getenv("ACRIBO_TEST_HARPER")
 	if exe == "" {
-		t.Skip("TYPSTIFY_TEST_HARPER is not set")
+		t.Skip("ACRIBO_TEST_HARPER is not set")
 	}
 	home := t.TempDir()
 	t.Setenv("HOME", home)
@@ -556,7 +556,7 @@ func TestRealHarper(t *testing.T) {
 	// Dictionary and ignore commands apply to the unsaved text.
 	file := filepath.Join(dir, "b.typ")
 	os.WriteFile(file, []byte("Completely different content on disk.\n"), 0o644)
-	text := "The typstify and gvcoder tools. This is an test.\n"
+	text := "The acribo and gvcoder tools. This is an test.\n"
 	g.Open(file, 1, text)
 	waitResult(t, g, file, 1)
 	run := func(word string, kind lsp.GrammarActionKind) {
@@ -581,7 +581,7 @@ func TestRealHarper(t *testing.T) {
 		})
 	}
 	run("gvcoder", lsp.GrammarAddToWorkspaceDict)
-	run("typstify", lsp.GrammarAddToFileDict)
+	run("acribo", lsp.GrammarAddToFileDict)
 	run("an", lsp.GrammarIgnore)
 	if r := g.Result(file); len(r.Issues) != 0 {
 		t.Fatalf("unexpected issues: %+v", r.Issues)

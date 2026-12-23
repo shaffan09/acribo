@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"looz.ws/typstify/ui/preview"
+	"acribo/ui/preview"
 )
 
 // The caret is expected at the | in want. The position reported by Tinymist is the ^.

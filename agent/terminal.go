@@ -12,9 +12,9 @@ import (
 	"syscall"
 	"unicode/utf8"
 
+	"acribo/utils"
 	"github.com/coder/acp-go-sdk"
 	"github.com/google/uuid"
-	"looz.ws/typstify/utils"
 )
 
 type lockedWriter struct {

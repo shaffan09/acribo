@@ -10,7 +10,7 @@ import (
 )
 
 // fakeAgentEnv makes the test binary run as an agent.
-const fakeAgentEnv = "TYPSTIFY_FAKE_AGENT"
+const fakeAgentEnv = "ACRIBO_FAKE_AGENT"
 
 // fakeAgent answers every message with the same steps. The other methods are not used.
 type fakeAgent struct {

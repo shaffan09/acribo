@@ -6,7 +6,7 @@ import (
 	"gioui.org/io/key"
 	"github.com/oligo/gvcode"
 
-	"looz.ws/typstify/editor"
+	"acribo/editor"
 )
 
 func TestApplyEdit(t *testing.T) {

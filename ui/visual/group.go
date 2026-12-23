@@ -11,9 +11,9 @@ import (
 	"gioui.org/unit"
 	"github.com/oligo/gioview/theme"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/typst/markup"
-	"looz.ws/typstify/typst/richdoc"
+	"acribo/i18n"
+	"acribo/typst/markup"
+	"acribo/typst/richdoc"
 )
 
 // group is a block, or all blocks of an element. It is an item of the list.

@@ -3,12 +3,12 @@ package navpanel
 import (
 	"image"
 
+	"acribo/i18n"
+	"acribo/keymap"
+	"acribo/service"
+	"acribo/widgets"
+	"acribo/widgets/icons"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
 
 	"gioui.org/layout"
 	"gioui.org/op/clip"

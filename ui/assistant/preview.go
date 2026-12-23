@@ -7,11 +7,11 @@ import (
 	"os"
 	"path/filepath"
 
+	"acribo/lsp"
+	"acribo/service/bus"
+	"acribo/service/mcp"
+	"acribo/ui/preview"
 	"github.com/fsnotify/fsnotify"
-	"looz.ws/typstify/lsp"
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/service/mcp"
-	"looz.ws/typstify/ui/preview"
 )
 
 // documentPreview shows the preview of a file when the agent asks for it, and updates it

@@ -13,11 +13,11 @@ import (
 	"sync/atomic"
 	"time"
 
+	"acribo/service/bus"
+	"acribo/utils"
+	"acribo/widgets/filetree"
 	"github.com/fsnotify/fsnotify"
 	bolt "go.etcd.io/bbolt"
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/widgets/filetree"
 )
 
 type WorkspaceSettings struct {
@@ -262,7 +262,7 @@ func (rp *WorkspaceService) Close() {
 	}
 }
 
-// LoadWorkspaceSettings lookup settings.json in $projectDir/.typstify/settings.json
+// LoadWorkspaceSettings lookup settings.json in $projectDir/.acribo/settings.json
 // and deserialize the json to WorkspaceSettings
 // The settings file is tiny and read rarely, so it is read on every call
 // instead of being cached. Caching it would require invalidating the cache on
@@ -279,12 +279,9 @@ func (rp *WorkspaceService) loadWorkspaceSettingsForPath(projectDir string) Work
 		return WorkspaceSettings{}
 	}
 
-	typstifyDir := filepath.Join(projectDir, ".typstify")
-	settingsFile := filepath.Join(typstifyDir, "settings.json")
-
-	err := os.MkdirAll(typstifyDir, 0755)
+	settingsFile, err := projectDataFile(projectDir, "settings.json")
 	if err != nil {
-		log.Printf("create .typstify directory failed: %v", err)
+		log.Printf("create .acribo directory failed: %v", err)
 		return WorkspaceSettings{}
 	}
 
@@ -311,12 +308,9 @@ func (rp *WorkspaceService) saveWorkspaceSettingForPath(projectDir string, setti
 		return
 	}
 
-	typstifyDir := filepath.Join(projectDir, ".typstify")
-	settingsFile := filepath.Join(typstifyDir, "settings.json")
-
-	err := os.MkdirAll(typstifyDir, 0755)
+	settingsFile, err := projectDataFile(projectDir, "settings.json")
 	if err != nil {
-		log.Printf("create .typstify directory failed: %v", err)
+		log.Printf("create .acribo directory failed: %v", err)
 		return
 	}
 

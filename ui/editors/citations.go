@@ -12,9 +12,9 @@ import (
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/theme"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/ui/visual"
-	"looz.ws/typstify/widgets"
+	"acribo/i18n"
+	"acribo/ui/visual"
+	"acribo/widgets"
 )
 
 var (

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"looz.ws/typstify/typst/richdoc"
+	"acribo/typst/richdoc"
 )
 
 func moveRow(delta int) editFunc {

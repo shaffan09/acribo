@@ -14,7 +14,7 @@ import (
 	"gioui.org/op/paint"
 	"gioui.org/text"
 
-	"looz.ws/typstify/typst/mathtree"
+	"acribo/typst/mathtree"
 )
 
 // Style configures how a formula is displayed.

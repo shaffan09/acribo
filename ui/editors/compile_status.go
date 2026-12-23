@@ -3,13 +3,13 @@ package editors
 import (
 	"image/color"
 
+	"acribo/i18n"
+	"acribo/lsp"
+	appIcons "acribo/widgets/icons"
 	"gioui.org/layout"
 	"gioui.org/unit"
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/lsp"
-	appIcons "looz.ws/typstify/widgets/icons"
 )
 
 var compileErrorIcon = appIcons.NewSvgIcon(appIcons.CircleX)

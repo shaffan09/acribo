@@ -11,7 +11,7 @@ import (
 	"gioui.org/unit"
 	"github.com/oligo/gioview/theme"
 
-	"looz.ws/typstify/widgets"
+	"acribo/widgets"
 )
 
 // The tooltips of the narrow bar at the side of the window must not wrap.

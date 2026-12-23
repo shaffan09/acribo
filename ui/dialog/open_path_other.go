@@ -5,7 +5,7 @@ package dialog
 import (
 	"os"
 
-	"looz.ws/typstify/service"
+	"acribo/service"
 )
 
 // ChooseOpenPath lets the user select a file or a folder. It blocks, so it must be called in

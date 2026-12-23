@@ -8,7 +8,7 @@ import (
 
 	"gioui.org/io/key"
 
-	"looz.ws/typstify/editor"
+	"acribo/editor"
 )
 
 func TestAutoSaverSavesAfterInterval(t *testing.T) {

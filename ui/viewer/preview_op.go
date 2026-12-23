@@ -5,6 +5,7 @@ import (
 	"image"
 	"image/color"
 
+	"acribo/i18n"
 	"gioui.org/io/event"
 	"gioui.org/io/pointer"
 	"gioui.org/layout"
@@ -17,7 +18,6 @@ import (
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 	"golang.org/x/exp/shiny/materialdesign/icons"
-	"looz.ws/typstify/i18n"
 )
 
 type OpKind uint8

@@ -11,7 +11,7 @@ import (
 	"github.com/oligo/gvcode"
 	"github.com/oligo/gvcode/gutter/providers"
 
-	"looz.ws/typstify/lsp"
+	"acribo/lsp"
 )
 
 // This file exposes internals to the tests in the tests directory, which can access only

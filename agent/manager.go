@@ -14,9 +14,9 @@ import (
 	"sync"
 	"sync/atomic"
 
+	"acribo/utils"
+	"acribo/version"
 	"github.com/coder/acp-go-sdk"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/version"
 )
 
 var (
@@ -124,7 +124,7 @@ func (sm *SessionManager) Start(ctx context.Context, agentConfig AgentConfig, en
 	initResp, err := conn.Initialize(ctx, acp.InitializeRequest{
 		ProtocolVersion: acp.ProtocolVersionNumber,
 		ClientInfo: &acp.Implementation{
-			Name:    "Typstify",
+			Name:    "Acribo",
 			Version: version.BinVersion,
 		},
 		ClientCapabilities: acp.ClientCapabilities{

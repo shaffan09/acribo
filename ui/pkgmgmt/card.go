@@ -7,6 +7,8 @@ import (
 	"strings"
 	"time"
 
+	"acribo/i18n"
+	"acribo/typst/pkg"
 	"gioui.org/font"
 	"gioui.org/gesture"
 	"gioui.org/io/clipboard"
@@ -24,8 +26,6 @@ import (
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 	gvwiget "github.com/oligo/gioview/widget"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/typst/pkg"
 )
 
 type PkgCard struct {

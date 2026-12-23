@@ -7,7 +7,7 @@ import (
 	"strings"
 	"unicode"
 
-	"looz.ws/typstify/typst/markup"
+	"acribo/typst/markup"
 )
 
 var (

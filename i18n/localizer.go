@@ -3,9 +3,9 @@ package i18n
 import (
 	"errors"
 
+	_ "acribo/i18n/translations"
 	"golang.org/x/text/language"
 	"golang.org/x/text/message"
-	_ "looz.ws/typstify/i18n/translations"
 )
 
 // Define a Localizer type which stores the relevant locale ID (as used

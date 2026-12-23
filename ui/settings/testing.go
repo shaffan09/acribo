@@ -3,7 +3,7 @@ package settings
 import (
 	"github.com/oligo/gioview/view"
 
-	"looz.ws/typstify/keymap"
+	"acribo/keymap"
 )
 
 // This file exposes internals to the tests in the tests directory, which can access only

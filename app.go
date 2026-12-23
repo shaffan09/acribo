@@ -10,10 +10,10 @@ import (
 	"gioui.org/app"
 	//"github.com/pkg/profile"
 
-	"looz.ws/typstify/logger"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/ui"
-	"looz.ws/typstify/utils"
+	"acribo/logger"
+	"acribo/service"
+	"acribo/ui"
+	"acribo/utils"
 )
 
 func main() {

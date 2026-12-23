@@ -11,12 +11,12 @@ import (
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/theme"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/typst/markup"
-	"looz.ws/typstify/typst/richdoc"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
+	"acribo/i18n"
+	"acribo/keymap"
+	"acribo/typst/markup"
+	"acribo/typst/richdoc"
+	"acribo/widgets"
+	"acribo/widgets/icons"
 )
 
 var (

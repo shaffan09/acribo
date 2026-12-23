@@ -12,6 +12,12 @@ import (
 	"strings"
 	"time"
 
+	"acribo/i18n"
+	"acribo/keymap"
+	"acribo/utils"
+	"acribo/widgets"
+	"acribo/widgets/filetree"
+	"acribo/widgets/icons"
 	"gioui.org/font"
 	"gioui.org/io/event"
 	"gioui.org/io/key"
@@ -26,12 +32,6 @@ import (
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 	"github.com/sahilm/fuzzy"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/filetree"
-	"looz.ws/typstify/widgets/icons"
 )
 
 type (

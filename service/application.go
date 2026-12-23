@@ -6,16 +6,13 @@ import (
 	"path/filepath"
 	"slices"
 	"sync"
-	"time"
 
 	gvimage "github.com/oligo/gioview/image"
 
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/service/net"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/version"
+	"acribo/keymap"
+	"acribo/service/bus"
+	"acribo/service/settings"
+	"acribo/utils"
 )
 
 // Application is the state shared by all windows: the settings, the recent projects, and
@@ -25,7 +22,6 @@ type Application struct {
 	ctx      context.Context
 	settings *settings.Settings
 	store    *workspaceStore
-	update   func() *net.ReleaseInfo
 
 	mu       sync.Mutex
 	services []*ServiceFacade
@@ -37,9 +33,7 @@ type Application struct {
 
 func NewApplication(ctx context.Context) *Application {
 	eventbus := bus.NewEventBus(ctx, false)
-	app := newApplication(ctx, eventbus, settings.NewSettings(eventbus))
-	app.registerDevice()
-	return app
+	return newApplication(ctx, eventbus, settings.NewSettings(eventbus))
 }
 
 func newApplication(ctx context.Context, eventbus *bus.EventBus, st *settings.Settings) *Application {
@@ -49,7 +43,6 @@ func newApplication(ctx context.Context, eventbus *bus.EventBus, st *settings.Se
 		store:    newWorkspaceStore(st.General().RootDir),
 		projects: make(map[string]*ServiceFacade),
 	}
-	app.update = sync.OnceValue(app.checkUpdate)
 
 	// The settings can be changed in any window.
 	eventbus.Subscribe(app, "application.onSettingUpdate", bus.TopicSettingsUpdated, func(topic string, data interface{}) {
@@ -174,57 +167,4 @@ func (app *Application) newKeymap() *keymap.Keymap {
 		return shortcuts.Save()
 	})
 	return km
-}
-
-func (app *Application) registerDevice() {
-	api := net.NewRemote()
-	go func(dev settings.Device) {
-		req := &net.DeviceInfo{
-			DeviceID:   dev.ID,
-			Hostname:   dev.Hostname,
-			OS:         dev.OS,
-			Platform:   dev.Platform,
-			AppVersion: version.BinVersion,
-		}
-
-		tz, _ := time.Now().Zone()
-		req.Timezone = tz
-
-		err := api.RegisterDevice(req)
-		if err != nil {
-			log.Println("Register device failed: ", err)
-		}
-	}(app.settings.General().GetDeviceInfo())
-
-}
-
-func (app *Application) checkUpdate() *net.ReleaseInfo {
-	api := net.NewRemote()
-	device := app.settings.General().GetDeviceInfo()
-	release, err := api.CheckUpdate(&net.UpdateCheckReq{
-		DeviceID:       device.ID,
-		CurrentVersion: version.BinVersion,
-		UseBeta:        false,
-	})
-
-	if err != nil {
-		log.Println("check update failed: ", err)
-		return nil
-	}
-
-	latestVer := utils.ParseVersion(release.AppVersion)
-	currentVer := utils.ParseVersion(version.BinVersion)
-
-	if latestVer == nil {
-		return nil
-	}
-	if currentVer == nil {
-		return release
-	}
-
-	if currentVer.Compare(latestVer) < 0 {
-		return release
-	}
-
-	return nil
 }

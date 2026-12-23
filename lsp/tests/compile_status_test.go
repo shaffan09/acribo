@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"testing"
 
+	"acribo/lsp"
 	"golang.org/x/exp/jsonrpc2"
-	"looz.ws/typstify/lsp"
 )
 
 func sendCompileStatus(t *testing.T, c *lsp.Client, params string) {

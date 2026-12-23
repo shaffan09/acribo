@@ -1,9 +1,9 @@
 package assistant
 
 import (
+	"acribo/i18n"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
-	"looz.ws/typstify/i18n"
 )
 
 // AgentChatViewID identifies the tab of the assistant.

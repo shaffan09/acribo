@@ -18,11 +18,11 @@ import (
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/typst/mathtree"
-	"looz.ws/typstify/typst/symbols"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/widgets"
+	"acribo/i18n"
+	"acribo/typst/mathtree"
+	"acribo/typst/symbols"
+	"acribo/utils"
+	"acribo/widgets"
 )
 
 // structure is a button of the palette. Its preview is the source code itself, unless it is

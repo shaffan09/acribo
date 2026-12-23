@@ -4,7 +4,7 @@ import (
 	"math/rand/v2"
 	"testing"
 
-	"looz.ws/typstify/typst/mathtree"
+	"acribo/typst/mathtree"
 )
 
 // press edits a formula. Special keys are written as ← → ↑ ↓ ⇥ ⌫ ⌦ ↶ and ⏎.

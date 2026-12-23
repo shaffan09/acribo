@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/typst"
+	"acribo/service/settings"
+	"acribo/typst"
 )
 
 type CompileHelper struct {

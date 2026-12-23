@@ -1,6 +1,6 @@
 package formula
 
-import "looz.ws/typstify/typst/symbols"
+import "acribo/typst/symbols"
 
 // DialogForTest gives access to the content of the dialog.
 type DialogForTest struct{ *Dialog }

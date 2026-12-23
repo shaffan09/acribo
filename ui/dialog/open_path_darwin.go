@@ -49,7 +49,7 @@ import "C"
 import (
 	"unsafe"
 
-	"looz.ws/typstify/service"
+	"acribo/service"
 )
 
 // ChooseOpenPath lets the user select a file or a folder, starting in dir. It returns an

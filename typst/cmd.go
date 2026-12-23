@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"looz.ws/typstify/utils"
+	"acribo/utils"
 )
 
 var (

@@ -6,9 +6,9 @@ import (
 	"slices"
 	"testing"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/ui/search"
+	"acribo/i18n"
+	"acribo/keymap"
+	"acribo/ui/search"
 )
 
 func writeFiles(t *testing.T, files map[string]string) string {

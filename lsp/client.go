@@ -12,11 +12,11 @@ import (
 	"sync/atomic"
 	"time"
 
+	"acribo/lsp/protocol"
+	"acribo/service/settings"
+	"acribo/typst"
 	"github.com/pkg/errors"
 	"golang.org/x/exp/jsonrpc2"
-	"looz.ws/typstify/lsp/protocol"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/typst"
 )
 
 var (
@@ -236,7 +236,7 @@ func (c *Client) connectServer(ctx context.Context, initOpts map[string]any) err
 		XInitializeParams: protocol.XInitializeParams{
 			RootURI: protocol.URIFromPath(c.server.Workspace()),
 			ClientInfo: &protocol.ClientInfo{
-				Name: "Typstify",
+				Name: "Acribo",
 			},
 			Capabilities: protocol.ClientCapabilities{
 				TextDocument: protocol.TextDocumentClientCapabilities{

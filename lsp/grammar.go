@@ -17,10 +17,10 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"acribo/lsp/protocol"
+	"acribo/service/settings"
+	"acribo/utils"
 	"golang.org/x/exp/jsonrpc2"
-	"looz.ws/typstify/lsp/protocol"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/utils"
 )
 
 const (

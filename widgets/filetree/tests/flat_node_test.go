@@ -8,13 +8,13 @@ import (
 	"testing"
 	"time"
 
+	"acribo/fonts"
+	"acribo/widgets"
+	"acribo/widgets/filetree"
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/unit"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/fonts"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/filetree"
 )
 
 func testTheme() *theme.Theme {

@@ -7,6 +7,12 @@ import (
 	"strings"
 	"time"
 
+	"acribo/i18n"
+	"acribo/service"
+	"acribo/service/bus"
+	"acribo/typst"
+	"acribo/ui/statusbar"
+	"acribo/widgets/icons"
 	"gioui.org/layout"
 	"gioui.org/text"
 	"gioui.org/widget"
@@ -14,12 +20,6 @@ import (
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
 	gw "github.com/oligo/gioview/widget"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/typst"
-	"looz.ws/typstify/ui/statusbar"
-	"looz.ws/typstify/widgets/icons"
 )
 
 type ProjectKind string

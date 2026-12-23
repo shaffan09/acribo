@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"looz.ws/typstify/service/bus"
+	"acribo/service/bus"
 )
 
 type Settings struct {
@@ -23,12 +23,19 @@ type Settings struct {
 	shortcut *ShortcutSettings
 }
 
-// ConfigRoot returns the directory where the settings and app data are stored.
+const (
+	appDirName = "acribo"
+	// legacyAppDirName is the directory of Typstify, the application Acribo is based on.
+	legacyAppDirName = "typstify"
+)
+
+// ConfigRoot returns the directory where the settings and app data are stored. It is
+// created by NewSettings.
 func ConfigRoot() string {
-	return configRoot()
+	return filepath.Join(userConfigDir(), appDirName)
 }
 
-func configRoot() string {
+func userConfigDir() string {
 	path, err := os.UserConfigDir()
 	if err != nil {
 		log.Println("Cannot determine system config dir, use user home instead.", err)
@@ -36,19 +43,18 @@ func configRoot() string {
 			path = home
 		}
 	}
-
-	configPath := filepath.Join(path, "/typstify")
-
-	err = os.MkdirAll(configPath, 0700)
-	if err != nil {
-		log.Fatalln("init failed: ", err)
-	}
-
-	return configPath
+	return path
 }
 
 func NewSettings(bus *bus.EventBus) *Settings {
-	return newSettings(configRoot(), bus)
+	root := ConfigRoot()
+	if err := migrateAppData(filepath.Join(userConfigDir(), legacyAppDirName), root); err != nil {
+		log.Printf("copy the data of Typstify failed: %v", err)
+	}
+	if err := os.MkdirAll(root, 0700); err != nil {
+		log.Fatalln("init failed: ", err)
+	}
+	return newSettings(root, bus)
 }
 
 func newSettings(rootDir string, bus *bus.EventBus) *Settings {

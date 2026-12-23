@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"looz.ws/typstify/typst/markup"
+	"acribo/typst/markup"
 )
 
 const document = `#import "template.typ": *

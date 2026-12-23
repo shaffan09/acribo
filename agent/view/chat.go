@@ -10,6 +10,10 @@ import (
 	"strings"
 	"sync"
 
+	"acribo/agent"
+	"acribo/i18n"
+	"acribo/widgets"
+	"acribo/widgets/icons"
 	"gioui.org/font"
 	"gioui.org/io/key"
 	"gioui.org/layout"
@@ -20,10 +24,6 @@ import (
 	"gioui.org/widget/material"
 	"github.com/coder/acp-go-sdk"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/agent"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
 )
 
 type (

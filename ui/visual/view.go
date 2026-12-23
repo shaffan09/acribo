@@ -21,13 +21,13 @@ import (
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/theme"
 
-	"looz.ws/typstify/editor"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/typst/markup"
-	"looz.ws/typstify/typst/mathtree"
-	"looz.ws/typstify/typst/richdoc"
-	"looz.ws/typstify/ui/formula"
-	"looz.ws/typstify/utils"
+	"acribo/editor"
+	"acribo/keymap"
+	"acribo/typst/markup"
+	"acribo/typst/mathtree"
+	"acribo/typst/richdoc"
+	"acribo/ui/formula"
+	"acribo/utils"
 )
 
 type (

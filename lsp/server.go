@@ -8,9 +8,9 @@ import (
 	"sync"
 	"sync/atomic"
 
+	"acribo/utils"
 	"github.com/pkg/errors"
 	"golang.org/x/exp/jsonrpc2"
-	"looz.ws/typstify/utils"
 )
 
 // serverSpec describes how to launch a language server.

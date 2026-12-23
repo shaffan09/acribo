@@ -11,13 +11,13 @@ import (
 	"gioui.org/io/key"
 	"github.com/oligo/gioview/view"
 
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/lsp"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/ui/assistant"
-	"looz.ws/typstify/ui/editors"
-	"looz.ws/typstify/ui/search"
-	st "looz.ws/typstify/ui/settings"
+	"acribo/keymap"
+	"acribo/lsp"
+	"acribo/service/settings"
+	"acribo/ui/assistant"
+	"acribo/ui/editors"
+	"acribo/ui/search"
+	st "acribo/ui/settings"
 )
 
 var thesis = map[string]string{

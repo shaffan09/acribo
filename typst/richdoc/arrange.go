@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode"
 
-	"looz.ws/typstify/typst/markup"
+	"acribo/typst/markup"
 )
 
 // place is the row and the column of a cell.

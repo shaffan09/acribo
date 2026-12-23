@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
+	"acribo/editor"
 	"github.com/oligo/gvcode/gutter/providers"
 	"github.com/rogpeppe/go-internal/diff"
-	"looz.ws/typstify/editor"
 )
 
 // diffLines joins lines with newlines and appends a trailing newline.

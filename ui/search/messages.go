@@ -1,6 +1,6 @@
 package search
 
-import "looz.ws/typstify/i18n"
+import "acribo/i18n"
 
 // CommandTexts returns the translated categories and titles of all commands. They are
 // translated by variables elsewhere, so gotext finds them only here.

@@ -6,6 +6,8 @@ import (
 	"strings"
 	"sync"
 
+	"acribo/i18n"
+	"acribo/widgets"
 	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/unit"
@@ -13,8 +15,6 @@ import (
 	"gioui.org/widget/material"
 	"github.com/coder/acp-go-sdk"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/widgets"
 )
 
 type AuthFunction func(ctx context.Context, methodID string) error

@@ -3,8 +3,8 @@ package pkg
 import (
 	"io"
 
+	"acribo/service/settings"
 	"github.com/typstify/tpix-cli/api"
-	"looz.ws/typstify/service/settings"
 )
 
 type tpixCliReporter struct {

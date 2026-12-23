@@ -3,9 +3,13 @@ package settings
 import (
 	"context"
 	"fmt"
+	"image/color"
 	"strings"
 	"sync/atomic"
 
+	"acribo/i18n"
+	"acribo/lsp"
+	"acribo/service/settings"
 	"gioui.org/layout"
 	"gioui.org/text"
 	"gioui.org/unit"
@@ -14,9 +18,6 @@ import (
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 	gvwidget "github.com/oligo/gioview/widget"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/lsp"
-	"looz.ws/typstify/service/settings"
 )
 
 // GrammarSettingsView configures the grammar checker.
@@ -139,7 +140,7 @@ func (g *GrammarSettingsView) Layout(gtx C, th *theme.Theme) D {
 
 		layout.Rigid(func(gtx C) D {
 			return settingItem{}.Layout(gtx, th, i18n.Translate("Grammar Checker"),
-				i18n.Translate("Typstify uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded."),
+				i18n.Translate("Acribo uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded."),
 				func(gtx C) D { return g.layoutInstall(gtx, th) })
 		}),
 
@@ -235,4 +236,22 @@ func (g *GrammarSettingsView) layoutInstall(gtx C, th *theme.Theme) D {
 			return layoutErrorLabel(gtx, th, err)
 		}),
 	)
+}
+
+func layoutErrorLabel(gtx C, th *theme.Theme, err error) D {
+	if err != nil {
+		return layout.Inset{
+			Top:    unit.Dp(10),
+			Bottom: unit.Dp(10),
+			Left:   unit.Dp(15),
+			Right:  unit.Dp(15),
+		}.Layout(gtx, func(gtx C) D {
+			label := material.Label(th.Theme, th.TextSize*0.8, err.Error())
+			label.Color = color.NRGBA{R: 255, A: 255}
+			label.Alignment = text.Middle
+			return label.Layout(gtx)
+		})
+	} else {
+		return layout.Dimensions{}
+	}
 }

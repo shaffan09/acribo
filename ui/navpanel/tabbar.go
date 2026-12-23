@@ -4,11 +4,11 @@ import (
 	"image"
 	"path/filepath"
 
+	"acribo/widgets"
+	"acribo/widgets/filetree"
+	"acribo/widgets/icons"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/filetree"
-	"looz.ws/typstify/widgets/icons"
 
 	"gioui.org/gesture"
 	"gioui.org/io/event"

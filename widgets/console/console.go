@@ -1,6 +1,10 @@
 package console
 
 import (
+	"acribo/i18n"
+	"acribo/utils"
+	"acribo/widgets"
+	"acribo/widgets/icons"
 	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/unit"
@@ -11,10 +15,6 @@ import (
 	"github.com/oligo/gvcode"
 	"github.com/oligo/gvcode/color"
 	"github.com/oligo/gvcode/textstyle/syntax"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/widgets"
-	"looz.ws/typstify/widgets/icons"
 )
 
 type (

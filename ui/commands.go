@@ -4,16 +4,16 @@ import (
 	"log"
 	"slices"
 
+	"acribo/keymap"
+	"acribo/service/settings"
+	"acribo/ui/assistant"
+	"acribo/ui/dialog"
+	"acribo/ui/navpanel"
+	"acribo/ui/pkgmgmt"
+	"acribo/ui/search"
+	st "acribo/ui/settings"
 	"gioui.org/io/system"
 	"github.com/oligo/gioview/view"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/ui/assistant"
-	"looz.ws/typstify/ui/dialog"
-	"looz.ws/typstify/ui/navpanel"
-	"looz.ws/typstify/ui/pkgmgmt"
-	"looz.ws/typstify/ui/search"
-	st "looz.ws/typstify/ui/settings"
 )
 
 // Run executes a command of the global scope.

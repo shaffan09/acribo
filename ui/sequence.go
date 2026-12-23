@@ -7,7 +7,7 @@ import (
 	"gioui.org/io/key"
 	"gioui.org/op"
 
-	"looz.ws/typstify/keymap"
+	"acribo/keymap"
 )
 
 // keySequence takes the keyboard focus while the second key of a shortcut like Cmd+K F is

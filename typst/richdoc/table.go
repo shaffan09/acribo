@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"looz.ws/typstify/typst/markup"
+	"acribo/typst/markup"
 )
 
 // TableAt returns the table with a block, and the cell of the block. If it is the caption, the

@@ -15,15 +15,15 @@ type AgentRegistry struct {
 }
 
 type AgentEntry struct {
-	ID           string             `json:"id"`
-	Name         string             `json:"name"`
-	Version      string             `json:"version"`
-	Description  string             `json:"description"`
-	Repository   string             `json:"repository,omitempty"`
-	Website      string             `json:"website,omitempty"`
-	Authors      []string           `json:"authors"`
-	License      string             `json:"license"`
-	Icon         string             `json:"icon"`
+	ID           string            `json:"id"`
+	Name         string            `json:"name"`
+	Version      string            `json:"version"`
+	Description  string            `json:"description"`
+	Repository   string            `json:"repository,omitempty"`
+	Website      string            `json:"website,omitempty"`
+	Authors      []string          `json:"authors"`
+	License      string            `json:"license"`
+	Icon         string            `json:"icon"`
 	Distribution AgentDistribution `json:"distribution"`
 }
 
@@ -43,9 +43,9 @@ func (e AgentEntry) DistKind() string {
 
 // AgentDistribution is a one-of: exactly one of Npx, Uvx, or Binary is set.
 type AgentDistribution struct {
-	Npx    *PackageDistro            `json:"npx,omitempty"`
-	Uvx    *PackageDistro            `json:"uvx,omitempty"`
-	Binary map[string]*BinaryDistro  `json:"binary,omitempty"`
+	Npx    *PackageDistro           `json:"npx,omitempty"`
+	Uvx    *PackageDistro           `json:"uvx,omitempty"`
+	Binary map[string]*BinaryDistro `json:"binary,omitempty"`
 }
 
 // PackageDistro holds the fields for npx and uvx distributions.

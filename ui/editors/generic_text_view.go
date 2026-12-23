@@ -4,12 +4,12 @@ import (
 	"errors"
 	"path/filepath"
 
+	"acribo/editor"
+	"acribo/i18n"
+	"acribo/keymap"
+	"acribo/service"
 	"gioui.org/layout"
 	"gioui.org/op"
-	"looz.ws/typstify/editor"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/service"
 
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"

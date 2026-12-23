@@ -1,6 +1,9 @@
 package pkgmgmt
 
 import (
+	"acribo/i18n"
+	"acribo/typst/pkg"
+	appIcons "acribo/widgets/icons"
 	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/op"
@@ -9,9 +12,6 @@ import (
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/typst/pkg"
-	appIcons "looz.ws/typstify/widgets/icons"
 )
 
 var (

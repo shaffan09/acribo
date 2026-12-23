@@ -12,8 +12,8 @@ import (
 	"os"
 	"sync/atomic"
 
+	"acribo/utils"
 	_ "golang.org/x/image/webp"
-	"looz.ws/typstify/utils"
 
 	"gioui.org/op/paint"
 	xdraw "golang.org/x/image/draw"

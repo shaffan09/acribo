@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/service/settings"
+	"acribo/service/bus"
+	"acribo/service/settings"
 )
 
 // NewServiceForTest returns the services of a single window, see NewApplicationForTest.
@@ -26,7 +26,6 @@ func NewApplicationForTest(ctx context.Context, rootDir string) (*Application, e
 
 	general := st.General()
 	general.RootDir = rootDir
-	general.CheckUpdate = "false"
 	if err := general.Save(); err != nil {
 		return nil, err
 	}

@@ -4,12 +4,12 @@ import (
 	"errors"
 	"path/filepath"
 
+	"acribo/i18n"
+	"acribo/utils"
 	"gioui.org/text"
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/utils"
 )
 
 var OpenWithExternalAppDialogViewID = view.NewViewID("OpenWithExternalAppDialogViewID")

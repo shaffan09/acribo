@@ -5,13 +5,13 @@ import (
 	"path/filepath"
 	"strings"
 
+	"acribo/widgets"
+	appIcons "acribo/widgets/icons"
 	"gioui.org/layout"
 	"gioui.org/op/clip"
 	"gioui.org/unit"
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/widgets"
-	appIcons "looz.ws/typstify/widgets/icons"
 )
 
 var (

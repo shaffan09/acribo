@@ -7,8 +7,8 @@ import (
 	"os"
 	"time"
 
-	"looz.ws/typstify/lsp/protocol"
-	"looz.ws/typstify/utils"
+	"acribo/lsp/protocol"
+	"acribo/utils"
 )
 
 // This file exposes internals to the tests in the tests directory, which can access only

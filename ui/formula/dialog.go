@@ -23,12 +23,12 @@ import (
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/typst"
-	"looz.ws/typstify/typst/mathtree"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/widgets"
+	"acribo/i18n"
+	"acribo/keymap"
+	"acribo/typst"
+	"acribo/typst/mathtree"
+	"acribo/utils"
+	"acribo/widgets"
 )
 
 var DialogViewID = view.NewViewID("FormulaDialogView")

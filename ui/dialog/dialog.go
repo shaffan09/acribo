@@ -4,6 +4,7 @@ import (
 	"image/color"
 	"time"
 
+	"acribo/i18n"
 	"gioui.org/font"
 	"gioui.org/layout"
 	"gioui.org/op"
@@ -13,7 +14,6 @@ import (
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/theme"
 	"github.com/oligo/gioview/view"
-	"looz.ws/typstify/i18n"
 )
 
 const errorShowDuration = time.Second * 2

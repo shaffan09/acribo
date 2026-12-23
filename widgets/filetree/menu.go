@@ -8,14 +8,14 @@ import (
 	"runtime"
 	"strings"
 
+	"acribo/i18n"
+	"acribo/widgets/menu"
 	"gioui.org/io/clipboard"
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/explorer"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/widgets/menu"
 )
 
 func FileTreeMenuOptions(tree *TreeView) MenuOptionFunc {

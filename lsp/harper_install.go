@@ -18,8 +18,8 @@ import (
 	"strings"
 	"time"
 
-	"looz.ws/typstify/service/settings"
-	"looz.ws/typstify/utils"
+	"acribo/service/settings"
+	"acribo/utils"
 )
 
 const (

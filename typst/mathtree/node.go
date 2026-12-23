@@ -7,7 +7,7 @@ package mathtree
 import (
 	"slices"
 
-	"looz.ws/typstify/typst/symbols"
+	"acribo/typst/symbols"
 )
 
 // Kind is the type of a node.

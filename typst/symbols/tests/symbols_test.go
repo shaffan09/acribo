@@ -3,7 +3,7 @@ package tests
 import (
 	"testing"
 
-	"looz.ws/typstify/typst/symbols"
+	"acribo/typst/symbols"
 )
 
 func TestCategoriesExist(t *testing.T) {

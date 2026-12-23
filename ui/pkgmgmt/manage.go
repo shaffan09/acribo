@@ -17,14 +17,14 @@ import (
 	"github.com/typstify/tpix-cli/api"
 
 	// gvwiget "github.com/oligo/gioview/widget"
+	"acribo/i18n"
+	"acribo/service"
+	"acribo/service/bus"
+	"acribo/typst/pkg"
+	"acribo/ui/statusbar"
+	"acribo/utils"
+	"acribo/widgets"
 	"golang.org/x/exp/shiny/materialdesign/icons"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/service"
-	"looz.ws/typstify/service/bus"
-	"looz.ws/typstify/typst/pkg"
-	"looz.ws/typstify/ui/statusbar"
-	"looz.ws/typstify/utils"
-	"looz.ws/typstify/widgets"
 )
 
 type (

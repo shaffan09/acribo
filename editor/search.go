@@ -5,6 +5,8 @@ import (
 	"regexp"
 	"time"
 
+	"acribo/i18n"
+	"acribo/widgets/icons"
 	"gioui.org/io/event"
 	"gioui.org/io/key"
 	"gioui.org/layout"
@@ -20,8 +22,6 @@ import (
 	"github.com/oligo/gvcode"
 	"github.com/oligo/gvcode/color"
 	"github.com/oligo/gvcode/textstyle/decoration"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/widgets/icons"
 )
 
 var (

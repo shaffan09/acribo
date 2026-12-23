@@ -5,6 +5,9 @@ import (
 	"image"
 	"log"
 
+	"acribo/agent"
+	"acribo/i18n"
+	"acribo/widgets"
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/unit"
@@ -12,9 +15,6 @@ import (
 	"gioui.org/widget/material"
 	"github.com/coder/acp-go-sdk"
 	"github.com/oligo/gioview/theme"
-	"looz.ws/typstify/agent"
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/widgets"
 )
 
 // SessionConfigStyle shows a menu for each of the options of the agent, e.g. the model.

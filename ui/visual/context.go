@@ -13,10 +13,10 @@ import (
 	"gioui.org/unit"
 	"github.com/oligo/gioview/theme"
 
-	"looz.ws/typstify/i18n"
-	"looz.ws/typstify/keymap"
-	"looz.ws/typstify/typst/richdoc"
-	"looz.ws/typstify/widgets"
+	"acribo/i18n"
+	"acribo/keymap"
+	"acribo/typst/richdoc"
+	"acribo/widgets"
 )
 
 // contextMenu is displayed at the pointer.
