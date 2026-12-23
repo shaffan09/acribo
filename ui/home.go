@@ -15,6 +15,7 @@ import (
 	"looz.ws/typstify/service"
 	"looz.ws/typstify/service/settings"
 	"looz.ws/typstify/ui/assistant"
+	"looz.ws/typstify/ui/dialog"
 	"looz.ws/typstify/ui/formula"
 	"looz.ws/typstify/ui/navpanel"
 	"looz.ws/typstify/ui/preview"
@@ -70,6 +71,12 @@ type sourceNavigator interface {
 // focuser is implemented by views which can take the keyboard focus.
 type focuser interface {
 	Focus(gtx C)
+}
+
+// shortcutReplacer is implemented by views which use some global shortcuts for other commands
+// while they have the focus.
+type shortcutReplacer interface {
+	ReplacesShortcuts(gtx C) []keymap.Scope
 }
 
 // HomeView is the content of the window. The activity rail and the explorer are at one
@@ -231,7 +238,7 @@ func (hv *HomeView) layoutModals(gtx C, th *theme.Theme) {
 		if modal.IsClosed(gtx) {
 			// It is the top most view.
 			hv.FinishModalView()
-			if modal.ID() == formula.DialogViewID {
+			if id := modal.ID(); id == formula.DialogViewID || id == dialog.LinkDialogViewID {
 				hv.focusEditor = true
 			}
 			gtx.Execute(op.InvalidateCmd{})

@@ -25,6 +25,9 @@ type EditorListeners struct {
 	// Listener for editing the formula at an offset, or inserting one there. It is nil if
 	// the file has no formulas.
 	OnEditFormula func(offset int)
+
+	// Listener for switching to the visual editor and back. It is nil if there is none.
+	OnToggleVisual func()
 }
 
 // TextEditorOption defines options to configure various aspects of the editor.

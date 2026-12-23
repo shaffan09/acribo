@@ -23,6 +23,8 @@ type editorHeaderAction struct {
 	Shortcut  func() string
 	Icon      *appIcons.SvgIcon
 	OnClicked func(gtx C)
+	// Active reports whether a mode is switched on. It can be nil.
+	Active func() bool
 }
 
 type editorHeader struct {
@@ -123,6 +125,7 @@ func (eh *editorHeader) layoutActions(gtx C, th *theme.Theme) D {
 			}
 			return btn.Layout(gtx, th, widgets.IconButtonStyle{
 				Icon: action.Icon, Tip: action.Name, Shortcut: action.Shortcut(), TipSide: layout.W, Size: unit.Dp(22),
+				Active: action.Active != nil && action.Active(),
 			})
 		}))
 	}

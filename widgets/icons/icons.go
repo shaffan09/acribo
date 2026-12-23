@@ -220,6 +220,30 @@ var ChevronsDownUp []byte
 //go:embed lucide/rotate-ccw.svg
 var RotateCcw []byte
 
+//go:embed lucide/bold.svg
+var Bold []byte
+
+//go:embed lucide/italic.svg
+var Italic []byte
+
+//go:embed lucide/code.svg
+var Code []byte
+
+//go:embed lucide/link.svg
+var Link []byte
+
+//go:embed lucide/list-ordered.svg
+var ListOrdered []byte
+
+//go:embed lucide/undo-2.svg
+var Undo []byte
+
+//go:embed lucide/redo-2.svg
+var Redo []byte
+
+//go:embed lucide/pen-line.svg
+var PenLine []byte
+
 func newIcon(iconData []byte) *giosvg.Icon {
 	vector, err := giosvg.NewVector(iconData)
 	if err != nil {

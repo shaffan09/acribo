@@ -12,6 +12,7 @@ import (
 	"runtime"
 	"testing"
 	"time"
+	"unicode/utf8"
 
 	"gioui.org/f32"
 	"gioui.org/gpu/headless"
@@ -134,7 +135,11 @@ func (a *appUI) shortcut(id keymap.ID) {
 }
 
 func (a *appUI) typeText(text string) {
-	a.router.Queue(key.EditEvent{Range: a.router.EditorState().Selection.Range, Text: text})
+	// The window moves the caret behind the inserted text too.
+	at := a.router.EditorState().Selection.Range
+	caret := at.Start + utf8.RuneCountInString(text)
+	a.router.Queue(key.EditEvent{Range: at, Text: text})
+	a.router.Queue(key.SelectionEvent{Start: caret, End: caret})
 	a.frame()
 }
 

@@ -41,6 +41,12 @@ func (te *TypstEditor) editFormula(offset int) {
 		if text == string(old) {
 			return nil
 		}
+		if !ok && te.visualMode {
+			if !te.visual.InsertFormula(eq.Start, eq.End, text, result.Display) {
+				return errors.New(i18n.Translate("The document is read-only."))
+			}
+			return nil
+		}
 		if !te.srcEditor.ApplyEdit(eq.Start, eq.End, text, eq.Start+len([]rune(text))) {
 			return errors.New(i18n.Translate("The document is read-only."))
 		}

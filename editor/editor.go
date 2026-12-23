@@ -412,7 +412,9 @@ func (me *TextEditor) keymap() *keymap.Keymap {
 	return me.srv.Keymap()
 }
 
-// run executes a command of the editor scope.
+// Run executes a command of the editor scope.
+func (me *TextEditor) Run(gtx layout.Context, id keymap.ID) { me.run(gtx, id) }
+
 func (me *TextEditor) run(gtx layout.Context, id keymap.ID) {
 	switch id {
 	case keymap.Save:
@@ -432,6 +434,10 @@ func (me *TextEditor) run(gtx layout.Context, id keymap.ID) {
 	case keymap.InsertFormula:
 		caret, _ := me.state.Selection()
 		me.editFormula(caret)
+	case keymap.ToggleVisual:
+		if me.listeners.OnToggleVisual != nil {
+			me.listeners.OnToggleVisual()
+		}
 	}
 }
 

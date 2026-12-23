@@ -140,7 +140,9 @@ func TestTypedText(t *testing.T) {
 		want := strings.TrimRight(describe(docs[i]), " ")
 		got = strings.TrimRight(shorthands.Replace(got), " ")
 		// Typst joins spaces.
-		normalize := func(s string) string { return strings.Join(strings.FieldsFunc(s, func(r rune) bool { return r == ' ' }), " ") }
+		normalize := func(s string) string {
+			return strings.Join(strings.FieldsFunc(s, func(r rune) bool { return r == ' ' }), " ")
+		}
 		if normalize(got) != normalize(want) {
 			if failed++; failed <= 15 {
 				t.Errorf("%q is displayed as\n     %q\nwant %q", sources[i], got, want)

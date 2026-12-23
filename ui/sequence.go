@@ -36,7 +36,11 @@ func (hv *HomeView) runShortcuts(gtx C) {
 		return
 	}
 	if _, waiting := km.Waiting(); !waiting {
-		for _, id := range km.Pressed(gtx, keymap.Global, nil) {
+		var replacedBy []keymap.Scope
+		if vw, ok := hv.CurrentView().(shortcutReplacer); ok {
+			replacedBy = vw.ReplacesShortcuts(gtx)
+		}
+		for _, id := range km.Pressed(gtx, keymap.Global, nil, replacedBy...) {
 			run(id)
 		}
 		if _, waiting := km.Waiting(); waiting {

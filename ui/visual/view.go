@@ -1,0 +1,601 @@
+package visual
+
+import (
+	"image"
+	"math"
+	"strings"
+	"time"
+
+	"gioui.org/f32"
+	"gioui.org/gesture"
+	"gioui.org/io/event"
+	"gioui.org/io/key"
+	"gioui.org/io/pointer"
+	"gioui.org/io/semantic"
+	"gioui.org/layout"
+	"gioui.org/op"
+	"gioui.org/op/clip"
+	"gioui.org/op/paint"
+	"gioui.org/unit"
+	"gioui.org/widget"
+	"gioui.org/widget/material"
+	"github.com/oligo/gioview/theme"
+
+	"looz.ws/typstify/editor"
+	"looz.ws/typstify/keymap"
+	"looz.ws/typstify/typst/markup"
+	"looz.ws/typstify/typst/mathtree"
+	"looz.ws/typstify/typst/richdoc"
+	"looz.ws/typstify/ui/formula"
+	"looz.ws/typstify/utils"
+)
+
+type (
+	C = layout.Context
+	D = layout.Dimensions
+)
+
+// Host connects the view with the rest of the application.
+type Host struct {
+	Keymap *keymap.Keymap
+	// Run executes a command of the text editor.
+	Run func(gtx C, id keymap.ID)
+	// EditFormula edits the formula at an offset, or inserts a new one.
+	EditFormula func(offset int)
+	// EditLink asks for the address of a link.
+	EditLink func(url string, apply func(url string))
+	OpenLink func(url string)
+	// ShowSource shows the source code between two offsets.
+	ShowSource func(start, end int)
+	Invalidate func()
+}
+
+// View displays and edits the content of a text editor.
+type View struct {
+	editor *editor.TextEditor
+	host   Host
+	queue  utils.UIQueue
+
+	doc *richdoc.Doc
+	// revision of the editor for doc.
+	revision int
+	// numbers are the numbers of the items of numbered lists.
+	numbers []int
+	// caret and anchor are the last known offsets of the selection.
+	caret, anchor int
+	// reveal is set if the caret has to be made visible.
+	reveal bool
+	// pending is the style for the next typed text, if it was changed at the caret.
+	pending *typing
+	// goalX is the horizontal position while moving vertically, or negative.
+	goalX float32
+
+	shaper  shaper
+	layouts map[layoutKey]*blockLayout
+	old     map[layoutKey]*blockLayout
+	render  renderer
+	list    widget.List
+	tops    map[int]int // the positions of the visible blocks
+	left    int         // the position of the column
+	width   int
+	size    image.Point
+
+	click      gesture.Click
+	drag       gesture.Drag
+	dragging   bool
+	pressed    f32.Point
+	hover      f32.Point
+	focus      bool
+	blinkStart time.Time
+	ime        ime
+	reported   report
+	toolbar    toolbar
+}
+
+type typing struct {
+	style markup.Style
+	url   string
+}
+
+type layoutKey struct {
+	kind         richdoc.Kind
+	source       string
+	level        int
+	width        int
+	size         float32
+	face         string
+	hasImage     bool
+	afterHeading bool
+}
+
+// New returns a view for the text of an editor.
+func New(ed *editor.TextEditor, host Host) *View {
+	v := &View{editor: ed, host: host, revision: -1, goalX: -1, ime: ime{next: -1}}
+	v.list.Axis = layout.Vertical
+	v.queue.Invalidate = host.Invalidate
+	v.render.queue = &v.queue
+	return v
+}
+
+// Close stops all tasks in the background.
+func (v *View) Close() { v.render.close() }
+
+// Focus requests the keyboard focus.
+func (v *View) Focus() { v.focus = true }
+
+// Focused reports whether the view has the keyboard focus.
+func (v *View) Focused(gtx C) bool { return gtx.Focused(v) }
+
+// Reveal scrolls to the caret.
+func (v *View) Reveal() { v.reveal = true }
+
+// sync updates the document after the text or the selection was changed elsewhere.
+func (v *View) sync() {
+	if revision := v.editor.Revision(); revision != v.revision {
+		v.setDoc(richdoc.New([]rune(v.editor.Text())))
+	}
+	if caret, anchor := v.editor.Selection(); caret != v.caret || anchor != v.anchor {
+		v.caret, v.anchor = caret, anchor
+		v.reveal = true
+		v.pending = nil
+		v.goalX = -1
+	}
+}
+
+func (v *View) setDoc(doc *richdoc.Doc) {
+	v.doc, v.revision = doc, v.editor.Revision()
+	v.numbers = make([]int, len(doc.Blocks))
+	var counts []struct{ indent, number int }
+	for i, b := range doc.Blocks {
+		if !b.Kind.IsList() {
+			counts = nil
+			continue
+		}
+		for len(counts) > 0 && counts[len(counts)-1].indent > b.Indent {
+			counts = counts[:len(counts)-1]
+		}
+		if len(counts) == 0 || counts[len(counts)-1].indent < b.Indent {
+			counts = append(counts, struct{ indent, number int }{b.Indent, 0})
+		}
+		last := &counts[len(counts)-1]
+		if b.Kind == richdoc.Bullet {
+			last.number = 0
+			continue
+		}
+		last.number++
+		if number := parseNumber(b.Marker); number >= 0 {
+			last.number = number
+		}
+		v.numbers[i] = last.number
+	}
+}
+
+func parseNumber(marker string) int {
+	number := 0
+	for _, r := range strings.TrimSuffix(marker, ".") {
+		if r < '0' || r > '9' {
+			return -1
+		}
+		number = number*10 + int(r-'0')
+	}
+	return number
+}
+
+// apply executes an edit. The text is not changed if it is read-only.
+func (v *View) apply(edit richdoc.Edit, ok bool) bool {
+	if !ok {
+		return false
+	}
+	if edit.Changes() {
+		if !v.editor.ApplyEdit(edit.Start, edit.End, edit.Text, edit.Caret) {
+			return false
+		}
+		v.setDoc(edit.Doc)
+	}
+	v.pending = nil
+	v.goalX = -1
+	v.selectRange(edit.Caret, edit.Anchor)
+	return true
+}
+
+// selectRange moves the caret to an offset.
+func (v *View) selectRange(caret, anchor int) {
+	v.editor.SetSelection(caret, anchor)
+	v.caret, v.anchor = caret, anchor
+	v.reveal = true
+}
+
+func (v *View) moveTo(p richdoc.Pos, extend bool) {
+	caret := v.doc.Offset(p)
+	anchor := caret
+	if extend {
+		anchor = v.anchor
+	}
+	v.pending = nil
+	v.selectRange(caret, anchor)
+}
+
+// typingStyle returns the style of text which is typed at the caret.
+func (v *View) typingStyle() typing {
+	if v.pending != nil {
+		return *v.pending
+	}
+	offset := v.caret
+	if v.caret != v.anchor {
+		// The style of the replaced text is kept.
+		offset = min(v.caret, v.anchor)
+		if p := v.doc.PosAt(offset); v.doc.Blocks[p.Block].Kind.IsText() && p.Index < v.doc.Len(p.Block) {
+			it := v.doc.Items(p.Block)[p.Index]
+			return typing{it.Style, it.URL}
+		}
+	}
+	style, url := v.doc.StyleAt(offset)
+	return typing{style, url}
+}
+
+func (v *View) typeText(start, end int, text string) bool {
+	style := v.typingStyle()
+	return v.apply(v.doc.Type(start, end, text, style.style, style.url))
+}
+
+// hasStyle reports whether the selected text, or the next typed text, has a style.
+func (v *View) hasStyle(style markup.Style) bool {
+	if v.caret != v.anchor {
+		return v.doc.HasStyle(v.anchor, v.caret, style)
+	}
+	return v.typingStyle().style&style != 0
+}
+
+// toggleStyle changes the selected text, or the text which is typed next.
+func (v *View) toggleStyle(style markup.Style) {
+	if v.caret == v.anchor {
+		if v.editor.CanEdit() && v.doc.Blocks[v.doc.PosAt(v.caret).Block].Kind.IsText() {
+			next := v.typingStyle()
+			next.style ^= style
+			v.pending = &next
+		}
+		return
+	}
+	v.apply(v.doc.SetStyle(v.anchor, v.caret, style, !v.hasStyle(style), ""))
+}
+
+// setKind changes the type of the selected blocks, or back to a paragraph if they have it.
+func (v *View) setKind(kind richdoc.Kind, level int) {
+	from, to := v.doc.PosAt(min(v.caret, v.anchor)), v.doc.PosAt(max(v.caret, v.anchor))
+	same := true
+	for i := from.Block; i <= to.Block; i++ {
+		b := &v.doc.Blocks[i]
+		same = same && (b.Kind == kind && (kind != richdoc.Heading || b.Level == level) || !b.Kind.IsText())
+	}
+	if same {
+		kind = richdoc.Paragraph
+	}
+	v.apply(v.doc.SetKind(v.anchor, v.caret, kind, level))
+}
+
+func (v *View) editLink() {
+	if !v.editor.CanEdit() {
+		return
+	}
+	caret, anchor, url := v.caret, v.anchor, ""
+	if p := v.doc.PosAt(min(caret, anchor)); v.doc.Blocks[p.Block].Kind.IsText() {
+		// Without a selection the whole link at the caret is changed.
+		items := v.doc.Items(p.Block)
+		at := p.Index
+		if at == len(items) || items[at].Style&markup.Link == 0 {
+			at--
+		}
+		if at >= 0 && at < len(items) && items[at].Style&markup.Link != 0 {
+			url = items[at].URL
+			from, to := at, at+1
+			for from > 0 && items[from-1].Style&markup.Link != 0 && items[from-1].URL == url {
+				from--
+			}
+			for to < len(items) && items[to].Style&markup.Link != 0 && items[to].URL == url {
+				to++
+			}
+			if caret == anchor {
+				anchor, caret = items[from].Start, items[to-1].End
+			}
+		}
+	} else {
+		return
+	}
+	v.host.EditLink(url, func(url string) {
+		v.sync()
+		url = strings.NewReplacer(`\`, "%5C", `"`, "%22", "\n", "").Replace(strings.TrimSpace(url))
+		switch {
+		case max(caret, anchor) > len(v.doc.Src):
+			return // The file was changed in the meantime.
+		case caret != anchor:
+			v.apply(v.doc.SetStyle(anchor, caret, markup.Link, url != "", url))
+		case url != "":
+			style, _ := v.doc.StyleAt(caret)
+			v.apply(v.doc.Type(caret, caret, url, style|markup.Link, url))
+		}
+		v.focus = true
+	})
+}
+
+// InsertFormula replaces the selection between two offsets with a formula.
+func (v *View) InsertFormula(start, end int, source string, display bool) bool {
+	v.sync()
+	return v.apply(v.doc.InsertFormula(start, end, source, display))
+}
+
+func (v *View) undo() {
+	if v.editor.Undo() {
+		v.collapse()
+	}
+}
+
+func (v *View) redo() {
+	if v.editor.Redo() {
+		v.collapse()
+	}
+}
+
+// collapse removes the selection of the text editor after moving in the history.
+func (v *View) collapse() {
+	caret, anchor := v.editor.Selection()
+	v.sync()
+	v.selectRange(max(caret, anchor), max(caret, anchor))
+}
+
+// layoutBlock returns the layout of a block for the current width.
+func (v *View) layoutBlock(gtx C, th *theme.Theme, index int) *blockLayout {
+	b := &v.doc.Blocks[index]
+	key := layoutKey{
+		kind: b.Kind, source: v.doc.Source(index), level: b.Level, width: v.width, size: float32(gtx.Sp(th.TextSize * 1.15)), face: string(th.Face),
+		afterHeading: index > 0 && v.doc.Blocks[index-1].Kind == richdoc.Heading,
+	}
+	if b.Kind == richdoc.Math {
+		key.hasImage = v.formulaImage(th, key.source, b, key.size) != nil
+	}
+	if l, ok := v.layouts[key]; ok {
+		return l
+	}
+	l, ok := v.old[key]
+	if !ok {
+		l = v.newLayout(gtx, th, index, key)
+	}
+	if len(v.layouts) > 400 || v.layouts == nil {
+		v.old, v.layouts = v.layouts, make(map[layoutKey]*blockLayout)
+	}
+	v.layouts[key] = l
+	return l
+}
+
+var headingScale = []float32{1.7, 1.4, 1.2, 1.08}
+
+func (v *View) newLayout(gtx C, th *theme.Theme, index int, key layoutKey) *blockLayout {
+	b := &v.doc.Blocks[index]
+	dp := func(v unit.Dp) float32 { return float32(gtx.Dp(v)) }
+	l := &blockLayout{kind: b.Kind}
+	style := textStyle{face: th.Face, size: key.size, chip: key.size, width: float32(v.width)}
+	top, bottom := dp(5), dp(5)
+
+	switch b.Kind {
+	case richdoc.Math:
+		v.layoutFormula(gtx, th, l, index, key)
+		return l
+	case richdoc.Source:
+		pad := dp(10)
+		style.code, style.left = true, pad
+		style.width -= 2 * pad
+		l.cardTop = dp(6)
+		l.cardBottom = v.shaper.layoutText(l, codeItems(key.source), style, l.cardTop+dp(6)) + dp(6)
+		l.height = l.cardBottom + dp(6)
+		return l
+	case richdoc.Heading:
+		style.bold = true
+		style.size *= headingScale[min(b.Level, len(headingScale))-1]
+		top = dp(16)
+		if key.afterHeading {
+			top = dp(6)
+		}
+	case richdoc.Bullet, richdoc.Numbered:
+		indent := dp(26)
+		style.left = indent * float32(min(b.Level, 8))
+		style.width -= style.left
+		l.markerX = style.left - dp(8)
+		top, bottom = dp(2), dp(2)
+	}
+	l.height = v.shaper.layoutText(l, v.doc.Items(index), style, top) + bottom
+	return l
+}
+
+// codeItems returns an item for every rune, so that the positions are offsets in the code.
+func codeItems(source string) []richdoc.Item {
+	runes := []rune(source)
+	items := make([]richdoc.Item, len(runes))
+	for i, r := range runes {
+		items[i] = richdoc.Item{Kind: markup.Text, Text: string(r)}
+		if r == '\n' {
+			items[i].Kind = markup.LineBreak
+		}
+	}
+	return items
+}
+
+func (v *View) layoutFormula(gtx C, th *theme.Theme, l *blockLayout, index int, key layoutKey) {
+	b := &v.doc.Blocks[index]
+	pad := float32(gtx.Dp(unit.Dp(12)))
+	if key.hasImage {
+		l.image = v.formulaImage(th, key.source, b, key.size)
+		l.size = layout.FPt(l.image.Size())
+	} else {
+		row, err := mathtree.Parse(b.Equation.Source(v.doc.Src))
+		if err != nil || len(row.Nodes) == 0 {
+			style := textStyle{code: true, size: key.size, width: float32(v.width) - 2*pad, left: pad}
+			l.height = v.shaper.layoutText(l, []richdoc.Item{{Kind: markup.Call, Text: key.source}}, style, pad) + pad
+			return
+		}
+		l.formula = v.shaper.fonts.Layout(v.shaper.Shaper, row, formula.Style{Size: key.size * 1.15, Display: true})
+		l.size = layout.FPt(l.formula.Size())
+	}
+	l.origin = f32.Pt(max((float32(v.width)-l.size.X)/2, 0), pad)
+	l.height = l.size.Y + 2*pad
+}
+
+// formulaImage returns the output of Typst for a formula which is not completely supported.
+func (v *View) formulaImage(th *theme.Theme, source string, b *richdoc.Block, size float32) *paint.ImageOp {
+	row, err := mathtree.Parse(b.Equation.Source(v.doc.Src))
+	if err != nil || !hasOpaque(row) {
+		return nil
+	}
+	return v.render.image(renderKey{source: b.Equation.Source(v.doc.Src), size: size * 1.15, color: th.Fg})
+}
+
+func hasOpaque(row *mathtree.Row) bool {
+	for _, n := range row.Nodes {
+		if n.Kind == mathtree.Opaque {
+			return true
+		}
+		for _, slot := range n.Slots {
+			if slot != nil && hasOpaque(slot) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+const maxColumn = unit.Dp(760)
+
+// Layout displays the toolbar and the document. The text editor has to be prepared before.
+func (v *View) Layout(gtx C, th *theme.Theme) D {
+	v.queue.Run()
+	v.shaper.Shaper = th.Shaper
+	v.sync()
+	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+		layout.Rigid(func(gtx C) D { return v.layoutToolbar(gtx, th) }),
+		layout.Flexed(1, func(gtx C) D { return v.layoutDocument(gtx, th) }),
+	)
+}
+
+func (v *View) layoutDocument(gtx C, th *theme.Theme) D {
+	size := gtx.Constraints.Max
+	defer clip.Rect{Max: size}.Push(gtx.Ops).Pop()
+	margin := gtx.Dp(unit.Dp(28))
+	width := max(min(size.X-2*margin, gtx.Dp(maxColumn)), 40)
+	v.reveal = v.reveal || width != v.width
+	v.width, v.size, v.left = width, size, (size.X-width)/2
+
+	v.update(gtx, th)
+	v.sync()
+	if v.reveal {
+		v.reveal = false
+		v.scrollToCaret(gtx, th)
+	}
+
+	semantic.Editor.Add(gtx.Ops)
+	event.Op(gtx.Ops, v)
+	key.InputHintOp{Tag: v, Hint: key.HintText}.Add(gtx.Ops)
+	v.click.Add(gtx.Ops)
+	v.drag.Add(gtx.Ops)
+	v.setCursor(gtx, th)
+
+	focused := gtx.Focused(v)
+	v.tops = make(map[int]int)
+	from, to := v.doc.PosAt(min(v.caret, v.anchor)), v.doc.PosAt(max(v.caret, v.anchor))
+	material.List(th.Theme, &v.list).Layout(gtx, len(v.doc.Blocks)+1, func(gtx C, i int) D {
+		if i == len(v.doc.Blocks) {
+			return D{Size: image.Pt(size.X, size.Y/3)} // Space to scroll the end up.
+		}
+		l := v.layoutBlock(gtx, th, i)
+		top := 0
+		if i == 0 {
+			top = gtx.Dp(unit.Dp(20))
+		}
+		v.tops[i] = top
+		stack := op.Offset(image.Pt(v.left, top)).Push(gtx.Ops)
+		v.paintBlock(gtx, th, l, i, from, to, focused)
+		stack.Pop()
+		return D{Size: image.Pt(size.X, int(math.Ceil(float64(l.height)))+top)}
+	})
+	v.placeBlocks(gtx, th)
+	if focused {
+		v.reportInput(gtx, th)
+	}
+	return D{Size: size}
+}
+
+// placeBlocks calculates the positions of the visible blocks after they were laid out.
+func (v *View) placeBlocks(gtx C, th *theme.Theme) {
+	y := -v.list.Position.Offset
+	tops := make(map[int]int)
+	for i := v.list.Position.First; i < len(v.doc.Blocks) && i <= v.list.Position.First+v.list.Position.Count; i++ {
+		y += v.tops[i]
+		tops[i] = y
+		y += int(math.Ceil(float64(v.layoutBlock(gtx, th, i).height)))
+	}
+	v.tops = tops
+}
+
+// scrollToCaret makes the line with the caret visible.
+func (v *View) scrollToCaret(gtx C, th *theme.Theme) {
+	at := v.doc.PosAt(v.caret)
+	l, _ := v.layoutBlock(gtx, th, at.Block).caret(at.Index)
+	top, bottom := int(l.y-l.ascent), int(l.y+l.descent)
+	margin := gtx.Dp(unit.Dp(8))
+	pos := &v.list.Position
+
+	y, near := 0, at.Block >= pos.First && at.Block-pos.First < 100
+	if near {
+		y = -pos.Offset
+		for i := pos.First; i < at.Block; i++ {
+			y += int(math.Ceil(float64(v.layoutBlock(gtx, th, i).height)))
+		}
+		if pos.First == 0 {
+			y += gtx.Dp(unit.Dp(20))
+		}
+	}
+	switch {
+	case !near || y+top > 2*v.size.Y || y+bottom < 0:
+		// Show the text around it too.
+		*pos = layout.Position{BeforeEnd: true, First: at.Block, Offset: top - v.size.Y/3}
+	case y+top < margin:
+		pos.Offset += y + top - margin
+	case y+bottom > v.size.Y-margin:
+		pos.Offset += y + bottom - v.size.Y + margin
+	}
+}
+
+// hit returns the block at a point of the view, and the point in it.
+func (v *View) hit(p f32.Point) (block int, at f32.Point) {
+	block = -1
+	for i, top := range v.tops {
+		if float32(top) <= p.Y && (block < 0 || i > block) {
+			block = i
+		}
+	}
+	if block < 0 {
+		block = min(v.list.Position.First, len(v.doc.Blocks)-1)
+	}
+	return block, p.Sub(f32.Pt(float32(v.left), float32(v.tops[block])))
+}
+
+// formulaAt returns the offset of the formula at a point.
+func (v *View) formulaAt(gtx C, th *theme.Theme, p f32.Point) (offset int, ok bool) {
+	block, at := v.hit(p)
+	l := v.layoutBlock(gtx, th, block)
+	if l.kind == richdoc.Math {
+		inside := len(l.lines) > 0 || at.X >= l.origin.X && at.X <= l.origin.X+l.size.X
+		return v.doc.Blocks[block].Equation.Start + 1, inside && at.Y >= 0 && at.Y <= l.height
+	}
+	if piece, ok := l.pieceAt(at); ok && piece.kind == markup.InlineMath && l.kind.IsText() {
+		return v.doc.Items(block)[piece.from].Start + 1, true
+	}
+	return 0, false
+}
+
+func (v *View) setCursor(gtx C, th *theme.Theme) {
+	cursor := pointer.CursorText
+	if len(v.tops) > 0 {
+		if _, ok := v.formulaAt(gtx, th, v.hover); ok {
+			cursor = pointer.CursorPointer
+		}
+	}
+	cursor.Add(gtx.Ops)
+}

@@ -10,6 +10,12 @@ const (
 	PlaceTab = "tab"
 )
 
+// Modes of the editor for Typst files.
+const (
+	SourceMode = "source"
+	VisualMode = "visual"
+)
+
 // LayoutSettings are the positions and sizes of the panels in the main window. The switch
 // is saved as "true" or "false", as a zero value is replaced by the default when loading.
 type LayoutSettings struct {
@@ -20,6 +26,8 @@ type LayoutSettings struct {
 	HideSidebar    string  `key:"hideSidebar" json:"hideSidebar"`
 	AssistantPlace string  `key:"assistantPlace" json:"assistantPlace"`
 	AssistantWidth float32 `key:"assistantWidth" json:"assistantWidth"` // in dp
+	// EditorMode is the mode for newly opened files, which is the one used last.
+	EditorMode string `key:"editorMode" json:"editorMode"`
 }
 
 var defaultLayoutSettings = &LayoutSettings{
@@ -28,6 +36,7 @@ var defaultLayoutSettings = &LayoutSettings{
 	HideSidebar:    "false",
 	AssistantPlace: PlaceRight,
 	AssistantWidth: 380,
+	EditorMode:     SourceMode,
 }
 
 func (l *LayoutSettings) Load() error { return l.load(l, defaultLayoutSettings) }
@@ -46,6 +55,9 @@ func (l *LayoutSettings) Validate() error {
 	}
 	if !slices.Contains([]string{PlaceLeft, PlaceRight, PlaceTab}, l.AssistantPlace) {
 		l.AssistantPlace = defaultLayoutSettings.AssistantPlace
+	}
+	if !slices.Contains([]string{SourceMode, VisualMode}, l.EditorMode) {
+		l.EditorMode = defaultLayoutSettings.EditorMode
 	}
 	return nil
 }

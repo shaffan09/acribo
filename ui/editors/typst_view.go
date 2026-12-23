@@ -21,8 +21,11 @@ import (
 	lspProtocol "looz.ws/typstify/lsp/protocol"
 	"looz.ws/typstify/service"
 	"looz.ws/typstify/service/mcp"
+	"looz.ws/typstify/service/settings"
+	"looz.ws/typstify/ui/dialog"
 	uipreview "looz.ws/typstify/ui/preview"
 	"looz.ws/typstify/ui/viewer"
+	"looz.ws/typstify/ui/visual"
 	"looz.ws/typstify/utils"
 	appIcons "looz.ws/typstify/widgets/icons"
 
@@ -39,6 +42,7 @@ var (
 	TypstEditorViewID = view.NewViewID("TypstEditor")
 	searchIcon        = appIcons.NewSvgIcon(appIcons.Search)
 	formulaIcon       = appIcons.NewSvgIcon(appIcons.SquareFunction)
+	visualIcon        = appIcons.NewSvgIcon(appIcons.PenLine)
 )
 
 // caretContextSize is the number of characters around the caret which are used to find
@@ -47,8 +51,13 @@ const caretContextSize = 200
 
 type TypstEditor struct {
 	*view.BaseView
-	srv        *service.ServiceFacade
-	srcEditor  *editor.TextEditor
+	srv       *service.ServiceFacade
+	srcEditor *editor.TextEditor
+	// visual displays the text of srcEditor in the visual mode.
+	visual     *visual.View
+	visualMode bool
+	focus      bool
+	findSource bool // show the search bar in the source mode
 	targetFile string
 	header     *editorHeader
 	lspReady   bool
@@ -149,7 +158,8 @@ func (te *TypstEditor) handleGoTo(gtx C) {
 	line, col := te.pendingGoTo(te.srcEditor.Text())
 	te.pendingGoTo = nil
 	te.srcEditor.RevealLine(line, col)
-	te.srcEditor.Focus(gtx)
+	te.visual.Reveal()
+	te.Focus(gtx)
 	te.lastCaretPos = gvcode.Position{Line: line, Column: col}
 }
 
@@ -190,9 +200,20 @@ func (te *TypstEditor) setupEditor(path string) error {
 			OnTextChange: func() {
 				te.symbolsDirty.Store(true)
 			},
-			OnEditFormula: te.editFormula,
+			OnEditFormula:  te.editFormula,
+			OnToggleVisual: te.toggleVisual,
 		}),
 	)
+	te.visual = visual.New(srcEditor, visual.Host{
+		Keymap:      te.srv.Keymap(),
+		Run:         te.runInVisual,
+		EditFormula: te.editFormula,
+		EditLink:    func(url string, apply func(string)) { te.srv.RequestSwitch(dialog.LinkIntent(url, apply)) },
+		OpenLink:    func(url string) { te.openLink(url, false) },
+		ShowSource:  te.showSource,
+		Invalidate:  te.srv.RefreshWindow,
+	})
+	te.visualMode = te.srv.Settings().Layout().EditorMode == settings.VisualMode
 
 	return nil
 }
@@ -218,6 +239,13 @@ func (te *TypstEditor) setupLsp(gtx layout.Context) {
 func (te *TypstEditor) headerActions() []editorHeaderAction {
 	return []editorHeaderAction{
 		{
+			Name:      i18n.Translate("Visual Editor"),
+			Shortcut:  func() string { return te.srv.Keymap().Label(keymap.ToggleVisual) },
+			Icon:      visualIcon,
+			Active:    func() bool { return te.visualMode },
+			OnClicked: func(gtx C) { te.toggleVisual() },
+		},
+		{
 			Name:     i18n.Translate("Insert or Edit Formula"),
 			Shortcut: func() string { return te.srv.Keymap().Label(keymap.InsertFormula) },
 			Icon:     formulaIcon,
@@ -233,15 +261,65 @@ func (te *TypstEditor) headerActions() []editorHeaderAction {
 			Shortcut: func() string { return te.srv.Keymap().Label(keymap.Find) },
 			Icon:     searchIcon,
 			OnClicked: func(gtx C) {
+				if te.visualMode {
+					te.runInVisual(gtx, keymap.Find)
+					return
+				}
 				te.srcEditor.ToggleSearchBar(gtx)
 			},
 		},
 	}
 }
 
+// toggleVisual switches between the source code and the visual editor. The position of the
+// caret is kept.
+func (te *TypstEditor) toggleVisual() {
+	te.visualMode = !te.visualMode
+	te.focus = true
+	te.visual.Reveal()
+	te.srv.RefreshWindow()
+
+	layout := te.srv.Settings().Layout()
+	layout.EditorMode = settings.SourceMode
+	if te.visualMode {
+		layout.EditorMode = settings.VisualMode
+	}
+	if err := layout.Save(); err != nil {
+		log.Println("save editor mode failed: ", err)
+	}
+}
+
+// runInVisual executes a command of the text editor in the visual mode.
+func (te *TypstEditor) runInVisual(gtx C, id keymap.ID) {
+	switch id {
+	case keymap.Find:
+		te.visualMode, te.findSource = false, true
+		te.srv.RefreshWindow()
+	case keymap.QuickFix, keymap.Suggest, keymap.ToggleWrap:
+		// They are only available for the source code.
+	default:
+		te.srcEditor.Run(gtx, id)
+	}
+}
+
+// showSource switches to the source code and selects a part of it.
+func (te *TypstEditor) showSource(start, end int) {
+	te.visualMode, te.focus = false, true
+	te.srcEditor.SetSelection(end, start)
+	te.srv.RefreshWindow()
+}
+
 func (te *TypstEditor) update(gtx C) {
 	te.setupLsp(gtx)
 	te.handleGoTo(gtx)
+	if te.focus {
+		te.focus = false
+		te.Focus(gtx)
+	}
+	if te.findSource {
+		te.findSource = false
+		te.srcEditor.Run(gtx, keymap.Find)
+	}
 }
 
 func (te *TypstEditor) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
@@ -255,12 +333,33 @@ func (te *TypstEditor) Layout(gtx layout.Context, th *theme.Theme) layout.Dimens
 
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
 		layout.Rigid(func(gtx C) D { return te.header.Layout(gtx, th) }),
-		layout.Flexed(1, func(gtx C) D { return te.srcEditor.Layout(gtx, th, te.srv.Settings().Editor()) }),
+		layout.Flexed(1, func(gtx C) D {
+			if !te.visualMode {
+				return te.srcEditor.Layout(gtx, th, te.srv.Settings().Editor())
+			}
+			te.srcEditor.Prepare(gtx, th, te.srv.Settings().Editor())
+			return te.visual.Layout(gtx, th)
+		}),
 	)
 }
 
 // Focus moves the keyboard focus to the text.
-func (te *TypstEditor) Focus(gtx C) { te.srcEditor.Focus(gtx) }
+func (te *TypstEditor) Focus(gtx C) {
+	if te.visualMode {
+		te.visual.Focus()
+		gtx.Execute(op.InvalidateCmd{})
+		return
+	}
+	te.srcEditor.Focus(gtx)
+}
+
+// ReplacesShortcuts returns the commands which replace global ones with the same shortcut.
+func (te *TypstEditor) ReplacesShortcuts(gtx C) []keymap.Scope {
+	if te.visualMode && te.visual.Focused(gtx) {
+		return []keymap.Scope{keymap.Visual}
+	}
+	return nil
+}
 
 // SetPreviewer implements the previewable interface, to synchronize the
 // preview with the caret.
@@ -339,6 +438,7 @@ func (te *TypstEditor) OnFinish() {
 	te.BaseView.OnFinish()
 	if te.srcEditor != nil {
 		te.srcEditor.Close()
+		te.visual.Close()
 	}
 }
 

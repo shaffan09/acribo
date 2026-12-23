@@ -124,22 +124,29 @@ func (km *Keymap) IsCustomized(id ID) bool {
 	return ok
 }
 
-// Conflicts returns the other commands which are bound to the chord. Two commands never
-// share a chord, as a global shortcut is active in the editor too.
+// overlap reports whether two commands can't share a chord. A global shortcut is active in the
+// editor too, but the visual editor replaces it.
+func overlap(a, b Scope) bool {
+	return !(a == Visual && b == Global || a == Global && b == Visual)
+}
+
+// Conflicts returns the other commands which can't be bound to the chord too.
 func (km *Keymap) Conflicts(id ID, chord Chord) []Command {
+	target, _ := Lookup(id)
 	km.mu.RLock()
 	defer km.mu.RUnlock()
 
 	var conflicts []Command
 	for _, cmd := range commands {
-		if cmd.ID != id && slices.Contains(km.bindings[cmd.ID], chord) {
+		if cmd.ID != id && overlap(cmd.Scope, target.Scope) && slices.Contains(km.bindings[cmd.ID], chord) {
 			conflicts = append(conflicts, cmd)
 		}
 	}
 	return conflicts
 }
 
-// Bind replaces the shortcuts of a command, and removes them from all other commands.
+// Bind replaces the shortcuts of a command, and removes them from all other commands which
+// can't share them.
 func (km *Keymap) Bind(id ID, chords ...Chord) error {
 	for _, chord := range chords {
 		if err := chord.Validate(); err != nil {
@@ -154,10 +161,14 @@ func (km *Keymap) Bind(id ID, chords ...Chord) error {
 		}
 	}
 
+	target, _ := Lookup(id)
 	km.mu.Lock()
 	for _, cmd := range commands {
 		if cmd.ID == id {
 			km.setLocked(cmd, chords)
+			continue
+		}
+		if !overlap(cmd.Scope, target.Scope) {
 			continue
 		}
 		rest := slices.DeleteFunc(slices.Clone(km.bindings[cmd.ID]), func(c Chord) bool {
@@ -237,7 +248,9 @@ func (km *Keymap) Suspend() {
 //
 // The first key of a shortcut with two keys is handled in the global scope. The caller has
 // to call Continue while Waiting returns true.
-func (km *Keymap) Pressed(gtx layout.Context, scope Scope, focus event.Tag) []ID {
+//
+// Shortcuts which are also used in the scopes replacedBy are left to them.
+func (km *Keymap) Pressed(gtx layout.Context, scope Scope, focus event.Tag, replacedBy ...Scope) []ID {
 	km.mu.Lock()
 	defer km.mu.Unlock()
 	if km.suspended {
@@ -246,7 +259,7 @@ func (km *Keymap) Pressed(gtx layout.Context, scope Scope, focus event.Tag) []ID
 	}
 
 	var pressed []ID
-	if scope == Editor && km.pending.editor != "" && (focus == nil || gtx.Focused(focus)) {
+	if cmd, ok := Lookup(km.pending.editor); ok && cmd.Scope == scope && (focus == nil || gtx.Focused(focus)) {
 		pressed = append(pressed, km.pending.editor)
 		km.pending.editor = ""
 	}
@@ -257,6 +270,14 @@ func (km *Keymap) Pressed(gtx layout.Context, scope Scope, focus event.Tag) []ID
 	addFilter := func(chord Chord) {
 		for _, name := range chord.Names() {
 			filters = append(filters, key.Filter{Focus: focus, Name: name, Required: chord.Modifiers})
+		}
+	}
+	replaced := make(map[Chord]bool)
+	for _, cmd := range commands {
+		if slices.Contains(replacedBy, cmd.Scope) {
+			for _, chord := range km.bindings[cmd.ID] {
+				replaced[chord] = true
+			}
 		}
 	}
 	for _, cmd := range commands {
@@ -273,7 +294,7 @@ func (km *Keymap) Pressed(gtx layout.Context, scope Scope, focus event.Tag) []ID
 			continue
 		}
 		for _, chord := range km.bindings[cmd.ID] {
-			if _, ok := chord.Second(); !ok {
+			if _, ok := chord.Second(); !ok && !replaced[chord] {
 				targets[chord] = cmd.ID
 				addFilter(chord)
 			}

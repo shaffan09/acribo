@@ -11,6 +11,9 @@ const (
 	Global Scope = iota
 	// Editor commands require a focused text editor.
 	Editor
+	// Visual commands require a focused visual editor. There they replace global shortcuts,
+	// while the editor commands are available too.
+	Visual
 )
 
 const (
@@ -54,6 +57,10 @@ const (
 	ToggleLock ID = "editor.toggleLock"
 
 	InsertFormula ID = "editor.formula"
+	ToggleVisual  ID = "editor.toggleVisual"
+
+	Bold   ID = "visual.bold"
+	Italic ID = "visual.italic"
 )
 
 // Command is an action which can be bound to shortcuts. Title and Category are
@@ -127,4 +134,8 @@ var commands = []Command{
 	{ToggleWrap, "Editor", "Toggle Line Wrap", Editor, []string{wrapChord()}},
 	{ToggleLock, "Editor", "Toggle Read-Only", Editor, nil},
 	{InsertFormula, "Editor", "Insert or Edit Formula", Editor, []string{"mod+shift+m"}},
+	{ToggleVisual, "Editor", "Switch between Source and Visual Editor", Editor, []string{"mod+alt+e"}},
+
+	{Bold, "Visual Editor", "Bold", Visual, []string{"mod+b"}},
+	{Italic, "Visual Editor", "Italic", Visual, []string{"mod+i"}},
 }

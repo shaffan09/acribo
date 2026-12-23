@@ -131,7 +131,7 @@ func (km *Keymap) Continue(gtx layout.Context, tag event.Tag) (id ID, text strin
 	}
 
 	km.pending = pending{}
-	if cmd, ok := Lookup(id); ok && cmd.Scope == Editor {
+	if cmd, ok := Lookup(id); ok && cmd.Scope != Global {
 		km.pending.editor = id
 		return "", ""
 	}

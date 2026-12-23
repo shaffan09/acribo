@@ -24,17 +24,18 @@ func chord(t *testing.T, s string) keymap.Chord {
 }
 
 func TestDefaultsAreValidAndUnique(t *testing.T) {
-	used := map[keymap.Chord]keymap.ID{}
+	used := map[keymap.Chord]keymap.Command{}
 	for _, cmd := range keymap.Commands() {
 		for _, text := range cmd.Defaults {
 			c := chord(t, text)
 			if err := c.Validate(); err != nil {
 				t.Errorf("%s: %v", cmd.ID, err)
 			}
-			if other, ok := used[c]; ok {
-				t.Errorf("%s is bound to %s and %s", text, other, cmd.ID)
+			// The visual editor replaces global shortcuts.
+			if other, ok := used[c]; ok && !(cmd.Scope == keymap.Visual && other.Scope == keymap.Global) {
+				t.Errorf("%s is bound to %s and %s", text, other.ID, cmd.ID)
 			}
-			used[c] = cmd.ID
+			used[c] = cmd
 		}
 	}
 }
@@ -223,5 +224,47 @@ func TestSetOverrides(t *testing.T) {
 	km.SetOverrides(map[string][]string{"project.close": {"mod+u"}})
 	if got := km.Bindings(keymap.CloseProject); km.Version() == version || !slices.Equal(got, []keymap.Chord{chord(t, "mod+u")}) {
 		t.Errorf("got %v", got)
+	}
+}
+
+func TestVisualScopeReplacesGlobalShortcuts(t *testing.T) {
+	km := keymap.New(nil)
+	c := chord(t, "mod+b")
+	if conflicts := km.Conflicts(keymap.Bold, c); len(conflicts) != 0 {
+		t.Errorf("unexpected conflicts: %v", conflicts)
+	}
+	if err := km.Bind(keymap.ToggleSidebar, c); err != nil {
+		t.Fatal(err)
+	}
+	if got := km.Bindings(keymap.Bold); !slices.Equal(got, []keymap.Chord{c}) {
+		t.Errorf("bold is bound to %v", got)
+	}
+
+	// The commands of the editor are available in the visual editor, so they can't share it.
+	if conflicts := km.Conflicts(keymap.Save, c); len(conflicts) != 2 {
+		t.Errorf("got the conflicts %v", conflicts)
+	}
+
+	var router input.Router
+	pressed := func(scope keymap.Scope, replacedBy ...keymap.Scope) []keymap.ID {
+		t.Helper()
+		frame := func() []keymap.ID {
+			gtx := layout.Context{Ops: new(op.Ops), Source: router.Source(), Constraints: layout.Exact(image.Pt(100, 100))}
+			ids := km.Pressed(gtx, scope, nil, replacedBy...)
+			router.Frame(gtx.Ops)
+			return ids
+		}
+		frame()
+		router.Queue(key.Event{Name: "B", Modifiers: key.ModShortcut, State: key.Press})
+		return frame()
+	}
+	if got := pressed(keymap.Global); !slices.Equal(got, []keymap.ID{keymap.ToggleSidebar}) {
+		t.Errorf("got %v", got)
+	}
+	if got := pressed(keymap.Global, keymap.Visual); len(got) != 0 {
+		t.Errorf("got %v while the visual editor has the focus", got)
+	}
+	if got := pressed(keymap.Visual); !slices.Equal(got, []keymap.ID{keymap.Bold}) {
+		t.Errorf("got %v in the visual editor", got)
 	}
 }
