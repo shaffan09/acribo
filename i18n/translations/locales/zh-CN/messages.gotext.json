@@ -1280,6 +1280,21 @@
             "translation": "没有可写的命名空间"
         },
         {
+            "id": "{Words} words",
+            "message": "{Words} words",
+            "translation": "{Words} 个词",
+            "placeholders": [
+                {
+                    "id": "Words",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "te.visual.Words()"
+                }
+            ]
+        },
+        {
             "id": "1 page",
             "message": "1 page",
             "translation": "1 页"
@@ -2051,6 +2066,31 @@
             "id": "Underline",
             "message": "Underline",
             "translation": "下划线"
+        },
+        {
+            "id": "Move Block or Row Up",
+            "message": "Move Block or Row Up",
+            "translation": "上移块或行"
+        },
+        {
+            "id": "Move Block or Row Down",
+            "message": "Move Block or Row Down",
+            "translation": "下移块或行"
+        },
+        {
+            "id": "Move Column Left",
+            "message": "Move Column Left",
+            "translation": "左移列"
+        },
+        {
+            "id": "Move Column Right",
+            "message": "Move Column Right",
+            "translation": "右移列"
+        },
+        {
+            "id": "Duplicate Block or Row",
+            "message": "Duplicate Block or Row",
+            "translation": "复制块或行"
         },
         {
             "id": "Files",
@@ -2854,6 +2894,96 @@
             "translation": "弹出并在独立窗口中显示预览"
         },
         {
+            "id": "Select All",
+            "message": "Select All",
+            "translation": "全选"
+        },
+        {
+            "id": "Merge Cells",
+            "message": "Merge Cells",
+            "translation": "合并单元格"
+        },
+        {
+            "id": "Split Cell",
+            "message": "Split Cell",
+            "translation": "拆分单元格"
+        },
+        {
+            "id": "Insert Row Below",
+            "message": "Insert Row Below",
+            "translation": "在下方插入行"
+        },
+        {
+            "id": "Insert Column After",
+            "message": "Insert Column After",
+            "translation": "在后面插入列"
+        },
+        {
+            "id": "Delete Row",
+            "message": "Delete Row",
+            "translation": "删除行"
+        },
+        {
+            "id": "Delete Column",
+            "message": "Delete Column",
+            "translation": "删除列"
+        },
+        {
+            "id": "Move Up",
+            "message": "Move Up",
+            "translation": "上移"
+        },
+        {
+            "id": "Move Down",
+            "message": "Move Down",
+            "translation": "下移"
+        },
+        {
+            "id": "Duplicate",
+            "message": "Duplicate",
+            "translation": "创建副本"
+        },
+        {
+            "id": "Label",
+            "message": "Label",
+            "translation": "标签"
+        },
+        {
+            "id": "Edit Typst Code",
+            "message": "Edit Typst Code",
+            "translation": "编辑 Typst 代码"
+        },
+        {
+            "id": "Delete",
+            "message": "Delete",
+            "translation": "删除"
+        },
+        {
+            "id": "A unique name for references, for example fig:results",
+            "message": "A unique name for references, for example fig:results",
+            "translation": "用于引用的唯一名称，例如 fig:results"
+        },
+        {
+            "id": "Find",
+            "message": "Find",
+            "translation": "查找"
+        },
+        {
+            "id": "Previous Match",
+            "message": "Previous Match",
+            "translation": "上一个匹配项"
+        },
+        {
+            "id": "Next Match",
+            "message": "Next Match",
+            "translation": "下一个匹配项"
+        },
+        {
+            "id": "Replace with",
+            "message": "Replace with",
+            "translation": "替换为"
+        },
+        {
             "id": "Page Break",
             "message": "Page Break",
             "translation": "分页符"
@@ -2959,6 +3089,11 @@
             "translation": "引用"
         },
         {
+            "id": "Reference",
+            "message": "Reference",
+            "translation": "交叉引用"
+        },
+        {
             "id": "Horizontal Line",
             "message": "Horizontal Line",
             "translation": "水平线"
@@ -2992,29 +3127,29 @@
             "translation": "在上方插入行"
         },
         {
-            "id": "Insert Row Below",
-            "message": "Insert Row Below",
-            "translation": "在下方插入行"
-        },
-        {
-            "id": "Delete Row",
-            "message": "Delete Row",
-            "translation": "删除行"
-        },
-        {
             "id": "Insert Column Before",
             "message": "Insert Column Before",
             "translation": "在前面插入列"
         },
         {
-            "id": "Insert Column After",
-            "message": "Insert Column After",
-            "translation": "在后面插入列"
+            "id": "Move Left",
+            "message": "Move Left",
+            "translation": "左移"
         },
         {
-            "id": "Delete Column",
-            "message": "Delete Column",
-            "translation": "删除列"
+            "id": "Move Right",
+            "message": "Move Right",
+            "translation": "右移"
+        },
+        {
+            "id": "Fit Width to Content",
+            "message": "Fit Width to Content",
+            "translation": "列宽适应内容"
+        },
+        {
+            "id": "Same Width for All Columns",
+            "message": "Same Width for All Columns",
+            "translation": "所有列等宽"
         },
         {
             "id": "Original Size",
@@ -3037,16 +3172,6 @@
             "translation": "题注"
         },
         {
-            "id": "Table",
-            "message": "Table",
-            "translation": "表格"
-        },
-        {
-            "id": "Divider",
-            "message": "Divider",
-            "translation": "分隔线"
-        },
-        {
             "id": "Heading {Level}",
             "message": "Heading {Level}",
             "translation": "标题 {Level}",
@@ -3057,9 +3182,14 @@
                     "type": "int",
                     "underlyingType": "int",
                     "argNum": 1,
-                    "expr": "b.Level"
+                    "expr": "level"
                 }
             ]
+        },
+        {
+            "id": "Table",
+            "message": "Table",
+            "translation": "表格"
         },
         {
             "id": "Bullet List",
@@ -3070,6 +3200,11 @@
             "id": "Numbered List",
             "message": "Numbered List",
             "translation": "编号列表"
+        },
+        {
+            "id": "Divider",
+            "message": "Divider",
+            "translation": "分隔线"
         },
         {
             "id": "Typst Code",
@@ -3150,16 +3285,6 @@
                     "expr": "label"
                 }
             ]
-        },
-        {
-            "id": "Edit Typst Code",
-            "message": "Edit Typst Code",
-            "translation": "编辑 Typst 代码"
-        },
-        {
-            "id": "Delete",
-            "message": "Delete",
-            "translation": "删除"
         },
         {
             "id": "Open File Location",

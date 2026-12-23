@@ -1280,6 +1280,21 @@
             "translation": "Keine beschreibbaren Namespaces"
         },
         {
+            "id": "{Words} words",
+            "message": "{Words} words",
+            "translation": "{Words} Wörter",
+            "placeholders": [
+                {
+                    "id": "Words",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "te.visual.Words()"
+                }
+            ]
+        },
+        {
             "id": "1 page",
             "message": "1 page",
             "translation": "1 Seite"
@@ -2051,6 +2066,31 @@
             "id": "Underline",
             "message": "Underline",
             "translation": "Unterstrichen"
+        },
+        {
+            "id": "Move Block or Row Up",
+            "message": "Move Block or Row Up",
+            "translation": "Absatz oder Zeile nach oben verschieben"
+        },
+        {
+            "id": "Move Block or Row Down",
+            "message": "Move Block or Row Down",
+            "translation": "Absatz oder Zeile nach unten verschieben"
+        },
+        {
+            "id": "Move Column Left",
+            "message": "Move Column Left",
+            "translation": "Spalte nach links verschieben"
+        },
+        {
+            "id": "Move Column Right",
+            "message": "Move Column Right",
+            "translation": "Spalte nach rechts verschieben"
+        },
+        {
+            "id": "Duplicate Block or Row",
+            "message": "Duplicate Block or Row",
+            "translation": "Absatz oder Zeile duplizieren"
         },
         {
             "id": "Files",
@@ -2854,6 +2894,96 @@
             "translation": "Vorschau in einem separaten Fenster anzeigen"
         },
         {
+            "id": "Select All",
+            "message": "Select All",
+            "translation": "Alles auswählen"
+        },
+        {
+            "id": "Merge Cells",
+            "message": "Merge Cells",
+            "translation": "Zellen verbinden"
+        },
+        {
+            "id": "Split Cell",
+            "message": "Split Cell",
+            "translation": "Zelle teilen"
+        },
+        {
+            "id": "Insert Row Below",
+            "message": "Insert Row Below",
+            "translation": "Zeile unterhalb einfügen"
+        },
+        {
+            "id": "Insert Column After",
+            "message": "Insert Column After",
+            "translation": "Spalte danach einfügen"
+        },
+        {
+            "id": "Delete Row",
+            "message": "Delete Row",
+            "translation": "Zeile löschen"
+        },
+        {
+            "id": "Delete Column",
+            "message": "Delete Column",
+            "translation": "Spalte löschen"
+        },
+        {
+            "id": "Move Up",
+            "message": "Move Up",
+            "translation": "Nach oben"
+        },
+        {
+            "id": "Move Down",
+            "message": "Move Down",
+            "translation": "Nach unten"
+        },
+        {
+            "id": "Duplicate",
+            "message": "Duplicate",
+            "translation": "Duplizieren"
+        },
+        {
+            "id": "Label",
+            "message": "Label",
+            "translation": "Label"
+        },
+        {
+            "id": "Edit Typst Code",
+            "message": "Edit Typst Code",
+            "translation": "Typst-Code bearbeiten"
+        },
+        {
+            "id": "Delete",
+            "message": "Delete",
+            "translation": "Löschen"
+        },
+        {
+            "id": "A unique name for references, for example fig:results",
+            "message": "A unique name for references, for example fig:results",
+            "translation": "Ein eindeutiger Name für Verweise, zum Beispiel fig:ergebnisse"
+        },
+        {
+            "id": "Find",
+            "message": "Find",
+            "translation": "Suchen"
+        },
+        {
+            "id": "Previous Match",
+            "message": "Previous Match",
+            "translation": "Vorheriger Treffer"
+        },
+        {
+            "id": "Next Match",
+            "message": "Next Match",
+            "translation": "Nächster Treffer"
+        },
+        {
+            "id": "Replace with",
+            "message": "Replace with",
+            "translation": "Ersetzen durch"
+        },
+        {
             "id": "Page Break",
             "message": "Page Break",
             "translation": "Seitenumbruch"
@@ -2959,6 +3089,11 @@
             "translation": "Zitat"
         },
         {
+            "id": "Reference",
+            "message": "Reference",
+            "translation": "Verweis"
+        },
+        {
             "id": "Horizontal Line",
             "message": "Horizontal Line",
             "translation": "Horizontale Linie"
@@ -2992,29 +3127,29 @@
             "translation": "Zeile oberhalb einfügen"
         },
         {
-            "id": "Insert Row Below",
-            "message": "Insert Row Below",
-            "translation": "Zeile unterhalb einfügen"
-        },
-        {
-            "id": "Delete Row",
-            "message": "Delete Row",
-            "translation": "Zeile löschen"
-        },
-        {
             "id": "Insert Column Before",
             "message": "Insert Column Before",
             "translation": "Spalte davor einfügen"
         },
         {
-            "id": "Insert Column After",
-            "message": "Insert Column After",
-            "translation": "Spalte danach einfügen"
+            "id": "Move Left",
+            "message": "Move Left",
+            "translation": "Nach links"
         },
         {
-            "id": "Delete Column",
-            "message": "Delete Column",
-            "translation": "Spalte löschen"
+            "id": "Move Right",
+            "message": "Move Right",
+            "translation": "Nach rechts"
+        },
+        {
+            "id": "Fit Width to Content",
+            "message": "Fit Width to Content",
+            "translation": "Breite an Inhalt anpassen"
+        },
+        {
+            "id": "Same Width for All Columns",
+            "message": "Same Width for All Columns",
+            "translation": "Alle Spalten gleich breit"
         },
         {
             "id": "Original Size",
@@ -3037,16 +3172,6 @@
             "translation": "Beschriftung"
         },
         {
-            "id": "Table",
-            "message": "Table",
-            "translation": "Tabelle"
-        },
-        {
-            "id": "Divider",
-            "message": "Divider",
-            "translation": "Trennlinie"
-        },
-        {
             "id": "Heading {Level}",
             "message": "Heading {Level}",
             "translation": "Überschrift {Level}",
@@ -3057,9 +3182,14 @@
                     "type": "int",
                     "underlyingType": "int",
                     "argNum": 1,
-                    "expr": "b.Level"
+                    "expr": "level"
                 }
             ]
+        },
+        {
+            "id": "Table",
+            "message": "Table",
+            "translation": "Tabelle"
         },
         {
             "id": "Bullet List",
@@ -3070,6 +3200,11 @@
             "id": "Numbered List",
             "message": "Numbered List",
             "translation": "Nummerierte Liste"
+        },
+        {
+            "id": "Divider",
+            "message": "Divider",
+            "translation": "Trennlinie"
         },
         {
             "id": "Typst Code",
@@ -3150,16 +3285,6 @@
                     "expr": "label"
                 }
             ]
-        },
-        {
-            "id": "Edit Typst Code",
-            "message": "Edit Typst Code",
-            "translation": "Typst-Code bearbeiten"
-        },
-        {
-            "id": "Delete",
-            "message": "Delete",
-            "translation": "Löschen"
         },
         {
             "id": "Open File Location",

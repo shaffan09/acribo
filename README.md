@@ -39,11 +39,14 @@ Switch between the source code and the visual editor with the button above the d
 The visual editor shows headings, paragraphs, lists, links, formulas, tables, figures, images, quotes, code blocks and footnotes without their markup. Everything else, such as `#set` rules, is displayed as Typst code which can be edited in place.
 Both edit the same text, and what you don't change stays exactly as it is.
 
-- Add tables, images and more with the *Insert* menu. A second toolbar shows what can be changed at the caret, such as the rows and columns of a table, the width of an image, or the caption.
-- In a table, `Tab` and `Shift+Tab` go to the next and the previous cell, and `Tab` in the last cell adds a row. Drag to select several cells. Cells copied from a spreadsheet are pasted into the cells of a table, or as a new table.
+- Type `/` to insert a heading, a table, an image and more, or use the *Insert* menu. A second toolbar shows what can be changed at the caret, such as the rows and columns of a table, the width of an image, or the caption.
+- In a table, `Tab` and `Shift+Tab` go to the next and the previous cell, and `Tab` in the last cell adds a row. Drag to select several cells, for example to merge them. Drag the border of a column to change its width, or double-click it to fit the content. Cells copied from a spreadsheet are pasted into the cells of a table, or as a new table.
 - `Ctrl+Enter` (`Cmd+Enter` on macOS) adds a paragraph after a table or a figure, and with `Shift` before it.
+- Type `@` to refer to a heading, a figure, a formula or an entry of the bibliography. A missing label is added automatically. `Ctrl`-click (`Cmd`-click on macOS) a reference to go there.
+- Move paragraphs, list items, figures and the rows and columns of a table with `Ctrl+Alt+Arrow` (`Cmd+Option+Arrow` on macOS), and duplicate them with `Ctrl+D` (`Cmd+D`).
+- *Find and Replace* searches the displayed text, and keeps its format when it is replaced.
 - Images from other folders are copied next to the document.
-- *Edit Typst Code* shows the code of a table or a figure until the caret leaves it. Use it for what the toolbar doesn't offer, such as merged cells.
+- *Edit Typst Code* shows the code of a table or a figure until the caret leaves it. Use it for what the toolbar doesn't offer, such as the colors of a table.
 
 ### Layout and keyboard shortcuts
 

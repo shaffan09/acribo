@@ -1662,6 +1662,23 @@
             "fuzzy": true
         },
         {
+            "id": "{Words} words",
+            "message": "{Words} words",
+            "translation": "{Words} words",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Words",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "te.visual.Words()"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "1 page",
             "message": "1 page",
             "translation": "1 page",
@@ -2593,6 +2610,41 @@
             "id": "Underline",
             "message": "Underline",
             "translation": "Underline",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Move Block or Row Up",
+            "message": "Move Block or Row Up",
+            "translation": "Move Block or Row Up",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Move Block or Row Down",
+            "message": "Move Block or Row Down",
+            "translation": "Move Block or Row Down",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Move Column Left",
+            "message": "Move Column Left",
+            "translation": "Move Column Left",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Move Column Right",
+            "message": "Move Column Right",
+            "translation": "Move Column Right",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Duplicate Block or Row",
+            "message": "Duplicate Block or Row",
+            "translation": "Duplicate Block or Row",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3684,6 +3736,132 @@
             "fuzzy": true
         },
         {
+            "id": "Select All",
+            "message": "Select All",
+            "translation": "Select All",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Merge Cells",
+            "message": "Merge Cells",
+            "translation": "Merge Cells",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Split Cell",
+            "message": "Split Cell",
+            "translation": "Split Cell",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Insert Row Below",
+            "message": "Insert Row Below",
+            "translation": "Insert Row Below",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Insert Column After",
+            "message": "Insert Column After",
+            "translation": "Insert Column After",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete Row",
+            "message": "Delete Row",
+            "translation": "Delete Row",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete Column",
+            "message": "Delete Column",
+            "translation": "Delete Column",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Move Up",
+            "message": "Move Up",
+            "translation": "Move Up",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Move Down",
+            "message": "Move Down",
+            "translation": "Move Down",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Duplicate",
+            "message": "Duplicate",
+            "translation": "Duplicate",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Label",
+            "message": "Label",
+            "translation": "Label",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Edit Typst Code",
+            "message": "Edit Typst Code",
+            "translation": "Edit Typst Code",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete",
+            "message": "Delete",
+            "translation": "Delete",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "A unique name for references, for example fig:results",
+            "message": "A unique name for references, for example fig:results",
+            "translation": "A unique name for references, for example fig:results",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Find",
+            "message": "Find",
+            "translation": "Find",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Previous Match",
+            "message": "Previous Match",
+            "translation": "Previous Match",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Next Match",
+            "message": "Next Match",
+            "translation": "Next Match",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Replace with",
+            "message": "Replace with",
+            "translation": "Replace with",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Page Break",
             "message": "Page Break",
             "translation": "Page Break",
@@ -3813,6 +3991,13 @@
             "fuzzy": true
         },
         {
+            "id": "Reference",
+            "message": "Reference",
+            "translation": "Reference",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Horizontal Line",
             "message": "Horizontal Line",
             "translation": "Horizontal Line",
@@ -3852,20 +4037,6 @@
             "fuzzy": true
         },
         {
-            "id": "Insert Row Below",
-            "message": "Insert Row Below",
-            "translation": "Insert Row Below",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Delete Row",
-            "message": "Delete Row",
-            "translation": "Delete Row",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Insert Column Before",
             "message": "Insert Column Before",
             "translation": "Insert Column Before",
@@ -3873,16 +4044,30 @@
             "fuzzy": true
         },
         {
-            "id": "Insert Column After",
-            "message": "Insert Column After",
-            "translation": "Insert Column After",
+            "id": "Move Left",
+            "message": "Move Left",
+            "translation": "Move Left",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
-            "id": "Delete Column",
-            "message": "Delete Column",
-            "translation": "Delete Column",
+            "id": "Move Right",
+            "message": "Move Right",
+            "translation": "Move Right",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Fit Width to Content",
+            "message": "Fit Width to Content",
+            "translation": "Fit Width to Content",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Same Width for All Columns",
+            "message": "Same Width for All Columns",
+            "translation": "Same Width for All Columns",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3911,20 +4096,6 @@
             "fuzzy": true
         },
         {
-            "id": "Table",
-            "message": "Table",
-            "translation": "Table",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Divider",
-            "message": "Divider",
-            "translation": "Divider",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
             "id": "Heading {Level}",
             "message": "Heading {Level}",
             "translation": "Heading {Level}",
@@ -3935,9 +4106,16 @@
                     "type": "int",
                     "underlyingType": "int",
                     "argNum": 1,
-                    "expr": "b.Level"
+                    "expr": "level"
                 }
             ]
+        },
+        {
+            "id": "Table",
+            "message": "Table",
+            "translation": "Table",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
         },
         {
             "id": "Bullet List",
@@ -3948,6 +4126,13 @@
             "id": "Numbered List",
             "message": "Numbered List",
             "translation": "Numbered List"
+        },
+        {
+            "id": "Divider",
+            "message": "Divider",
+            "translation": "Divider",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
         },
         {
             "id": "Typst Code",
@@ -4047,20 +4232,6 @@
                     "expr": "label"
                 }
             ],
-            "fuzzy": true
-        },
-        {
-            "id": "Edit Typst Code",
-            "message": "Edit Typst Code",
-            "translation": "Edit Typst Code",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Delete",
-            "message": "Delete",
-            "translation": "Delete",
-            "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {
