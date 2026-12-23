@@ -4,6 +4,7 @@ package pkg
 import (
 	"fmt"
 	"io"
+	"log"
 	"os"
 	"path/filepath"
 	"sync"
@@ -66,16 +67,33 @@ func DefaultCacheDir() string {
 	return filepath.Join(dir, "typst", "packages")
 }
 
-func NewTypstPkgService(config *settings.TypstSettings, tpixConfig *settings.TpixSettings, reporterWriter io.Writer) *TypstPkgService {
-	cacheDir := config.PackageCacheDir
-
-	if cacheDir == "" {
-		cacheDir = DefaultCacheDir()
+// openCache opens the package cache, and creates its folder if it is missing, e.g. because
+// Typst was never used before. The default folder is used if dir is empty or not available,
+// e.g. because it is on a disk which is not connected.
+func openCache(dir string) (*storage.FsPackageStore, error) {
+	if dir != "" {
+		store, err := createCache(dir)
+		if err == nil {
+			return store, nil
+		}
+		log.Println("use the default package cache: ", err)
 	}
+	return createCache(DefaultCacheDir())
+}
 
-	store, err := storage.NewFsPackageStore(cacheDir)
+func createCache(dir string) (*storage.FsPackageStore, error) {
+	if dir != "" {
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			return nil, err
+		}
+	}
+	return storage.NewFsPackageStore(dir)
+}
+
+func NewTypstPkgService(config *settings.TypstSettings, tpixConfig *settings.TpixSettings, reporterWriter io.Writer) *TypstPkgService {
+	store, err := openCache(config.PackageCacheDir)
 	if err != nil {
-		panic("Cannot build Typst package cache: " + cacheDir)
+		panic("Cannot build Typst package cache: " + err.Error())
 	}
 
 	httpClient := api.NewHttpClient(&tpixApiKeyProvider{setting: tpixConfig})
