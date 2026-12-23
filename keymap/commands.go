@@ -61,6 +61,8 @@ const (
 
 	Bold   ID = "visual.bold"
 	Italic ID = "visual.italic"
+
+	Underline ID = "visual.underline"
 )
 
 // Command is an action which can be bound to shortcuts. Title and Category are
@@ -138,4 +140,5 @@ var commands = []Command{
 
 	{Bold, "Visual Editor", "Bold", Visual, []string{"mod+b"}},
 	{Italic, "Visual Editor", "Italic", Visual, []string{"mod+i"}},
+	{Underline, "Visual Editor", "Underline", Visual, []string{"mod+u"}},
 }

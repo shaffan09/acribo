@@ -210,6 +210,11 @@ func (te *TypstEditor) setupEditor(path string) error {
 		EditFormula: te.editFormula,
 		EditLink:    func(url string, apply func(string)) { te.srv.RequestSwitch(dialog.LinkIntent(url, apply)) },
 		OpenLink:    func(url string) { te.openLink(url, false) },
+		EditText: func(title, hint, text string, apply func(string)) {
+			te.srv.RequestSwitch(dialog.TextIntent(title, hint, text, apply))
+		},
+		ChooseImage: te.chooseImage,
+		ResolvePath: te.resolvePath,
 		ShowSource:  te.showSource,
 		Invalidate:  te.srv.RefreshWindow,
 	})

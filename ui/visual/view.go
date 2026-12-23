@@ -45,6 +45,12 @@ type Host struct {
 	// EditLink asks for the address of a link.
 	EditLink func(url string, apply func(url string))
 	OpenLink func(url string)
+	// EditText asks for a short text. The hint is displayed while it is empty.
+	EditText func(title, hint, text string, apply func(text string))
+	// ChooseImage lets the user select an image. The path is relative to the document.
+	ChooseImage func(insert func(path string))
+	// ResolvePath returns the location of a file which is used in the document.
+	ResolvePath func(path string) string
 	// ShowSource shows the source code between two offsets.
 	ShowSource func(start, end int)
 	Invalidate func()
@@ -61,6 +67,11 @@ type View struct {
 	revision int
 	// numbers are the numbers of the items of numbered lists.
 	numbers []int
+	// groups are the items of the list, and groupOf is the one of every block. figures are
+	// the numbers of the figures by their first block.
+	groups  []group
+	groupOf []int
+	figures map[int]int
 	// caret and anchor are the last known offsets of the selection.
 	caret, anchor int
 	// reveal is set if the caret has to be made visible.
@@ -71,14 +82,17 @@ type View struct {
 	goalX float32
 
 	shaper  shaper
-	layouts map[layoutKey]*blockLayout
-	old     map[layoutKey]*blockLayout
+	layouts map[layoutKey]*groupLayout
+	old     map[layoutKey]*groupLayout
 	render  renderer
 	list    widget.List
-	tops    map[int]int // the positions of the visible blocks
-	left    int         // the position of the column
-	width   int
-	size    image.Point
+	tops    map[int]int // the positions of the visible groups
+	painted map[int]*groupLayout
+	// cells are the layouts of table cells, which are kept while other cells change.
+	cells, oldCells map[cellKey]*blockLayout
+	left            int // the position of the column
+	width           int
+	size            image.Point
 
 	click      gesture.Click
 	drag       gesture.Drag
@@ -106,6 +120,11 @@ type layoutKey struct {
 	face         string
 	hasImage     bool
 	afterHeading bool
+	// element is set for the layout of an element. number is the number of the figure, and
+	// stamp changes with its images.
+	element bool
+	number  int
+	stamp   int64
 }
 
 // New returns a view for the text of an editor.
@@ -140,10 +159,24 @@ func (v *View) sync() {
 		v.pending = nil
 		v.goalX = -1
 	}
+	v.leaveSource()
+}
+
+// leaveSource displays an element again whose source code was edited, after the caret has
+// left it.
+func (v *View) leaveSource() {
+	kept := v.doc.KeptSource()
+	if kept < 0 {
+		return
+	}
+	if b := &v.doc.Blocks[kept]; v.caret < b.Start || v.caret > b.End {
+		v.setDoc(richdoc.New(v.doc.Src))
+	}
 }
 
 func (v *View) setDoc(doc *richdoc.Doc) {
 	v.doc, v.revision = doc, v.editor.Revision()
+	v.setGroups()
 	v.numbers = make([]int, len(doc.Blocks))
 	var counts []struct{ indent, number int }
 	for i, b := range doc.Blocks {
@@ -190,11 +223,14 @@ func (v *View) apply(edit richdoc.Edit, ok bool) bool {
 		if !v.editor.ApplyEdit(edit.Start, edit.End, edit.Text, edit.Caret) {
 			return false
 		}
+	}
+	if edit.Doc != v.doc {
 		v.setDoc(edit.Doc)
 	}
 	v.pending = nil
 	v.goalX = -1
 	v.selectRange(edit.Caret, edit.Anchor)
+	v.leaveSource()
 	return true
 }
 
@@ -265,7 +301,7 @@ func (v *View) setKind(kind richdoc.Kind, level int) {
 	same := true
 	for i := from.Block; i <= to.Block; i++ {
 		b := &v.doc.Blocks[i]
-		same = same && (b.Kind == kind && (kind != richdoc.Heading || b.Level == level) || !b.Kind.IsText())
+		same = same && (b.Kind == kind && (kind != richdoc.Heading || b.Level == level) || !b.Kind.IsText() || b.Element != nil)
 	}
 	if same {
 		kind = richdoc.Paragraph
@@ -340,30 +376,6 @@ func (v *View) collapse() {
 	caret, anchor := v.editor.Selection()
 	v.sync()
 	v.selectRange(max(caret, anchor), max(caret, anchor))
-}
-
-// layoutBlock returns the layout of a block for the current width.
-func (v *View) layoutBlock(gtx C, th *theme.Theme, index int) *blockLayout {
-	b := &v.doc.Blocks[index]
-	key := layoutKey{
-		kind: b.Kind, source: v.doc.Source(index), level: b.Level, width: v.width, size: float32(gtx.Sp(th.TextSize * 1.15)), face: string(th.Face),
-		afterHeading: index > 0 && v.doc.Blocks[index-1].Kind == richdoc.Heading,
-	}
-	if b.Kind == richdoc.Math {
-		key.hasImage = v.formulaImage(th, key.source, b, key.size) != nil
-	}
-	if l, ok := v.layouts[key]; ok {
-		return l
-	}
-	l, ok := v.old[key]
-	if !ok {
-		l = v.newLayout(gtx, th, index, key)
-	}
-	if len(v.layouts) > 400 || v.layouts == nil {
-		v.old, v.layouts = v.layouts, make(map[layoutKey]*blockLayout)
-	}
-	v.layouts[key] = l
-	return l
 }
 
 var headingScale = []float32{1.7, 1.4, 1.2, 1.08}
@@ -497,38 +509,50 @@ func (v *View) layoutDocument(gtx C, th *theme.Theme) D {
 	v.setCursor(gtx, th)
 
 	focused := gtx.Focused(v)
-	v.tops = make(map[int]int)
-	from, to := v.doc.PosAt(min(v.caret, v.anchor)), v.doc.PosAt(max(v.caret, v.anchor))
-	material.List(th.Theme, &v.list).Layout(gtx, len(v.doc.Blocks)+1, func(gtx C, i int) D {
-		if i == len(v.doc.Blocks) {
+	v.tops, v.painted = make(map[int]int), make(map[int]*groupLayout)
+	caret, anchor := v.doc.PosAt(v.caret), v.doc.PosAt(v.anchor)
+	list := op.Record(gtx.Ops)
+	material.List(th.Theme, &v.list).Layout(gtx, len(v.groups)+1, func(gtx C, i int) D {
+		if i == len(v.groups) {
 			return D{Size: image.Pt(size.X, size.Y/3)} // Space to scroll the end up.
 		}
-		l := v.layoutBlock(gtx, th, i)
+		l := v.layoutGroup(gtx, th, i)
 		top := 0
 		if i == 0 {
-			top = gtx.Dp(unit.Dp(20))
+			top = gtx.Dp(topMargin)
 		}
-		v.tops[i] = top
-		stack := op.Offset(image.Pt(v.left, top)).Push(gtx.Ops)
-		v.paintBlock(gtx, th, l, i, from, to, focused)
-		stack.Pop()
-		return D{Size: image.Pt(size.X, int(math.Ceil(float64(l.height)))+top)}
+		v.tops[i], v.painted[i] = top, l
+		return D{Size: image.Pt(size.X, l.size()+top)}
 	})
-	v.placeBlocks(gtx, th)
+	scrollbar := list.Stop()
+	v.placeGroups(gtx, th)
+	for i, top := range v.tops {
+		if l := v.painted[i]; l != nil {
+			stack := op.Offset(image.Pt(v.left, top)).Push(gtx.Ops)
+			v.paintGroup(gtx, th, l, i, caret, anchor, focused, float32(-top), float32(size.Y-top))
+			stack.Pop()
+		}
+	}
+	scrollbar.Add(gtx.Ops)
 	if focused {
 		v.reportInput(gtx, th)
 	}
 	return D{Size: size}
 }
 
-// placeBlocks calculates the positions of the visible blocks after they were laid out.
-func (v *View) placeBlocks(gtx C, th *theme.Theme) {
+const topMargin = unit.Dp(20)
+
+// size returns the height in full pixels.
+func (l *groupLayout) size() int { return int(math.Ceil(float64(l.height))) }
+
+// placeGroups calculates the positions of the visible groups after they were laid out.
+func (v *View) placeGroups(gtx C, th *theme.Theme) {
 	y := -v.list.Position.Offset
 	tops := make(map[int]int)
-	for i := v.list.Position.First; i < len(v.doc.Blocks) && i <= v.list.Position.First+v.list.Position.Count; i++ {
+	for i := v.list.Position.First; i < len(v.groups) && i <= v.list.Position.First+v.list.Position.Count; i++ {
 		y += v.tops[i]
 		tops[i] = y
-		y += int(math.Ceil(float64(v.layoutBlock(gtx, th, i).height)))
+		y += v.layoutGroup(gtx, th, i).size()
 	}
 	v.tops = tops
 }
@@ -536,25 +560,30 @@ func (v *View) placeBlocks(gtx C, th *theme.Theme) {
 // scrollToCaret makes the line with the caret visible.
 func (v *View) scrollToCaret(gtx C, th *theme.Theme) {
 	at := v.doc.PosAt(v.caret)
-	l, _ := v.layoutBlock(gtx, th, at.Block).caret(at.Index)
-	top, bottom := int(l.y-l.ascent), int(l.y+l.descent)
+	index := v.groupOf[at.Block]
+	b := v.layoutBlock(gtx, th, at.Block)
+	l, _ := b.caret(at.Index)
+	top, bottom := int(b.y+l.y-l.ascent), int(b.y+l.y+l.descent)
+	if height := v.size.Y * 3 / 4; bottom-top > height {
+		top = bottom - height // a large image
+	}
 	margin := gtx.Dp(unit.Dp(8))
 	pos := &v.list.Position
 
-	y, near := 0, at.Block >= pos.First && at.Block-pos.First < 100
+	y, near := 0, index >= pos.First && index-pos.First < 100
 	if near {
 		y = -pos.Offset
-		for i := pos.First; i < at.Block; i++ {
-			y += int(math.Ceil(float64(v.layoutBlock(gtx, th, i).height)))
+		for i := pos.First; i < index; i++ {
+			y += v.layoutGroup(gtx, th, i).size()
 		}
 		if pos.First == 0 {
-			y += gtx.Dp(unit.Dp(20))
+			y += gtx.Dp(topMargin)
 		}
 	}
 	switch {
 	case !near || y+top > 2*v.size.Y || y+bottom < 0:
 		// Show the text around it too.
-		*pos = layout.Position{BeforeEnd: true, First: at.Block, Offset: top - v.size.Y/3}
+		*pos = layout.Position{BeforeEnd: true, First: index, Offset: top - v.size.Y/3}
 	case y+top < margin:
 		pos.Offset += y + top - margin
 	case y+bottom > v.size.Y-margin:
@@ -563,22 +592,30 @@ func (v *View) scrollToCaret(gtx C, th *theme.Theme) {
 }
 
 // hit returns the block at a point of the view, and the point in it.
-func (v *View) hit(p f32.Point) (block int, at f32.Point) {
-	block = -1
+func (v *View) hit(gtx C, th *theme.Theme, p f32.Point) (block int, at f32.Point) {
+	index := -1
 	for i, top := range v.tops {
-		if float32(top) <= p.Y && (block < 0 || i > block) {
-			block = i
+		if float32(top) <= p.Y && (index < 0 || i > index) {
+			index = i
 		}
 	}
-	if block < 0 {
-		block = min(v.list.Position.First, len(v.doc.Blocks)-1)
+	if index < 0 {
+		index = min(v.list.Position.First, len(v.groups)-1)
 	}
-	return block, p.Sub(f32.Pt(float32(v.left), float32(v.tops[block])))
+	p = p.Sub(f32.Pt(float32(v.left), float32(v.tops[index])))
+	l := v.layoutGroup(gtx, th, index)
+	closest := 0
+	for i := range l.blocks {
+		if l.blocks[i].area.distance(p) < l.blocks[closest].area.distance(p) {
+			closest = i
+		}
+	}
+	return v.groups[index].first + closest, p.Sub(f32.Pt(l.blocks[closest].x, l.blocks[closest].y))
 }
 
 // formulaAt returns the offset of the formula at a point.
 func (v *View) formulaAt(gtx C, th *theme.Theme, p f32.Point) (offset int, ok bool) {
-	block, at := v.hit(p)
+	block, at := v.hit(gtx, th, p)
 	l := v.layoutBlock(gtx, th, block)
 	if l.kind == richdoc.Math {
 		inside := len(l.lines) > 0 || at.X >= l.origin.X && at.X <= l.origin.X+l.size.X

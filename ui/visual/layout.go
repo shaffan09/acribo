@@ -37,6 +37,13 @@ type blockLayout struct {
 	image   *paint.ImageOp
 	origin  f32.Point
 	size    f32.Point
+	// scale is the size of the pixels of the image, or 0 for its original size.
+	scale float32
+	// label is displayed instead of an image, or in a divider.
+	label     string
+	isDivider bool
+	// prefix is displayed before the first line.
+	prefix []text.Glyph
 	// card is the area of code.
 	cardTop, cardBottom float32
 	// marker is the position of the marker of a list.
@@ -52,6 +59,19 @@ type line struct {
 }
 
 func (l *line) to() int { return l.from + len(l.stops) - 1 }
+
+// shift moves the content to the right.
+func (l *line) shift(dx float32) {
+	if dx <= 0 {
+		return
+	}
+	for i := range l.stops {
+		l.stops[i] += dx
+	}
+	for i := range l.pieces {
+		l.pieces[i].x += dx
+	}
+}
 
 // piece is a part of a line with the same style.
 type piece struct {
@@ -75,6 +95,10 @@ type textStyle struct {
 	left  float32
 	// chip is the size of code in the text, which does not grow with a heading.
 	chip float32
+	// align is the position of short lines: 0 for left, and 1 for right.
+	align float32
+	// indent is the space before the first line.
+	indent float32
 }
 
 // cell is an item before it is assigned to a line.
@@ -121,6 +145,9 @@ func (ts textStyle) font(style markup.Style, code bool) (font.Font, float32) {
 	if style&markup.Italic != 0 {
 		f.Style = font.Italic
 	}
+	if style&(markup.Super|markup.Sub) != 0 {
+		size *= 0.65
+	}
 	return f, size
 }
 
@@ -141,7 +168,7 @@ func (s *shaper) cells(items []richdoc.Item, ts textStyle) []cell {
 	isText := func(it richdoc.Item) bool {
 		return it.IsText() || it.Kind == markup.SoftBreak
 	}
-	const fontStyles = markup.Bold | markup.Italic | markup.Code
+	const fontStyles = markup.Bold | markup.Italic | markup.Code | markup.Super | markup.Sub
 	for i := 0; i < len(items); {
 		it := items[i]
 		switch {
@@ -228,7 +255,11 @@ func (s *shaper) atom(it richdoc.Item, ts textStyle) cell {
 		size = ts.chip
 	}
 	size *= 0.9
-	c := cell{chip: true, glyphs: s.shape(f, size, chipText(it.Text))}
+	label := it.Text
+	if note, ok := footnoteText(label); ok {
+		label = "† " + note
+	}
+	c := cell{chip: true, glyphs: s.shape(f, size, chipText(label))}
 	for _, g := range c.glyphs {
 		c.width += px(g.Advance)
 		c.ascent, c.descent = max(c.ascent, px(g.Ascent)), max(c.descent, px(g.Descent))
@@ -270,6 +301,9 @@ func (s *shaper) layoutText(b *blockLayout, items []richdoc.Item, ts textStyle, 
 
 	for start := 0; ; {
 		end, width := start, float32(0)
+		if start == 0 {
+			width = ts.indent
+		}
 		opportunity := -1
 		for ; end < len(items); end++ {
 			if items[end].Kind == markup.LineBreak {
@@ -289,6 +323,9 @@ func (s *shaper) layoutText(b *blockLayout, items []richdoc.Item, ts textStyle, 
 
 		l := line{from: start, ascent: ascent, descent: descent}
 		x := ts.left
+		if start == 0 {
+			x += ts.indent
+		}
 		for i := start; i < end; i++ {
 			c := cells[i]
 			l.stops = append(l.stops, x)
@@ -306,6 +343,7 @@ func (s *shaper) layoutText(b *blockLayout, items []richdoc.Item, ts textStyle, 
 			l.pieces = append(l.pieces, p)
 		}
 		l.stops = append(l.stops, x)
+		l.shift((ts.left + ts.width - x) * ts.align)
 
 		height := (l.ascent + l.descent) * lineSpacing
 		l.y = y + (height-l.ascent-l.descent)/2 + l.ascent
@@ -320,7 +358,7 @@ func (s *shaper) layoutText(b *blockLayout, items []richdoc.Item, ts textStyle, 
 			start++
 			if start == len(items) {
 				// The caret can be placed after the line break.
-				b.lines = append(b.lines, line{from: start, y: y + (height-ascent-descent)/2 + ascent, ascent: ascent, descent: descent, stops: []float32{ts.left}})
+				b.lines = append(b.lines, line{from: start, y: y + (height-ascent-descent)/2 + ascent, ascent: ascent, descent: descent, stops: []float32{ts.left + ts.width*ts.align}})
 				return y + (ascent+descent)*lineSpacing
 			}
 		}

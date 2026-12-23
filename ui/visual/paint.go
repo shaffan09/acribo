@@ -8,6 +8,7 @@ import (
 	"gioui.org/op"
 	"gioui.org/op/clip"
 	"gioui.org/op/paint"
+	"gioui.org/text"
 	"gioui.org/unit"
 	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
@@ -19,34 +20,133 @@ import (
 	"looz.ws/typstify/widgets"
 )
 
-// paintBlock displays a block with the selection between from and to.
-func (v *View) paintBlock(gtx C, th *theme.Theme, l *blockLayout, index int, from, to richdoc.Pos, focused bool) {
-	size := v.doc.Len(index)
-	start, end := 0, 0
-	if from != to && from.Block <= index && index <= to.Block {
-		end = size
-		if from.Block == index {
-			start = from.Index
-		}
-		if to.Block == index {
-			end = to.Index
+// paintGroup displays the blocks of a group between two heights, with the selection.
+func (v *View) paintGroup(gtx C, th *theme.Theme, l *groupLayout, index int, caret, anchor richdoc.Pos, focused bool, from, to float32) {
+	first := v.groups[index].first
+	b := &v.doc.Blocks[first]
+	radius := float32(gtx.Dp(unit.Dp(6)))
+	thin := float32(max(1, gtx.Dp(unit.Dp(1))))
+	if !l.card.empty() {
+		fillRect(gtx.Ops, l.card.x0, l.card.y0, l.card.x1, l.card.y1, radius, misc.WithAlpha(th.Fg, 0x0a))
+		if name := b.Element.Name; name != "" {
+			v.paintLabel(gtx, th, name, l.card.x1-radius, l.card.y0+radius, 1)
 		}
 	}
+	if !l.bar.empty() {
+		fillRect(gtx.Ops, l.bar.x0, l.bar.y0, l.bar.x1, l.bar.y1, 0, misc.WithAlpha(th.Fg, 0x40))
+	}
+	if b.Element != nil && b.Element.Table != nil {
+		for _, s := range b.Element.Table.Sections {
+			fillRect(gtx.Ops, l.columns[0], l.rows[s.First], l.columns[len(l.columns)-1], l.rows[min(s.Last, len(l.rows)-1)], 0, misc.WithAlpha(th.Fg, 0x0c))
+		}
+	}
+
 	selection := misc.WithAlpha(th.ContrastBg, 0x50)
 	if !focused {
 		selection = misc.WithAlpha(th.ContrastBg, 0x30)
 	}
+	for i := range l.blocks {
+		p := &l.blocks[i]
+		if p.area.y1 < from || p.area.y0 > to {
+			continue
+		}
+		if v.doc.IsPartSelected(caret, anchor, first+i) {
+			fillRect(gtx.Ops, p.area.x0, p.area.y0, p.area.x1, p.area.y1, 0, selection)
+		}
+		area := clip.Rect(rectangle(p.area.x0, p.area.y0-p.area.y1, 2*p.area.x1+1, 2*p.area.y1)).Push(gtx.Ops)
+		stack := op.Affine(f32.AffineId().Offset(f32.Pt(p.x, p.y))).Push(gtx.Ops)
+		v.paintBlock(gtx, th, p.blockLayout, first+i, caret, anchor, focused, selection)
+		stack.Pop()
+		area.Pop()
+	}
+	if b.Element != nil && b.Element.Table != nil {
+		alpha := uint8(0x50)
+		if b.Element.Table.NoStroke || b.Element.Table.Name == "grid" {
+			alpha = 0x1c
+		}
+		line := misc.WithAlpha(th.Fg, alpha)
+		for i, p := range b.Element.Parts {
+			if a := l.blocks[i].area; p.RowSpan > 0 && a.y1+thin >= from && a.y0 <= to {
+				fillRect(gtx.Ops, a.x0, a.y1, a.x1+thin, a.y1+thin, 0, line)
+				fillRect(gtx.Ops, a.x1, a.y0, a.x1+thin, a.y1, 0, line)
+				if p.Row == 0 {
+					fillRect(gtx.Ops, a.x0, a.y0, a.x1, a.y0+thin, 0, line)
+				}
+				if p.Col == 0 {
+					fillRect(gtx.Ops, a.x0, a.y0+thin, a.x0+thin, a.y1, 0, line)
+				}
+			}
+		}
+	}
+}
 
+// paintLabel displays a small text at a position: at its right if align is 1.
+func (v *View) paintLabel(gtx C, th *theme.Theme, label string, x, y, align float32) {
+	glyphs := v.shapeLabel(gtx, th, label)
+	ascent := float32(0)
+	for _, g := range glyphs {
+		ascent = max(ascent, px(g.Ascent))
+	}
+	paintGlyphs(gtx.Ops, th.Shaper, glyphs, x-v.labelWidth(gtx, th, label)*align, y+ascent, widgets.FaintColor(th))
+}
+
+func (v *View) shapeLabel(gtx C, th *theme.Theme, label string) []text.Glyph {
+	style := textStyle{face: th.Face, size: float32(gtx.Sp(th.TextSize * 0.85))}
+	f, size := style.font(0, false)
+	return v.shaper.shape(f, size, label)
+}
+
+func (v *View) labelWidth(gtx C, th *theme.Theme, label string) float32 {
+	width := float32(0)
+	for _, g := range v.shapeLabel(gtx, th, label) {
+		width += px(g.Advance)
+	}
+	return width
+}
+
+// paintPlaceholder displays an image which is not available, or a divider.
+func (v *View) paintPlaceholder(gtx C, th *theme.Theme, l *blockLayout) {
+	x0, y0, x1, y1 := l.origin.X, l.origin.Y, l.origin.X+l.size.X, l.origin.Y+l.size.Y
+	if !l.isDivider {
+		fillRect(gtx.Ops, x0, y0, x1, y1, float32(gtx.Dp(unit.Dp(6))), misc.WithAlpha(th.Fg, 0x0c))
+		v.paintLabel(gtx, th, chipText(l.label), (x0+x1)/2, (y0+y1)/2-float32(gtx.Sp(th.TextSize*0.55)), 0.5)
+		return
+	}
+	middle, thin := (y0+y1)/2, float32(max(1, gtx.Dp(unit.Dp(1))))
+	line := misc.WithAlpha(th.Fg, 0x50)
+	if l.label == "" {
+		fillRect(gtx.Ops, x0, middle, x1, middle+thin, 0, line)
+		return
+	}
+	gap := v.labelWidth(gtx, th, l.label)/2 + float32(gtx.Dp(unit.Dp(12)))
+	fillRect(gtx.Ops, x0, middle, (x0+x1)/2-gap, middle+thin, 0, line)
+	fillRect(gtx.Ops, (x0+x1)/2+gap, middle, x1, middle+thin, 0, line)
+	v.paintLabel(gtx, th, l.label, (x0+x1)/2, middle-float32(gtx.Sp(th.TextSize*0.55)), 0.5)
+}
+
+// paintBlock displays a block with the selection.
+func (v *View) paintBlock(gtx C, th *theme.Theme, l *blockLayout, index int, caret, anchor richdoc.Pos, focused bool, selection color.NRGBA) {
+	size := v.doc.Len(index)
 	if l.kind == richdoc.Source {
 		fill := misc.WithAlpha(th.Fg, 0x0a)
 		fillRect(gtx.Ops, 0, l.cardTop, float32(v.width), l.cardBottom, float32(gtx.Dp(unit.Dp(6))), fill)
 	}
-	continues := from != to && from.Block <= index && index < to.Block
-	v.paintSelection(gtx, l, start, end, continues, selection)
+	if !v.doc.IsPartSelected(caret, anchor, index) {
+		start, end := v.doc.Span(caret, anchor, index)
+		first, last := min(caret.Block, anchor.Block), max(caret.Block, anchor.Block)
+		continues := first <= index && index < last && v.doc.Blocks[index].Element == nil
+		v.paintSelection(gtx, l, start, end, continues, selection)
+	}
 
 	switch {
+	case l.image == nil && l.size.X > 0 && l.formula == nil:
+		v.paintPlaceholder(gtx, th, l)
 	case l.image != nil:
-		stack := op.Affine(f32.AffineId().Offset(l.origin)).Push(gtx.Ops)
+		scale := l.scale
+		if scale == 0 {
+			scale = 1
+		}
+		stack := op.Affine(f32.AffineId().Scale(f32.Point{}, f32.Pt(scale, scale)).Offset(l.origin)).Push(gtx.Ops)
 		area := clip.Rect{Max: l.image.Size()}.Push(gtx.Ops)
 		l.image.Add(gtx.Ops)
 		paint.PaintOp{}.Add(gtx.Ops)
@@ -60,18 +160,25 @@ func (v *View) paintBlock(gtx C, th *theme.Theme, l *blockLayout, index int, fro
 	if l.kind.IsList() {
 		v.paintMarker(gtx, th, l, index)
 	}
+	if len(l.prefix) > 0 {
+		width := float32(0)
+		for _, g := range l.prefix {
+			width += px(g.Advance)
+		}
+		paintGlyphs(gtx.Ops, th.Shaper, l.prefix, l.lines[0].stops[0]-width, l.lines[0].y, widgets.MutedColor(th))
+	}
 	for i := range l.lines {
 		v.paintLine(gtx, th, l, &l.lines[i])
 	}
 
-	if from != to || to.Block != index {
+	if caret != anchor || caret.Block != index {
 		return
 	}
 	if size == 0 && focused {
 		v.paintHint(gtx, th, l, index)
 	}
 	if focused && formula.Blink(gtx, v.blinkStart) {
-		line, x := l.caret(to.Index)
+		line, x := l.caret(caret.Index)
 		width := float32(max(1, gtx.Dp(unit.Dp(1.5))))
 		fillRect(gtx.Ops, x-width/2, line.y-line.ascent, x+width/2, line.y+line.descent, 0, th.ContrastBg)
 	}
@@ -129,6 +236,10 @@ func (v *View) paintHint(gtx C, th *theme.Theme, l *blockLayout, index int) {
 		hint = i18n.Translate("Write, or type = for a heading, - for a list, or # for code.")
 	case richdoc.Heading:
 		hint = i18n.Translate("Heading")
+	case richdoc.Quote:
+		hint = i18n.Translate("Quote")
+	case richdoc.Caption:
+		hint = i18n.Translate("Caption")
 	default:
 		return
 	}
@@ -161,15 +272,27 @@ func (v *View) paintLine(gtx C, th *theme.Theme, l *blockLayout, line *line) {
 				width += px(g.Advance)
 			}
 			x += (p.width - width) / 2
+		case p.style&markup.Highlight != 0:
+			fill := color.NRGBA{R: 0xff, G: 0xd6, A: 0x70}
+			if th.Bg.R < 128 {
+				fill.A = 0x30 // The text is bright.
+			}
+			fillRect(gtx.Ops, p.x, line.y-line.ascent*0.95, p.x+p.width, line.y+line.descent*0.95, 0, fill)
 		case p.style&markup.Code != 0:
 			fillRect(gtx.Ops, p.x-thin, line.y-line.ascent*0.95, p.x+p.width+thin, line.y+line.descent*0.95, radius, misc.WithAlpha(th.Fg, 0x12))
-		case l.kind == richdoc.Source:
+		case l.kind.IsCode():
 			fg = widgets.MutedColor(th)
 		}
 		if p.style&markup.Link != 0 {
 			fg = th.ContrastBg
 		}
-		paintGlyphs(gtx.Ops, th.Shaper, p.glyphs, x, line.y, fg)
+		y := line.y
+		if p.style&markup.Super != 0 {
+			y -= line.ascent * 0.35
+		} else if p.style&markup.Sub != 0 {
+			y += line.descent * 0.5
+		}
+		paintGlyphs(gtx.Ops, th.Shaper, p.glyphs, x, y, fg)
 		if p.style&(markup.Underline|markup.Link) != 0 {
 			y := line.y + line.descent*0.4
 			fillRect(gtx.Ops, p.x, y, p.x+p.width, y+thin, 0, fg)

@@ -45,10 +45,10 @@ const placeholder = "\uFFFC"
 // blockText returns the visible text of a block, and the start of each item in it.
 func (v *View) blockText(block int) (string, []int) {
 	b := &v.doc.Blocks[block]
-	switch b.Kind {
-	case richdoc.Math:
+	switch {
+	case b.Kind.IsAtom():
 		return placeholder, []int{0, 1}
-	case richdoc.Source:
+	case b.Kind.IsCode():
 		source := v.doc.Source(block)
 		starts := make([]int, utf8.RuneCountInString(source)+1)
 		for i := range starts {
@@ -85,8 +85,9 @@ func (v *View) updateIME() {
 func (v *View) reportInput(gtx C, th *theme.Theme) {
 	v.updateIME()
 	at := v.doc.PosAt(v.caret)
-	l, x := v.layoutBlock(gtx, th, at.Block).caret(at.Index)
-	v.ime.caret = key.Caret{Pos: f32.Pt(x+float32(v.left), l.y+float32(v.tops[at.Block])), Ascent: l.ascent, Descent: l.descent}
+	b := v.layoutBlock(gtx, th, at.Block)
+	l, x := b.caret(at.Index)
+	v.ime.caret = key.Caret{Pos: f32.Pt(x+b.x+float32(v.left), l.y+b.y+float32(v.tops[v.groupOf[at.Block]])), Ascent: l.ascent, Descent: l.descent}
 	next := report{v.ime.snippet, v.ime.selection, v.ime.caret}
 	if v.reported.snippet != next.snippet {
 		gtx.Execute(key.SnippetCmd{Tag: v, Snippet: next.snippet})
@@ -142,8 +143,8 @@ func (v *View) update(gtx C, th *theme.Theme) {
 	filters := []event.Filter{
 		key.FocusFilter{Target: v},
 		transfer.TargetFilter{Target: v, Type: "application/text"},
-		key.Filter{Focus: v, Name: key.NameReturn, Optional: key.ModShift},
-		key.Filter{Focus: v, Name: key.NameEnter, Optional: key.ModShift},
+		key.Filter{Focus: v, Name: key.NameReturn, Optional: key.ModShift | key.ModShortcut},
+		key.Filter{Focus: v, Name: key.NameEnter, Optional: key.ModShift | key.ModShortcut},
 		key.Filter{Focus: v, Name: key.NameTab, Optional: key.ModShift},
 		key.Filter{Focus: v, Name: key.NameDeleteBackward, Optional: all},
 		key.Filter{Focus: v, Name: key.NameDeleteForward, Optional: all},
@@ -209,6 +210,8 @@ func (v *View) Run(id keymap.ID) {
 		v.toggleStyle(markup.Bold)
 	case keymap.Italic:
 		v.toggleStyle(markup.Italic)
+	case keymap.Underline:
+		v.toggleStyle(markup.Underline)
 	}
 }
 
@@ -251,11 +254,17 @@ func (v *View) command(gtx C, th *theme.Theme, evt key.Event) {
 		case toEnd:
 			v.moveTo(richdoc.Pos{}, extend)
 		default:
-			v.moveTo(v.vertical(gtx, th, at, down), extend)
+			next, ok := v.vertical(gtx, th, at, down)
+			if !ok && !extend && v.doc.Blocks[at.Block].Element != nil {
+				// There is no place next to the element yet.
+				v.apply(v.doc.AddParagraph(at.Block, down))
+				return
+			}
+			v.moveTo(next, extend)
 		}
 	case key.NamePageUp, key.NamePageDown:
 		for range max(v.size.Y/gtx.Sp(th.TextSize*2), 1) {
-			at = v.vertical(gtx, th, at, evt.Name == key.NamePageDown)
+			at, _ = v.vertical(gtx, th, at, evt.Name == key.NamePageDown)
 		}
 		v.moveTo(at, extend)
 	case key.NameHome, key.NameEnd:
@@ -270,6 +279,10 @@ func (v *View) command(gtx C, th *theme.Theme, evt key.Event) {
 		}
 
 	case key.NameReturn, key.NameEnter:
+		if evt.Modifiers.Contain(key.ModShortcut) {
+			v.apply(v.doc.AddParagraph(at.Block, !extend))
+			return
+		}
 		if extend {
 			v.typeText(min(v.caret, v.anchor), max(v.caret, v.anchor), "\n")
 			return
@@ -283,7 +296,12 @@ func (v *View) command(gtx C, th *theme.Theme, evt key.Event) {
 		if extend {
 			delta = -1
 		}
-		if v.doc.Blocks[at.Block].Kind == richdoc.Source && !extend && !selected {
+		b := &v.doc.Blocks[at.Block]
+		if b.Element != nil && b.Part.RowSpan > 0 {
+			v.apply(v.doc.NextCell(at.Block, delta))
+			return
+		}
+		if b.Kind.IsCode() && !extend && !selected {
 			v.typeText(v.caret, v.caret, "  ")
 			return
 		}
@@ -328,7 +346,9 @@ func (v *View) command(gtx C, th *theme.Theme, evt key.Event) {
 // selectAll selects the code of a block first, and the whole document after that.
 func (v *View) selectAll(at richdoc.Pos) {
 	start, end := richdoc.Pos{}, v.doc.End()
-	if b := &v.doc.Blocks[at.Block]; b.Kind == richdoc.Source && (min(v.caret, v.anchor) > b.Start || max(v.caret, v.anchor) < b.End) {
+	b := &v.doc.Blocks[at.Block]
+	isPart := b.Kind.IsCode() || b.Element != nil && b.Kind.IsText() && v.doc.Len(at.Block) > 0
+	if isPart && (min(v.caret, v.anchor) > b.Start || max(v.caret, v.anchor) < b.End) {
 		start, end = richdoc.Pos{Block: at.Block}, richdoc.Pos{Block: at.Block, Index: v.doc.Len(at.Block)}
 	}
 	v.selectRange(v.doc.Offset(end), v.doc.Offset(start))
@@ -353,11 +373,13 @@ func (v *View) lineEnd(gtx C, th *theme.Theme, at richdoc.Pos, end bool) richdoc
 	return richdoc.Pos{Block: at.Block, Index: min(index, v.doc.Len(at.Block))}
 }
 
-// vertical returns the closest position in the previous or in the next line.
-func (v *View) vertical(gtx C, th *theme.Theme, at richdoc.Pos, down bool) richdoc.Pos {
+// vertical returns the closest position in the previous or in the next line, and false if
+// there is none.
+func (v *View) vertical(gtx C, th *theme.Theme, at richdoc.Pos, down bool) (richdoc.Pos, bool) {
 	l := v.layoutBlock(gtx, th, at.Block)
 	if v.goalX < 0 {
-		_, v.goalX = l.caret(at.Index)
+		_, x := l.caret(at.Index)
+		v.goalX = x + l.x
 	}
 	n := 0
 	if len(l.lines) > 0 {
@@ -370,32 +392,77 @@ func (v *View) vertical(gtx C, th *theme.Theme, at richdoc.Pos, down bool) richd
 	}
 	block := at.Block
 	if n < 0 || n >= len(l.lines) {
-		switch {
-		case down && block+1 < len(v.doc.Blocks):
-			block++
-			n = 0
-		case !down && block > 0:
-			block--
-			n = -1
-		case down:
-			return v.doc.End()
-		default:
-			return richdoc.Pos{}
+		var ok bool
+		if block, ok = v.blockBelow(gtx, th, block, down); !ok {
+			if down {
+				return richdoc.Pos{Block: at.Block, Index: v.doc.Len(at.Block)}, false
+			}
+			return richdoc.Pos{Block: at.Block}, false
 		}
 		l = v.layoutBlock(gtx, th, block)
-		if n < 0 {
+		n = 0
+		if !down {
 			n = len(l.lines) - 1
 		}
 	}
+	x := v.goalX - l.x
 	if len(l.lines) == 0 {
-		return richdoc.Pos{Block: block, Index: l.hit(f32.Pt(v.goalX, 0))}
+		return richdoc.Pos{Block: block, Index: l.hit(f32.Pt(x, 0))}, true
 	}
-	return richdoc.Pos{Block: block, Index: min(l.indexAt(n, v.goalX), v.doc.Len(block))}
+	return richdoc.Pos{Block: block, Index: min(l.indexAt(n, x), v.doc.Len(block))}, true
+}
+
+// blockBelow returns the closest block below or above another one, at the horizontal position
+// of the caret.
+func (v *View) blockBelow(gtx C, th *theme.Theme, block int, down bool) (int, bool) {
+	closest := func(index int, limit float32) (int, bool) {
+		l := v.layoutGroup(gtx, th, index)
+		best, found := 0, false
+		y := float32(0)
+		for i := range l.blocks {
+			area := l.blocks[i].area
+			top := area.y0
+			if !down {
+				top = -area.y1
+			}
+			if top < limit-0.5 {
+				continue
+			}
+			isCloser := !found || top < y-0.5
+			if !isCloser && top < y+0.5 {
+				middle := f32.Pt(v.goalX, area.y0)
+				isCloser = area.distance(middle) < l.blocks[best].area.distance(f32.Pt(v.goalX, l.blocks[best].area.y0))
+			}
+			if isCloser {
+				best, found, y = i, true, top
+			}
+		}
+		return v.groups[index].first + best, found
+	}
+
+	index := v.groupOf[block]
+	area := v.layoutBlock(gtx, th, block).area
+	limit := area.y1
+	if !down {
+		limit = -area.y0
+	}
+	if next, ok := closest(index, limit); ok {
+		return next, true
+	}
+	if down {
+		index++
+	} else {
+		index--
+	}
+	if index < 0 || index >= len(v.groups) {
+		return 0, false
+	}
+	return closest(index, float32(-1e9))
 }
 
 func (v *View) updatePointer(gtx C, th *theme.Theme) {
 	posAt := func(p f32.Point) richdoc.Pos {
-		block, at := v.hit(p)
+		block, at := v.hit(gtx, th, p)
 		index := v.layoutBlock(gtx, th, block).hit(at)
 		return richdoc.Pos{Block: block, Index: min(index, v.doc.Len(block))}
 	}
@@ -434,7 +501,7 @@ func (v *View) updatePointer(gtx C, th *theme.Theme) {
 			v.dragging, v.pressed = true, at
 		case evt.NumClicks == 2:
 			v.dragging = false
-			if v.showChip(gtx, th, at) {
+			if v.showChip(gtx, th, at) || v.editObject(posAt(at).Block) {
 				continue
 			}
 			start, end := v.doc.WordAt(posAt(at))
@@ -475,7 +542,7 @@ func (v *View) linkAt(p richdoc.Pos) string {
 
 // showChip shows the source code of an element which can't be edited here.
 func (v *View) showChip(gtx C, th *theme.Theme, p f32.Point) bool {
-	block, at := v.hit(p)
+	block, at := v.hit(gtx, th, p)
 	if !v.doc.Blocks[block].Kind.IsText() {
 		return false
 	}
@@ -484,6 +551,10 @@ func (v *View) showChip(gtx C, th *theme.Theme, p f32.Point) bool {
 		return false
 	}
 	it := v.doc.Items(block)[piece.from]
+	if note, ok := footnoteText(it.Text); ok {
+		v.editFootnote(it.Start, it.End, note)
+		return true
+	}
 	v.host.ShowSource(it.Start, it.End)
 	return true
 }

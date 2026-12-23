@@ -292,3 +292,36 @@ var KeyShift []byte
 
 //go:embed lucide/key-control.svg
 var KeyControl []byte
+
+//go:embed lucide/table.svg
+var Table []byte
+
+//go:embed lucide/image.svg
+var Image []byte
+
+//go:embed lucide/underline.svg
+var Underline []byte
+
+//go:embed lucide/strikethrough.svg
+var Strikethrough []byte
+
+//go:embed lucide/highlighter.svg
+var Highlighter []byte
+
+//go:embed lucide/superscript.svg
+var Superscript []byte
+
+//go:embed lucide/subscript.svg
+var Subscript []byte
+
+//go:embed lucide/text-align-start.svg
+var AlignStart []byte
+
+//go:embed lucide/text-align-center.svg
+var AlignCenter []byte
+
+//go:embed lucide/text-align-end.svg
+var AlignEnd []byte
+
+//go:embed lucide/captions.svg
+var Captions []byte

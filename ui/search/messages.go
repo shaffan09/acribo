@@ -50,5 +50,6 @@ func CommandTexts() []string {
 		i18n.Translate("Visual Editor"),
 		i18n.Translate("Bold"),
 		i18n.Translate("Italic"),
+		i18n.Translate("Underline"),
 	}
 }

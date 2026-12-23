@@ -1,13 +1,19 @@
 package tests
 
 import (
+	"image"
+	"image/color"
+	"image/png"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 	"unicode/utf8"
 
+	"gioui.org/f32"
 	"gioui.org/io/key"
+	"gioui.org/io/pointer"
 	"github.com/oligo/gvcode"
 	protocol "looz.ws/typstify/lsp/protocol"
 
@@ -380,4 +386,215 @@ func TestVisualFollowsPositions(t *testing.T) {
 	if got := a.source().Text(); !strings.HasSuffix(got, "= xLast\n") {
 		t.Errorf("got %q", got[len(got)-20:])
 	}
+}
+
+// writeImage writes an image with two colors next to the document.
+func writeImage(t *testing.T, path string, width, height int) {
+	t.Helper()
+	img := image.NewRGBA(image.Rect(0, 0, width, height))
+	for y := range height {
+		for x := range width {
+			img.Set(x, y, color.RGBA{uint8(x * 255 / width), uint8(y * 255 / height), 160, 255})
+		}
+	}
+	file, err := os.Create(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+	if err := png.Encode(file, img); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestVisualTable(t *testing.T) {
+	a := newAppUI(t)
+	a.openVisual("Text|\n\nEnd\n")
+	a.visual().InsertForTest(richdoc.TableSource(2, 2, true))
+	a.frame()
+	a.typeKeys("Name")
+	a.press(key.NameTab, 0)
+	a.shortcut(keymap.Bold)
+	a.typeKeys("Size")
+	a.press(key.NameTab, 0)
+	a.typeKeys("a*")
+	a.press(key.NameDownArrow, 0)
+	a.checkCaret("Text\n\n#table(\n  columns: 2,\n  table.header([Name], [*Size*]),\n  [a\\*], [],\n)\n\nEnd|\n")
+	a.press(key.NameUpArrow, 0)
+	a.press(key.NameTab, 0)
+	a.typeKeys("1")
+	a.press(key.NameTab, 0)
+	a.checkCaret("Text\n\n#table(\n  columns: 2,\n  table.header([Name], [*Size*]),\n  [a\\*], [1],\n  [|], [],\n)\n\nEnd\n")
+	a.openFormula()
+	a.typeKeys("x")
+	a.press(key.NameReturn, key.ModShortcut)
+	a.wait("the dialog to close", func() bool { _, ok := a.formulaDialog(); return !ok })
+	a.press(key.NameUpArrow, 0)
+	a.press(key.NameTab, key.ModShift)
+	a.checkText("Text\n\n#table(\n  columns: 2,\n  table.header([Name], [*Size*]),\n  [a\\*], [1],\n  [$x$], [],\n)\n\nEnd\n")
+
+	// The cells of a column are selected with the mouse, and changed together.
+	a.clickAt(richdoc.Pos{Block: 4})
+	if caret, _ := a.source().Selection(); a.visual().DocForTest().PosAt(caret).Block != 4 {
+		t.Errorf("the caret is at %d", caret)
+	}
+	a.dragTo(richdoc.Pos{Block: 6})
+	a.press(key.NameDeleteBackward, 0)
+	a.checkText("Text\n\n#table(\n  columns: 2,\n  table.header([Name], [*Size*]),\n  [a\\*], [],\n  [$x$], [],\n)\n\nEnd\n")
+	a.press("Z", key.ModShortcut)
+
+	// The whole table is one step in the history.
+	for range 50 {
+		a.press("Z", key.ModShortcut)
+	}
+	a.checkText("Text\n\nEnd\n")
+}
+
+// dragTo moves the pointer from the last clicked position to another one.
+func (a *appUI) dragTo(p richdoc.Pos) {
+	a.t.Helper()
+	caret, _ := a.source().Selection()
+	from, _ := a.visual().PointForTest(a.visual().DocForTest().PosAt(caret))
+	to, ok := a.visual().PointForTest(p)
+	if !ok {
+		a.t.Fatalf("%v is not visible", p)
+	}
+	width, height := a.visual().SizeForTest()
+	at := func(f f32.Point) f32.Point {
+		return f.Add(f32.Pt(float32(a.size.X)*a.scale-float32(width), (float32(a.size.Y)-26)*a.scale-float32(height)))
+	}
+	a.now = a.now.Add(time.Second) // It is no double click.
+	event := pointer.Event{Kind: pointer.Press, Source: pointer.Mouse, Buttons: pointer.ButtonPrimary, Position: at(from), Time: time.Duration(a.now.UnixNano())}
+	a.router.Queue(event)
+	a.frame()
+	event.Kind, event.Position = pointer.Move, at(to)
+	a.router.Queue(event)
+	a.frame()
+	event.Kind = pointer.Release
+	a.router.Queue(event)
+	a.frame()
+}
+
+func TestVisualElements(t *testing.T) {
+	a := newAppUI(t)
+	dir := a.openVisual("#figure(image(\"a.png\"), caption: [A|])\n\nEnd\n")
+	writeImage(t, filepath.Join(dir, "a.png"), 300, 100)
+	a.wait("the image", func() bool { return a.visual().ImageSizeForTest(0) != image.Point{} })
+	// 300 pixels are 300 points, and the text of 11 points is displayed with 15 pixels.
+	if size := a.visual().ImageSizeForTest(0); size != image.Pt(409, 136) {
+		t.Errorf("the image is displayed with the size %v", size)
+	}
+	a.typeKeys(" b")
+	a.press(key.NameReturn, 0)
+	a.typeKeys("```py")
+	a.press(key.NameReturn, 0)
+	a.typeKeys("x = \"#a\"")
+	a.press(key.NameReturn, 0)
+	a.typeKeys("y")
+	a.checkCaret("#figure(image(\"a.png\"), caption: [A b])\n\n```py\nx = \"#a\"\ny|\n```\n\nEnd\n")
+
+	// The source code of an image is edited in place, until the caret leaves it.
+	a.source().SetSelection(9, 9)
+	a.frame()
+	a.visual().ToolbarForTest("source")
+	a.frame()
+	a.frame()
+	if kept := a.visual().DocForTest().KeptSource(); kept != 0 {
+		t.Fatalf("the source code is not displayed: %d", kept)
+	}
+	a.press(key.NameRightArrow, key.ModShortcutAlt)
+	a.press(key.NameDownArrow, 0)
+	if kept := a.visual().DocForTest().KeptSource(); kept >= 0 {
+		t.Error("the source code is still displayed")
+	}
+
+	// There is always a way to write after an element at the end.
+	a.source().SetSelection(len([]rune(a.source().Text())), len([]rune(a.source().Text())))
+	a.frame()
+	a.visual().InsertForTest("#table([a])")
+	a.frame()
+	a.press(key.NameDownArrow, 0)
+	a.typeKeys("z")
+	if got := a.source().Text(); !strings.HasSuffix(got, "End\n\n#table([a])\n\nz\n") && !strings.HasSuffix(got, "End\n\n#table([a])\nz") {
+		t.Errorf("got %q", got)
+	}
+}
+
+func TestImportImage(t *testing.T) {
+	project, other := t.TempDir(), t.TempDir()
+	dir := filepath.Join(project, "chapters")
+	if err := os.MkdirAll(filepath.Join(project, "images"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	inside, outside := filepath.Join(project, "images", "a.png"), filepath.Join(other, "b.png")
+	writeImage(t, inside, 2, 2)
+	writeImage(t, outside, 2, 2)
+	for i, want := range []string{"../images/a.png", "b.png", "b-2.png"} {
+		file := outside
+		if i == 0 {
+			file = inside
+		}
+		if got, err := editors.ImportImage(project, dir, file); err != nil || got != want {
+			t.Errorf("got %q, %v, want %q", got, err, want)
+		}
+	}
+	if _, err := editors.ImportImage(project, dir, filepath.Join(other, "c.txt")); err == nil {
+		t.Error("a text is inserted as an image")
+	}
+}
+
+const elementSample = `= Elements
+
+#figure(
+  table(
+    columns: 4,
+    align: (left, center, right, auto),
+    table.header([*Planet*], [Symbol], [Radius], [Notes]),
+    [Mercury], [$alpha^2/2$], [2440 km], [The smallest one, and it has a long description which needs several lines in this column of the table],
+    [Venus], table.cell(colspan: 2)[two columns], [#text(red)[chip]],
+    [Earth], [], [6371], $x + 1$,
+  ),
+  caption: [Some _planets_],
+) <tab:planets>
+
+#table(columns: (1fr, 2fr), [a], [b], [c], [|d])
+
+#figure(image("a.png", width: 50%), caption: [A gradient])
+
+#quote(block: true, attribution: [Someone])[To be, or not to be, that is #highlight[the question].]
+
+` + "```rust\nfn main() {\n    println!(\"Hello\");\n}\n```" + `
+
+#pagebreak()
+
+H#sub[2]O and m#super[2], #underline[underlined] #strike[deleted]#footnote[A note.]
+
+#image("missing.png")
+`
+
+func TestVisualElementAppearance(t *testing.T) {
+	a := newAppUI(t)
+	dir := a.openVisual(elementSample)
+	writeImage(t, filepath.Join(dir, "a.png"), 600, 200)
+	for _, theme := range []string{"Default Light", "Default Dark"} {
+		a.setTheme(theme)
+		for range 100 {
+			a.frame()
+		}
+		a.source().SetSelection(60, 60)
+		a.frame()
+		a.shot("elements-" + theme + "-top")
+		a.source().SetSelection(len([]rune(elementSample))-2, len([]rune(elementSample))-2)
+		a.frame()
+		a.shot("elements-" + theme + "-end")
+	}
+	at := strings.Index(elementSample, "[Earth")
+	a.source().SetSelection(at+1, strings.Index(elementSample, "[chip")-10)
+	a.frame()
+	a.visual().ToolbarForTest("table")
+	a.frame()
+	a.shot("elements-picker")
 }
