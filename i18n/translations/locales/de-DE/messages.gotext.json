@@ -310,6 +310,11 @@
             ]
         },
         {
+            "id": "Insert or Edit Formula",
+            "message": "Insert or Edit Formula",
+            "translation": "Formel einfügen oder bearbeiten"
+        },
+        {
             "id": "Quick Fix",
             "message": "Quick Fix",
             "translation": "Schnellkorrektur"
@@ -330,9 +335,9 @@
             "translation": "Einfügen"
         },
         {
-            "id": "Find & Replace",
-            "message": "Find & Replace",
-            "translation": "Suchen & Ersetzen"
+            "id": "Find \u0026 Replace",
+            "message": "Find \u0026 Replace",
+            "translation": "Suchen \u0026 Ersetzen"
         },
         {
             "id": "Lock",
@@ -1160,6 +1165,16 @@
             "translation": "Konvertiert den Einzug je nach Auswahl von Leerzeichen zu Tabs oder von Tabs zu Leerzeichen."
         },
         {
+            "id": "Apply",
+            "message": "Apply",
+            "translation": "Anwenden"
+        },
+        {
+            "id": "https://example.com, or empty to remove the link",
+            "message": "https://example.com, or empty to remove the link",
+            "translation": "https://example.com, oder leer, um den Link zu entfernen"
+        },
+        {
             "id": "Open File With...",
             "message": "Open File With...",
             "translation": "Öffnen mit..."
@@ -1290,6 +1305,276 @@
             "translation": "Kompilierungsfehler"
         },
         {
+            "id": "The document was changed by another program.",
+            "message": "The document was changed by another program.",
+            "translation": "Das Dokument wurde von einem anderen Programm geändert."
+        },
+        {
+            "id": "The document is read-only.",
+            "message": "The document is read-only.",
+            "translation": "Das Dokument ist schreibgeschützt."
+        },
+        {
+            "id": "Visual Editor",
+            "message": "Visual Editor",
+            "translation": "Visueller Editor"
+        },
+        {
+            "id": "Insert Formula",
+            "message": "Insert Formula",
+            "translation": "Formel einfügen"
+        },
+        {
+            "id": "Edit Formula",
+            "message": "Edit Formula",
+            "translation": "Formel bearbeiten"
+        },
+        {
+            "id": "Type a formula, for example x^2, 1/2, or alpha and a space.",
+            "message": "Type a formula, for example x^2, 1/2, or alpha and a space.",
+            "translation": "Geben Sie eine Formel ein, zum Beispiel x^2, 1/2 oder alpha und ein Leerzeichen."
+        },
+        {
+            "id": "This formula can only be edited as code.",
+            "message": "This formula can only be edited as code.",
+            "translation": "Diese Formel kann nur als Code bearbeitet werden."
+        },
+        {
+            "id": "Typst code",
+            "message": "Typst code",
+            "translation": "Typst-Code"
+        },
+        {
+            "id": "Names which are defined in the document are not known here.",
+            "message": "Names which are defined in the document are not known here.",
+            "translation": "Namen, die im Dokument definiert sind, sind hier nicht bekannt."
+        },
+        {
+            "id": "In Text",
+            "message": "In Text",
+            "translation": "Im Text"
+        },
+        {
+            "id": "Own Line",
+            "message": "Own Line",
+            "translation": "Eigene Zeile"
+        },
+        {
+            "id": "+ Row",
+            "message": "+ Row",
+            "translation": "+ Zeile"
+        },
+        {
+            "id": "+ Column",
+            "message": "+ Column",
+            "translation": "+ Spalte"
+        },
+        {
+            "id": "− Row",
+            "message": "− Row",
+            "translation": "− Zeile"
+        },
+        {
+            "id": "− Column",
+            "message": "− Column",
+            "translation": "− Spalte"
+        },
+        {
+            "id": "Insert",
+            "message": "Insert",
+            "translation": "Einfügen"
+        },
+        {
+            "id": "Fraction",
+            "message": "Fraction",
+            "translation": "Bruch"
+        },
+        {
+            "id": "Superscript",
+            "message": "Superscript",
+            "translation": "Hochgestellt"
+        },
+        {
+            "id": "Subscript",
+            "message": "Subscript",
+            "translation": "Tiefgestellt"
+        },
+        {
+            "id": "Subscript and Superscript",
+            "message": "Subscript and Superscript",
+            "translation": "Tief- und hochgestellt"
+        },
+        {
+            "id": "Square Root",
+            "message": "Square Root",
+            "translation": "Quadratwurzel"
+        },
+        {
+            "id": "Root",
+            "message": "Root",
+            "translation": "Wurzel"
+        },
+        {
+            "id": "Parentheses",
+            "message": "Parentheses",
+            "translation": "Runde Klammern"
+        },
+        {
+            "id": "Brackets",
+            "message": "Brackets",
+            "translation": "Eckige Klammern"
+        },
+        {
+            "id": "Braces",
+            "message": "Braces",
+            "translation": "Geschweifte Klammern"
+        },
+        {
+            "id": "Absolute Value",
+            "message": "Absolute Value",
+            "translation": "Betrag"
+        },
+        {
+            "id": "Norm",
+            "message": "Norm",
+            "translation": "Norm"
+        },
+        {
+            "id": "Sum",
+            "message": "Sum",
+            "translation": "Summe"
+        },
+        {
+            "id": "Product",
+            "message": "Product",
+            "translation": "Produkt"
+        },
+        {
+            "id": "Integral",
+            "message": "Integral",
+            "translation": "Integral"
+        },
+        {
+            "id": "Limit",
+            "message": "Limit",
+            "translation": "Grenzwert"
+        },
+        {
+            "id": "Matrix",
+            "message": "Matrix",
+            "translation": "Matrix"
+        },
+        {
+            "id": "Vector",
+            "message": "Vector",
+            "translation": "Vektor"
+        },
+        {
+            "id": "Cases",
+            "message": "Cases",
+            "translation": "Fallunterscheidung"
+        },
+        {
+            "id": "Binomial",
+            "message": "Binomial",
+            "translation": "Binomialkoeffizient"
+        },
+        {
+            "id": "Hat",
+            "message": "Hat",
+            "translation": "Dach"
+        },
+        {
+            "id": "Vector Arrow",
+            "message": "Vector Arrow",
+            "translation": "Vektorpfeil"
+        },
+        {
+            "id": "Bar",
+            "message": "Bar",
+            "translation": "Überstrich"
+        },
+        {
+            "id": "Dot Accent",
+            "message": "Dot Accent",
+            "translation": "Punkt darüber"
+        },
+        {
+            "id": "Brace Below",
+            "message": "Brace Below",
+            "translation": "Klammer darunter"
+        },
+        {
+            "id": "Brace Above",
+            "message": "Brace Above",
+            "translation": "Klammer darüber"
+        },
+        {
+            "id": "Blackboard Bold",
+            "message": "Blackboard Bold",
+            "translation": "Doppelstrich"
+        },
+        {
+            "id": "Calligraphic",
+            "message": "Calligraphic",
+            "translation": "Kalligrafisch"
+        },
+        {
+            "id": "Bold",
+            "message": "Bold",
+            "translation": "Fett"
+        },
+        {
+            "id": "Text",
+            "message": "Text",
+            "translation": "Text"
+        },
+        {
+            "id": "Greek",
+            "message": "Greek",
+            "translation": "Griechisch"
+        },
+        {
+            "id": "Operators",
+            "message": "Operators",
+            "translation": "Operatoren"
+        },
+        {
+            "id": "Relations",
+            "message": "Relations",
+            "translation": "Relationen"
+        },
+        {
+            "id": "Arrows",
+            "message": "Arrows",
+            "translation": "Pfeile"
+        },
+        {
+            "id": "Sets and Logic",
+            "message": "Sets and Logic",
+            "translation": "Mengen und Logik"
+        },
+        {
+            "id": "Big Operators",
+            "message": "Big Operators",
+            "translation": "Große Operatoren"
+        },
+        {
+            "id": "Miscellaneous",
+            "message": "Miscellaneous",
+            "translation": "Verschiedenes"
+        },
+        {
+            "id": "Recent",
+            "message": "Recent",
+            "translation": "Zuletzt verwendet"
+        },
+        {
+            "id": "Search symbols",
+            "message": "Search symbols",
+            "translation": "Symbole suchen"
+        },
+        {
             "id": "Explorer",
             "message": "Explorer",
             "translation": "Explorer"
@@ -1305,9 +1590,19 @@
             "translation": "Neues Projekt"
         },
         {
+            "id": "New Window",
+            "message": "New Window",
+            "translation": "Neues Fenster"
+        },
+        {
             "id": "Move Explorer to the Other Side",
             "message": "Move Explorer to the Other Side",
             "translation": "Explorer auf die andere Seite verschieben"
+        },
+        {
+            "id": "Close Project",
+            "message": "Close Project",
+            "translation": "Projekt schließen"
         },
         {
             "id": "New File",
@@ -1608,6 +1903,16 @@
             "translation": "Datei"
         },
         {
+            "id": "Open File or Folder in New Window",
+            "message": "Open File or Folder in New Window",
+            "translation": "Datei oder Ordner in neuem Fenster öffnen"
+        },
+        {
+            "id": "Close Window",
+            "message": "Close Window",
+            "translation": "Fenster schließen"
+        },
+        {
             "id": "Close Tab",
             "message": "Close Tab",
             "translation": "Tab schließen"
@@ -1731,6 +2036,16 @@
             "id": "Toggle Read-Only",
             "message": "Toggle Read-Only",
             "translation": "Schreibschutz umschalten"
+        },
+        {
+            "id": "Switch between Source and Visual Editor",
+            "message": "Switch between Source and Visual Editor",
+            "translation": "Zwischen Quelltext und visuellem Editor wechseln"
+        },
+        {
+            "id": "Italic",
+            "message": "Italic",
+            "translation": "Kursiv"
         },
         {
             "id": "Files",
@@ -2148,6 +2463,11 @@
             "translation": "Neues Tastenkürzel drücken, oder Esc zum Abbrechen"
         },
         {
+            "id": "Enter to save, or press a second key",
+            "message": "Enter to save, or press a second key",
+            "translation": "Enter zum Speichern, oder eine zweite Taste drücken"
+        },
+        {
             "id": "Already used by: {Jointitles__}",
             "message": "Already used by: {Jointitles__}",
             "translation": "Bereits verwendet von: {Jointitles__}",
@@ -2438,8 +2758,8 @@
             "translation": "Fügen Sie Ihren vom TPIX-Server ausgestellten API-Schlüssel ein, um den TPIX-Dienst zu nutzen."
         },
         {
-            "id": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
-            "message": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
+            "id": "TPIX is a cloud service that you can use to find \u0026 manage personal or team packages, and even bibliographies.",
+            "message": "TPIX is a cloud service that you can use to find \u0026 manage personal or team packages, and even bibliographies.",
             "translation": "TPIX ist ein Cloud-Dienst, mit dem Sie persönliche oder Team-Pakete und sogar Bibliografien finden und verwalten können."
         },
         {
@@ -2529,6 +2849,66 @@
             "translation": "Vorschau in einem separaten Fenster anzeigen"
         },
         {
+            "id": "Write, or type = for a heading, - for a list, or # for code.",
+            "message": "Write, or type = for a heading, - for a list, or # for code.",
+            "translation": "Schreiben Sie, oder tippen Sie = für eine Überschrift, - für eine Liste oder # für Code."
+        },
+        {
+            "id": "Heading",
+            "message": "Heading",
+            "translation": "Überschrift"
+        },
+        {
+            "id": "Heading {Level}",
+            "message": "Heading {Level}",
+            "translation": "Überschrift {Level}",
+            "placeholders": [
+                {
+                    "id": "Level",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "b.Level"
+                }
+            ]
+        },
+        {
+            "id": "Bullet List",
+            "message": "Bullet List",
+            "translation": "Aufzählung"
+        },
+        {
+            "id": "Numbered List",
+            "message": "Numbered List",
+            "translation": "Nummerierte Liste"
+        },
+        {
+            "id": "Formula",
+            "message": "Formula",
+            "translation": "Formel"
+        },
+        {
+            "id": "Typst Code",
+            "message": "Typst Code",
+            "translation": "Typst-Code"
+        },
+        {
+            "id": "Code",
+            "message": "Code",
+            "translation": "Code"
+        },
+        {
+            "id": "Undo",
+            "message": "Undo",
+            "translation": "Rückgängig"
+        },
+        {
+            "id": "Redo",
+            "message": "Redo",
+            "translation": "Wiederholen"
+        },
+        {
             "id": "Open File Location",
             "message": "Open File Location",
             "translation": "Dateispeicherort öffnen"
@@ -2537,31 +2917,6 @@
             "id": "Open Folder Location",
             "message": "Open Folder Location",
             "translation": "Ordnerspeicherort öffnen"
-        },
-        {
-            "id": "Open File or Folder in New Window",
-            "message": "Open File or Folder in New Window",
-            "translation": "Datei oder Ordner in neuem Fenster öffnen"
-        },
-        {
-            "id": "Close Project",
-            "message": "Close Project",
-            "translation": "Projekt schließen"
-        },
-        {
-            "id": "New Window",
-            "message": "New Window",
-            "translation": "Neues Fenster"
-        },
-        {
-            "id": "Close Window",
-            "message": "Close Window",
-            "translation": "Fenster schließen"
-        },
-        {
-            "id": "Enter to save, or press a second key",
-            "message": "Enter to save, or press a second key",
-            "translation": "Enter zum Speichern, oder eine zweite Taste drücken"
         }
     ]
 }

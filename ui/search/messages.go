@@ -45,5 +45,10 @@ func CommandTexts() []string {
 		i18n.Translate("Trigger Suggestions"),
 		i18n.Translate("Toggle Line Wrap"),
 		i18n.Translate("Toggle Read-Only"),
+		i18n.Translate("Insert or Edit Formula"),
+		i18n.Translate("Switch between Source and Visual Editor"),
+		i18n.Translate("Visual Editor"),
+		i18n.Translate("Bold"),
+		i18n.Translate("Italic"),
 	}
 }

@@ -310,6 +310,11 @@
             ]
         },
         {
+            "id": "Insert or Edit Formula",
+            "message": "Insert or Edit Formula",
+            "translation": "插入或编辑公式"
+        },
+        {
             "id": "Quick Fix",
             "message": "Quick Fix",
             "translation": "快速修复"
@@ -330,8 +335,8 @@
             "translation": "粘贴"
         },
         {
-            "id": "Find & Replace",
-            "message": "Find & Replace",
+            "id": "Find \u0026 Replace",
+            "message": "Find \u0026 Replace",
             "translation": "查找与替换"
         },
         {
@@ -1160,6 +1165,16 @@
             "translation": "根据您的选择，将缩进从空格转换为制表符或从制表符转换为空格。"
         },
         {
+            "id": "Apply",
+            "message": "Apply",
+            "translation": "应用"
+        },
+        {
+            "id": "https://example.com, or empty to remove the link",
+            "message": "https://example.com, or empty to remove the link",
+            "translation": "https://example.com，留空可移除链接"
+        },
+        {
             "id": "Open File With...",
             "message": "Open File With...",
             "translation": "选择打开方式..."
@@ -1290,6 +1305,276 @@
             "translation": "编译错误"
         },
         {
+            "id": "The document was changed by another program.",
+            "message": "The document was changed by another program.",
+            "translation": "文档已被其他程序更改。"
+        },
+        {
+            "id": "The document is read-only.",
+            "message": "The document is read-only.",
+            "translation": "文档为只读。"
+        },
+        {
+            "id": "Visual Editor",
+            "message": "Visual Editor",
+            "translation": "可视化编辑器"
+        },
+        {
+            "id": "Insert Formula",
+            "message": "Insert Formula",
+            "translation": "插入公式"
+        },
+        {
+            "id": "Edit Formula",
+            "message": "Edit Formula",
+            "translation": "编辑公式"
+        },
+        {
+            "id": "Type a formula, for example x^2, 1/2, or alpha and a space.",
+            "message": "Type a formula, for example x^2, 1/2, or alpha and a space.",
+            "translation": "输入公式，例如 x^2、1/2，或 alpha 加空格。"
+        },
+        {
+            "id": "This formula can only be edited as code.",
+            "message": "This formula can only be edited as code.",
+            "translation": "此公式只能以代码形式编辑。"
+        },
+        {
+            "id": "Typst code",
+            "message": "Typst code",
+            "translation": "Typst 代码"
+        },
+        {
+            "id": "Names which are defined in the document are not known here.",
+            "message": "Names which are defined in the document are not known here.",
+            "translation": "此处无法识别文档中定义的名称。"
+        },
+        {
+            "id": "In Text",
+            "message": "In Text",
+            "translation": "行内"
+        },
+        {
+            "id": "Own Line",
+            "message": "Own Line",
+            "translation": "独立成行"
+        },
+        {
+            "id": "+ Row",
+            "message": "+ Row",
+            "translation": "+ 行"
+        },
+        {
+            "id": "+ Column",
+            "message": "+ Column",
+            "translation": "+ 列"
+        },
+        {
+            "id": "− Row",
+            "message": "− Row",
+            "translation": "− 行"
+        },
+        {
+            "id": "− Column",
+            "message": "− Column",
+            "translation": "− 列"
+        },
+        {
+            "id": "Insert",
+            "message": "Insert",
+            "translation": "插入"
+        },
+        {
+            "id": "Fraction",
+            "message": "Fraction",
+            "translation": "分数"
+        },
+        {
+            "id": "Superscript",
+            "message": "Superscript",
+            "translation": "上标"
+        },
+        {
+            "id": "Subscript",
+            "message": "Subscript",
+            "translation": "下标"
+        },
+        {
+            "id": "Subscript and Superscript",
+            "message": "Subscript and Superscript",
+            "translation": "上下标"
+        },
+        {
+            "id": "Square Root",
+            "message": "Square Root",
+            "translation": "平方根"
+        },
+        {
+            "id": "Root",
+            "message": "Root",
+            "translation": "根式"
+        },
+        {
+            "id": "Parentheses",
+            "message": "Parentheses",
+            "translation": "圆括号"
+        },
+        {
+            "id": "Brackets",
+            "message": "Brackets",
+            "translation": "方括号"
+        },
+        {
+            "id": "Braces",
+            "message": "Braces",
+            "translation": "花括号"
+        },
+        {
+            "id": "Absolute Value",
+            "message": "Absolute Value",
+            "translation": "绝对值"
+        },
+        {
+            "id": "Norm",
+            "message": "Norm",
+            "translation": "范数"
+        },
+        {
+            "id": "Sum",
+            "message": "Sum",
+            "translation": "求和"
+        },
+        {
+            "id": "Product",
+            "message": "Product",
+            "translation": "求积"
+        },
+        {
+            "id": "Integral",
+            "message": "Integral",
+            "translation": "积分"
+        },
+        {
+            "id": "Limit",
+            "message": "Limit",
+            "translation": "极限"
+        },
+        {
+            "id": "Matrix",
+            "message": "Matrix",
+            "translation": "矩阵"
+        },
+        {
+            "id": "Vector",
+            "message": "Vector",
+            "translation": "向量"
+        },
+        {
+            "id": "Cases",
+            "message": "Cases",
+            "translation": "分段"
+        },
+        {
+            "id": "Binomial",
+            "message": "Binomial",
+            "translation": "二项式系数"
+        },
+        {
+            "id": "Hat",
+            "message": "Hat",
+            "translation": "尖帽"
+        },
+        {
+            "id": "Vector Arrow",
+            "message": "Vector Arrow",
+            "translation": "向量箭头"
+        },
+        {
+            "id": "Bar",
+            "message": "Bar",
+            "translation": "上划线"
+        },
+        {
+            "id": "Dot Accent",
+            "message": "Dot Accent",
+            "translation": "上点"
+        },
+        {
+            "id": "Brace Below",
+            "message": "Brace Below",
+            "translation": "下花括号"
+        },
+        {
+            "id": "Brace Above",
+            "message": "Brace Above",
+            "translation": "上花括号"
+        },
+        {
+            "id": "Blackboard Bold",
+            "message": "Blackboard Bold",
+            "translation": "黑板粗体"
+        },
+        {
+            "id": "Calligraphic",
+            "message": "Calligraphic",
+            "translation": "花体"
+        },
+        {
+            "id": "Bold",
+            "message": "Bold",
+            "translation": "粗体"
+        },
+        {
+            "id": "Text",
+            "message": "Text",
+            "translation": "文本"
+        },
+        {
+            "id": "Greek",
+            "message": "Greek",
+            "translation": "希腊字母"
+        },
+        {
+            "id": "Operators",
+            "message": "Operators",
+            "translation": "运算符"
+        },
+        {
+            "id": "Relations",
+            "message": "Relations",
+            "translation": "关系符"
+        },
+        {
+            "id": "Arrows",
+            "message": "Arrows",
+            "translation": "箭头"
+        },
+        {
+            "id": "Sets and Logic",
+            "message": "Sets and Logic",
+            "translation": "集合与逻辑"
+        },
+        {
+            "id": "Big Operators",
+            "message": "Big Operators",
+            "translation": "大型运算符"
+        },
+        {
+            "id": "Miscellaneous",
+            "message": "Miscellaneous",
+            "translation": "其他"
+        },
+        {
+            "id": "Recent",
+            "message": "Recent",
+            "translation": "最近使用"
+        },
+        {
+            "id": "Search symbols",
+            "message": "Search symbols",
+            "translation": "搜索符号"
+        },
+        {
             "id": "Explorer",
             "message": "Explorer",
             "translation": "文件管理器"
@@ -1305,9 +1590,19 @@
             "translation": "新建项目"
         },
         {
+            "id": "New Window",
+            "message": "New Window",
+            "translation": "新建窗口"
+        },
+        {
             "id": "Move Explorer to the Other Side",
             "message": "Move Explorer to the Other Side",
             "translation": "将文件管理器移到另一侧"
+        },
+        {
+            "id": "Close Project",
+            "message": "Close Project",
+            "translation": "关闭项目"
         },
         {
             "id": "New File",
@@ -1608,6 +1903,16 @@
             "translation": "文件"
         },
         {
+            "id": "Open File or Folder in New Window",
+            "message": "Open File or Folder in New Window",
+            "translation": "在新窗口中打开文件或文件夹"
+        },
+        {
+            "id": "Close Window",
+            "message": "Close Window",
+            "translation": "关闭窗口"
+        },
+        {
             "id": "Close Tab",
             "message": "Close Tab",
             "translation": "关闭标签页"
@@ -1731,6 +2036,16 @@
             "id": "Toggle Read-Only",
             "message": "Toggle Read-Only",
             "translation": "切换只读"
+        },
+        {
+            "id": "Switch between Source and Visual Editor",
+            "message": "Switch between Source and Visual Editor",
+            "translation": "切换源代码与可视化编辑器"
+        },
+        {
+            "id": "Italic",
+            "message": "Italic",
+            "translation": "斜体"
         },
         {
             "id": "Files",
@@ -2148,6 +2463,11 @@
             "translation": "按下新的快捷键，或按 Esc 取消"
         },
         {
+            "id": "Enter to save, or press a second key",
+            "message": "Enter to save, or press a second key",
+            "translation": "按 Enter 保存，或按下第二个键"
+        },
+        {
             "id": "Already used by: {Jointitles__}",
             "message": "Already used by: {Jointitles__}",
             "translation": "已被使用: {Jointitles__}",
@@ -2438,8 +2758,8 @@
             "translation": "粘贴 TPIX 服务器签发的 API 密钥以开始使用 TPIX 服务。"
         },
         {
-            "id": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
-            "message": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
+            "id": "TPIX is a cloud service that you can use to find \u0026 manage personal or team packages, and even bibliographies.",
+            "message": "TPIX is a cloud service that you can use to find \u0026 manage personal or team packages, and even bibliographies.",
             "translation": "TPIX 是一项云服务，可用于查找和管理个人或团队的包，甚至参考文献。"
         },
         {
@@ -2529,6 +2849,66 @@
             "translation": "弹出并在独立窗口中显示预览"
         },
         {
+            "id": "Write, or type = for a heading, - for a list, or # for code.",
+            "message": "Write, or type = for a heading, - for a list, or # for code.",
+            "translation": "开始书写，或输入 = 创建标题、- 创建列表、# 插入代码。"
+        },
+        {
+            "id": "Heading",
+            "message": "Heading",
+            "translation": "标题"
+        },
+        {
+            "id": "Heading {Level}",
+            "message": "Heading {Level}",
+            "translation": "标题 {Level}",
+            "placeholders": [
+                {
+                    "id": "Level",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "b.Level"
+                }
+            ]
+        },
+        {
+            "id": "Bullet List",
+            "message": "Bullet List",
+            "translation": "项目符号列表"
+        },
+        {
+            "id": "Numbered List",
+            "message": "Numbered List",
+            "translation": "编号列表"
+        },
+        {
+            "id": "Formula",
+            "message": "Formula",
+            "translation": "公式"
+        },
+        {
+            "id": "Typst Code",
+            "message": "Typst Code",
+            "translation": "Typst 代码"
+        },
+        {
+            "id": "Code",
+            "message": "Code",
+            "translation": "代码"
+        },
+        {
+            "id": "Undo",
+            "message": "Undo",
+            "translation": "撤销"
+        },
+        {
+            "id": "Redo",
+            "message": "Redo",
+            "translation": "重做"
+        },
+        {
             "id": "Open File Location",
             "message": "Open File Location",
             "translation": "打开文件所在位置"
@@ -2537,31 +2917,6 @@
             "id": "Open Folder Location",
             "message": "Open Folder Location",
             "translation": "打开文件夹所在位置"
-        },
-        {
-            "id": "Open File or Folder in New Window",
-            "message": "Open File or Folder in New Window",
-            "translation": "在新窗口中打开文件或文件夹"
-        },
-        {
-            "id": "Close Project",
-            "message": "Close Project",
-            "translation": "关闭项目"
-        },
-        {
-            "id": "New Window",
-            "message": "New Window",
-            "translation": "新建窗口"
-        },
-        {
-            "id": "Close Window",
-            "message": "Close Window",
-            "translation": "关闭窗口"
-        },
-        {
-            "id": "Enter to save, or press a second key",
-            "message": "Enter to save, or press a second key",
-            "translation": "按 Enter 保存，或按下第二个键"
         }
     ]
 }

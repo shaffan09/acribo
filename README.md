@@ -26,6 +26,19 @@ Spelling and grammar of English text in `.typ`, `.md` and `.txt` files is checke
 To enable it, install Harper in *Settings > Grammar*, or provide the `harper-ls` executable in the same ways as `tinymist`.
 Hover over an underlined word, or press `Ctrl+.` (`Cmd+.` on macOS) to see the suggestions.
 
+### Formulas and symbols
+
+*Insert or Edit Formula* (`Ctrl+Shift+M`, `Cmd+Shift+M` on macOS) opens the formula at the cursor, or a new one.
+Click into the formula and fill in the boxes: `/` makes a fraction, `^` and `_` make superscripts and subscripts, and `Tab` moves to the next box.
+Names like `alpha` or `sqrt` followed by a space become symbols and structures. All of them can also be found in the palette.
+The Typst code of the formula is shown below it and can be edited too.
+
+### Visual editor
+
+Switch between the source code and the visual editor with the button above the document, or with `Ctrl+Alt+E` (`Cmd+Option+E` on macOS).
+The visual editor shows headings, paragraphs, lists, links and formulas without their markup. Everything else, such as `#set` rules, tables and figures, is displayed as Typst code which can be edited in place.
+Both edit the same text, and what you don't change stays exactly as it is.
+
 ### Layout and keyboard shortcuts
 
 The file explorer can be moved to the left or right side of the window. The AI assistant can be docked at either side, or opened in a tab.
@@ -47,6 +60,9 @@ Change both in *Settings > General*, with the menus of the panels, or with the c
 | Preview | `Cmd+Shift+V` | `Ctrl+Shift+V` |
 | Console | `Cmd+J` | `Ctrl+J` |
 | Settings | `Cmd+,` | `Ctrl+,` |
+| Insert or edit a formula | `Cmd+Shift+M` | `Ctrl+Shift+M` |
+| Switch between source and visual editor | `Cmd+Option+E` | `Ctrl+Alt+E` |
+| Bold and italic in the visual editor | `Cmd+B`, `Cmd+I` | `Ctrl+B`, `Ctrl+I` |
 
 Each window has its own project. A project which is already open in another window is shown there.
 

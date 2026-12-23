@@ -406,6 +406,11 @@
             "fuzzy": true
         },
         {
+            "id": "Insert or Edit Formula",
+            "message": "Insert or Edit Formula",
+            "translation": "Insert or Edit Formula"
+        },
+        {
             "id": "Quick Fix",
             "message": "Quick Fix",
             "translation": "Quick Fix",
@@ -434,9 +439,9 @@
             "fuzzy": true
         },
         {
-            "id": "Find & Replace",
-            "message": "Find & Replace",
-            "translation": "Find & Replace",
+            "id": "Find \u0026 Replace",
+            "message": "Find \u0026 Replace",
+            "translation": "Find \u0026 Replace",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -1516,6 +1521,16 @@
             "fuzzy": true
         },
         {
+            "id": "Apply",
+            "message": "Apply",
+            "translation": "Apply"
+        },
+        {
+            "id": "https://example.com, or empty to remove the link",
+            "message": "https://example.com, or empty to remove the link",
+            "translation": "https://example.com, or empty to remove the link"
+        },
+        {
             "id": "Open File With...",
             "message": "Open File With...",
             "translation": "Open File With...",
@@ -1678,6 +1693,276 @@
             "fuzzy": true
         },
         {
+            "id": "The document was changed by another program.",
+            "message": "The document was changed by another program.",
+            "translation": "The document was changed by another program."
+        },
+        {
+            "id": "The document is read-only.",
+            "message": "The document is read-only.",
+            "translation": "The document is read-only."
+        },
+        {
+            "id": "Visual Editor",
+            "message": "Visual Editor",
+            "translation": "Visual Editor"
+        },
+        {
+            "id": "Insert Formula",
+            "message": "Insert Formula",
+            "translation": "Insert Formula"
+        },
+        {
+            "id": "Edit Formula",
+            "message": "Edit Formula",
+            "translation": "Edit Formula"
+        },
+        {
+            "id": "Type a formula, for example x^2, 1/2, or alpha and a space.",
+            "message": "Type a formula, for example x^2, 1/2, or alpha and a space.",
+            "translation": "Type a formula, for example x^2, 1/2, or alpha and a space."
+        },
+        {
+            "id": "This formula can only be edited as code.",
+            "message": "This formula can only be edited as code.",
+            "translation": "This formula can only be edited as code."
+        },
+        {
+            "id": "Typst code",
+            "message": "Typst code",
+            "translation": "Typst code"
+        },
+        {
+            "id": "Names which are defined in the document are not known here.",
+            "message": "Names which are defined in the document are not known here.",
+            "translation": "Names which are defined in the document are not known here."
+        },
+        {
+            "id": "In Text",
+            "message": "In Text",
+            "translation": "In Text"
+        },
+        {
+            "id": "Own Line",
+            "message": "Own Line",
+            "translation": "Own Line"
+        },
+        {
+            "id": "+ Row",
+            "message": "+ Row",
+            "translation": "+ Row"
+        },
+        {
+            "id": "+ Column",
+            "message": "+ Column",
+            "translation": "+ Column"
+        },
+        {
+            "id": "− Row",
+            "message": "− Row",
+            "translation": "− Row"
+        },
+        {
+            "id": "− Column",
+            "message": "− Column",
+            "translation": "− Column"
+        },
+        {
+            "id": "Insert",
+            "message": "Insert",
+            "translation": "Insert"
+        },
+        {
+            "id": "Fraction",
+            "message": "Fraction",
+            "translation": "Fraction"
+        },
+        {
+            "id": "Superscript",
+            "message": "Superscript",
+            "translation": "Superscript"
+        },
+        {
+            "id": "Subscript",
+            "message": "Subscript",
+            "translation": "Subscript"
+        },
+        {
+            "id": "Subscript and Superscript",
+            "message": "Subscript and Superscript",
+            "translation": "Subscript and Superscript"
+        },
+        {
+            "id": "Square Root",
+            "message": "Square Root",
+            "translation": "Square Root"
+        },
+        {
+            "id": "Root",
+            "message": "Root",
+            "translation": "Root"
+        },
+        {
+            "id": "Parentheses",
+            "message": "Parentheses",
+            "translation": "Parentheses"
+        },
+        {
+            "id": "Brackets",
+            "message": "Brackets",
+            "translation": "Brackets"
+        },
+        {
+            "id": "Braces",
+            "message": "Braces",
+            "translation": "Braces"
+        },
+        {
+            "id": "Absolute Value",
+            "message": "Absolute Value",
+            "translation": "Absolute Value"
+        },
+        {
+            "id": "Norm",
+            "message": "Norm",
+            "translation": "Norm"
+        },
+        {
+            "id": "Sum",
+            "message": "Sum",
+            "translation": "Sum"
+        },
+        {
+            "id": "Product",
+            "message": "Product",
+            "translation": "Product"
+        },
+        {
+            "id": "Integral",
+            "message": "Integral",
+            "translation": "Integral"
+        },
+        {
+            "id": "Limit",
+            "message": "Limit",
+            "translation": "Limit"
+        },
+        {
+            "id": "Matrix",
+            "message": "Matrix",
+            "translation": "Matrix"
+        },
+        {
+            "id": "Vector",
+            "message": "Vector",
+            "translation": "Vector"
+        },
+        {
+            "id": "Cases",
+            "message": "Cases",
+            "translation": "Cases"
+        },
+        {
+            "id": "Binomial",
+            "message": "Binomial",
+            "translation": "Binomial"
+        },
+        {
+            "id": "Hat",
+            "message": "Hat",
+            "translation": "Hat"
+        },
+        {
+            "id": "Vector Arrow",
+            "message": "Vector Arrow",
+            "translation": "Vector Arrow"
+        },
+        {
+            "id": "Bar",
+            "message": "Bar",
+            "translation": "Bar"
+        },
+        {
+            "id": "Dot Accent",
+            "message": "Dot Accent",
+            "translation": "Dot Accent"
+        },
+        {
+            "id": "Brace Below",
+            "message": "Brace Below",
+            "translation": "Brace Below"
+        },
+        {
+            "id": "Brace Above",
+            "message": "Brace Above",
+            "translation": "Brace Above"
+        },
+        {
+            "id": "Blackboard Bold",
+            "message": "Blackboard Bold",
+            "translation": "Blackboard Bold"
+        },
+        {
+            "id": "Calligraphic",
+            "message": "Calligraphic",
+            "translation": "Calligraphic"
+        },
+        {
+            "id": "Bold",
+            "message": "Bold",
+            "translation": "Bold"
+        },
+        {
+            "id": "Text",
+            "message": "Text",
+            "translation": "Text"
+        },
+        {
+            "id": "Greek",
+            "message": "Greek",
+            "translation": "Greek"
+        },
+        {
+            "id": "Operators",
+            "message": "Operators",
+            "translation": "Operators"
+        },
+        {
+            "id": "Relations",
+            "message": "Relations",
+            "translation": "Relations"
+        },
+        {
+            "id": "Arrows",
+            "message": "Arrows",
+            "translation": "Arrows"
+        },
+        {
+            "id": "Sets and Logic",
+            "message": "Sets and Logic",
+            "translation": "Sets and Logic"
+        },
+        {
+            "id": "Big Operators",
+            "message": "Big Operators",
+            "translation": "Big Operators"
+        },
+        {
+            "id": "Miscellaneous",
+            "message": "Miscellaneous",
+            "translation": "Miscellaneous"
+        },
+        {
+            "id": "Recent",
+            "message": "Recent",
+            "translation": "Recent"
+        },
+        {
+            "id": "Search symbols",
+            "message": "Search symbols",
+            "translation": "Search symbols"
+        },
+        {
             "id": "Explorer",
             "message": "Explorer",
             "translation": "Explorer",
@@ -1699,9 +1984,23 @@
             "fuzzy": true
         },
         {
+            "id": "New Window",
+            "message": "New Window",
+            "translation": "New Window",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Move Explorer to the Other Side",
             "message": "Move Explorer to the Other Side",
             "translation": "Move Explorer to the Other Side",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Close Project",
+            "message": "Close Project",
+            "translation": "Close Project",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -2092,6 +2391,20 @@
             "fuzzy": true
         },
         {
+            "id": "Open File or Folder in New Window",
+            "message": "Open File or Folder in New Window",
+            "translation": "Open File or Folder in New Window",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Close Window",
+            "message": "Close Window",
+            "translation": "Close Window",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Close Tab",
             "message": "Close Tab",
             "translation": "Close Tab",
@@ -2265,6 +2578,16 @@
             "translation": "Toggle Read-Only",
             "translatorComment": "Copied from source.",
             "fuzzy": true
+        },
+        {
+            "id": "Switch between Source and Visual Editor",
+            "message": "Switch between Source and Visual Editor",
+            "translation": "Switch between Source and Visual Editor"
+        },
+        {
+            "id": "Italic",
+            "message": "Italic",
+            "translation": "Italic"
         },
         {
             "id": "Files",
@@ -2832,6 +3155,13 @@
             "fuzzy": true
         },
         {
+            "id": "Enter to save, or press a second key",
+            "message": "Enter to save, or press a second key",
+            "translation": "Enter to save, or press a second key",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Already used by: {Jointitles__}",
             "message": "Already used by: {Jointitles__}",
             "translation": "Already used by: {Jointitles__}",
@@ -3234,9 +3564,9 @@
             "fuzzy": true
         },
         {
-            "id": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
-            "message": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
-            "translation": "TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.",
+            "id": "TPIX is a cloud service that you can use to find \u0026 manage personal or team packages, and even bibliographies.",
+            "message": "TPIX is a cloud service that you can use to find \u0026 manage personal or team packages, and even bibliographies.",
+            "translation": "TPIX is a cloud service that you can use to find \u0026 manage personal or team packages, and even bibliographies.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -3347,6 +3677,66 @@
             "fuzzy": true
         },
         {
+            "id": "Write, or type = for a heading, - for a list, or # for code.",
+            "message": "Write, or type = for a heading, - for a list, or # for code.",
+            "translation": "Write, or type = for a heading, - for a list, or # for code."
+        },
+        {
+            "id": "Heading",
+            "message": "Heading",
+            "translation": "Heading"
+        },
+        {
+            "id": "Heading {Level}",
+            "message": "Heading {Level}",
+            "translation": "Heading {Level}",
+            "placeholders": [
+                {
+                    "id": "Level",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "b.Level"
+                }
+            ]
+        },
+        {
+            "id": "Bullet List",
+            "message": "Bullet List",
+            "translation": "Bullet List"
+        },
+        {
+            "id": "Numbered List",
+            "message": "Numbered List",
+            "translation": "Numbered List"
+        },
+        {
+            "id": "Formula",
+            "message": "Formula",
+            "translation": "Formula"
+        },
+        {
+            "id": "Typst Code",
+            "message": "Typst Code",
+            "translation": "Typst Code"
+        },
+        {
+            "id": "Code",
+            "message": "Code",
+            "translation": "Code"
+        },
+        {
+            "id": "Undo",
+            "message": "Undo",
+            "translation": "Undo"
+        },
+        {
+            "id": "Redo",
+            "message": "Redo",
+            "translation": "Redo"
+        },
+        {
             "id": "Open File Location",
             "message": "Open File Location",
             "translation": "Open File Location",
@@ -3357,41 +3747,6 @@
             "id": "Open Folder Location",
             "message": "Open Folder Location",
             "translation": "Open Folder Location",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Open File or Folder in New Window",
-            "message": "Open File or Folder in New Window",
-            "translation": "Open File or Folder in New Window",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Close Project",
-            "message": "Close Project",
-            "translation": "Close Project",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "New Window",
-            "message": "New Window",
-            "translation": "New Window",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Close Window",
-            "message": "Close Window",
-            "translation": "Close Window",
-            "translatorComment": "Copied from source.",
-            "fuzzy": true
-        },
-        {
-            "id": "Enter to save, or press a second key",
-            "message": "Enter to save, or press a second key",
-            "translation": "Enter to save, or press a second key",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         }
