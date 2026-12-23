@@ -549,7 +549,19 @@ func (d *Doc) Type(start, end int, text string, style markup.Style, url string) 
 		}
 	}
 	c.style, c.hasStyle = style, true
-	return d.apply(c)
+	edit, ok := d.apply(c)
+	if !ok && previous.Kind == markup.Reference && !strings.Contains(previous.source, "[") {
+		// The text would become a part of the name, unless the reference is a function.
+		at := d.Offset(Pos{from.Block, from.Index - 1})
+		function, ok := d.insertItems(at, start, []Item{{Kind: markup.Call, Text: "#ref(<" + referenceLabel(previous.source) + ">)", source: "#ref(<" + referenceLabel(previous.source) + ">)", Style: previous.Style, URL: previous.URL}})
+		if !ok {
+			return Edit{}, false
+		}
+		if edit, ok = function.Doc.Type(function.Caret, function.Caret, text, style, url); ok {
+			return d.combined(edit), true
+		}
+	}
+	return edit, ok
 }
 
 // typeCode edits a source block. Brackets are closed automatically, as everything after an

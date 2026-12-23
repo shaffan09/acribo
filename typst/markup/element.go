@@ -70,11 +70,15 @@ type Part struct {
 	IsCode bool
 	Spans  []Span
 	// Arg is the argument of the table with the cell.
-	Arg      Arg
-	Row, Col int
-	RowSpan  int
-	ColSpan  int
-	Align    string
+	Arg Arg
+	// Args are the arguments of table.cell. BodyStart and BodyEnd are the offsets of the
+	// content with its brackets.
+	Args               []Arg
+	BodyStart, BodyEnd int
+	Row, Col           int
+	RowSpan            int
+	ColSpan            int
+	Align              string
 	// Path is the file of an image. Width is the argument, which may be empty.
 	Path  string
 	Width string
@@ -539,6 +543,7 @@ func (p *parser) cell(e *Element, g *grid, a Arg) bool {
 				return false
 			}
 			start = argsEnd
+			part.Args = args
 			for _, arg := range args {
 				value := p.value(arg)
 				switch arg.Name {
@@ -578,14 +583,14 @@ func (p *parser) cell(e *Element, g *grid, a Arg) bool {
 		}
 	}
 	if image, ok := p.image(imageStart, imageEnd); ok {
-		image.RowSpan, image.ColSpan, image.Align = part.RowSpan, part.ColSpan, part.Align
+		image.RowSpan, image.ColSpan, image.Align, image.Args = part.RowSpan, part.ColSpan, part.Align, part.Args
 		part = image
 	} else if text, ok := p.content(start, end); ok {
 		part.Start, part.End, part.Spans = text.Start, text.End, text.Spans
 	} else {
 		part.Start, part.End, part.IsCode = start, end, true
 	}
-	part.Arg = a
+	part.Arg, part.BodyStart, part.BodyEnd = a, start, end
 	if !g.place(&part) {
 		return false
 	}

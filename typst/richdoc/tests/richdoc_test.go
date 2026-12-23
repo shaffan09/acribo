@@ -220,7 +220,7 @@ func FuzzEdits(f *testing.F) {
 			atStyle, url := d.StyleAt(start)
 			var edit richdoc.Edit
 			var ok bool
-			switch op := ops[0] % 32; op {
+			switch op := ops[0] % (12 + elementOps); op {
 			case 0:
 				edit, ok = d.Type(start, end, text, atStyle, url)
 			case 1:

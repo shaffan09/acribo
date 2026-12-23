@@ -23,10 +23,12 @@ type writer struct {
 	newLine bool
 
 	open []openStyle
+	// next is the text of the next item.
+	next string
 	// lineStart is the offset of the current line.
 	lineStart int
-	// afterFunction is set directly after the end of a function.
-	afterFunction bool
+	// afterFunction is set directly after the end of a function, and afterReference after one.
+	afterFunction, afterReference bool
 }
 
 type openStyle struct {
@@ -75,6 +77,10 @@ func (w *writer) items(items []Item) {
 		for _, o := range missing {
 			w.openStyle(o)
 		}
+		w.next = ""
+		if i+1 < len(items) {
+			w.next = items[i+1].Text
+		}
 		w.item(it)
 	}
 	w.closeUntil(func() bool { return len(w.open) == 0 })
@@ -88,6 +94,9 @@ func (w *writer) openStyle(o openStyle) {
 	case markup.Link:
 		o.function = true
 		marker = `#link("` + o.url + `")[`
+		if labelPattern.MatchString(o.url) {
+			marker = "#link(" + o.url + ")["
+		}
 	default:
 		o.function = w.functions || o.style != markup.Bold && o.style != markup.Italic
 		marker = map[markup.Style]string{markup.Bold: "*", markup.Italic: "_"}[o.style]
@@ -120,8 +129,8 @@ func (w *writer) closeUntil(done func() bool) {
 
 func (w *writer) item(it Item) {
 	first := w.Len() == w.lineStart
-	afterFunction := w.afterFunction
-	w.afterFunction = false
+	afterFunction, afterReference := w.afterFunction, w.afterReference
+	w.afterFunction, w.afterReference = false, false
 	switch {
 	case it.Kind == markup.SoftBreak || it.Kind == markup.LineBreak:
 		source := it.source
@@ -140,7 +149,8 @@ func (w *writer) item(it Item) {
 		w.WriteString(it.Text)
 	case !it.IsText():
 		w.WriteString(it.source)
-		w.afterFunction = strings.HasPrefix(it.source, "#") || strings.HasPrefix(it.source, "@")
+		w.afterFunction = strings.HasPrefix(it.source, "#")
+		w.afterReference = strings.HasPrefix(it.source, "@")
 	case it.Kind == markup.Escape && it.source != "":
 		w.WriteString(it.source)
 	case it.Text == "\u00a0":
@@ -148,11 +158,18 @@ func (w *writer) item(it Item) {
 	default:
 		r, _ := utf8.DecodeRuneInString(it.Text)
 		isSpecial := strings.ContainsRune("\\*_`$#<>@~[]/", r) || first && strings.ContainsRune("=-+", r) || r == '.' && w.isNumber()
-		if w.escape && isSpecial && !it.auto || afterFunction && strings.ContainsRune("([.;", r) {
+		if w.escape && isSpecial && !it.auto || afterFunction && (strings.ContainsRune("([;", r) || r == '.' && w.isName()) ||
+			afterReference && (r == '[' || w.escape && (r == '.' || r == ':')) {
 			w.WriteByte('\\')
 		}
 		w.WriteString(it.Text)
 	}
+}
+
+// isName reports whether the next text could be the name of a field or a method.
+func (w *writer) isName() bool {
+	r, _ := utf8.DecodeRuneInString(w.next)
+	return r == '_' || unicode.IsLetter(r)
 }
 
 // isNumber reports whether the text is only a number, which would start a list.

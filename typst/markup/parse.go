@@ -103,7 +103,7 @@ type Span struct {
 	Style      Style
 	// Text is the displayed text, unless it is the source code.
 	Text string
-	// URL is the destination of a link.
+	// URL is the destination of a link. It is a label like <name> for a place in the document.
 	URL string
 	// Open is set for the marker at the start of a style. Inner is the style after it.
 	Open  bool
@@ -268,7 +268,7 @@ func (p *parser) special(start, pos int) (Block, bool) {
 		return p.equation(start, pos)
 	case c == '#':
 		name := string(p.src[pos+1 : p.word(pos+1)])
-		if next := pos + 1 + len([]rune(name)); functionStyles[name] != 0 && p.char(next) == '[' || name == "link" && p.at(next, `("`) {
+		if next := pos + 1 + len([]rune(name)); functionStyles[name] != 0 && p.char(next) == '[' || name == "link" && (p.at(next, `("`) || p.at(next, "(<")) {
 			return Block{}, false // It is styled text.
 		}
 		var statement bool
@@ -658,7 +658,14 @@ func (in *inline) call(pos int, style Style, url string) (int, bool) {
 	if name == "link" && in.at(nameEnd, `("`) {
 		if end := in.str(nameEnd + 1); end > 0 && in.char(end) == ')' && in.char(end+1) == '[' {
 			added, open = Link, end+1
-			url = string(in.src[nameEnd+2 : end-1])
+			if url = string(in.src[nameEnd+2 : end-1]); strings.HasPrefix(url, "<") {
+				added = 0 // It looks like a label.
+			}
+		}
+	} else if name == "link" && in.char(nameEnd) == '(' {
+		if end := in.label(nameEnd + 1); end > 0 && in.char(end) == ')' && in.char(end+1) == '[' {
+			added, open = Link, end+1
+			url = string(in.src[nameEnd+1 : end])
 		}
 	}
 	if added != 0 && in.char(open) == '[' && style&added == 0 {

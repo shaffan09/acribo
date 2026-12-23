@@ -214,13 +214,16 @@ func TestShowSource(t *testing.T) {
 	}
 }
 
+// elementOps is the number of different edits.
+const elementOps = 30
+
 // randomElementEdit changes a document with elements.
 func randomElementEdit(d *richdoc.Doc, op, a, b int) (richdoc.Edit, bool) {
 	size := len(d.Src) + 1
 	start, end := d.Offset(d.PosAt(a%size)), d.Offset(d.PosAt(b%size))
 	at := d.PosAt(start).Block
 	_, row, col, _ := d.TableAt(at)
-	switch op % 20 {
+	switch op % elementOps {
 	case 0:
 		return d.InsertRow(at, row, b%2 == 0)
 	case 1:
@@ -259,24 +262,45 @@ func randomElementEdit(d *richdoc.Doc, op, a, b int) (richdoc.Edit, bool) {
 		return d.SetWidth(at, []string{"", "50%"}[b%2])
 	case 18:
 		return d.SetKind(start, end, richdoc.Kind(b%4), 1)
+	case 20:
+		return d.MergeCells(start, end)
+	case 21:
+		return d.SplitCell(at)
+	case 22:
+		return d.MoveRow(at, row, 1-b%2*2)
+	case 23:
+		return d.MoveColumn(at, col, 1-b%2*2)
+	case 24:
+		return d.SetColumnWidth(at, col, []string{"auto", "20%", "1fr"}[b%3])
+	case 25:
+		return d.MoveBlocks(start, start, b%2 == 0)
+	case 26:
+		return d.Duplicate(start, start)
+	case 27:
+		if targets := d.Targets(); len(targets) > 0 {
+			return d.InsertReference(start, start, targets[b%len(targets)])
+		}
+		return richdoc.Edit{}, false
+	case 28:
+		return d.ReplaceMatches(d.Find(string("abe"[b%3]), false), []string{"", "x", "*y"}[a%3])
 	}
 	style, url := d.StyleAt(start)
 	return d.Type(start, end, string("ab *][,\"-"[b%9]), style, url)
 }
 
-const elementSample = "a\n\n#table(\n  columns: 2,\n  table.header([b], [c]),\n  $d$, [e *f*],\n) <g>\n\n#figure(image(\"h\"), caption: [i])\n\n#quote(block: true)[j]\n\n```k\nl\n```\n\n- m\n"
+const elementSample = "a\n\n#table(\n  columns: 2,\n  table.header([b], [c]),\n  $d$, [e *f*],\n  table.cell(colspan: 2)[n],\n) <g>\n\n#figure(image(\"h\"), caption: [i])\n\n#quote(block: true)[j]\n\n```k\nl\n```\n\n- m\n"
 
 // TestElementStructure checks that random edits result in valid Typst code.
 func TestElementStructure(t *testing.T) {
 	random := rand.New(rand.NewPCG(7, 8))
 	const image = `#let image(path, width: auto) = [(image)]` + "\n"
 	var sources []string
-	used := make([]int, 20)
+	used := make([]int, elementOps)
 	for range 1200 {
 		d := richdoc.New([]rune(elementSample))
 		for range 4 + random.IntN(16) {
-			op := random.IntN(20)
-			if op == 16 || op == 19 {
+			op := random.IntN(elementOps)
+			if op == 16 || op == 19 || op == 28 || op == 29 {
 				// Random changes of code are not always valid.
 				if slices.ContainsFunc(d.Blocks, func(b richdoc.Block) bool { return b.Kind == richdoc.Code && b.Part.Kind == markup.CellPart }) {
 					continue
@@ -296,7 +320,7 @@ func TestElementStructure(t *testing.T) {
 		sources = append(sources, image+string(d.Src))
 	}
 	for op, count := range used {
-		if count < 20 {
+		if count < 10 {
 			t.Errorf("edit %d was only possible %d times", op, count)
 		}
 	}

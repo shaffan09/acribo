@@ -214,13 +214,17 @@ func (d *Doc) columnChanges(e *Element, change func(values []string, isAlign boo
 		columns = strconv.Itoa(len(tracks))
 	}
 	var list []replacement
-	if t.ColumnsArg.End > 0 {
+	if slices.Equal(tracks, t.Tracks) {
+		// Nothing has to be changed.
+	} else if t.ColumnsArg.End > 0 {
 		list = append(list, replacement{t.ColumnsArg.ValueStart, t.ColumnsArg.End, columns})
 	} else {
 		list = append(list, replacement{t.Open, t.Open, "columns: " + columns + ", "})
 	}
 	if t.AlignArg.End > 0 && len(t.Aligns) > 0 && d.Src[t.AlignArg.ValueStart] == '(' {
-		list = append(list, replacement{t.AlignArg.ValueStart, t.AlignArg.End, text(change(slices.Clone(t.Aligns), true))})
+		if aligns := change(slices.Clone(t.Aligns), true); !slices.Equal(aligns, t.Aligns) {
+			list = append(list, replacement{t.AlignArg.ValueStart, t.AlignArg.End, text(aligns)})
+		}
 	}
 	return list
 }
@@ -297,6 +301,8 @@ func (d *Doc) DeleteColumn(block, col int) (Edit, bool) {
 	}
 	list := d.columnChanges(e, func(values []string, _ bool) []string { return slices.Delete(values, col, col+1) })
 	removed := 0
+	first := len(list)
+	last := -1 // the last removed cell
 	for i := 0; i < len(e.Parts); i++ {
 		p := &e.Parts[i]
 		if p.RowSpan == 0 || p.Col > col || p.Col+p.ColSpan <= col {
@@ -305,9 +311,16 @@ func (d *Doc) DeleteColumn(block, col int) (Edit, bool) {
 		if p.ColSpan > 1 {
 			return Edit{}, false
 		}
-		start, end := d.argWithComma(p.Arg.Start, p.Arg.End)
-		list = append(list, replacement{start, end, ""})
+		if last >= 0 && last == i-1 {
+			list[len(list)-1].end = p.Arg.End // Neighbors are removed together.
+		} else {
+			list = append(list, replacement{p.Arg.Start, p.Arg.End, ""})
+		}
+		last = i
 		removed++
+	}
+	for i := first; i < len(list); i++ {
+		list[i].start, list[i].end = d.argWithComma(list[i].start, list[i].end)
 	}
 	return d.changeElement(e, len(e.Parts)-removed, func(next *Doc, n *Element) (Pos, bool) {
 		if n.Table == nil || n.Table.Columns != e.Table.Columns-1 || n.Table.Rows > e.Table.Rows {

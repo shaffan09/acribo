@@ -8,7 +8,8 @@ import (
 	"looz.ws/typstify/typst/markup"
 )
 
-// replacement is a change of the source code. Several of them must not overlap.
+// replacement is a change of the source code. If several of them overlap, for example because
+// they remove the same space, the common part belongs to the first one.
 type replacement struct {
 	start, end int
 	text       string
@@ -17,14 +18,14 @@ type replacement struct {
 // replaceAll returns the edit for several changes.
 func (d *Doc) replaceAll(list []replacement) Edit {
 	slices.SortStableFunc(list, func(a, b replacement) int { return a.start - b.start })
-	start, end := list[0].start, list[len(list)-1].end
+	start := list[0].start
 	var text strings.Builder
 	at := start
 	for _, r := range list {
-		text.WriteString(d.Text(at, r.start) + r.text)
-		at = r.end
+		text.WriteString(d.Text(at, max(r.start, at)) + r.text)
+		at = max(at, r.end)
 	}
-	return d.rawEdit(start, end, text.String(), start)
+	return d.rawEdit(start, at, text.String(), start)
 }
 
 // changeElement applies changes of an element, after which it has count blocks. The caret is
