@@ -299,7 +299,7 @@ func (d *Doc) ShowSource(block int) (Edit, bool) {
 // ToggleCaption adds a caption to an image, a table or code, or removes it.
 func (d *Doc) ToggleCaption(block int) (Edit, bool) {
 	e := d.Blocks[block].Element
-	if e == nil || e.Kind == markup.QuoteElement || e.Kind == markup.DividerElement {
+	if e == nil || e.Kind == markup.QuoteElement || e.Kind == markup.DividerElement || e.Kind == markup.BibliographyElement {
 		return Edit{}, false
 	}
 	index := block - e.First

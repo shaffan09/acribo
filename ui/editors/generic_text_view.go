@@ -21,9 +21,9 @@ var (
 
 type GenericTextEditor struct {
 	*view.BaseView
+	document
 	srv *service.ServiceFacade
 
-	srcEditor   *editor.TextEditor
 	header      *editorHeader
 	currentFile string
 

@@ -49,7 +49,30 @@ func (e Equation) Replacement(src []rune, formula string, display bool) string {
 var statements = []string{"let", "set", "show", "import", "include", "if", "for", "while", "context", "return", "break", "continue"}
 
 // scanner finds the ends of elements. All functions return -1 if an element is not closed.
-type scanner struct{ src []rune }
+type scanner struct {
+	src []rune
+	// onCall is called for references and for the functions in reported, if it is set.
+	onCall func(call)
+}
+
+// call is a function call, or a reference like @name. Start includes the # or the @, and Open
+// is the offset of the first bracket, if there is one.
+type call struct {
+	name             string
+	start, open, end int
+}
+
+var reported = []string{"cite", "bibliography"}
+
+// reportCall is called with the offsets of a name and the bracket after it.
+func (s scanner) reportCall(start, nameStart, open, end int) {
+	if s.onCall == nil || end < 0 || s.char(open) != '(' {
+		return
+	}
+	if name := string(s.src[nameStart:open]); slices.Contains(reported, name) {
+		s.onCall(call{name, start, open, end})
+	}
+}
 
 func (s scanner) at(pos int, text string) bool {
 	runes := []rune(text)
@@ -158,6 +181,15 @@ func (s scanner) word(pos int) int {
 	return pos
 }
 
+// referenceName returns the end of the name after an @.
+func (s scanner) referenceName(pos int) int {
+	end := pos + 1
+	for isWord(s.char(end)) || (s.char(end) == ':' || s.char(end) == '.') && isWord(s.char(end+1)) {
+		end++
+	}
+	return end
+}
+
 // code returns the end of an expression which starts with #. It is a statement if it starts
 // with a keyword.
 func (s scanner) code(pos int, found func(Equation)) (end int, statement bool) {
@@ -183,10 +215,14 @@ func (s scanner) code(pos int, found func(Equation)) (end int, statement bool) {
 		return pos + 1, false // not an expression
 	}
 
-	for i >= 0 {
+	for nameEnd := i; i >= 0; {
 		switch c := s.char(i); {
 		case c == '(' || c == '[':
+			open := i
 			i = s.group(i, found)
+			if open == nameEnd {
+				s.reportCall(pos, pos+1, open, i)
+			}
 		case c == '.' && (unicode.IsLetter(s.char(i+1)) || s.char(i+1) == '_'):
 			i = s.word(i + 1)
 		case c == ';':
@@ -242,6 +278,15 @@ func (s scanner) codeToken(i int, found func(Equation)) int {
 		if end := s.comment(i); end != 0 {
 			return end
 		}
+	case 'b', 'c':
+		if s.onCall == nil || isWord(s.char(i-1)) || s.char(i-1) == '.' {
+			break
+		}
+		if open := s.word(i); s.char(open) == '(' {
+			end := s.group(open, found)
+			s.reportCall(i, i, open, end)
+			return end
+		}
 	}
 	return i + 1
 }
@@ -281,6 +326,16 @@ func (s scanner) markup(pos int, nested bool, found func(Equation)) int {
 		case '/':
 			if end := s.comment(i); end != 0 {
 				next = end
+			}
+		case '@':
+			if s.onCall != nil && isWord(s.char(i+1)) {
+				open := s.referenceName(i)
+				if next = open; s.char(open) == '[' {
+					next = s.group(open, found)
+				}
+				if next >= 0 {
+					s.onCall(call{"@", i, open, next})
+				}
 			}
 		case '[':
 			depth++
@@ -333,7 +388,7 @@ func (s scanner) open() bool {
 // Equations returns all formulas of the source code, also inside of code.
 func Equations(src []rune) []Equation {
 	var result []Equation
-	scanner{src}.markup(0, false, func(e Equation) { result = append(result, e) })
+	scanner{src: src}.markup(0, false, func(e Equation) { result = append(result, e) })
 	slices.SortFunc(result, func(a, b Equation) int { return a.Start - b.Start })
 	return slices.CompactFunc(result, func(a, b Equation) bool { return a.Start == b.Start })
 }

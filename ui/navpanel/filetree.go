@@ -242,7 +242,7 @@ func (tn *FileTreeNav) saveLastWorkplace() {
 	for _, vw := range views {
 		location := vw.Location()
 		switch vw.ID() {
-		case editors.GenericTextEditorViewID, editors.TypstEditorViewID, viewer.ImgViewerViewID:
+		case editors.GenericTextEditorViewID, editors.TypstEditorViewID, editors.BibEditorViewID, viewer.ImgViewerViewID:
 			filePath := location.Query().Get("path")
 			if filePath != "" {
 				openedFiles = append(openedFiles, filePath)
@@ -469,7 +469,7 @@ func (tn *FileTreeNav) onFileUpdated(node *filetree.FileNode, oldPath string) {
 	for idx, vw := range views {
 		location := vw.Location()
 		switch vw.ID() {
-		case editors.GenericTextEditorViewID, editors.TypstEditorViewID, viewer.ImgViewerViewID:
+		case editors.GenericTextEditorViewID, editors.TypstEditorViewID, editors.BibEditorViewID, viewer.ImgViewerViewID:
 			filePath := location.Query().Get("path")
 			if filePath == oldPath {
 				tn.vm.CloseTab(idx)
@@ -806,22 +806,10 @@ func onFileSelected(node *filetree.FileNode) view.Intent {
 		}
 	}
 
-	if node.FileType() == ".typ" {
-		return view.Intent{
-			Target:      editors.TypstEditorViewID,
-			ShowAsModal: false,
-			RequireNew:  true,
-			Params: map[string]interface{}{
-				"path": node.Path,
-			},
-		}
-	}
-
 	// detect its MIME type to see if it's a text file.
-	if utils.IsTextFile(node.Path) {
-		// open as plain text
+	if target := editors.ViewFor(node.Path); target != editors.GenericTextEditorViewID || utils.IsTextFile(node.Path) {
 		return view.Intent{
-			Target:      editors.GenericTextEditorViewID,
+			Target:      target,
 			ShowAsModal: false,
 			RequireNew:  true,
 			Params: map[string]interface{}{

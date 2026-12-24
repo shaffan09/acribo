@@ -15,6 +15,7 @@ import (
 
 	"acribo/i18n"
 	"acribo/keymap"
+	"acribo/typst/markup"
 	"acribo/typst/richdoc"
 	"acribo/widgets"
 )
@@ -23,19 +24,29 @@ import (
 type contextMenu struct {
 	menu widgets.DropMenu
 	at   image.Point
+	// citation is the one below the pointer.
+	citation *markup.Citation
 	// wasOpen is used to return the focus.
 	wasOpen bool
 }
 
 // openMenu opens the context menu. The caret is moved, unless the selection is clicked.
-func (v *View) openMenu(gtx C, at f32.Point, p richdoc.Pos) {
+func (v *View) openMenu(gtx C, th *theme.Theme, at f32.Point, p richdoc.Pos) {
 	from, to := v.doc.PosAt(min(v.caret, v.anchor)), v.doc.PosAt(max(v.caret, v.anchor))
 	start, end := v.doc.Span(from, to, p.Block)
 	if selected := v.doc.IsPartSelected(from, to, p.Block) || start < end && start <= p.Index && p.Index <= end; !selected {
 		v.moveTo(p, false)
 	}
 	v.suggest.close()
-	v.context.at = at.Round()
+	v.context.at, v.context.citation = at.Round(), nil
+	if v.doc.Blocks[p.Block].Kind.IsText() {
+		block, point := v.hit(gtx, th, at)
+		if piece, ok := v.layoutBlock(gtx, th, block).pieceAt(point); ok && piece.chip {
+			if c, ok := v.citationIn(v.doc.Items(block)[piece.from]); ok {
+				v.context.citation = &c
+			}
+		}
+	}
 	if !v.context.menu.IsOpen() {
 		v.context.menu.Toggle(gtx)
 	}
@@ -76,6 +87,9 @@ func (v *View) contextItems() []widgets.MenuItem {
 	items = append(items, widgets.MenuItem{Label: i18n.Translate("Paste"), OnClick: later(func(gtx C) { gtx.Execute(clipboard.ReadCmd{Tag: v}) })}, widgets.MenuItem{})
 
 	key := func(id keymap.ID) string { return v.host.Keymap.Label(id) }
+	if c := v.context.citation; c != nil && v.host.Cite != nil {
+		items = append(items, widgets.MenuItem{Label: i18n.Translate("Edit Citation"), Icon: citationIcon, OnClick: func() { v.host.Cite(c.Start, c.End, c) }}, widgets.MenuItem{})
+	}
 	if e := b.Element; e != nil && b.Part.RowSpan > 0 {
 		if v.doc.CanMerge(v.anchor, v.caret) {
 			items = append(items, widgets.MenuItem{Label: i18n.Translate("Merge Cells"), Icon: mergeIcon, OnClick: v.mergeCells})
@@ -96,6 +110,9 @@ func (v *View) contextItems() []widgets.MenuItem {
 			widgets.MenuItem{Label: i18n.Translate("Move Down"), Detail: key(keymap.MoveDown), OnClick: func() { v.Run(keymap.MoveDown) }},
 			widgets.MenuItem{Label: i18n.Translate("Duplicate"), Detail: key(keymap.Duplicate), OnClick: func() { v.Run(keymap.Duplicate) }},
 		)
+	}
+	if b.Kind.IsText() && v.host.Cite != nil {
+		items = append(items, widgets.MenuItem{Label: i18n.Translate("Insert Citation"), Icon: citationIcon, Detail: key(keymap.InsertCitation), OnClick: v.insertCitation})
 	}
 	if labeled := v.labelBlock(); labeled >= 0 {
 		items = append(items, widgets.MenuItem{Label: i18n.Translate("Label"), Detail: v.doc.Label(labeled), OnClick: v.editLabel})

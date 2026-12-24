@@ -1,17 +1,25 @@
 package ui
 
 import (
+	"errors"
 	"log"
 	"slices"
 
+	"acribo/i18n"
 	"acribo/keymap"
+	"acribo/service/bus"
 	"acribo/service/settings"
+	"acribo/typst/markup"
 	"acribo/ui/assistant"
 	"acribo/ui/dialog"
+	"acribo/ui/editors"
 	"acribo/ui/navpanel"
 	"acribo/ui/pkgmgmt"
+	"acribo/ui/references"
 	"acribo/ui/search"
 	st "acribo/ui/settings"
+	"acribo/ui/statusbar"
+	"acribo/utils"
 	"gioui.org/io/system"
 	"github.com/oligo/gioview/view"
 )
@@ -65,6 +73,14 @@ func (hv *HomeView) Run(id keymap.ID) {
 		hv.toggleSection(navpanel.ExplorerSection)
 	case keymap.ToggleOutline:
 		hv.toggleSection(navpanel.OutlineSection)
+	case keymap.ToggleReferences:
+		hv.toggleSection(navpanel.ReferencesSection)
+	case keymap.InsertCitation:
+		if editor := hv.document(); editor != nil {
+			editor.Cite()
+		}
+	case keymap.AddReference:
+		hv.addReference("")
 	case keymap.ToggleSidebar:
 		hv.setSidebarVisible(!hv.sidebarVisible())
 	case keymap.ToggleAssistant:
@@ -204,6 +220,48 @@ func (hv *HomeView) toggleSection(section navpanel.Section) {
 	hv.showSidebar(section)
 	if section == navpanel.ExplorerSection {
 		hv.sidebar.Explorer().Focus()
+	} else if section == navpanel.ReferencesSection {
+		hv.sidebar.References().Focus()
+	}
+}
+
+// document shows the Typst document which is edited, or was edited last, and returns its
+// editor. It returns nil if there is none.
+func (hv *HomeView) document() *editors.TypstEditor {
+	if editor, ok := hv.CurrentView().(*editors.TypstEditor); ok {
+		return editor
+	}
+	if file := hv.srv.References().ActiveDocument(); file != "" {
+		editor, _ := hv.navigateTo(file).(*editors.TypstEditor)
+		return editor
+	}
+	return nil
+}
+
+// addReference opens the dialog for a new reference.
+func (hv *HomeView) addReference(key string) {
+	if hv.srv.CurrentProjectDir() == "" && hv.srv.References().ActiveDocument() == "" {
+		return // There is no place for the bibliography.
+	}
+	hv.request(references.AddIntent(references.AddOptions{Key: key}))
+}
+
+// cite inserts a citation at the caret of the document.
+func (hv *HomeView) cite(key string) {
+	err := errors.New(i18n.Translate("Open a Typst document first."))
+	if editor := hv.document(); editor != nil {
+		err = editor.InsertCitations([]markup.Citation{{Key: key}})
+	}
+	if err != nil {
+		hv.srv.EventBus().Emit(bus.TopicStatusbarNotifyEvent, statusbar.Notification{Content: err.Error(), Level: 2})
+	}
+}
+
+// openReference shows an offset of a bibliography or a document.
+func (hv *HomeView) openReference(file string, offset int) {
+	hv.focusEditor = true
+	if nav := hv.navigateTo(file); nav != nil {
+		nav.GoTo(func(text string) (line, col int) { return utils.LineAt([]rune(text), offset) })
 	}
 }
 

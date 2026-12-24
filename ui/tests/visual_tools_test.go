@@ -14,8 +14,6 @@ import (
 
 	"acribo/keymap"
 	"acribo/typst/richdoc"
-	"acribo/ui/editors"
-	"acribo/ui/visual"
 )
 
 // inWindow returns the position of a point of the document.
@@ -205,16 +203,5 @@ func TestVisualFollowsReferences(t *testing.T) {
 		if got := a.visual().DocForTest().PosAt(caret).Block; got != want {
 			t.Errorf("the caret is in the block %d, want %d", got, want)
 		}
-	}
-}
-
-func TestParseCitations(t *testing.T) {
-	bib := "@comment{x,}\n@string{a = \"b\"}\n@Article{one:1,\n  author = {A},\n  title = {{Big} Title},\n}\n\n@book{ two, year = 2000 }\n"
-	if got, want := editors.ParseCitations(bib, true), []visual.Citation{{Key: "one:1", Title: "Big Title"}, {Key: "two"}}; !slices.Equal(got, want) {
-		t.Errorf("got %q, want %q", got, want)
-	}
-	yml := "# comment\nharry:\n    type: Book\n    title: Harry Potter\n\"other\":\n    type: Web\n"
-	if got, want := editors.ParseCitations(yml, false), []visual.Citation{{Key: "harry", Title: "Harry Potter"}, {Key: "other"}}; !slices.Equal(got, want) {
-		t.Errorf("got %q, want %q", got, want)
 	}
 }

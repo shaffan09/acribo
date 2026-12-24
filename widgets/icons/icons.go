@@ -79,6 +79,9 @@ var Columns2 []byte
 //go:embed lucide/file-down.svg
 var FileDown []byte
 
+//go:embed lucide/arrow-left.svg
+var ArrowLeft []byte
+
 //go:embed lucide/arrow-left-right.svg
 var ArrowLeftRight []byte
 

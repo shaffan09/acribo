@@ -23,6 +23,7 @@ import (
 
 	"acribo/editor"
 	"acribo/keymap"
+	"acribo/service"
 	"acribo/typst/markup"
 	"acribo/typst/mathtree"
 	"acribo/typst/richdoc"
@@ -53,10 +54,17 @@ type Host struct {
 	ResolvePath func(path string) string
 	// ShowSource shows the source code between two offsets.
 	ShowSource func(start, end int)
-	// Citations returns the entries of the bibliography for a document. It is called in the
-	// background.
-	Citations  func(source string) []Citation
-	Invalidate func()
+	// References returns the references which can be cited.
+	References func() *service.References
+	// Cite opens the dialog for citations, which replace the text between two offsets. An
+	// existing citation can be changed.
+	Cite func(start, end int, c *markup.Citation)
+	// Cited is called after a citation was inserted, and AddBibliography to insert the list of
+	// references.
+	Cited, AddBibliography func()
+	// LayoutStyles lays out the menu with the styles for citations.
+	LayoutStyles func(gtx C, th *theme.Theme) D
+	Invalidate   func()
 }
 
 // View displays and edits the content of a text editor.
@@ -108,9 +116,11 @@ type View struct {
 	reported   report
 	toolbar    toolbar
 	suggest    suggest
-	citations  []suggestion
-	find       finder
-	context    contextMenu
+	// refs are the references, and refsVersion changes with them.
+	refs        *service.References
+	refsVersion int
+	find        finder
+	context     contextMenu
 	// resizing is the column whose width is changed with the pointer.
 	resizing *resize
 	// actions are executed in the next update.
@@ -139,6 +149,8 @@ type layoutKey struct {
 	element bool
 	number  int
 	stamp   int64
+	// citations changes with the labels of the citations.
+	citations int
 }
 
 // New returns a view for the text of an editor.
@@ -502,6 +514,7 @@ func (v *View) Layout(gtx C, th *theme.Theme) D {
 	v.queue.Run()
 	v.shaper.Shaper = th.Shaper
 	v.sync()
+	v.updateReferences()
 	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
 		layout.Rigid(func(gtx C) D { return v.layoutToolbar(gtx, th) }),
 		layout.Rigid(func(gtx C) D { return v.layoutFind(gtx, th) }),

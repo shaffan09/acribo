@@ -466,6 +466,76 @@
             ]
         },
         {
+            "id": "The file is too large.",
+            "message": "The file is too large.",
+            "translation": "文件太大。"
+        },
+        {
+            "id": "The document can't be changed.",
+            "message": "The document can't be changed.",
+            "translation": "无法更改该文档。"
+        },
+        {
+            "id": "The document is read-only.",
+            "message": "The document is read-only.",
+            "translation": "文档为只读。"
+        },
+        {
+            "id": "Open a Typst document first.",
+            "message": "Open a Typst document first.",
+            "translation": "请先打开一个 Typst 文档。"
+        },
+        {
+            "id": "The project has another file with the name {Basefile}.",
+            "message": "The project has another file with the name {Basefile}.",
+            "translation": "项目中已有另一个名为 {Basefile} 的文件。",
+            "placeholders": [
+                {
+                    "id": "Basefile",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(file)"
+                }
+            ]
+        },
+        {
+            "id": "The file has to be in the folder of the project.",
+            "message": "The file has to be in the folder of the project.",
+            "translation": "该文件必须位于项目文件夹中。"
+        },
+        {
+            "id": "Open a project first.",
+            "message": "Open a project first.",
+            "translation": "请先打开一个项目。"
+        },
+        {
+            "id": "The key must not contain spaces or special characters.",
+            "message": "The key must not contain spaces or special characters.",
+            "translation": "键不能包含空格或特殊字符。"
+        },
+        {
+            "id": "Another reference has this key.",
+            "message": "Another reference has this key.",
+            "translation": "另一条文献已使用此键。"
+        },
+        {
+            "id": "{Basepath} is read-only.",
+            "message": "{Basepath} is read-only.",
+            "translation": "{Basepath} 是只读的。",
+            "placeholders": [
+                {
+                    "id": "Basepath",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(path)"
+                }
+            ]
+        },
+        {
             "id": "Exit",
             "message": "Exit",
             "translation": "退出"
@@ -1383,6 +1453,126 @@
             "translation": "检查英文拼写和语法。绝不会上传您的文档。"
         },
         {
+            "id": "Visual Editor",
+            "message": "Visual Editor",
+            "translation": "可视化编辑器"
+        },
+        {
+            "id": "This file is synchronized with TPIX, which replaces all changes. Change the references there.",
+            "message": "This file is synchronized with TPIX, which replaces all changes. Change the references there.",
+            "translation": "此文件与 TPIX 同步，所有更改都会被覆盖。请在 TPIX 中修改文献。"
+        },
+        {
+            "id": "This bibliography is empty.",
+            "message": "This bibliography is empty.",
+            "translation": "此文献库为空。"
+        },
+        {
+            "id": "Add Reference",
+            "message": "Add Reference",
+            "translation": "添加文献"
+        },
+        {
+            "id": "Typst can't read this file, as it has mistakes: {Broken}",
+            "message": "Typst can't read this file, as it has mistakes: {Broken}",
+            "translation": "Typst 无法读取此文件，其中的错误数：{Broken}",
+            "placeholders": [
+                {
+                    "id": "Broken",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(be.file.Broken)"
+                }
+            ]
+        },
+        {
+            "id": "Show in Source",
+            "message": "Show in Source",
+            "translation": "在源代码中显示"
+        },
+        {
+            "id": "Search {Entries} references",
+            "message": "Search {Entries} references",
+            "translation": "搜索 {Entries} 条文献",
+            "placeholders": [
+                {
+                    "id": "Entries",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(be.file.Entries)"
+                }
+            ]
+        },
+        {
+            "id": "Undo",
+            "message": "Undo",
+            "translation": "撤销"
+        },
+        {
+            "id": "Redo",
+            "message": "Redo",
+            "translation": "重做"
+        },
+        {
+            "id": "Not cited",
+            "message": "Not cited",
+            "translation": "未引用"
+        },
+        {
+            "id": "Citations: {Uses}",
+            "message": "Citations: {Uses}",
+            "translation": "引用次数：{Uses}",
+            "placeholders": [
+                {
+                    "id": "Uses",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "be.form.Uses"
+                }
+            ]
+        },
+        {
+            "id": "Back to the List",
+            "message": "Back to the List",
+            "translation": "返回列表"
+        },
+        {
+            "id": "Delete Reference",
+            "message": "Delete Reference",
+            "translation": "删除文献"
+        },
+        {
+            "id": "The document was changed by another program.",
+            "message": "The document was changed by another program.",
+            "translation": "文档已被其他程序更改。"
+        },
+        {
+            "id": "A citation can't be inserted here.",
+            "message": "A citation can't be inserted here.",
+            "translation": "无法在此处插入引用。"
+        },
+        {
+            "id": "{Basedocument} already has a list of references.",
+            "message": "{Basedocument} already has a list of references.",
+            "translation": "{Basedocument} 已有参考文献列表。",
+            "placeholders": [
+                {
+                    "id": "Basedocument",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(document)"
+                }
+            ]
+        },
+        {
             "id": "{Words} words",
             "message": "{Words} words",
             "translation": "{Words} 个词",
@@ -1423,19 +1613,9 @@
             "translation": "编译错误"
         },
         {
-            "id": "The document was changed by another program.",
-            "message": "The document was changed by another program.",
-            "translation": "文档已被其他程序更改。"
-        },
-        {
-            "id": "The document is read-only.",
-            "message": "The document is read-only.",
-            "translation": "文档为只读。"
-        },
-        {
-            "id": "Visual Editor",
-            "message": "Visual Editor",
-            "translation": "可视化编辑器"
+            "id": "Insert or Edit Citation",
+            "message": "Insert or Edit Citation",
+            "translation": "插入或编辑引用"
         },
         {
             "id": "Insert Formula",
@@ -1853,6 +2033,11 @@
             "translation": "登陆"
         },
         {
+            "id": "References",
+            "message": "References",
+            "translation": "参考文献"
+        },
+        {
             "id": "Typst Package Center",
             "message": "Typst Package Center",
             "translation": "Typst 包中心"
@@ -1981,6 +2166,626 @@
             ]
         },
         {
+            "id": "No reference was found in this text.",
+            "message": "No reference was found in this text.",
+            "translation": "在此文本中未找到文献。"
+        },
+        {
+            "id": "Some entries can't be read, and are left out: {Broken}",
+            "message": "Some entries can't be read, and are left out: {Broken}",
+            "translation": "部分条目无法读取，已忽略：{Broken}",
+            "placeholders": [
+                {
+                    "id": "Broken",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(file.Broken)"
+                }
+            ]
+        },
+        {
+            "id": "Searching…",
+            "message": "Searching…",
+            "translation": "正在搜索…"
+        },
+        {
+            "id": "The bibliography already has this reference: {Duplicater}",
+            "message": "The bibliography already has this reference: {Duplicater}",
+            "translation": "文献库中已有此文献：{Duplicater}",
+            "placeholders": [
+                {
+                    "id": "Duplicater",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "d.duplicate(r)"
+                }
+            ]
+        },
+        {
+            "id": "There is no reference with this number.",
+            "message": "There is no reference with this number.",
+            "translation": "没有与此编号对应的文献。"
+        },
+        {
+            "id": "This is not a DOI, arXiv number, ISBN or BibTeX entry.",
+            "message": "This is not a DOI, arXiv number, ISBN or BibTeX entry.",
+            "translation": "这不是 DOI、arXiv 编号、ISBN 或 BibTeX 条目。"
+        },
+        {
+            "id": "The server did not answer in time.",
+            "message": "The server did not answer in time.",
+            "translation": "服务器未及时响应。"
+        },
+        {
+            "id": "The search failed: {Error}",
+            "message": "The search failed: {Error}",
+            "translation": "搜索失败：{Error}",
+            "placeholders": [
+                {
+                    "id": "Error",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "err.Error()"
+                }
+            ]
+        },
+        {
+            "id": "Choose a BibTeX file with the extension .bib.",
+            "message": "Choose a BibTeX file with the extension .bib.",
+            "translation": "请选择扩展名为 .bib 的 BibTeX 文件。"
+        },
+        {
+            "id": "Enter a DOI, or fill in the form.",
+            "message": "Enter a DOI, or fill in the form.",
+            "translation": "请输入 DOI 或填写表单。"
+        },
+        {
+            "id": "The bibliography already has all of these references.",
+            "message": "The bibliography already has all of these references.",
+            "translation": "文献库中已包含所有这些文献。"
+        },
+        {
+            "id": "DOI, arXiv number, ISBN or BibTeX",
+            "message": "DOI, arXiv number, ISBN or BibTeX",
+            "translation": "DOI、arXiv 编号、ISBN 或 BibTeX"
+        },
+        {
+            "id": "Look Up",
+            "message": "Look Up",
+            "translation": "查找"
+        },
+        {
+            "id": "Import File…",
+            "message": "Import File…",
+            "translation": "导入文件…"
+        },
+        {
+            "id": "Look Up sends only the number to doi.org, arxiv.org or openlibrary.org.",
+            "message": "Look Up sends only the number to doi.org, arxiv.org or openlibrary.org.",
+            "translation": "“查找”仅将编号发送到 doi.org、arxiv.org 或 openlibrary.org。"
+        },
+        {
+            "id": "Look Up sends only the number to {Org}.",
+            "message": "Look Up sends only the number to {Org}.",
+            "translation": "“查找”仅将编号发送到 {Org}。",
+            "placeholders": [
+                {
+                    "id": "Org",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "\"doi.org\""
+                }
+            ]
+        },
+        {
+            "id": "Already in the bibliography",
+            "message": "Already in the bibliography",
+            "translation": "已在文献库中"
+        },
+        {
+            "id": "Add",
+            "message": "Add",
+            "translation": "添加"
+        },
+        {
+            "id": "Add {NewEntries} References",
+            "message": "Add {NewEntries} References",
+            "translation": "添加 {NewEntries} 条文献",
+            "placeholders": [
+                {
+                    "id": "NewEntries",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(d.newEntries())"
+                }
+            ]
+        },
+        {
+            "id": "Edit Citation",
+            "message": "Edit Citation",
+            "translation": "编辑引用"
+        },
+        {
+            "id": "Insert Citation",
+            "message": "Insert Citation",
+            "translation": "插入引用"
+        },
+        {
+            "id": "Search by author, title, year or key",
+            "message": "Search by author, title, year or key",
+            "translation": "按作者、标题、年份或键搜索"
+        },
+        {
+            "id": "The project has no references yet.",
+            "message": "The project has no references yet.",
+            "translation": "项目中还没有文献。"
+        },
+        {
+            "id": "Select one or more references.",
+            "message": "Select one or more references.",
+            "translation": "请选择一条或多条文献。"
+        },
+        {
+            "id": "Page, for example p. 12",
+            "message": "Page, for example p. 12",
+            "translation": "页码，例如 p. 12"
+        },
+        {
+            "id": "Remove",
+            "message": "Remove",
+            "translation": "移除"
+        },
+        {
+            "id": "In the Sentence",
+            "message": "In the Sentence",
+            "translation": "句中"
+        },
+        {
+            "id": "Author Only",
+            "message": "Author Only",
+            "translation": "仅作者"
+        },
+        {
+            "id": "Year Only",
+            "message": "Year Only",
+            "translation": "仅年份"
+        },
+        {
+            "id": "Full Reference",
+            "message": "Full Reference",
+            "translation": "完整文献"
+        },
+        {
+            "id": "Normal",
+            "message": "Normal",
+            "translation": "普通"
+        },
+        {
+            "id": "Not saved, as the curly brackets are not balanced.",
+            "message": "Not saved, as the curly brackets are not balanced.",
+            "translation": "未保存：花括号不匹配。"
+        },
+        {
+            "id": "Not saved, as Typst needs a number with up to four digits.",
+            "message": "Not saved, as Typst needs a number with up to four digits.",
+            "translation": "未保存：Typst 需要最多四位的数字。"
+        },
+        {
+            "id": "Not saved, as a dollar sign is missing. Write \\$ for the sign itself.",
+            "message": "Not saved, as a dollar sign is missing. Write \\$ for the sign itself.",
+            "translation": "未保存：缺少一个美元符号。要输入该符号本身，请写 \\$。"
+        },
+        {
+            "id": "Other Fields",
+            "message": "Other Fields",
+            "translation": "其他字段"
+        },
+        {
+            "id": "Missing",
+            "message": "Missing",
+            "translation": "缺失"
+        },
+        {
+            "id": "Typst can't read this value, and doesn't show any reference of this file.",
+            "message": "Typst can't read this value, and doesn't show any reference of this file.",
+            "translation": "Typst 无法读取此值，因此不会显示此文件中的任何文献。"
+        },
+        {
+            "id": "Type",
+            "message": "Type",
+            "translation": "类型"
+        },
+        {
+            "id": "Key",
+            "message": "Key",
+            "translation": "键"
+        },
+        {
+            "id": "Rename",
+            "message": "Rename",
+            "translation": "重命名"
+        },
+        {
+            "id": "Renaming also changes the citations in the project: {Uses}",
+            "message": "Renaming also changes the citations in the project: {Uses}",
+            "translation": "重命名也会更改项目中的引用：{Uses}",
+            "placeholders": [
+                {
+                    "id": "Uses",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "f.Uses"
+                }
+            ]
+        },
+        {
+            "id": "Name of another field",
+            "message": "Name of another field",
+            "translation": "其他字段的名称"
+        },
+        {
+            "id": "Add Field",
+            "message": "Add Field",
+            "translation": "添加字段"
+        },
+        {
+            "id": "Journal Article",
+            "message": "Journal Article",
+            "translation": "期刊文章"
+        },
+        {
+            "id": "Book",
+            "message": "Book",
+            "translation": "图书"
+        },
+        {
+            "id": "Part of a Book",
+            "message": "Part of a Book",
+            "translation": "图书章节"
+        },
+        {
+            "id": "Chapter in a Collection",
+            "message": "Chapter in a Collection",
+            "translation": "论文集章节"
+        },
+        {
+            "id": "Conference Paper",
+            "message": "Conference Paper",
+            "translation": "会议论文"
+        },
+        {
+            "id": "Conference Proceedings",
+            "message": "Conference Proceedings",
+            "translation": "会议论文集"
+        },
+        {
+            "id": "Doctoral Thesis",
+            "message": "Doctoral Thesis",
+            "translation": "博士论文"
+        },
+        {
+            "id": "Master's Thesis",
+            "message": "Master's Thesis",
+            "translation": "硕士论文"
+        },
+        {
+            "id": "Report",
+            "message": "Report",
+            "translation": "报告"
+        },
+        {
+            "id": "Website",
+            "message": "Website",
+            "translation": "网站"
+        },
+        {
+            "id": "Other",
+            "message": "Other",
+            "translation": "其他"
+        },
+        {
+            "id": "Unpublished Work",
+            "message": "Unpublished Work",
+            "translation": "未发表作品"
+        },
+        {
+            "id": "Manual",
+            "message": "Manual",
+            "translation": "手册"
+        },
+        {
+            "id": "Authors",
+            "message": "Authors",
+            "translation": "作者"
+        },
+        {
+            "id": "Editors",
+            "message": "Editors",
+            "translation": "编者"
+        },
+        {
+            "id": "Translators",
+            "message": "Translators",
+            "translation": "译者"
+        },
+        {
+            "id": "Title",
+            "message": "Title",
+            "translation": "标题"
+        },
+        {
+            "id": "Subtitle",
+            "message": "Subtitle",
+            "translation": "副标题"
+        },
+        {
+            "id": "Journal",
+            "message": "Journal",
+            "translation": "期刊"
+        },
+        {
+            "id": "Title of the Book",
+            "message": "Title of the Book",
+            "translation": "书名"
+        },
+        {
+            "id": "Year",
+            "message": "Year",
+            "translation": "年份"
+        },
+        {
+            "id": "Date",
+            "message": "Date",
+            "translation": "日期"
+        },
+        {
+            "id": "Month",
+            "message": "Month",
+            "translation": "月份"
+        },
+        {
+            "id": "Volume",
+            "message": "Volume",
+            "translation": "卷"
+        },
+        {
+            "id": "Number",
+            "message": "Number",
+            "translation": "期"
+        },
+        {
+            "id": "Chapter",
+            "message": "Chapter",
+            "translation": "章"
+        },
+        {
+            "id": "Edition",
+            "message": "Edition",
+            "translation": "版次"
+        },
+        {
+            "id": "Series",
+            "message": "Series",
+            "translation": "丛书"
+        },
+        {
+            "id": "Publisher",
+            "message": "Publisher",
+            "translation": "出版社"
+        },
+        {
+            "id": "Place",
+            "message": "Place",
+            "translation": "地点"
+        },
+        {
+            "id": "Organization",
+            "message": "Organization",
+            "translation": "组织"
+        },
+        {
+            "id": "Institution",
+            "message": "Institution",
+            "translation": "机构"
+        },
+        {
+            "id": "University",
+            "message": "University",
+            "translation": "大学"
+        },
+        {
+            "id": "How Published",
+            "message": "How Published",
+            "translation": "发表方式"
+        },
+        {
+            "id": "Accessed On",
+            "message": "Accessed On",
+            "translation": "访问日期"
+        },
+        {
+            "id": "Note",
+            "message": "Note",
+            "translation": "备注"
+        },
+        {
+            "id": "Abstract",
+            "message": "Abstract",
+            "translation": "摘要"
+        },
+        {
+            "id": "Keywords",
+            "message": "Keywords",
+            "translation": "关键词"
+        },
+        {
+            "id": "Last Name, First Name and Last Name, First Name",
+            "message": "Last Name, First Name and Last Name, First Name",
+            "translation": "姓, 名 and 姓, 名"
+        },
+        {
+            "id": "YYYY-MM-DD",
+            "message": "YYYY-MM-DD",
+            "translation": "YYYY-MM-DD"
+        },
+        {
+            "id": "The file does not exist",
+            "message": "The file does not exist",
+            "translation": "文件不存在"
+        },
+        {
+            "id": "An entry can't be read",
+            "message": "An entry can't be read",
+            "translation": "有一个条目无法读取"
+        },
+        {
+            "id": "Cited, but not in the bibliography",
+            "message": "Cited, but not in the bibliography",
+            "translation": "已引用，但不在文献库中"
+        },
+        {
+            "id": "Style",
+            "message": "Style",
+            "translation": "样式"
+        },
+        {
+            "id": "No problems were found.",
+            "message": "No problems were found.",
+            "translation": "未发现问题。"
+        },
+        {
+            "id": "All",
+            "message": "All",
+            "translation": "全部"
+        },
+        {
+            "id": "Cited",
+            "message": "Cited",
+            "translation": "已引用"
+        },
+        {
+            "id": "Not Cited",
+            "message": "Not Cited",
+            "translation": "未引用"
+        },
+        {
+            "id": "Problems",
+            "message": "Problems",
+            "translation": "问题"
+        },
+        {
+            "id": "Cite at the Caret",
+            "message": "Cite at the Caret",
+            "translation": "在光标处引用"
+        },
+        {
+            "id": "Edit Reference",
+            "message": "Edit Reference",
+            "translation": "编辑文献"
+        },
+        {
+            "id": "The books, articles and websites of the project are listed here. Add the first one, or import a BibTeX file from Zotero or another program.",
+            "message": "The books, articles and websites of the project are listed here. Add the first one, or import a BibTeX file from Zotero or another program.",
+            "translation": "这里会列出项目中的图书、文章和网站。请添加第一条文献，或从 Zotero 或其他程序导入 BibTeX 文件。"
+        },
+        {
+            "id": "Open a project to see its references.",
+            "message": "Open a project to see its references.",
+            "translation": "打开一个项目以查看其文献。"
+        },
+        {
+            "id": "The reference can't be displayed: {Error}",
+            "message": "The reference can't be displayed: {Error}",
+            "translation": "无法显示该文献：{Error}",
+            "placeholders": [
+                {
+                    "id": "Error",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "p.err.Error()"
+                }
+            ]
+        },
+        {
+            "id": "The key is used more than once",
+            "message": "The key is used more than once",
+            "translation": "该键被多次使用"
+        },
+        {
+            "id": "Not readable: {Invalid}",
+            "message": "Not readable: {Invalid}",
+            "translation": "无法读取：{Invalid}",
+            "placeholders": [
+                {
+                    "id": "Invalid",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "titles(r.Invalid)"
+                }
+            ]
+        },
+        {
+            "id": "Missing: {Missing}",
+            "message": "Missing: {Missing}",
+            "translation": "缺失：{Missing}",
+            "placeholders": [
+                {
+                    "id": "Missing",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "titles(r.Missing)"
+                }
+            ]
+        },
+        {
+            "id": "Citation Style",
+            "message": "Citation Style",
+            "translation": "引用样式"
+        },
+        {
+            "id": "Other Style",
+            "message": "Other Style",
+            "translation": "其他样式"
+        },
+        {
+            "id": "Choose a CSL File…",
+            "message": "Choose a CSL File…",
+            "translation": "选择 CSL 文件…"
+        },
+        {
+            "id": "Thousands of styles are available at zotero.org/styles.",
+            "message": "Thousands of styles are available at zotero.org/styles.",
+            "translation": "zotero.org/styles 提供数千种样式。"
+        },
+        {
+            "id": "More Styles",
+            "message": "More Styles",
+            "translation": "更多样式"
+        },
+        {
+            "id": "Choose a file with the extension .csl.",
+            "message": "Choose a file with the extension .csl.",
+            "translation": "请选择扩展名为 .csl 的文件。"
+        },
+        {
             "id": "Search Files",
             "message": "Search Files",
             "translation": "搜索文件"
@@ -2044,6 +2849,11 @@
             "id": "Toggle Outline",
             "message": "Toggle Outline",
             "translation": "切换大纲"
+        },
+        {
+            "id": "Toggle References",
+            "message": "Toggle References",
+            "translation": "切换参考文献"
         },
         {
             "id": "Toggle Sidebar",
@@ -3292,6 +4102,11 @@
             "translation": "引用"
         },
         {
+            "id": "Citation",
+            "message": "Citation",
+            "translation": "引用"
+        },
+        {
             "id": "Reference",
             "message": "Reference",
             "translation": "交叉引用"
@@ -3300,6 +4115,11 @@
             "id": "Horizontal Line",
             "message": "Horizontal Line",
             "translation": "水平线"
+        },
+        {
+            "id": "List of References",
+            "message": "List of References",
+            "translation": "参考文献列表"
         },
         {
             "id": "{Y} rows, {X} columns",
@@ -3435,16 +4255,6 @@
             "translation": "插入表格"
         },
         {
-            "id": "Undo",
-            "message": "Undo",
-            "translation": "撤销"
-        },
-        {
-            "id": "Redo",
-            "message": "Redo",
-            "translation": "重做"
-        },
-        {
             "id": "Row",
             "message": "Row",
             "translation": "行"
@@ -3488,6 +4298,11 @@
                     "expr": "label"
                 }
             ]
+        },
+        {
+            "id": "Open Bibliography",
+            "message": "Open Bibliography",
+            "translation": "打开文献库"
         },
         {
             "id": "Open File Location",

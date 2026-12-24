@@ -28,6 +28,7 @@ import (
 	"acribo/ui/formula"
 	"acribo/ui/palette"
 	"acribo/ui/pkgmgmt"
+	"acribo/ui/references"
 	st "acribo/ui/settings"
 	"acribo/ui/viewer"
 )
@@ -131,6 +132,9 @@ func (ui *UI) registerViews() {
 
 	vm.Register(editors.TypstEditorViewID, func() view.View { return editors.NewTypstEditor(ui.srv) })
 	vm.Register(editors.GenericTextEditorViewID, func() view.View { return editors.NewGenericTextEditor(ui.srv) })
+	vm.Register(editors.BibEditorViewID, func() view.View { return editors.NewBibEditor(ui.srv) })
+	vm.Register(references.CiteDialogViewID, func() view.View { return references.NewCiteDialog(ui.srv) })
+	vm.Register(references.AddDialogViewID, func() view.View { return references.NewAddDialog(ui.srv) })
 	vm.Register(viewer.ImgViewerViewID, viewer.NewImgViewerView)
 	vm.Register(st.SettingViewID, func() view.View { return st.NewSettingsView(ui.srv) })
 	vm.Register(pkgmgmt.PkgListViewID, func() view.View { return pkgmgmt.NewPkgListView(ui.srv, vm) })

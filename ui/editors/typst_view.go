@@ -20,6 +20,7 @@ import (
 	"acribo/service/settings"
 	"acribo/ui/dialog"
 	uipreview "acribo/ui/preview"
+	"acribo/ui/references"
 	"acribo/ui/viewer"
 	"acribo/ui/visual"
 	"acribo/utils"
@@ -41,6 +42,7 @@ type (
 var (
 	TypstEditorViewID = view.NewViewID("TypstEditor")
 	searchIcon        = appIcons.NewSvgIcon(appIcons.Search)
+	citationIcon      = appIcons.NewSvgIcon(appIcons.BookOpen)
 	formulaIcon       = appIcons.NewSvgIcon(appIcons.SquareFunction)
 	visualIcon        = appIcons.NewSvgIcon(appIcons.PenLine)
 )
@@ -51,11 +53,12 @@ const caretContextSize = 200
 
 type TypstEditor struct {
 	*view.BaseView
-	srv       *service.ServiceFacade
-	srcEditor *editor.TextEditor
+	document
+	srv *service.ServiceFacade
 	// visual displays the text of srcEditor in the visual mode.
 	visual     *visual.View
 	visualMode bool
+	styles     *references.StyleMenu
 	focus      bool
 	targetFile string
 	header     *editorHeader
@@ -214,8 +217,13 @@ func (te *TypstEditor) setupEditor(path string) error {
 		ChooseImage: te.chooseImage,
 		ResolvePath: te.resolvePath,
 		ShowSource:  te.showSource,
-		Citations:   te.citations,
-		Invalidate:  te.srv.RefreshWindow,
+		References:  func() *service.References { return te.srv.References().Get() },
+		Cite:        te.cite,
+		Cited:       te.cited,
+		// The list is added to the main document, unless it exists already.
+		AddBibliography: te.addBibliography,
+		LayoutStyles:    te.styles.Layout,
+		Invalidate:      te.srv.RefreshWindow,
 	})
 	te.visualMode = te.srv.Settings().Layout().EditorMode == settings.VisualMode
 
@@ -259,6 +267,12 @@ func (te *TypstEditor) headerActions() []editorHeaderAction {
 					te.editFormula(caret)
 				}
 			},
+		},
+		{
+			Name:      i18n.Translate("Insert or Edit Citation"),
+			Shortcut:  func() string { return te.srv.Keymap().Label(keymap.InsertCitation) },
+			Icon:      citationIcon,
+			OnClicked: func(gtx C) { te.Cite() },
 		},
 		{
 			Name:     i18n.Translate("Find & Replace"),
@@ -477,10 +491,7 @@ func (te *TypstEditor) openLink(link string, external bool) {
 	}
 
 	if utils.IsTextFile(link) {
-		target := GenericTextEditorViewID
-		if strings.HasSuffix(link, ".typ") {
-			target = TypstEditorViewID
-		}
+		target := ViewFor(link)
 		// open as text
 		intent := view.Intent{
 			Target:      target,
@@ -501,6 +512,7 @@ func NewTypstEditor(srv *service.ServiceFacade) view.View {
 	return &TypstEditor{
 		BaseView: &view.BaseView{},
 		srv:      srv,
+		styles:   references.NewStyleMenu(srv),
 		symbolDebouncer: &utils.Debouncer{
 			Debounce: time.Millisecond * 300,
 		},

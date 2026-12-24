@@ -33,6 +33,9 @@ func (me *TextEditor) Revision() int { return me.revision }
 // ReadOnly reports whether the text can't be changed.
 func (me *TextEditor) ReadOnly() bool { return me.state.Mode() == gvcode.ModeReadOnly }
 
+// IsReady reports whether the text was displayed. It can't be changed before.
+func (me *TextEditor) IsReady() bool { return me.laidOut }
+
 // CanEdit reports whether the text can be changed with ApplyEdit.
 func (me *TextEditor) CanEdit() bool { return me.laidOut && !me.ReadOnly() }
 

@@ -10,7 +10,7 @@ const (
 	PlaceTab = "tab"
 )
 
-// Modes of the editor for Typst files.
+// Modes of the editors for Typst files and bibliographies.
 const (
 	SourceMode = "source"
 	VisualMode = "visual"
@@ -28,6 +28,8 @@ type LayoutSettings struct {
 	AssistantWidth float32 `key:"assistantWidth" json:"assistantWidth"` // in dp
 	// EditorMode is the mode for newly opened files, which is the one used last.
 	EditorMode string `key:"editorMode" json:"editorMode"`
+	// BibliographyMode is the same for bibliographies.
+	BibliographyMode string `key:"bibliographyMode" json:"bibliographyMode"`
 }
 
 var defaultLayoutSettings = &LayoutSettings{
@@ -37,6 +39,8 @@ var defaultLayoutSettings = &LayoutSettings{
 	AssistantPlace: PlaceRight,
 	AssistantWidth: 380,
 	EditorMode:     SourceMode,
+
+	BibliographyMode: VisualMode,
 }
 
 func (l *LayoutSettings) Load() error { return l.load(l, defaultLayoutSettings) }
@@ -58,6 +62,9 @@ func (l *LayoutSettings) Validate() error {
 	}
 	if !slices.Contains([]string{SourceMode, VisualMode}, l.EditorMode) {
 		l.EditorMode = defaultLayoutSettings.EditorMode
+	}
+	if !slices.Contains([]string{SourceMode, VisualMode}, l.BibliographyMode) {
+		l.BibliographyMode = defaultLayoutSettings.BibliographyMode
 	}
 	return nil
 }

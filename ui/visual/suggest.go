@@ -26,9 +26,6 @@ import (
 	"acribo/widgets/icons"
 )
 
-// Citation is an entry of the bibliography.
-type Citation struct{ Key, Title string }
-
 // suggestion is an entry of the list which is displayed while typing. The text between the
 // two offsets is the typed one.
 type suggestion struct {
@@ -81,7 +78,6 @@ func (v *View) openSuggest(typed string) {
 	v.suggest = suggest{trigger: typed, start: richdoc.Pos{Block: at.Block, Index: at.Index - 1}}
 	if typed == "@" {
 		v.suggest.all = v.references()
-		v.loadCitations()
 	} else if b.Element == nil {
 		v.suggest.all = v.newElements()
 	}
@@ -214,6 +210,8 @@ func (v *View) newElements() []suggestion {
 		entry(i18n.Translate("Numbered List"), "numbered list", numberedIcon, kind(richdoc.Numbered, 0)),
 		entry(i18n.Translate("Code Block"), "code block", codeIcon, source("```\n\n```")),
 		entry(i18n.Translate("Quote"), "quote citation", quoteIcon, func() { v.apply(v.doc.ToggleQuote(v.caret)) }),
+		entry(i18n.Translate("Citation"), "citation cite source literature", citationIcon, v.insertCitation),
+		entry(i18n.Translate("List of References"), "bibliography list of references literature works cited", citationIcon, v.host.AddBibliography),
 		entry(i18n.Translate("Reference"), "reference link citation label", linkIcon, v.insertReference),
 		entry(i18n.Translate("Footnote"), "footnote", nil, v.insertFootnote),
 		entry(i18n.Translate("Horizontal Line"), "horizontal line divider", nil, source("#line(length: 100%)")),
@@ -262,33 +260,7 @@ func (v *View) references() []suggestion {
 		}
 		list = append(list, s)
 	}
-	return append(list, v.citations...)
-}
-
-// loadCitations reads the bibliography in the background.
-func (v *View) loadCitations() {
-	if v.host.Citations == nil {
-		return
-	}
-	src := string(v.doc.Src)
-	go func() {
-		citations := v.host.Citations(src)
-		v.queue.Post(func() {
-			v.citations = nil
-			for _, c := range citations {
-				v.citations = append(v.citations, suggestion{title: c.Title, detail: "@" + c.Key, keywords: "citation", icon: citationIcon, apply: func(start, end int) {
-					v.apply(v.doc.InsertCitation(start, end, c.Key))
-				}})
-				if c.Title == "" {
-					v.citations[len(v.citations)-1].title = c.Key
-				}
-			}
-			if v.suggest.trigger == "@" {
-				v.suggest.all = v.references()
-				v.updateSuggest()
-			}
-		})
-	}()
+	return append(list, v.citationSuggestions()...)
 }
 
 func (v *View) updateSuggestPointer(gtx C) {

@@ -18,6 +18,7 @@ import (
 	"acribo/ui/formula"
 	"acribo/ui/navpanel"
 	"acribo/ui/preview"
+	"acribo/ui/references"
 	"acribo/ui/search"
 	st "acribo/ui/settings"
 	"acribo/ui/statusbar"
@@ -143,6 +144,10 @@ func (hv *HomeView) update(gtx C) {
 	hv.queue.Run()
 	hv.sidebar.Explorer().Update(gtx)
 	hv.assistant.Update()
+	if next := hv.srv.References().Update(gtx.Now); !next.IsZero() {
+		gtx.Execute(op.InvalidateCmd{At: next})
+	}
+	hv.srv.References().Watch()
 
 	hv.hasModal = false
 	for range hv.ModalViews() {
@@ -255,7 +260,7 @@ func (hv *HomeView) layoutModals(gtx C, th *theme.Theme) {
 		if modal.IsClosed(gtx) {
 			// It is the top most view.
 			hv.FinishModalView()
-			if id := modal.ID(); id == formula.DialogViewID || id == dialog.LinkDialogViewID {
+			if id := modal.ID(); id == formula.DialogViewID || id == dialog.LinkDialogViewID || len(modals) == 1 && (id == references.CiteDialogViewID || id == references.AddDialogViewID) {
 				hv.focusEditor = true
 			} else if id == dialog.SetupDialogViewID && hv.tourAfterSetup {
 				hv.tourAfterSetup = false
@@ -574,7 +579,7 @@ func newHome(window *app.Window, srv *service.ServiceFacade) *HomeView {
 		assistantDock:  widgets.Dock{Width: unit.Dp(places.AssistantWidth), MinWidth: minAssistantWidth, MaxWidth: maxAssistantWidth},
 	}
 	hv.queue.Invalidate = vm.Invalidate
-	hv.sidebar = navpanel.NewNavDrawer(vm, srv, hv.Run)
+	hv.sidebar = navpanel.NewNavDrawer(vm, srv, hv.Run, references.Host{Open: hv.openReference, Cite: hv.cite, Run: hv.Run, Add: hv.addReference})
 	hv.rail = navpanel.NewRail(srv, hv.Run, func() { hv.request(st.Intent(st.TpixTab)) })
 	hv.assistant = assistant.NewPanel(srv, hv.previewer, hv.Run, vm.Invalidate)
 	hv.assistant.OpenSettings = func() { hv.request(st.Intent(st.AgentTab)) }

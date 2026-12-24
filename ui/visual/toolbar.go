@@ -66,8 +66,8 @@ type toolbar struct {
 	picker             tablePicker
 	element            elementMenus
 
-	underline, strike, highlight, super, sub, table                 widgets.IconButton
-	bold, italic, code, link, bullet, numbered, formula, undo, redo widgets.IconButton
+	underline, strike, highlight, super, sub, table                       widgets.IconButton
+	bold, italic, code, link, bullet, numbered, formula, cite, undo, redo widgets.IconButton
 }
 
 const maxHeadingLevel = 4
@@ -86,6 +86,8 @@ func (v *View) kindName() string {
 			return i18n.Translate("Code Block")
 		case e.Kind == markup.DividerElement:
 			return i18n.Translate("Divider")
+		case e.Kind == markup.BibliographyElement:
+			return i18n.Translate("References")
 		}
 	}
 	switch b.Kind {
@@ -142,6 +144,7 @@ func (v *View) updateToolbar(gtx C) {
 		{&t.bullet, func() { v.setKind(richdoc.Bullet, 0) }},
 		{&t.numbered, func() { v.setKind(richdoc.Numbered, 0) }},
 		{&t.formula, func() { v.host.EditFormula(v.caret) }},
+		{&t.cite, v.insertCitation},
 		{&t.undo, v.undo},
 		{&t.redo, v.redo},
 	} {
@@ -194,6 +197,7 @@ func (v *View) layoutToolbar(gtx C, th *theme.Theme) D {
 			button(&t.numbered, numberedIcon, i18n.Translate("Numbered List"), "", kind == richdoc.Numbered),
 			separator,
 			button(&t.formula, formulaIcon, i18n.Translate("Insert or Edit Formula"), keymap.InsertFormula, false),
+			button(&t.cite, citationIcon, i18n.Translate("Insert or Edit Citation"), keymap.InsertCitation, false),
 			func(gtx C) D {
 				return t.picker.layout(gtx, th, button(&t.table, tableIcon, i18n.Translate("Insert Table"), "", false), func(rows, columns int) {
 					v.insertBlock(richdoc.TableSource(rows, columns, true))
@@ -294,7 +298,12 @@ func (v *View) layoutElementBar(gtx C, th *theme.Theme) D {
 	if e.Kind == markup.CodeElement {
 		add(&m.language, languageIcon, i18n.Translate("Language"), false, func() { v.editLanguage(e.First) })
 	}
-	if e.Kind != markup.QuoteElement && e.Kind != markup.DividerElement {
+	if e.Bibliography != nil {
+		if v.host.LayoutStyles != nil {
+			children = append(children, func(gtx C) D { return v.host.LayoutStyles(gtx, th) })
+		}
+		menu(&m.filesBtn, &m.files, i18n.Translate("Open Bibliography"), v.bibliographyItems(e.Bibliography))
+	} else if e.Kind != markup.QuoteElement && e.Kind != markup.DividerElement {
 		add(&m.caption, captionIcon, i18n.Translate("Caption"), e.Caption.End > 0, func() { v.apply(v.doc.ToggleCaption(at)) })
 	}
 	children = append(children, separator)

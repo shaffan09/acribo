@@ -264,7 +264,7 @@ func (d *Doc) InsertReference(start, end int, t Target) (Edit, bool) {
 		style, _ := d.StyleAt(min(start, end))
 		edit, ok = d.insertItems(start, end, newItems(t.Title, style&^markup.Code|markup.Link, "<"+label+">"))
 	} else {
-		edit, ok = d.InsertCitation(start, end, label)
+		edit, ok = d.insertLabel(start, end, label)
 	}
 	if !ok || t.Label != "" {
 		return edit, ok
@@ -282,15 +282,53 @@ func (d *Doc) InsertReference(start, end int, t Target) (Edit, bool) {
 	return d.combined(labeled), true
 }
 
-// InsertCitation replaces the text between two offsets with a reference to a label, or to an
-// entry of the bibliography.
-func (d *Doc) InsertCitation(start, end int, label string) (Edit, bool) {
+// insertLabel replaces the text between two offsets with a reference to a label.
+func (d *Doc) insertLabel(start, end int, label string) (Edit, bool) {
+	return d.insertCalls(start, end, []string{"@" + label, "#ref(<" + label + ">)"}) // the last one before a letter
+}
+
+// InsertCitations replaces the text between two offsets with citations. Typst joins the ones
+// which are next to each other.
+func (d *Doc) InsertCitations(start, end int, citations []markup.Citation) (Edit, bool) {
+	var sources []string
+	before := ""
+	for i, c := range citations {
+		if i == len(citations)-1 {
+			sources = c.Sources()
+		} else {
+			before += c.Sources()[0] + " "
+		}
+	}
+	for _, source := range sources {
+		source = before + source
+		style, url := d.StyleAt(min(start, end))
+		parsed := New([]rune(source))
+		if len(parsed.Blocks) != 1 || !parsed.Blocks[0].Kind.IsText() {
+			parsed = New([]rune("x" + source)) // Alone in its line it would be a block.
+		}
+		var items []Item
+		for _, it := range parsed.Items(0) {
+			if it.IsText() && it.Text == "x" && it.Start == 0 {
+				continue
+			}
+			it.Style, it.URL = style&^markup.Code, url
+			items = append(items, it)
+		}
+		if edit, ok := d.insertItems(start, end, items); ok {
+			return edit, true
+		}
+	}
+	return Edit{}, false
+}
+
+// insertCalls inserts the first source code which stays separate from the text around it.
+func (d *Doc) insertCalls(start, end int, sources []string) (Edit, bool) {
 	style, url := d.StyleAt(min(start, end))
-	for _, it := range []Item{
-		{Kind: markup.Reference, source: "@" + label},
-		{Kind: markup.Call, source: "#ref(<" + label + ">)"}, // before a letter
-	} {
-		it.Text, it.Style, it.URL = it.source, style&^markup.Code, url
+	for _, source := range sources {
+		it := Item{Kind: markup.Call, Text: source, source: source, Style: style &^ markup.Code, URL: url}
+		if source[0] == '@' {
+			it.Kind = markup.Reference
+		}
 		if edit, ok := d.insertItems(start, end, []Item{it}); ok {
 			return edit, true
 		}

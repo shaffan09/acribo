@@ -8,6 +8,7 @@ import (
 	"github.com/oligo/gioview/view"
 
 	"acribo/service"
+	"acribo/ui/references"
 	"acribo/ui/search"
 	"acribo/ui/tour"
 )
@@ -97,3 +98,6 @@ func (ui *UIForTest) TourCovers(area image.Rectangle) bool { return ui.vm.tour.C
 func (ui *UIForTest) PreviewVisible() bool {
 	return ui.vm.previewer.IsVisible() && !ui.vm.hidesPreview()
 }
+
+// References returns the section of the sidebar with the references.
+func (ui *UIForTest) References() *references.Panel { return ui.vm.sidebar.References() }

@@ -34,6 +34,8 @@ require (
 	golang.org/x/text v0.43.0
 )
 
+require gopkg.in/yaml.v3 v3.0.1
+
 require (
 	gioui.org/shader v1.0.9 // indirect
 	git.wow.st/gmp/jni v0.0.0-20210610011705-34026c7e22d0 // indirect

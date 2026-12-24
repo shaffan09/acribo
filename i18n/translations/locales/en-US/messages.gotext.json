@@ -600,6 +600,94 @@
             "fuzzy": true
         },
         {
+            "id": "The file is too large.",
+            "message": "The file is too large.",
+            "translation": "The file is too large.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The document can't be changed.",
+            "message": "The document can't be changed.",
+            "translation": "The document can't be changed.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The document is read-only.",
+            "message": "The document is read-only.",
+            "translation": "The document is read-only."
+        },
+        {
+            "id": "Open a Typst document first.",
+            "message": "Open a Typst document first.",
+            "translation": "Open a Typst document first.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The project has another file with the name {Basefile}.",
+            "message": "The project has another file with the name {Basefile}.",
+            "translation": "The project has another file with the name {Basefile}.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Basefile",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(file)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "The file has to be in the folder of the project.",
+            "message": "The file has to be in the folder of the project.",
+            "translation": "The file has to be in the folder of the project.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open a project first.",
+            "message": "Open a project first.",
+            "translation": "Open a project first.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The key must not contain spaces or special characters.",
+            "message": "The key must not contain spaces or special characters.",
+            "translation": "The key must not contain spaces or special characters.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Another reference has this key.",
+            "message": "Another reference has this key.",
+            "translation": "Another reference has this key.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "{Basepath} is read-only.",
+            "message": "{Basepath} is read-only.",
+            "translation": "{Basepath} is read-only.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Basepath",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(path)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "Exit",
             "message": "Exit",
             "translation": "Exit",
@@ -1795,6 +1883,150 @@
             "fuzzy": true
         },
         {
+            "id": "Visual Editor",
+            "message": "Visual Editor",
+            "translation": "Visual Editor"
+        },
+        {
+            "id": "This file is synchronized with TPIX, which replaces all changes. Change the references there.",
+            "message": "This file is synchronized with TPIX, which replaces all changes. Change the references there.",
+            "translation": "This file is synchronized with TPIX, which replaces all changes. Change the references there.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "This bibliography is empty.",
+            "message": "This bibliography is empty.",
+            "translation": "This bibliography is empty.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Add Reference",
+            "message": "Add Reference",
+            "translation": "Add Reference",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Typst can't read this file, as it has mistakes: {Broken}",
+            "message": "Typst can't read this file, as it has mistakes: {Broken}",
+            "translation": "Typst can't read this file, as it has mistakes: {Broken}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Broken",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(be.file.Broken)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Show in Source",
+            "message": "Show in Source",
+            "translation": "Show in Source",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Search {Entries} references",
+            "message": "Search {Entries} references",
+            "translation": "Search {Entries} references",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Entries",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(be.file.Entries)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Undo",
+            "message": "Undo",
+            "translation": "Undo"
+        },
+        {
+            "id": "Redo",
+            "message": "Redo",
+            "translation": "Redo"
+        },
+        {
+            "id": "Not cited",
+            "message": "Not cited",
+            "translation": "Not cited",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Citations: {Uses}",
+            "message": "Citations: {Uses}",
+            "translation": "Citations: {Uses}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Uses",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "be.form.Uses"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Back to the List",
+            "message": "Back to the List",
+            "translation": "Back to the List",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Delete Reference",
+            "message": "Delete Reference",
+            "translation": "Delete Reference",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The document was changed by another program.",
+            "message": "The document was changed by another program.",
+            "translation": "The document was changed by another program."
+        },
+        {
+            "id": "A citation can't be inserted here.",
+            "message": "A citation can't be inserted here.",
+            "translation": "A citation can't be inserted here.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "{Basedocument} already has a list of references.",
+            "message": "{Basedocument} already has a list of references.",
+            "translation": "{Basedocument} already has a list of references.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Basedocument",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(document)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
             "id": "{Words} words",
             "message": "{Words} words",
             "translation": "{Words} words",
@@ -1843,19 +2075,11 @@
             "fuzzy": true
         },
         {
-            "id": "The document was changed by another program.",
-            "message": "The document was changed by another program.",
-            "translation": "The document was changed by another program."
-        },
-        {
-            "id": "The document is read-only.",
-            "message": "The document is read-only.",
-            "translation": "The document is read-only."
-        },
-        {
-            "id": "Visual Editor",
-            "message": "Visual Editor",
-            "translation": "Visual Editor"
+            "id": "Insert or Edit Citation",
+            "message": "Insert or Edit Citation",
+            "translation": "Insert or Edit Citation",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
         },
         {
             "id": "Insert Formula",
@@ -2325,6 +2549,13 @@
             "fuzzy": true
         },
         {
+            "id": "References",
+            "message": "References",
+            "translation": "References",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Typst Package Center",
             "message": "Typst Package Center",
             "translation": "Typst Package Center",
@@ -2489,6 +2720,838 @@
             "fuzzy": true
         },
         {
+            "id": "No reference was found in this text.",
+            "message": "No reference was found in this text.",
+            "translation": "No reference was found in this text.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Some entries can't be read, and are left out: {Broken}",
+            "message": "Some entries can't be read, and are left out: {Broken}",
+            "translation": "Some entries can't be read, and are left out: {Broken}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Broken",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(file.Broken)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Searching…",
+            "message": "Searching…",
+            "translation": "Searching…",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The bibliography already has this reference: {Duplicater}",
+            "message": "The bibliography already has this reference: {Duplicater}",
+            "translation": "The bibliography already has this reference: {Duplicater}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Duplicater",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "d.duplicate(r)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "There is no reference with this number.",
+            "message": "There is no reference with this number.",
+            "translation": "There is no reference with this number.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "This is not a DOI, arXiv number, ISBN or BibTeX entry.",
+            "message": "This is not a DOI, arXiv number, ISBN or BibTeX entry.",
+            "translation": "This is not a DOI, arXiv number, ISBN or BibTeX entry.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The server did not answer in time.",
+            "message": "The server did not answer in time.",
+            "translation": "The server did not answer in time.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The search failed: {Error}",
+            "message": "The search failed: {Error}",
+            "translation": "The search failed: {Error}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Error",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "err.Error()"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Choose a BibTeX file with the extension .bib.",
+            "message": "Choose a BibTeX file with the extension .bib.",
+            "translation": "Choose a BibTeX file with the extension .bib.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Enter a DOI, or fill in the form.",
+            "message": "Enter a DOI, or fill in the form.",
+            "translation": "Enter a DOI, or fill in the form.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The bibliography already has all of these references.",
+            "message": "The bibliography already has all of these references.",
+            "translation": "The bibliography already has all of these references.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "DOI, arXiv number, ISBN or BibTeX",
+            "message": "DOI, arXiv number, ISBN or BibTeX",
+            "translation": "DOI, arXiv number, ISBN or BibTeX",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Look Up",
+            "message": "Look Up",
+            "translation": "Look Up",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Import File…",
+            "message": "Import File…",
+            "translation": "Import File…",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Look Up sends only the number to doi.org, arxiv.org or openlibrary.org.",
+            "message": "Look Up sends only the number to doi.org, arxiv.org or openlibrary.org.",
+            "translation": "Look Up sends only the number to doi.org, arxiv.org or openlibrary.org.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Look Up sends only the number to {Org}.",
+            "message": "Look Up sends only the number to {Org}.",
+            "translation": "Look Up sends only the number to {Org}.",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Org",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "\"doi.org\""
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Already in the bibliography",
+            "message": "Already in the bibliography",
+            "translation": "Already in the bibliography",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Add",
+            "message": "Add",
+            "translation": "Add",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Add {NewEntries} References",
+            "message": "Add {NewEntries} References",
+            "translation": "Add {NewEntries} References",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "NewEntries",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(d.newEntries())"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Edit Citation",
+            "message": "Edit Citation",
+            "translation": "Edit Citation",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Insert Citation",
+            "message": "Insert Citation",
+            "translation": "Insert Citation",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Search by author, title, year or key",
+            "message": "Search by author, title, year or key",
+            "translation": "Search by author, title, year or key",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The project has no references yet.",
+            "message": "The project has no references yet.",
+            "translation": "The project has no references yet.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Select one or more references.",
+            "message": "Select one or more references.",
+            "translation": "Select one or more references.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Page, for example p. 12",
+            "message": "Page, for example p. 12",
+            "translation": "Page, for example p. 12",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Remove",
+            "message": "Remove",
+            "translation": "Remove",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "In the Sentence",
+            "message": "In the Sentence",
+            "translation": "In the Sentence",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Author Only",
+            "message": "Author Only",
+            "translation": "Author Only",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Year Only",
+            "message": "Year Only",
+            "translation": "Year Only",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Full Reference",
+            "message": "Full Reference",
+            "translation": "Full Reference",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Normal",
+            "message": "Normal",
+            "translation": "Normal",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Not saved, as the curly brackets are not balanced.",
+            "message": "Not saved, as the curly brackets are not balanced.",
+            "translation": "Not saved, as the curly brackets are not balanced.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Not saved, as Typst needs a number with up to four digits.",
+            "message": "Not saved, as Typst needs a number with up to four digits.",
+            "translation": "Not saved, as Typst needs a number with up to four digits.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Not saved, as a dollar sign is missing. Write \\$ for the sign itself.",
+            "message": "Not saved, as a dollar sign is missing. Write \\$ for the sign itself.",
+            "translation": "Not saved, as a dollar sign is missing. Write \\$ for the sign itself.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Other Fields",
+            "message": "Other Fields",
+            "translation": "Other Fields",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Missing",
+            "message": "Missing",
+            "translation": "Missing",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Typst can't read this value, and doesn't show any reference of this file.",
+            "message": "Typst can't read this value, and doesn't show any reference of this file.",
+            "translation": "Typst can't read this value, and doesn't show any reference of this file.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Type",
+            "message": "Type",
+            "translation": "Type",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Key",
+            "message": "Key",
+            "translation": "Key",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Rename",
+            "message": "Rename",
+            "translation": "Rename",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Renaming also changes the citations in the project: {Uses}",
+            "message": "Renaming also changes the citations in the project: {Uses}",
+            "translation": "Renaming also changes the citations in the project: {Uses}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Uses",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "f.Uses"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Name of another field",
+            "message": "Name of another field",
+            "translation": "Name of another field",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Add Field",
+            "message": "Add Field",
+            "translation": "Add Field",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Journal Article",
+            "message": "Journal Article",
+            "translation": "Journal Article",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Book",
+            "message": "Book",
+            "translation": "Book",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Part of a Book",
+            "message": "Part of a Book",
+            "translation": "Part of a Book",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Chapter in a Collection",
+            "message": "Chapter in a Collection",
+            "translation": "Chapter in a Collection",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Conference Paper",
+            "message": "Conference Paper",
+            "translation": "Conference Paper",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Conference Proceedings",
+            "message": "Conference Proceedings",
+            "translation": "Conference Proceedings",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Doctoral Thesis",
+            "message": "Doctoral Thesis",
+            "translation": "Doctoral Thesis",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Master's Thesis",
+            "message": "Master's Thesis",
+            "translation": "Master's Thesis",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Report",
+            "message": "Report",
+            "translation": "Report",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Website",
+            "message": "Website",
+            "translation": "Website",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Other",
+            "message": "Other",
+            "translation": "Other",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Unpublished Work",
+            "message": "Unpublished Work",
+            "translation": "Unpublished Work",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Manual",
+            "message": "Manual",
+            "translation": "Manual",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Authors",
+            "message": "Authors",
+            "translation": "Authors",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Editors",
+            "message": "Editors",
+            "translation": "Editors",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Translators",
+            "message": "Translators",
+            "translation": "Translators",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Title",
+            "message": "Title",
+            "translation": "Title",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Subtitle",
+            "message": "Subtitle",
+            "translation": "Subtitle",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Journal",
+            "message": "Journal",
+            "translation": "Journal",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Title of the Book",
+            "message": "Title of the Book",
+            "translation": "Title of the Book",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Year",
+            "message": "Year",
+            "translation": "Year",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Date",
+            "message": "Date",
+            "translation": "Date",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Month",
+            "message": "Month",
+            "translation": "Month",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Volume",
+            "message": "Volume",
+            "translation": "Volume",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Number",
+            "message": "Number",
+            "translation": "Number",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Chapter",
+            "message": "Chapter",
+            "translation": "Chapter",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Edition",
+            "message": "Edition",
+            "translation": "Edition",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Series",
+            "message": "Series",
+            "translation": "Series",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Publisher",
+            "message": "Publisher",
+            "translation": "Publisher",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Place",
+            "message": "Place",
+            "translation": "Place",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Organization",
+            "message": "Organization",
+            "translation": "Organization",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Institution",
+            "message": "Institution",
+            "translation": "Institution",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "University",
+            "message": "University",
+            "translation": "University",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "How Published",
+            "message": "How Published",
+            "translation": "How Published",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Accessed On",
+            "message": "Accessed On",
+            "translation": "Accessed On",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Note",
+            "message": "Note",
+            "translation": "Note",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Abstract",
+            "message": "Abstract",
+            "translation": "Abstract",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Keywords",
+            "message": "Keywords",
+            "translation": "Keywords",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Last Name, First Name and Last Name, First Name",
+            "message": "Last Name, First Name and Last Name, First Name",
+            "translation": "Last Name, First Name and Last Name, First Name",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "YYYY-MM-DD",
+            "message": "YYYY-MM-DD",
+            "translation": "YYYY-MM-DD",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The file does not exist",
+            "message": "The file does not exist",
+            "translation": "The file does not exist",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "An entry can't be read",
+            "message": "An entry can't be read",
+            "translation": "An entry can't be read",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Cited, but not in the bibliography",
+            "message": "Cited, but not in the bibliography",
+            "translation": "Cited, but not in the bibliography",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Style",
+            "message": "Style",
+            "translation": "Style",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "No problems were found.",
+            "message": "No problems were found.",
+            "translation": "No problems were found.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "All",
+            "message": "All",
+            "translation": "All",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Cited",
+            "message": "Cited",
+            "translation": "Cited",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Not Cited",
+            "message": "Not Cited",
+            "translation": "Not Cited",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Problems",
+            "message": "Problems",
+            "translation": "Problems",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Cite at the Caret",
+            "message": "Cite at the Caret",
+            "translation": "Cite at the Caret",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Edit Reference",
+            "message": "Edit Reference",
+            "translation": "Edit Reference",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The books, articles and websites of the project are listed here. Add the first one, or import a BibTeX file from Zotero or another program.",
+            "message": "The books, articles and websites of the project are listed here. Add the first one, or import a BibTeX file from Zotero or another program.",
+            "translation": "The books, articles and websites of the project are listed here. Add the first one, or import a BibTeX file from Zotero or another program.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open a project to see its references.",
+            "message": "Open a project to see its references.",
+            "translation": "Open a project to see its references.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The reference can't be displayed: {Error}",
+            "message": "The reference can't be displayed: {Error}",
+            "translation": "The reference can't be displayed: {Error}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Error",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "p.err.Error()"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "The key is used more than once",
+            "message": "The key is used more than once",
+            "translation": "The key is used more than once",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Not readable: {Invalid}",
+            "message": "Not readable: {Invalid}",
+            "translation": "Not readable: {Invalid}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Invalid",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "titles(r.Invalid)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Missing: {Missing}",
+            "message": "Missing: {Missing}",
+            "translation": "Missing: {Missing}",
+            "translatorComment": "Copied from source.",
+            "placeholders": [
+                {
+                    "id": "Missing",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "titles(r.Missing)"
+                }
+            ],
+            "fuzzy": true
+        },
+        {
+            "id": "Citation Style",
+            "message": "Citation Style",
+            "translation": "Citation Style",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Other Style",
+            "message": "Other Style",
+            "translation": "Other Style",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Choose a CSL File…",
+            "message": "Choose a CSL File…",
+            "translation": "Choose a CSL File…",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Thousands of styles are available at zotero.org/styles.",
+            "message": "Thousands of styles are available at zotero.org/styles.",
+            "translation": "Thousands of styles are available at zotero.org/styles.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "More Styles",
+            "message": "More Styles",
+            "translation": "More Styles",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Choose a file with the extension .csl.",
+            "message": "Choose a file with the extension .csl.",
+            "translation": "Choose a file with the extension .csl.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Search Files",
             "message": "Search Files",
             "translation": "Search Files",
@@ -2576,6 +3639,13 @@
             "id": "Toggle Outline",
             "message": "Toggle Outline",
             "translation": "Toggle Outline",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Toggle References",
+            "message": "Toggle References",
+            "translation": "Toggle References",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -4268,6 +5338,13 @@
             "fuzzy": true
         },
         {
+            "id": "Citation",
+            "message": "Citation",
+            "translation": "Citation",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Reference",
             "message": "Reference",
             "translation": "Reference",
@@ -4278,6 +5355,13 @@
             "id": "Horizontal Line",
             "message": "Horizontal Line",
             "translation": "Horizontal Line",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "List of References",
+            "message": "List of References",
+            "translation": "List of References",
             "translatorComment": "Copied from source.",
             "fuzzy": true
         },
@@ -4443,16 +5527,6 @@
             "fuzzy": true
         },
         {
-            "id": "Undo",
-            "message": "Undo",
-            "translation": "Undo"
-        },
-        {
-            "id": "Redo",
-            "message": "Redo",
-            "translation": "Redo"
-        },
-        {
             "id": "Row",
             "message": "Row",
             "translation": "Row",
@@ -4509,6 +5583,13 @@
                     "expr": "label"
                 }
             ],
+            "fuzzy": true
+        },
+        {
+            "id": "Open Bibliography",
+            "message": "Open Bibliography",
+            "translation": "Open Bibliography",
+            "translatorComment": "Copied from source.",
             "fuzzy": true
         },
         {

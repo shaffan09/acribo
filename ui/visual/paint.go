@@ -264,7 +264,10 @@ func (v *View) paintLine(gtx C, th *theme.Theme, l *blockLayout, line *line) {
 		case p.chip:
 			fg = widgets.MutedColor(th)
 			fill := misc.WithAlpha(th.Fg, 0x10)
-			if p.kind == markup.Reference {
+			switch {
+			case p.missing:
+				fg, fill = widgets.DangerColor, misc.WithAlpha(widgets.DangerColor, 0x18)
+			case p.kind == markup.Reference || p.cite:
 				fg, fill = th.ContrastBg, misc.WithAlpha(th.ContrastBg, 0x18)
 			}
 			fillRect(gtx.Ops, p.x+thin, line.y-line.ascent*0.95, p.x+p.width-thin, line.y+line.descent*0.95, radius, fill)

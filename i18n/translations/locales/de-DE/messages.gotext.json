@@ -466,6 +466,76 @@
             ]
         },
         {
+            "id": "The file is too large.",
+            "message": "The file is too large.",
+            "translation": "Die Datei ist zu groß."
+        },
+        {
+            "id": "The document can't be changed.",
+            "message": "The document can't be changed.",
+            "translation": "Das Dokument kann nicht geändert werden."
+        },
+        {
+            "id": "The document is read-only.",
+            "message": "The document is read-only.",
+            "translation": "Das Dokument ist schreibgeschützt."
+        },
+        {
+            "id": "Open a Typst document first.",
+            "message": "Open a Typst document first.",
+            "translation": "Öffnen Sie zuerst ein Typst-Dokument."
+        },
+        {
+            "id": "The project has another file with the name {Basefile}.",
+            "message": "The project has another file with the name {Basefile}.",
+            "translation": "Das Projekt hat eine andere Datei mit dem Namen {Basefile}.",
+            "placeholders": [
+                {
+                    "id": "Basefile",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(file)"
+                }
+            ]
+        },
+        {
+            "id": "The file has to be in the folder of the project.",
+            "message": "The file has to be in the folder of the project.",
+            "translation": "Die Datei muss im Ordner des Projekts liegen."
+        },
+        {
+            "id": "Open a project first.",
+            "message": "Open a project first.",
+            "translation": "Öffnen Sie zuerst ein Projekt."
+        },
+        {
+            "id": "The key must not contain spaces or special characters.",
+            "message": "The key must not contain spaces or special characters.",
+            "translation": "Der Schlüssel darf keine Leer- oder Sonderzeichen enthalten."
+        },
+        {
+            "id": "Another reference has this key.",
+            "message": "Another reference has this key.",
+            "translation": "Eine andere Quelle hat diesen Schlüssel."
+        },
+        {
+            "id": "{Basepath} is read-only.",
+            "message": "{Basepath} is read-only.",
+            "translation": "{Basepath} ist schreibgeschützt.",
+            "placeholders": [
+                {
+                    "id": "Basepath",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(path)"
+                }
+            ]
+        },
+        {
             "id": "Exit",
             "message": "Exit",
             "translation": "Beenden"
@@ -1383,6 +1453,126 @@
             "translation": "Prüft englische Rechtschreibung und Grammatik. Ihre Dokumente werden nie hochgeladen."
         },
         {
+            "id": "Visual Editor",
+            "message": "Visual Editor",
+            "translation": "Visueller Editor"
+        },
+        {
+            "id": "This file is synchronized with TPIX, which replaces all changes. Change the references there.",
+            "message": "This file is synchronized with TPIX, which replaces all changes. Change the references there.",
+            "translation": "Diese Datei wird mit TPIX synchronisiert, wobei alle Änderungen ersetzt werden. Ändern Sie die Quellen dort."
+        },
+        {
+            "id": "This bibliography is empty.",
+            "message": "This bibliography is empty.",
+            "translation": "Diese Bibliografie ist leer."
+        },
+        {
+            "id": "Add Reference",
+            "message": "Add Reference",
+            "translation": "Quelle hinzufügen"
+        },
+        {
+            "id": "Typst can't read this file, as it has mistakes: {Broken}",
+            "message": "Typst can't read this file, as it has mistakes: {Broken}",
+            "translation": "Typst kann diese Datei nicht lesen, da sie Fehler enthält: {Broken}",
+            "placeholders": [
+                {
+                    "id": "Broken",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(be.file.Broken)"
+                }
+            ]
+        },
+        {
+            "id": "Show in Source",
+            "message": "Show in Source",
+            "translation": "Im Quelltext anzeigen"
+        },
+        {
+            "id": "Search {Entries} references",
+            "message": "Search {Entries} references",
+            "translation": "{Entries} Quellen durchsuchen",
+            "placeholders": [
+                {
+                    "id": "Entries",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(be.file.Entries)"
+                }
+            ]
+        },
+        {
+            "id": "Undo",
+            "message": "Undo",
+            "translation": "Rückgängig"
+        },
+        {
+            "id": "Redo",
+            "message": "Redo",
+            "translation": "Wiederholen"
+        },
+        {
+            "id": "Not cited",
+            "message": "Not cited",
+            "translation": "Nicht zitiert"
+        },
+        {
+            "id": "Citations: {Uses}",
+            "message": "Citations: {Uses}",
+            "translation": "Zitate: {Uses}",
+            "placeholders": [
+                {
+                    "id": "Uses",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "be.form.Uses"
+                }
+            ]
+        },
+        {
+            "id": "Back to the List",
+            "message": "Back to the List",
+            "translation": "Zurück zur Liste"
+        },
+        {
+            "id": "Delete Reference",
+            "message": "Delete Reference",
+            "translation": "Quelle löschen"
+        },
+        {
+            "id": "The document was changed by another program.",
+            "message": "The document was changed by another program.",
+            "translation": "Das Dokument wurde von einem anderen Programm geändert."
+        },
+        {
+            "id": "A citation can't be inserted here.",
+            "message": "A citation can't be inserted here.",
+            "translation": "Hier kann kein Zitat eingefügt werden."
+        },
+        {
+            "id": "{Basedocument} already has a list of references.",
+            "message": "{Basedocument} already has a list of references.",
+            "translation": "{Basedocument} hat bereits ein Literaturverzeichnis.",
+            "placeholders": [
+                {
+                    "id": "Basedocument",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(document)"
+                }
+            ]
+        },
+        {
             "id": "{Words} words",
             "message": "{Words} words",
             "translation": "{Words} Wörter",
@@ -1423,19 +1613,9 @@
             "translation": "Kompilierungsfehler"
         },
         {
-            "id": "The document was changed by another program.",
-            "message": "The document was changed by another program.",
-            "translation": "Das Dokument wurde von einem anderen Programm geändert."
-        },
-        {
-            "id": "The document is read-only.",
-            "message": "The document is read-only.",
-            "translation": "Das Dokument ist schreibgeschützt."
-        },
-        {
-            "id": "Visual Editor",
-            "message": "Visual Editor",
-            "translation": "Visueller Editor"
+            "id": "Insert or Edit Citation",
+            "message": "Insert or Edit Citation",
+            "translation": "Zitat einfügen oder bearbeiten"
         },
         {
             "id": "Insert Formula",
@@ -1853,6 +2033,11 @@
             "translation": "Anmelden"
         },
         {
+            "id": "References",
+            "message": "References",
+            "translation": "Quellen"
+        },
+        {
             "id": "Typst Package Center",
             "message": "Typst Package Center",
             "translation": "Typst-Paketzentrum"
@@ -1981,6 +2166,626 @@
             ]
         },
         {
+            "id": "No reference was found in this text.",
+            "message": "No reference was found in this text.",
+            "translation": "In diesem Text wurde keine Quelle gefunden."
+        },
+        {
+            "id": "Some entries can't be read, and are left out: {Broken}",
+            "message": "Some entries can't be read, and are left out: {Broken}",
+            "translation": "Einige Einträge sind nicht lesbar und werden ausgelassen: {Broken}",
+            "placeholders": [
+                {
+                    "id": "Broken",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(file.Broken)"
+                }
+            ]
+        },
+        {
+            "id": "Searching…",
+            "message": "Searching…",
+            "translation": "Suche läuft…"
+        },
+        {
+            "id": "The bibliography already has this reference: {Duplicater}",
+            "message": "The bibliography already has this reference: {Duplicater}",
+            "translation": "Die Bibliografie enthält diese Quelle bereits: {Duplicater}",
+            "placeholders": [
+                {
+                    "id": "Duplicater",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "d.duplicate(r)"
+                }
+            ]
+        },
+        {
+            "id": "There is no reference with this number.",
+            "message": "There is no reference with this number.",
+            "translation": "Zu dieser Nummer gibt es keine Quelle."
+        },
+        {
+            "id": "This is not a DOI, arXiv number, ISBN or BibTeX entry.",
+            "message": "This is not a DOI, arXiv number, ISBN or BibTeX entry.",
+            "translation": "Das ist keine DOI, arXiv-Nummer, ISBN und kein BibTeX-Eintrag."
+        },
+        {
+            "id": "The server did not answer in time.",
+            "message": "The server did not answer in time.",
+            "translation": "Der Server hat nicht rechtzeitig geantwortet."
+        },
+        {
+            "id": "The search failed: {Error}",
+            "message": "The search failed: {Error}",
+            "translation": "Die Suche ist fehlgeschlagen: {Error}",
+            "placeholders": [
+                {
+                    "id": "Error",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "err.Error()"
+                }
+            ]
+        },
+        {
+            "id": "Choose a BibTeX file with the extension .bib.",
+            "message": "Choose a BibTeX file with the extension .bib.",
+            "translation": "Wählen Sie eine BibTeX-Datei mit der Endung .bib."
+        },
+        {
+            "id": "Enter a DOI, or fill in the form.",
+            "message": "Enter a DOI, or fill in the form.",
+            "translation": "Geben Sie eine DOI ein oder füllen Sie das Formular aus."
+        },
+        {
+            "id": "The bibliography already has all of these references.",
+            "message": "The bibliography already has all of these references.",
+            "translation": "Die Bibliografie enthält alle diese Quellen bereits."
+        },
+        {
+            "id": "DOI, arXiv number, ISBN or BibTeX",
+            "message": "DOI, arXiv number, ISBN or BibTeX",
+            "translation": "DOI, arXiv-Nummer, ISBN oder BibTeX"
+        },
+        {
+            "id": "Look Up",
+            "message": "Look Up",
+            "translation": "Nachschlagen"
+        },
+        {
+            "id": "Import File…",
+            "message": "Import File…",
+            "translation": "Datei importieren…"
+        },
+        {
+            "id": "Look Up sends only the number to doi.org, arxiv.org or openlibrary.org.",
+            "message": "Look Up sends only the number to doi.org, arxiv.org or openlibrary.org.",
+            "translation": "„Nachschlagen“ sendet nur die Nummer an doi.org, arxiv.org oder openlibrary.org."
+        },
+        {
+            "id": "Look Up sends only the number to {Org}.",
+            "message": "Look Up sends only the number to {Org}.",
+            "translation": "„Nachschlagen“ sendet nur die Nummer an {Org}.",
+            "placeholders": [
+                {
+                    "id": "Org",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "\"doi.org\""
+                }
+            ]
+        },
+        {
+            "id": "Already in the bibliography",
+            "message": "Already in the bibliography",
+            "translation": "Bereits in der Bibliografie"
+        },
+        {
+            "id": "Add",
+            "message": "Add",
+            "translation": "Hinzufügen"
+        },
+        {
+            "id": "Add {NewEntries} References",
+            "message": "Add {NewEntries} References",
+            "translation": "{NewEntries} Quellen hinzufügen",
+            "placeholders": [
+                {
+                    "id": "NewEntries",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "len(d.newEntries())"
+                }
+            ]
+        },
+        {
+            "id": "Edit Citation",
+            "message": "Edit Citation",
+            "translation": "Zitat bearbeiten"
+        },
+        {
+            "id": "Insert Citation",
+            "message": "Insert Citation",
+            "translation": "Zitat einfügen"
+        },
+        {
+            "id": "Search by author, title, year or key",
+            "message": "Search by author, title, year or key",
+            "translation": "Nach Autor, Titel, Jahr oder Schlüssel suchen"
+        },
+        {
+            "id": "The project has no references yet.",
+            "message": "The project has no references yet.",
+            "translation": "Das Projekt hat noch keine Quellen."
+        },
+        {
+            "id": "Select one or more references.",
+            "message": "Select one or more references.",
+            "translation": "Wählen Sie eine oder mehrere Quellen."
+        },
+        {
+            "id": "Page, for example p. 12",
+            "message": "Page, for example p. 12",
+            "translation": "Seite, zum Beispiel S. 12"
+        },
+        {
+            "id": "Remove",
+            "message": "Remove",
+            "translation": "Entfernen"
+        },
+        {
+            "id": "In the Sentence",
+            "message": "In the Sentence",
+            "translation": "Im Satz"
+        },
+        {
+            "id": "Author Only",
+            "message": "Author Only",
+            "translation": "Nur Autor"
+        },
+        {
+            "id": "Year Only",
+            "message": "Year Only",
+            "translation": "Nur Jahr"
+        },
+        {
+            "id": "Full Reference",
+            "message": "Full Reference",
+            "translation": "Vollständige Angabe"
+        },
+        {
+            "id": "Normal",
+            "message": "Normal",
+            "translation": "Normal"
+        },
+        {
+            "id": "Not saved, as the curly brackets are not balanced.",
+            "message": "Not saved, as the curly brackets are not balanced.",
+            "translation": "Nicht gespeichert, da geschweifte Klammern fehlen."
+        },
+        {
+            "id": "Not saved, as Typst needs a number with up to four digits.",
+            "message": "Not saved, as Typst needs a number with up to four digits.",
+            "translation": "Nicht gespeichert, da Typst eine Zahl mit bis zu vier Ziffern benötigt."
+        },
+        {
+            "id": "Not saved, as a dollar sign is missing. Write \\$ for the sign itself.",
+            "message": "Not saved, as a dollar sign is missing. Write \\$ for the sign itself.",
+            "translation": "Nicht gespeichert, da ein Dollarzeichen fehlt. Schreiben Sie \\$ für das Zeichen selbst."
+        },
+        {
+            "id": "Other Fields",
+            "message": "Other Fields",
+            "translation": "Weitere Felder"
+        },
+        {
+            "id": "Missing",
+            "message": "Missing",
+            "translation": "Fehlt"
+        },
+        {
+            "id": "Typst can't read this value, and doesn't show any reference of this file.",
+            "message": "Typst can't read this value, and doesn't show any reference of this file.",
+            "translation": "Typst kann diesen Wert nicht lesen und zeigt keine Quelle aus dieser Datei an."
+        },
+        {
+            "id": "Type",
+            "message": "Type",
+            "translation": "Typ"
+        },
+        {
+            "id": "Key",
+            "message": "Key",
+            "translation": "Schlüssel"
+        },
+        {
+            "id": "Rename",
+            "message": "Rename",
+            "translation": "Umbenennen"
+        },
+        {
+            "id": "Renaming also changes the citations in the project: {Uses}",
+            "message": "Renaming also changes the citations in the project: {Uses}",
+            "translation": "Beim Umbenennen werden auch die Zitate im Projekt geändert: {Uses}",
+            "placeholders": [
+                {
+                    "id": "Uses",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "f.Uses"
+                }
+            ]
+        },
+        {
+            "id": "Name of another field",
+            "message": "Name of another field",
+            "translation": "Name eines weiteren Felds"
+        },
+        {
+            "id": "Add Field",
+            "message": "Add Field",
+            "translation": "Feld hinzufügen"
+        },
+        {
+            "id": "Journal Article",
+            "message": "Journal Article",
+            "translation": "Zeitschriftenartikel"
+        },
+        {
+            "id": "Book",
+            "message": "Book",
+            "translation": "Buch"
+        },
+        {
+            "id": "Part of a Book",
+            "message": "Part of a Book",
+            "translation": "Teil eines Buchs"
+        },
+        {
+            "id": "Chapter in a Collection",
+            "message": "Chapter in a Collection",
+            "translation": "Beitrag in einem Sammelband"
+        },
+        {
+            "id": "Conference Paper",
+            "message": "Conference Paper",
+            "translation": "Konferenzbeitrag"
+        },
+        {
+            "id": "Conference Proceedings",
+            "message": "Conference Proceedings",
+            "translation": "Tagungsband"
+        },
+        {
+            "id": "Doctoral Thesis",
+            "message": "Doctoral Thesis",
+            "translation": "Dissertation"
+        },
+        {
+            "id": "Master's Thesis",
+            "message": "Master's Thesis",
+            "translation": "Masterarbeit"
+        },
+        {
+            "id": "Report",
+            "message": "Report",
+            "translation": "Bericht"
+        },
+        {
+            "id": "Website",
+            "message": "Website",
+            "translation": "Website"
+        },
+        {
+            "id": "Other",
+            "message": "Other",
+            "translation": "Sonstiges"
+        },
+        {
+            "id": "Unpublished Work",
+            "message": "Unpublished Work",
+            "translation": "Unveröffentlichtes Werk"
+        },
+        {
+            "id": "Manual",
+            "message": "Manual",
+            "translation": "Handbuch"
+        },
+        {
+            "id": "Authors",
+            "message": "Authors",
+            "translation": "Autoren"
+        },
+        {
+            "id": "Editors",
+            "message": "Editors",
+            "translation": "Herausgeber"
+        },
+        {
+            "id": "Translators",
+            "message": "Translators",
+            "translation": "Übersetzer"
+        },
+        {
+            "id": "Title",
+            "message": "Title",
+            "translation": "Titel"
+        },
+        {
+            "id": "Subtitle",
+            "message": "Subtitle",
+            "translation": "Untertitel"
+        },
+        {
+            "id": "Journal",
+            "message": "Journal",
+            "translation": "Zeitschrift"
+        },
+        {
+            "id": "Title of the Book",
+            "message": "Title of the Book",
+            "translation": "Titel des Buchs"
+        },
+        {
+            "id": "Year",
+            "message": "Year",
+            "translation": "Jahr"
+        },
+        {
+            "id": "Date",
+            "message": "Date",
+            "translation": "Datum"
+        },
+        {
+            "id": "Month",
+            "message": "Month",
+            "translation": "Monat"
+        },
+        {
+            "id": "Volume",
+            "message": "Volume",
+            "translation": "Band"
+        },
+        {
+            "id": "Number",
+            "message": "Number",
+            "translation": "Nummer"
+        },
+        {
+            "id": "Chapter",
+            "message": "Chapter",
+            "translation": "Kapitel"
+        },
+        {
+            "id": "Edition",
+            "message": "Edition",
+            "translation": "Auflage"
+        },
+        {
+            "id": "Series",
+            "message": "Series",
+            "translation": "Reihe"
+        },
+        {
+            "id": "Publisher",
+            "message": "Publisher",
+            "translation": "Verlag"
+        },
+        {
+            "id": "Place",
+            "message": "Place",
+            "translation": "Ort"
+        },
+        {
+            "id": "Organization",
+            "message": "Organization",
+            "translation": "Organisation"
+        },
+        {
+            "id": "Institution",
+            "message": "Institution",
+            "translation": "Institution"
+        },
+        {
+            "id": "University",
+            "message": "University",
+            "translation": "Universität"
+        },
+        {
+            "id": "How Published",
+            "message": "How Published",
+            "translation": "Art der Veröffentlichung"
+        },
+        {
+            "id": "Accessed On",
+            "message": "Accessed On",
+            "translation": "Abgerufen am"
+        },
+        {
+            "id": "Note",
+            "message": "Note",
+            "translation": "Notiz"
+        },
+        {
+            "id": "Abstract",
+            "message": "Abstract",
+            "translation": "Zusammenfassung"
+        },
+        {
+            "id": "Keywords",
+            "message": "Keywords",
+            "translation": "Schlagwörter"
+        },
+        {
+            "id": "Last Name, First Name and Last Name, First Name",
+            "message": "Last Name, First Name and Last Name, First Name",
+            "translation": "Nachname, Vorname and Nachname, Vorname"
+        },
+        {
+            "id": "YYYY-MM-DD",
+            "message": "YYYY-MM-DD",
+            "translation": "JJJJ-MM-TT"
+        },
+        {
+            "id": "The file does not exist",
+            "message": "The file does not exist",
+            "translation": "Die Datei existiert nicht"
+        },
+        {
+            "id": "An entry can't be read",
+            "message": "An entry can't be read",
+            "translation": "Ein Eintrag ist nicht lesbar"
+        },
+        {
+            "id": "Cited, but not in the bibliography",
+            "message": "Cited, but not in the bibliography",
+            "translation": "Zitiert, aber nicht in der Bibliografie"
+        },
+        {
+            "id": "Style",
+            "message": "Style",
+            "translation": "Stil"
+        },
+        {
+            "id": "No problems were found.",
+            "message": "No problems were found.",
+            "translation": "Es wurden keine Probleme gefunden."
+        },
+        {
+            "id": "All",
+            "message": "All",
+            "translation": "Alle"
+        },
+        {
+            "id": "Cited",
+            "message": "Cited",
+            "translation": "Zitiert"
+        },
+        {
+            "id": "Not Cited",
+            "message": "Not Cited",
+            "translation": "Nicht zitiert"
+        },
+        {
+            "id": "Problems",
+            "message": "Problems",
+            "translation": "Probleme"
+        },
+        {
+            "id": "Cite at the Caret",
+            "message": "Cite at the Caret",
+            "translation": "An der Einfügemarke zitieren"
+        },
+        {
+            "id": "Edit Reference",
+            "message": "Edit Reference",
+            "translation": "Quelle bearbeiten"
+        },
+        {
+            "id": "The books, articles and websites of the project are listed here. Add the first one, or import a BibTeX file from Zotero or another program.",
+            "message": "The books, articles and websites of the project are listed here. Add the first one, or import a BibTeX file from Zotero or another program.",
+            "translation": "Hier werden die Bücher, Artikel und Websites des Projekts aufgelistet. Fügen Sie die erste Quelle hinzu oder importieren Sie eine BibTeX-Datei aus Zotero oder einem anderen Programm."
+        },
+        {
+            "id": "Open a project to see its references.",
+            "message": "Open a project to see its references.",
+            "translation": "Öffnen Sie ein Projekt, um seine Quellen zu sehen."
+        },
+        {
+            "id": "The reference can't be displayed: {Error}",
+            "message": "The reference can't be displayed: {Error}",
+            "translation": "Die Quelle kann nicht angezeigt werden: {Error}",
+            "placeholders": [
+                {
+                    "id": "Error",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "p.err.Error()"
+                }
+            ]
+        },
+        {
+            "id": "The key is used more than once",
+            "message": "The key is used more than once",
+            "translation": "Der Schlüssel wird mehrfach verwendet"
+        },
+        {
+            "id": "Not readable: {Invalid}",
+            "message": "Not readable: {Invalid}",
+            "translation": "Nicht lesbar: {Invalid}",
+            "placeholders": [
+                {
+                    "id": "Invalid",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "titles(r.Invalid)"
+                }
+            ]
+        },
+        {
+            "id": "Missing: {Missing}",
+            "message": "Missing: {Missing}",
+            "translation": "Fehlt: {Missing}",
+            "placeholders": [
+                {
+                    "id": "Missing",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "titles(r.Missing)"
+                }
+            ]
+        },
+        {
+            "id": "Citation Style",
+            "message": "Citation Style",
+            "translation": "Zitierstil"
+        },
+        {
+            "id": "Other Style",
+            "message": "Other Style",
+            "translation": "Anderer Stil"
+        },
+        {
+            "id": "Choose a CSL File…",
+            "message": "Choose a CSL File…",
+            "translation": "CSL-Datei auswählen…"
+        },
+        {
+            "id": "Thousands of styles are available at zotero.org/styles.",
+            "message": "Thousands of styles are available at zotero.org/styles.",
+            "translation": "Auf zotero.org/styles gibt es Tausende von Stilen."
+        },
+        {
+            "id": "More Styles",
+            "message": "More Styles",
+            "translation": "Weitere Stile"
+        },
+        {
+            "id": "Choose a file with the extension .csl.",
+            "message": "Choose a file with the extension .csl.",
+            "translation": "Wählen Sie eine Datei mit der Endung .csl."
+        },
+        {
             "id": "Search Files",
             "message": "Search Files",
             "translation": "Dateien suchen"
@@ -2044,6 +2849,11 @@
             "id": "Toggle Outline",
             "message": "Toggle Outline",
             "translation": "Gliederung ein-/ausblenden"
+        },
+        {
+            "id": "Toggle References",
+            "message": "Toggle References",
+            "translation": "Quellen ein- oder ausblenden"
         },
         {
             "id": "Toggle Sidebar",
@@ -3292,6 +4102,11 @@
             "translation": "Zitat"
         },
         {
+            "id": "Citation",
+            "message": "Citation",
+            "translation": "Zitat"
+        },
+        {
             "id": "Reference",
             "message": "Reference",
             "translation": "Verweis"
@@ -3300,6 +4115,11 @@
             "id": "Horizontal Line",
             "message": "Horizontal Line",
             "translation": "Horizontale Linie"
+        },
+        {
+            "id": "List of References",
+            "message": "List of References",
+            "translation": "Literaturverzeichnis"
         },
         {
             "id": "{Y} rows, {X} columns",
@@ -3435,16 +4255,6 @@
             "translation": "Tabelle einfügen"
         },
         {
-            "id": "Undo",
-            "message": "Undo",
-            "translation": "Rückgängig"
-        },
-        {
-            "id": "Redo",
-            "message": "Redo",
-            "translation": "Wiederholen"
-        },
-        {
             "id": "Row",
             "message": "Row",
             "translation": "Zeile"
@@ -3488,6 +4298,11 @@
                     "expr": "label"
                 }
             ]
+        },
+        {
+            "id": "Open Bibliography",
+            "message": "Open Bibliography",
+            "translation": "Bibliografie öffnen"
         },
         {
             "id": "Open File Location",

@@ -79,7 +79,7 @@ type tourHost struct{ *HomeView }
 func (h tourHost) HasTarget(target tour.Target) bool {
 	switch target {
 	case tour.Editor, tour.EditorHeader:
-		_, ok := h.CurrentView().(visualToggler)
+		_, ok := h.CurrentView().(*editors.TypstEditor)
 		return ok
 	case tour.Preview:
 		return h.canPreview()
@@ -119,7 +119,7 @@ func (hv *HomeView) markMain(gtx C, origin, size image.Point, previewWidth int) 
 		hv.areas[tour.Preview] = image.Rect(document.Max.X-previewWidth, document.Min.Y, document.Max.X, document.Max.Y)
 		document.Max.X -= previewWidth
 	}
-	if _, ok := hv.CurrentView().(visualToggler); ok {
+	if _, ok := hv.CurrentView().(*editors.TypstEditor); ok {
 		hv.areas[tour.Editor] = document
 		header := document
 		header.Max.Y = header.Min.Y + gtx.Dp(editors.HeaderHeight)

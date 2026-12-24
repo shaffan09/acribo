@@ -20,6 +20,8 @@ const (
 	CodeElement
 	// DividerElement is a call without content, like a page break.
 	DividerElement
+	// BibliographyElement is the list of references.
+	BibliographyElement
 )
 
 // Element is a call with parts which can be edited. Everything between the parts is only
@@ -42,6 +44,8 @@ type Element struct {
 	Name string
 	// NameStart is the offset of the language of code.
 	NameStart int
+	// Bibliography is set for the list of references.
+	Bibliography *Bibliography
 }
 
 // PartKind is the type of a part.
@@ -243,6 +247,12 @@ func (p *parser) element(start, pos, end, labelEnd int) (Block, bool) {
 			ok = p.figure(e)
 		case "quote":
 			ok = p.quote(e)
+		case "bibliography":
+			var b Bibliography
+			b, ok = p.bibliography(call{name, pos, pos + 1 + len(name), end})
+			ok = ok && b.Paths != nil
+			e.Kind, e.Bibliography = BibliographyElement, &b
+			e.Parts = []Part{{Kind: ObjectPart, Start: pos, End: end}}
 		case "pagebreak", "outline", "line":
 			source := string(p.src[pos+1 : end])
 			ok = slices.Contains([]string{"pagebreak()", "pagebreak(weak: true)", "outline()", "line(length: 100%)"}, source)

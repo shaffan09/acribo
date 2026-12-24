@@ -96,6 +96,7 @@ func (v *View) layoutGroup(gtx C, th *theme.Theme, index int) *groupLayout {
 			key.hasImage = v.formulaImage(th, key.source, b, key.size) != nil
 		}
 	}
+	key.citations = v.citationVersion(key.source)
 	if l, ok := v.layouts[key]; ok {
 		return l
 	}
@@ -167,12 +168,17 @@ func (v *View) layoutElement(gtx C, th *theme.Theme, g group, key layoutKey) *gr
 			if p.RowSpan > 0 {
 				continue
 			}
-			if e.Kind == markup.DividerElement {
+			switch e.Kind {
+			case markup.BibliographyElement:
+				b.label = v.bibliographyLabel(e.Bibliography)
+				b.size = f32.Pt(width, key.size*3)
+				b.height = b.size.Y
+			case markup.DividerElement:
 				b.origin, b.size = f32.Pt(0, dp(4)), f32.Pt(width, dp(22))
 				b.label = dividerName(e.Name)
 				b.isDivider = true
 				b.height = dp(30)
-			} else {
+			default:
 				v.layoutImage(b, p, key.size, width)
 				if e.Figure {
 					b.origin.X = (width - b.size.X) / 2
@@ -297,6 +303,7 @@ type cellKey struct {
 	kind               richdoc.Kind
 	source, face       string
 	size, width, align float32
+	citations          int
 }
 
 // layoutTable places the cells of a table, and returns its end.
@@ -320,7 +327,7 @@ func (v *View) layoutTable(gtx C, l *groupLayout, e *richdoc.Element, style text
 		if p.Align == "" {
 			cellStyle.align = horizontal(e.Align(p.Col))
 		}
-		key := cellKey{b.kind, v.doc.Source(block), string(style.face), style.size, width, cellStyle.align}
+		key := cellKey{b.kind, v.doc.Source(block), string(style.face), style.size, width, cellStyle.align, v.citationVersion(v.doc.Source(block))}
 		if known, ok := v.cells[key]; ok {
 			return known
 		}

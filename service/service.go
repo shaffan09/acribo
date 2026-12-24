@@ -45,6 +45,7 @@ type ServiceFacade struct {
 	eventbus           *bus.EventBus
 	workspaceSrv       *WorkspaceService
 	bibliographySrv    *BibliographyService
+	referenceSrv       *ReferenceService
 	pkgService         *pkg.TypstPkgService
 	windowSrv          *WindowService
 	previewSrv         *lsp.PreviewService
@@ -97,6 +98,7 @@ func newService(app *Application) *ServiceFacade {
 	})
 
 	s.workspaceSrv = newWorkspaceService(app.store, eventbus)
+	s.referenceSrv = newReferenceService(s)
 
 	// init executable lookup path.
 	lsp.SetupCmdBuilder(s.settings.General().ExternalTinymist)
@@ -135,6 +137,11 @@ func (s *ServiceFacade) Workspace() *WorkspaceService {
 
 func (s *ServiceFacade) Bibliography() *BibliographyService {
 	return s.bibliographySrv
+}
+
+// References returns the references of the current project. It is never nil.
+func (s *ServiceFacade) References() *ReferenceService {
+	return s.referenceSrv
 }
 
 func (s *ServiceFacade) WindowService() *WindowService {

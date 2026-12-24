@@ -87,3 +87,19 @@ func (v *View) FindForTest(replace string) int {
 	v.find.replace.SetText(replace)
 	return len(v.find.matches)
 }
+
+// CitationsForTest returns the displayed texts of the citations.
+func (v *View) CitationsForTest() []string {
+	var labels []string
+	for i := range v.doc.Blocks {
+		if !v.doc.Blocks[i].Kind.IsText() {
+			continue
+		}
+		for _, it := range v.doc.Items(i) {
+			if label, _, ok := v.citationLabel(it.Text); ok && !it.IsText() {
+				labels = append(labels, label)
+			}
+		}
+	}
+	return labels
+}

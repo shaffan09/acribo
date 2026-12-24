@@ -133,7 +133,7 @@ func Parse(src []rune) *Document { return ParseKeep(src, -1) }
 // ParseKeep is like Parse, but an element which starts in the line at keep is a block with
 // source code. This is used while its code is edited.
 func ParseKeep(src []rune, keep int) *Document {
-	p := &parser{scanner: scanner{src}, keep: keep}
+	p := &parser{scanner: scanner{src: src}, keep: keep}
 	for pos := 0; pos < len(src); {
 		b := p.block(pos)
 		p.blocks = append(p.blocks, b)
@@ -268,8 +268,8 @@ func (p *parser) special(start, pos int) (Block, bool) {
 		return p.equation(start, pos)
 	case c == '#':
 		name := string(p.src[pos+1 : p.word(pos+1)])
-		if next := pos + 1 + len([]rune(name)); functionStyles[name] != 0 && p.char(next) == '[' || name == "link" && (p.at(next, `("`) || p.at(next, "(<")) {
-			return Block{}, false // It is styled text.
+		if next := pos + 1 + len([]rune(name)); functionStyles[name] != 0 && p.char(next) == '[' || name == "link" && (p.at(next, `("`) || p.at(next, "(<")) || name == "cite" && p.char(next) == '(' {
+			return Block{}, false // It is styled text, or a citation.
 		}
 		var statement bool
 		if end, statement = p.code(pos, nil); statement {
@@ -355,7 +355,7 @@ func (p *parser) term(start int) Block {
 	for end := p.lineEnd(start); end < b.ContentEnd; end = p.lineEnd(end + 1) {
 		if next := p.char(end + 1); next != ' ' && next != '\t' {
 			// A line break in brackets does not end it.
-			if !(scanner{p.src[start:end]}).open() {
+			if !(scanner{src: p.src[start:end]}).open() {
 				return p.sourceUntil(start, end)
 			}
 		}
@@ -605,10 +605,7 @@ func (in *inline) continues(pos int) (int, bool) {
 }
 
 func (in *inline) reference(pos int) int {
-	end := pos + 1
-	for isWord(in.char(end)) || (in.char(end) == ':' || in.char(end) == '.') && isWord(in.char(end+1)) {
-		end++
-	}
+	end := in.referenceName(pos)
 	if in.char(end) == '[' {
 		return in.group(end, nil)
 	}

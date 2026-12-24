@@ -51,6 +51,17 @@ Both edit the same text, and what you don't change stays exactly as it is.
 - Images from other folders are copied next to the document.
 - *Edit Typst Code* shows the code of a table or a figure until the caret leaves it. Use it for what the toolbar doesn't offer, such as the colors of a table.
 
+### References and citations
+
+The *References* panel (`Ctrl+Shift+R`, `Cmd+Shift+R` on macOS) lists the books, articles and websites in the bibliography of the document. It shows which of them are cited, and finds problems such as unknown keys and missing fields. `Enter` cites the selected reference at the caret, and a double-click opens it.
+
+- A `.bib` file opens as a list with a form. Switch to its BibTeX source like in a document. Both edit the same text and share the undo history. Hayagriva files (`.yml`) can be cited, but are only edited as source.
+- *Insert or Edit Citation* (`Ctrl+Shift+C`, `Cmd+Shift+C` on macOS) works in the source and in the visual editor. Select one or more references, add a page, and choose how the citation is written. In the visual editor, citations are displayed with their author and year.
+- Choose the style in the panel or at the list of references: APA, MLA, Chicago, Harvard, IEEE, Vancouver, Nature and more, or your own `.csl` file.
+- Add a reference with the form, paste or import BibTeX, or look up a DOI, an arXiv number or an ISBN. Only the number is sent to doi.org, arxiv.org or openlibrary.org, and only when you press *Look Up*.
+- Files which are synchronized with TPIX can't be changed in the form, as the next synchronization would replace the changes.
+- The first citation adds the list of references to the document, and a `references.bib` file if the project has no bibliography.
+
 ### Layout and keyboard shortcuts
 
 The file explorer can be moved to the left or right side of the window. The AI assistant can be docked at either side, or opened in a tab.
@@ -67,12 +78,14 @@ Change both in *Settings > General*, with the menus of the panels, or with the c
 | Close the window | `Cmd+Shift+W` | `Ctrl+Shift+W` |
 | File explorer | `Cmd+Shift+E` | `Ctrl+Shift+E` |
 | Outline | `Cmd+Shift+O` | `Ctrl+Shift+O` |
+| References | `Cmd+Shift+R` | `Ctrl+Shift+R` |
 | Show or hide the sidebar | `Cmd+B` | `Ctrl+B` |
 | AI assistant | `Cmd+L` | `Ctrl+L` |
 | Preview | `Cmd+Shift+V` | `Ctrl+Shift+V` |
 | Console | `Cmd+J` | `Ctrl+J` |
 | Settings | `Cmd+,` | `Ctrl+,` |
 | Insert or edit a formula | `Cmd+Shift+M` | `Ctrl+Shift+M` |
+| Insert or edit a citation | `Cmd+Shift+C` | `Ctrl+Shift+C` |
 | Switch between source and visual editor | `Cmd+Option+E` | `Ctrl+Alt+E` |
 | Bold, italic and underlined text in the visual editor | `Cmd+B`, `Cmd+I`, `Cmd+U` | `Ctrl+B`, `Ctrl+I`, `Ctrl+U` |
 

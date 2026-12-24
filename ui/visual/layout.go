@@ -83,6 +83,8 @@ type piece struct {
 	formula  *formula.Layout
 	// chip is set for code which is displayed as it is.
 	chip bool
+	// cite is set for a citation, and missing if its key is not known.
+	cite, missing bool
 }
 
 // textStyle is the font of a block.
@@ -109,11 +111,14 @@ type cell struct {
 	ascent, descent float32
 	formula         *formula.Layout
 	chip            bool
+	cite, missing   bool
 }
 
 type shaper struct {
 	*text.Shaper
 	fonts formula.Fonts
+	// cite returns the text for a citation. It is described at citationLabel.
+	cite func(source string) (label string, missing, ok bool)
 }
 
 func px(v fixed.Int26_6) float32 { return float32(v) / 64 }
@@ -250,16 +255,21 @@ func (s *shaper) atom(it richdoc.Item, ts textStyle) cell {
 			return cell{width: float32(size.X), ascent: float32(l.Baseline()), descent: float32(size.Y - l.Baseline()), formula: l}
 		}
 	}
-	f, size := ts.font(0, it.Kind != markup.Reference)
+	label, cite, missing := it.Text, false, false
+	if s.cite != nil {
+		if text, unknown, ok := s.cite(it.Text); ok {
+			label, cite, missing = text, true, unknown
+		}
+	}
+	f, size := ts.font(0, it.Kind != markup.Reference && !cite)
 	if ts.chip > 0 {
 		size = ts.chip
 	}
 	size *= 0.9
-	label := it.Text
 	if note, ok := footnoteText(label); ok {
 		label = "† " + note
 	}
-	c := cell{chip: true, glyphs: s.shape(f, size, chipText(label))}
+	c := cell{chip: true, cite: cite, missing: missing, glyphs: s.shape(f, size, chipText(label))}
 	for _, g := range c.glyphs {
 		c.width += px(g.Advance)
 		c.ascent, c.descent = max(c.ascent, px(g.Ascent)), max(c.descent, px(g.Descent))
@@ -330,7 +340,7 @@ func (s *shaper) layoutText(b *blockLayout, items []richdoc.Item, ts textStyle, 
 			c := cells[i]
 			l.stops = append(l.stops, x)
 			l.ascent, l.descent = max(l.ascent, c.ascent), max(l.descent, c.descent)
-			p := piece{from: i, to: i + 1, x: x, width: c.width, style: items[i].Style, kind: items[i].Kind, glyphs: c.glyphs, formula: c.formula, chip: c.chip}
+			p := piece{from: i, to: i + 1, x: x, width: c.width, style: items[i].Style, kind: items[i].Kind, glyphs: c.glyphs, formula: c.formula, chip: c.chip, cite: c.cite, missing: c.missing}
 			x += c.width
 			if n := len(l.pieces); n > 0 && c.formula == nil && !c.chip {
 				if last := &l.pieces[n-1]; last.formula == nil && !last.chip && last.style == p.style && cells[i-1].group == c.group {

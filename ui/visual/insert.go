@@ -85,6 +85,10 @@ func (v *View) insertFootnote() {
 
 // editObject shows the source code of an image or a divider.
 func (v *View) editObject(block int) bool {
+	if e := v.doc.Blocks[block].Element; e != nil && e.Bibliography != nil {
+		v.openBibliography(e.Bibliography)
+		return true
+	}
 	return v.doc.Blocks[block].Kind == richdoc.Object && v.editor.CanEdit() && v.apply(v.doc.ShowSource(block))
 }
 
@@ -108,12 +112,14 @@ func (v *View) insertItems() []widgets.MenuItem {
 		{Label: i18n.Translate("Code Block"), Icon: codeIcon, OnClick: source("```\n\n```")},
 		{Label: i18n.Translate("Quote"), Icon: quoteIcon, OnClick: source("#quote(block: true)[]")},
 		{Label: i18n.Translate("Footnote"), OnClick: v.insertFootnote},
+		{Label: i18n.Translate("Citation"), Icon: citationIcon, Detail: v.host.Keymap.Label(keymap.InsertCitation), OnClick: v.insertCitation},
 		{Label: i18n.Translate("Reference"), Icon: linkIcon, Detail: "@", OnClick: v.insertReference},
 		{Label: i18n.Translate("Label"), OnClick: v.editLabel},
 		{},
 		{Label: i18n.Translate("Horizontal Line"), OnClick: source("#line(length: 100%)")},
 		{Label: i18n.Translate("Page Break"), OnClick: source("#pagebreak()")},
 		{Label: i18n.Translate("Table of Contents"), OnClick: source("#outline()")},
+		{Label: i18n.Translate("List of References"), OnClick: v.host.AddBibliography},
 	}
 }
 
@@ -241,6 +247,8 @@ func (t *tablePicker) update(gtx C, cell, pad int, insert func(rows, columns int
 type elementMenus struct {
 	rowBtn, columnBtn, widthBtn textButton
 	rows, columns, widths       widgets.DropMenu
+	filesBtn                    textButton
+	files                       widgets.DropMenu
 
 	merge, split, start, center, end, header, caption, language, source, remove widgets.IconButton
 }

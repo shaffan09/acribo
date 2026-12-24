@@ -495,7 +495,7 @@ func (v *View) updatePointer(gtx C, th *theme.Theme) {
 		if evt, ok := evt.(pointer.Event); ok {
 			v.hover = evt.Position
 			if evt.Kind == pointer.Press && evt.Buttons == pointer.ButtonSecondary {
-				v.openMenu(gtx, evt.Position, posAt(evt.Position))
+				v.openMenu(gtx, th, evt.Position, posAt(evt.Position))
 			}
 		}
 	}
@@ -600,6 +600,10 @@ func (v *View) showChip(gtx C, th *theme.Theme, p f32.Point) bool {
 	it := v.doc.Items(block)[piece.from]
 	if note, ok := footnoteText(it.Text); ok {
 		v.editFootnote(it.Start, it.End, note)
+		return true
+	}
+	if c, ok := v.citationIn(it); ok && v.host.Cite != nil && v.editor.CanEdit() {
+		v.host.Cite(c.Start, c.End, &c)
 		return true
 	}
 	v.host.ShowSource(it.Start, it.End)
