@@ -5,6 +5,7 @@ import (
 	"log"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"sync/atomic"
 
 	"acribo/i18n"
@@ -18,6 +19,7 @@ import (
 	"acribo/ui/formula"
 	"acribo/ui/navpanel"
 	"acribo/ui/preview"
+	"acribo/ui/problems"
 	"acribo/ui/references"
 	"acribo/ui/search"
 	st "acribo/ui/settings"
@@ -115,7 +117,13 @@ type HomeView struct {
 	// it starts the agent.
 	assistantOpen bool
 
+	// The panel below the views shows the console or the problems. It is visible if
+	// ShowConsole of the console is set.
 	consolePanel   *console.Console
+	problems       *problems.Panel
+	showProblems   bool
+	consoleTab     widget.Clickable
+	problemsTab    widget.Clickable
 	consoleResizer widgets.Resize
 	consoleBar     *widgets.ResizeBar
 
@@ -168,6 +176,13 @@ func (hv *HomeView) update(gtx C) {
 		hv.Run(keymap.ToggleConsole)
 	} else if chat {
 		hv.Run(keymap.ToggleAssistant)
+	}
+	hv.problems.Update(gtx)
+	if hv.consoleTab.Clicked(gtx) {
+		hv.showProblems = false
+	}
+	if hv.problemsTab.Clicked(gtx) {
+		hv.showProblems = true
 	}
 
 	hv.previewer.Update(gtx)
@@ -368,10 +383,35 @@ func (hv *HomeView) layoutMain(gtx C, th *theme.Theme, originX int) D {
 			}
 			return hv.consoleResizer.Layout(gtx,
 				func(gtx C) D { return hv.layoutView(gtx, th, origin) },
-				func(gtx C) D { return hv.consolePanel.Layout(gtx, th) },
+				func(gtx C) D {
+					if hv.showProblems {
+						return hv.problems.Layout(gtx, th)
+					}
+					return hv.consolePanel.Layout(gtx, th)
+				},
 				func(gtx C) D { return hv.consoleBar.Layout(gtx, th) },
 			)
 		}),
+	)
+}
+
+// toggleBottomPanel shows the problems or the console, or hides them.
+func (hv *HomeView) toggleBottomPanel(problems bool) {
+	hv.consolePanel.ShowConsole = !hv.consolePanel.ShowConsole || hv.showProblems != problems
+	hv.showProblems = problems
+}
+
+// layoutBottomTabs lays out the buttons to switch between the console and the problems.
+func (hv *HomeView) layoutBottomTabs(gtx C, th *theme.Theme) D {
+	title := i18n.Translate("Problems")
+	if errors, warnings := hv.problems.Counts(); errors+warnings > 0 {
+		title += " " + strconv.Itoa(errors+warnings)
+	}
+	return layout.Flex{Gap: gtx.Dp(unit.Dp(4))}.Layout(gtx,
+		layout.Rigid(func(gtx C) D {
+			return widgets.Choice(gtx, th, &hv.consoleTab, i18n.Translate("Console"), !hv.showProblems)
+		}),
+		layout.Rigid(func(gtx C) D { return widgets.Choice(gtx, th, &hv.problemsTab, title, hv.showProblems) }),
 	)
 }
 
@@ -584,8 +624,19 @@ func newHome(window *app.Window, srv *service.ServiceFacade) *HomeView {
 	hv.assistant = assistant.NewPanel(srv, hv.previewer, hv.Run, vm.Invalidate)
 	hv.assistant.OpenSettings = func() { hv.request(st.Intent(st.AgentTab)) }
 	hv.palette = search.NewPalette(paletteHost{hv}, srv.Keymap(), vm.Invalidate)
+	hv.problems = problems.NewPanel(srv, func(file string, resolve func(text string) (line, col int)) {
+		hv.focusEditor = true
+		if nav := hv.navigateTo(file); nav != nil {
+			nav.GoTo(resolve)
+		}
+	})
+	hv.problems.Title, hv.consolePanel.Title = hv.layoutBottomTabs, hv.layoutBottomTabs
+	hv.problems.Close = func() { hv.consolePanel.ShowConsole = false }
 	hv.welcome = &WelcomeView{srv: srv, run: hv.Run}
 	hv.tour = tour.New(tourHost{hv}, srv.Keymap())
 	srv.EventBus().Subscribe(hv, "home.onComponentInstalled", bus.TopicComponentInstalled, hv.onComponentInstalled)
+	srv.EventBus().Subscribe(hv, "home.onShowProblems", bus.TopicShowProblems, func(string, any) {
+		hv.queue.Post(func() { hv.showProblems, hv.consolePanel.ShowConsole = true, true })
+	})
 	return hv
 }

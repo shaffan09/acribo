@@ -71,3 +71,36 @@ func TestHandleConfiguration(t *testing.T) {
 		t.Fatalf("got  %s\nwant %s", raw, want)
 	}
 }
+
+func TestAllDiagnostics(t *testing.T) {
+	c := lsp.NewClientForTest()
+	notified := 0
+	c.OnDiagnosticsChanged(func() { notified++ })
+	diag := `{"range":{"start":{"line":0,"character":0},"end":{"line":0,"character":1}},"message":"m"}`
+	publish(t, c, `{"uri":"file:///a.typ","diagnostics":[`+diag+`]}`)
+	publish(t, c, `{"uri":"file:///b.typ","diagnostics":[`+diag+`,`+diag+`]}`)
+
+	all, revision := c.AllDiagnostics()
+	if len(all) != 2 || len(all[1].Diagnostics) != 2 || notified != 2 {
+		t.Fatalf("got %+v after %d notifications", all, notified)
+	}
+	all[0].Diagnostics[0].Message = "changed"
+	// The editor has to be told about the diagnostics after they have been listed.
+	if got := c.Diagnostics("/a.typ"); got.Diagnostics[0].Message != "m" || !got.Refreshed() {
+		t.Errorf("the diagnostics of the editor were changed: %+v", got)
+	}
+
+	publish(t, c, `{"uri":"file:///a.typ","diagnostics":[]}`)
+	all, next := c.AllDiagnostics()
+	if len(all) != 1 || all[0].URI != "file:///b.typ" || next == revision || c.DiagnosticsRevision() != next {
+		t.Errorf("got %+v with the revision %d after %d", all, next, revision)
+	}
+}
+
+func TestResolvePosition(t *testing.T) {
+	// The server counts the emoji as two units.
+	line, col := lsp.ResolvePosition("a\nπ😀 #b", protocol.Position{Line: 1, Character: 4})
+	if line != 1 || col != 3 {
+		t.Errorf("got line %d, column %d", line, col)
+	}
+}

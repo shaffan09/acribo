@@ -32,6 +32,7 @@ import (
 
 	"gioui.org/layout"
 	"gioui.org/op"
+	"gioui.org/widget"
 )
 
 type (
@@ -62,8 +63,10 @@ type TypstEditor struct {
 	focus      bool
 	targetFile string
 	header     *editorHeader
-	lspReady   bool
-	lspClient  *lsp.Client
+	// problemsBtn is the label of a failed compilation.
+	problemsBtn widget.Clickable
+	lspReady    bool
+	lspClient   *lsp.Client
 
 	// The preview is shared by all views.
 	uiPreviewer *uipreview.Previewer

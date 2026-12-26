@@ -15,6 +15,7 @@ import (
 	"acribo/lsp/protocol"
 	"acribo/service/settings"
 	"acribo/typst"
+	"acribo/utils"
 	"github.com/pkg/errors"
 	"golang.org/x/exp/jsonrpc2"
 )
@@ -39,6 +40,9 @@ type Client struct {
 	// Messages: they should be reset whenever they have been consumed.
 	diagnostics   []*DocDiagnostics
 	diagnosticsMu sync.Mutex
+	// diagnosticsRevision is raised with every change of the diagnostics.
+	diagnosticsRevision  int
+	onDiagnosticsChanged atomic.Pointer[func()]
 
 	compileStatus   atomic.Pointer[CompileStatus]
 	onCompileStatus atomic.Pointer[func()]
@@ -354,9 +358,41 @@ func (c *Client) Diagnostics(filePath string) *DocDiagnostics {
 
 }
 
+// AllDiagnostics returns the diagnostics of all files, and a number which changes with them.
+// Unlike Diagnostics it does not affect what is reported as refreshed.
+func (c *Client) AllDiagnostics() ([]protocol.PublishDiagnosticsParams, int) {
+	c.diagnosticsMu.Lock()
+	defer c.diagnosticsMu.Unlock()
+	var all []protocol.PublishDiagnosticsParams
+	for _, d := range c.diagnostics {
+		if len(d.Diagnostics) > 0 {
+			all = append(all, protocol.PublishDiagnosticsParams{URI: d.URI, Diagnostics: slices.Clone(d.Diagnostics)})
+		}
+	}
+	return all, c.diagnosticsRevision
+}
+
+// DiagnosticsRevision returns the number of AllDiagnostics.
+func (c *Client) DiagnosticsRevision() int {
+	c.diagnosticsMu.Lock()
+	defer c.diagnosticsMu.Unlock()
+	return c.diagnosticsRevision
+}
+
+// OnDiagnosticsChanged sets a function which is called from the goroutine of the connection
+// when the server reports diagnostics.
+func (c *Client) OnDiagnosticsChanged(fn func()) { c.onDiagnosticsChanged.Store(&fn) }
+
+// ResolvePosition returns the line and the column of a position of the server. They start at 0,
+// and the column is in runes instead of UTF-16 units.
+func ResolvePosition(text string, pos protocol.Position) (line, col int) {
+	return utils.LineAt([]rune(text), newTextIndex(text).offset(pos))
+}
+
 func (c *Client) updateDiagnostics(diagnostics DocDiagnostics) {
 	c.diagnosticsMu.Lock()
 	defer c.diagnosticsMu.Unlock()
+	c.diagnosticsRevision++
 
 	idx := slices.IndexFunc(c.diagnostics, func(d *DocDiagnostics) bool {
 		return d.URI == diagnostics.URI
@@ -397,6 +433,9 @@ func (c *Client) Handle(ctx context.Context, req *jsonrpc2.Request) (interface{}
 		}
 		docDiagnostics := DocDiagnostics{URI: params.URI, Diagnostics: params.Diagnostics, refreshed: true}
 		c.updateDiagnostics(docDiagnostics)
+		if fn := c.onDiagnosticsChanged.Load(); fn != nil {
+			(*fn)()
+		}
 	case protocol.RPCMethodConfiguration:
 		if c.configuration == nil {
 			break

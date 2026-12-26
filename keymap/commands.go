@@ -40,6 +40,7 @@ const (
 	ToggleAssistant ID = "view.assistant"
 	TogglePreview   ID = "view.preview"
 	ToggleConsole   ID = "view.console"
+	ToggleProblems  ID = "view.problems"
 	OpenPackages    ID = "view.packages"
 	OpenSettings    ID = "view.settings"
 	OpenShortcuts   ID = "view.shortcuts"
@@ -135,6 +136,7 @@ var commands = []Command{
 	{ToggleAssistant, "View", "Toggle AI Assistant", Global, []string{"mod+l"}},
 	{TogglePreview, "View", "Toggle Preview", Global, []string{"mod+shift+v"}},
 	{ToggleConsole, "View", "Toggle Console", Global, []string{"mod+j", "ctrl+`"}},
+	{ToggleProblems, "View", "Toggle Problems", Global, []string{"mod+shift+j"}},
 	{OpenPackages, "View", "Open Package Center", Global, []string{"mod+shift+x"}},
 	{OpenSettings, "View", "Open Settings", Global, []string{"mod+,"}},
 	{OpenShortcuts, "View", "Open Keyboard Shortcuts", Global, nil},

@@ -5,8 +5,11 @@ import (
 
 	"acribo/i18n"
 	"acribo/lsp"
+	"acribo/service/bus"
 	appIcons "acribo/widgets/icons"
+	"gioui.org/io/pointer"
 	"gioui.org/layout"
+	"gioui.org/op/clip"
 	"gioui.org/unit"
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/theme"
@@ -41,7 +44,7 @@ func (te *TypstEditor) layoutCompileStatus(gtx C, th *theme.Theme) D {
 		return D{}
 	}
 
-	return layout.Inset{Right: unit.Dp(12)}.Layout(gtx, func(gtx C) D {
+	content := func(gtx C) D {
 		return layout.Flex{
 			Axis:      layout.Horizontal,
 			Alignment: layout.Middle,
@@ -61,5 +64,19 @@ func (te *TypstEditor) layoutCompileStatus(gtx C, th *theme.Theme) D {
 				return label.Layout(gtx)
 			}),
 		)
+	}
+	return layout.Inset{Right: unit.Dp(12)}.Layout(gtx, func(gtx C) D {
+		if status.Status != lsp.CompileStateError {
+			return content(gtx)
+		}
+		if te.problemsBtn.Clicked(gtx) {
+			te.srv.EventBus().Emit(bus.TopicShowProblems, nil)
+		}
+		return te.problemsBtn.Layout(gtx, func(gtx C) D {
+			dims := content(gtx)
+			defer clip.Rect{Max: dims.Size}.Push(gtx.Ops).Pop()
+			pointer.CursorPointer.Add(gtx.Ops)
+			return dims
+		})
 	})
 }

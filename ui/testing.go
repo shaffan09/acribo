@@ -8,6 +8,7 @@ import (
 	"github.com/oligo/gioview/view"
 
 	"acribo/service"
+	"acribo/ui/problems"
 	"acribo/ui/references"
 	"acribo/ui/search"
 	"acribo/ui/tour"
@@ -50,7 +51,14 @@ func (ui *UIForTest) SidebarVisible() bool   { return ui.vm.sidebarVisible() }
 func (ui *UIForTest) AssistantVisible() bool { return ui.vm.assistantVisible() }
 func (ui *UIForTest) AssistantDocked() bool  { return ui.vm.assistantDocked() }
 func (ui *UIForTest) AssistantRunning() bool { return ui.vm.assistant.Running() }
-func (ui *UIForTest) ConsoleVisible() bool   { return ui.vm.consolePanel.ShowConsole }
+func (ui *UIForTest) ConsoleVisible() bool {
+	return ui.vm.consolePanel.ShowConsole && !ui.vm.showProblems
+}
+
+func (ui *UIForTest) ProblemsVisible() bool {
+	return ui.vm.consolePanel.ShowConsole && ui.vm.showProblems
+}
+func (ui *UIForTest) Problems() *problems.Panel { return ui.vm.problems }
 
 // PaletteMode returns the mode of the search palette if it is visible.
 func (ui *UIForTest) PaletteMode() (search.Mode, bool) {

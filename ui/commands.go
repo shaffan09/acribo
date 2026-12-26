@@ -100,7 +100,9 @@ func (hv *HomeView) Run(id keymap.ID) {
 			vw.ToggleVisual()
 		}
 	case keymap.ToggleConsole:
-		hv.consolePanel.ShowConsole = !hv.consolePanel.ShowConsole
+		hv.toggleBottomPanel(false)
+	case keymap.ToggleProblems:
+		hv.toggleBottomPanel(true)
 	case keymap.OpenPackages:
 		hv.request(view.Intent{Target: pkgmgmt.PkgListViewID})
 	case keymap.OpenSettings:

@@ -12,6 +12,8 @@ const (
 	TopicPreviewToggle        = "preview.toggle" // for agent tool
 	// an executable is installed, or that has failed. The data is a ComponentEvent.
 	TopicComponentInstalled = "component.installed"
+	// request to show the errors and warnings.
+	TopicShowProblems = "problems.show"
 )
 
 type FileChangedEvent struct {
@@ -33,4 +35,5 @@ var allTopics = []string{
 	TopicGitFileStaged,
 	TopicPreviewToggle,
 	TopicComponentInstalled,
+	TopicShowProblems,
 }

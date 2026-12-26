@@ -62,6 +62,10 @@ The *References* panel (`Ctrl+Shift+R`, `Cmd+Shift+R` on macOS) lists the books,
 - Files which are synchronized with TPIX can't be changed in the form, as the next synchronization would replace the changes.
 - The first citation adds the list of references to the document, and a `references.bib` file if the project has no bibliography.
 
+### Problems
+
+The errors and warnings of the project are listed in the *Problems* panel (`Ctrl+Shift+J`, `Cmd+Shift+J` on macOS). Click one to go there. It also opens when you click *Compile error* in the status bar.
+
 ### Version history
 
 Acribo keeps older versions of the files you edit. *Show Version History* (`Ctrl+Shift+H`, `Cmd+Shift+H` on macOS), or the button above the text, lists them and shows what was changed.
@@ -92,6 +96,7 @@ Change both in *Settings > General*, with the menus of the panels, or with the c
 | AI assistant | `Cmd+L` | `Ctrl+L` |
 | Preview | `Cmd+Shift+V` | `Ctrl+Shift+V` |
 | Console | `Cmd+J` | `Ctrl+J` |
+| Problems | `Cmd+Shift+J` | `Ctrl+Shift+J` |
 | Settings | `Cmd+,` | `Ctrl+,` |
 | Insert or edit a formula | `Cmd+Shift+M` | `Ctrl+Shift+M` |
 | Insert or edit a citation | `Cmd+Shift+C` | `Ctrl+Shift+C` |

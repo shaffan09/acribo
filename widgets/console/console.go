@@ -35,6 +35,8 @@ type Console struct {
 	yScroll         widget.Scrollbar
 
 	ShowConsole bool
+	// Title replaces the title in the header if it is set.
+	Title func(gtx C, th *theme.Theme) D
 }
 
 func NewConsolePanel(cs *ConsoleState) *Console {
@@ -142,6 +144,9 @@ func (c *Console) layoutHeader(gtx C, th *theme.Theme) D {
 	return widgets.PanelHeader(gtx, th, th.Bg2, layout.Inset{Left: unit.Dp(14), Right: unit.Dp(8)}, func(gtx C) D {
 		return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(2))}.Layout(gtx,
 			layout.Flexed(1, func(gtx C) D {
+				if c.Title != nil {
+					return c.Title(gtx, th)
+				}
 				lb := material.Label(th.Theme, th.TextSize, i18n.Translate("Console"))
 				lb.Font.Weight = font.SemiBold
 				return lb.Layout(gtx)

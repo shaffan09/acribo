@@ -269,6 +269,7 @@ func (s *ServiceFacade) SetProjectDir(dir string) {
 	client := lsp.GetLspClient(s.currentProjectDir, s.Settings())
 	s.streamServerLog(client)
 	client.OnCompileStatusChanged(s.RefreshWindow)
+	client.OnDiagnosticsChanged(s.RefreshWindow)
 	s.sourceJump.Store(nil)
 	client.OnSourceJump(func(jump lsp.SourceJump) {
 		s.sourceJump.Store(&jump)

@@ -4438,6 +4438,26 @@
                     "expr": "filepath.Base(v.path)"
                 }
             ]
+        },
+        {
+            "id": "Toggle Problems",
+            "message": "Toggle Problems",
+            "translation": "切换问题面板"
+        },
+        {
+            "id": "Line {Line__1}",
+            "message": "Line {Line__1}",
+            "translation": "第 {Line__1} 行",
+            "placeholders": [
+                {
+                    "id": "Line__1",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(int(problem.Position.Line) + 1)"
+                }
+            ]
         }
     ]
 }

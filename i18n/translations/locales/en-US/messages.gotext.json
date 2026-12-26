@@ -5776,6 +5776,30 @@
                     "expr": "filepath.Base(v.path)"
                 }
             ]
+        },
+        {
+            "id": "Toggle Problems",
+            "message": "Toggle Problems",
+            "translation": "Toggle Problems",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Line {Line__1}",
+            "message": "Line {Line__1}",
+            "translation": "Line {Line__1}",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "Line__1",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(int(problem.Position.Line) + 1)"
+                }
+            ]
         }
     ]
 }
