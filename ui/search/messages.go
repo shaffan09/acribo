@@ -9,6 +9,7 @@ func CommandTexts() []string {
 		i18n.Translate("Search"),
 		i18n.Translate("Search Files"),
 		i18n.Translate("Search Text in Project"),
+		i18n.Translate("Replace in Project"),
 		i18n.Translate("Show All Commands"),
 		i18n.Translate("File"),
 		i18n.Translate("Open File or Folder"),

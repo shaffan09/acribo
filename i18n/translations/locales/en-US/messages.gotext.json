@@ -5916,6 +5916,145 @@
                     "expr": "strconv.Itoa(w.Goal)"
                 }
             ]
+        },
+        {
+            "id": "Replace in Project",
+            "message": "Replace in Project",
+            "translation": "Replace in Project",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Replace Selected",
+            "message": "Replace Selected",
+            "translation": "Replace Selected",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Replacing…",
+            "message": "Replacing…",
+            "translation": "Replacing…",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Nothing was found.",
+            "message": "Nothing was found.",
+            "translation": "Nothing was found.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The file is synchronized with TPIX, which replaces all changes.",
+            "message": "The file is synchronized with TPIX, which replaces all changes.",
+            "translation": "The file is synchronized with TPIX, which replaces all changes.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The file was changed in the meantime. Please check its matches again.",
+            "message": "The file was changed in the meantime. Please check its matches again.",
+            "translation": "The file was changed in the meantime. Please check its matches again.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The text is replaced in the source code of all files, and also inside of commands.",
+            "message": "The text is replaced in the source code of all files, and also inside of commands.",
+            "translation": "The text is replaced in the source code of all files, and also inside of commands.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "There are too many matches. Only the first ones are shown.",
+            "message": "There are too many matches. Only the first ones are shown.",
+            "translation": "There are too many matches. Only the first ones are shown.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Replaced: {Replaced}, in files: {ReplacedFiles}. Every file can be brought back with its version history.",
+            "message": "Replaced: {Replaced}, in files: {ReplacedFiles}. Every file can be brought back with its version history.",
+            "translation": "Replaced: {Replaced}, in files: {ReplacedFiles}. Every file can be brought back with its version history.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "Replaced",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(v.replaced)"
+                },
+                {
+                    "id": "ReplacedFiles",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "strconv.Itoa(v.replacedFiles)"
+                }
+            ]
+        },
+        {
+            "id": "Matches: {Files}, in files: {Files_1}, selected: {Selected}",
+            "message": "Matches: {Files}, in files: {Files_1}, selected: {Selected}",
+            "translation": "Matches: {Files}, in files: {Files_1}, selected: {Selected}",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "Files",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(len(v.rows) - len(v.files))"
+                },
+                {
+                    "id": "Files_1",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "strconv.Itoa(len(v.files))"
+                },
+                {
+                    "id": "Selected",
+                    "string": "%[3]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 3,
+                    "expr": "strconv.Itoa(v.selected())"
+                }
+            ]
+        },
+        {
+            "id": "{Path} was not changed: {Message}",
+            "message": "{Path} was not changed: {Message}",
+            "translation": "{Path} was not changed: {Message}",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "f.path"
+                },
+                {
+                    "id": "Message",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "f.message"
+                }
+            ]
         }
     ]
 }

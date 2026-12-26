@@ -32,6 +32,8 @@ func (hv *HomeView) Run(id keymap.ID) {
 		hv.togglePalette(search.Files)
 	case keymap.SearchText:
 		hv.togglePalette(search.Text)
+	case keymap.ReplaceInProject:
+		hv.request(view.Intent{Target: search.ReplaceViewID})
 	case keymap.CommandPalette:
 		hv.togglePalette(search.Commands)
 

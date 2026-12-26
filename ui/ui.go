@@ -30,6 +30,7 @@ import (
 	"acribo/ui/palette"
 	"acribo/ui/pkgmgmt"
 	"acribo/ui/references"
+	"acribo/ui/search"
 	st "acribo/ui/settings"
 	"acribo/ui/viewer"
 )
@@ -155,6 +156,11 @@ func (ui *UI) registerViews() {
 		return history.NewView(ui.srv, func(path string) {
 			// The editor can only be focused in a frame in which it is laid out.
 			vm.queue.Post(func() { vm.navigateTo(path); vm.focusEditor = true })
+		})
+	})
+	vm.Register(search.ReplaceViewID, func() view.View {
+		return search.NewReplaceView(ui.srv, func(path string, line, col int) {
+			vm.queue.Post(func() { paletteHost{vm}.OpenFile(path, line, col) })
 		})
 	})
 	vm.Register(assistant.AgentChatViewID, func() view.View { return assistant.NewAgentChatView(vm.assistant) })

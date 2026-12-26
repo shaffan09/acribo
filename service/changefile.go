@@ -24,12 +24,16 @@ func (s *ServiceFacade) Document(path string) OpenDocument {
 	return nil
 }
 
-// OpenTexts returns the texts of all open Typst and bibliography files by their paths. They may
-// not be saved yet.
+// OpenTexts returns the texts of all open files by their paths. They may not be saved yet.
 func (s *ServiceFacade) OpenTexts() map[string]string {
 	texts := map[string]string{}
-	for _, doc := range s.References().documents() {
-		texts[filepath.Clean(doc.File())] = doc.Text()
+	if s.vm == nil {
+		return texts
+	}
+	for _, v := range s.vm.OpenedViews() {
+		if doc, ok := v.(OpenDocument); ok && doc.IsReady() {
+			texts[filepath.Clean(doc.File())] = doc.Text()
+		}
 	}
 	return texts
 }

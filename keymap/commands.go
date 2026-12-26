@@ -17,9 +17,10 @@ const (
 )
 
 const (
-	SearchFiles    ID = "search.files"
-	SearchText     ID = "search.text"
-	CommandPalette ID = "search.commands"
+	SearchFiles      ID = "search.files"
+	SearchText       ID = "search.text"
+	ReplaceInProject ID = "search.replace"
+	CommandPalette   ID = "search.commands"
 
 	OpenPath            ID = "file.open"
 	OpenPathInNewWindow ID = "file.openInNewWindow"
@@ -115,6 +116,7 @@ func wrapChord() string {
 var commands = []Command{
 	{SearchFiles, "Search", "Search Files", Global, []string{"mod+p"}},
 	{SearchText, "Search", "Search Text in Project", Global, []string{"mod+shift+f"}},
+	{ReplaceInProject, "Search", "Replace in Project", Global, []string{"mod+alt+f"}},
 	{CommandPalette, "Search", "Show All Commands", Global, []string{"mod+shift+p", "f1"}},
 
 	{OpenPath, "File", "Open File or Folder", Global, []string{"mod+o"}},

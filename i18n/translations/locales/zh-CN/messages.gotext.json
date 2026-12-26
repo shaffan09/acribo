@@ -367,7 +367,7 @@
         {
             "id": "Whole Word",
             "message": "Whole Word",
-            "translation": "全词匹配"
+            "translation": "全字匹配"
         },
         {
             "id": "Use Regex",
@@ -4552,6 +4552,123 @@
                     "underlyingType": "string",
                     "argNum": 2,
                     "expr": "strconv.Itoa(w.Goal)"
+                }
+            ]
+        },
+        {
+            "id": "Replace in Project",
+            "message": "Replace in Project",
+            "translation": "在项目中替换"
+        },
+        {
+            "id": "Replace Selected",
+            "message": "Replace Selected",
+            "translation": "替换所选"
+        },
+        {
+            "id": "Replacing…",
+            "message": "Replacing…",
+            "translation": "正在替换…"
+        },
+        {
+            "id": "Nothing was found.",
+            "message": "Nothing was found.",
+            "translation": "未找到任何内容。"
+        },
+        {
+            "id": "The file is synchronized with TPIX, which replaces all changes.",
+            "message": "The file is synchronized with TPIX, which replaces all changes.",
+            "translation": "该文件与 TPIX 同步，所有更改都会被覆盖。"
+        },
+        {
+            "id": "The file was changed in the meantime. Please check its matches again.",
+            "message": "The file was changed in the meantime. Please check its matches again.",
+            "translation": "该文件已被更改。请重新检查其匹配项。"
+        },
+        {
+            "id": "The text is replaced in the source code of all files, and also inside of commands.",
+            "message": "The text is replaced in the source code of all files, and also inside of commands.",
+            "translation": "文本会在所有文件的源代码中替换，包括命令内部。"
+        },
+        {
+            "id": "There are too many matches. Only the first ones are shown.",
+            "message": "There are too many matches. Only the first ones are shown.",
+            "translation": "匹配项过多，仅显示前面的部分。"
+        },
+        {
+            "id": "Replaced: {Replaced}, in files: {ReplacedFiles}. Every file can be brought back with its version history.",
+            "message": "Replaced: {Replaced}, in files: {ReplacedFiles}. Every file can be brought back with its version history.",
+            "translation": "已替换：{Replaced}，文件数：{ReplacedFiles}。每个文件都可以通过版本历史恢复。",
+            "placeholders": [
+                {
+                    "id": "Replaced",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(v.replaced)"
+                },
+                {
+                    "id": "ReplacedFiles",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "strconv.Itoa(v.replacedFiles)"
+                }
+            ]
+        },
+        {
+            "id": "Matches: {Files}, in files: {Files_1}, selected: {Selected}",
+            "message": "Matches: {Files}, in files: {Files_1}, selected: {Selected}",
+            "translation": "匹配：{Files}，文件：{Files_1}，已选：{Selected}",
+            "placeholders": [
+                {
+                    "id": "Files",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(len(v.rows) - len(v.files))"
+                },
+                {
+                    "id": "Files_1",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "strconv.Itoa(len(v.files))"
+                },
+                {
+                    "id": "Selected",
+                    "string": "%[3]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 3,
+                    "expr": "strconv.Itoa(v.selected())"
+                }
+            ]
+        },
+        {
+            "id": "{Path} was not changed: {Message}",
+            "message": "{Path} was not changed: {Message}",
+            "translation": "{Path} 未更改：{Message}",
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "f.path"
+                },
+                {
+                    "id": "Message",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "f.message"
                 }
             ]
         }

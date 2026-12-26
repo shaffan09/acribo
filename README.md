@@ -62,6 +62,10 @@ The *References* panel (`Ctrl+Shift+R`, `Cmd+Shift+R` on macOS) lists the books,
 - Files which are synchronized with TPIX can't be changed in the form, as the next synchronization would replace the changes.
 - The first citation adds the list of references to the document, and a `references.bib` file if the project has no bibliography.
 
+### Replace in the project
+
+*Replace in Project* (`Ctrl+Alt+F`, `Cmd+Option+F` on macOS) finds a text in all files, and shows every place with its new text. Deselect the ones you want to keep. The change of an open file can be undone in its editor, and a version of every file is kept before.
+
 ### Problems
 
 The errors and warnings of the project are listed in the *Problems* panel (`Ctrl+Shift+J`, `Cmd+Shift+J` on macOS). Click one to go there. It also opens when you click *Compile error* in the status bar.
@@ -87,6 +91,7 @@ Change both in *Settings > General*, with the menus of the panels, or with the c
 | --- | --- | --- |
 | Search files and text | `Cmd+P` | `Ctrl+P` |
 | Search text in the project | `Cmd+Shift+F` | `Ctrl+Shift+F` |
+| Replace in the project | `Cmd+Option+F` | `Ctrl+Alt+F` |
 | Show all commands | `Cmd+Shift+P`, `F1` | `Ctrl+Shift+P`, `F1` |
 | Open a file or folder | `Cmd+O` | `Ctrl+O` |
 | Version history | `Cmd+Shift+H` | `Ctrl+Shift+H` |
