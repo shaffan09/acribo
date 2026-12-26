@@ -37,6 +37,12 @@ func TestAssets(t *testing.T) {
 
 			system, arch, _ := strings.Cut(platform, "/")
 			parts := map[string]string{"darwin": "apple-darwin.tar", "linux": "linux-musl.tar", "windows": "windows-msvc.zip", "arm64": "aarch64", "amd64": "x86_64"}
+			if c.ID == toolchain.Pandoc {
+				parts = map[string]string{"darwin": "macOS.zip", "linux": "linux-", "windows": "windows-", "arm64": "arm64", "amd64": "64"}
+				if arch == "amd64" && strings.Contains(asset.Name, "arm64") {
+					t.Errorf("%s is not for %s", asset.Name, platform)
+				}
+			}
 			if !strings.Contains(asset.Name, parts[system]) || !strings.Contains(asset.Name, parts[arch]) {
 				t.Errorf("%s is not for %s", asset.Name, platform)
 			}

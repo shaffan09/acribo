@@ -6457,6 +6457,227 @@
             "translation": "It is written to the document with every comment you add, so that others can see who it is from. Leave it empty to add comments without a name.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
+        },
+        {
+            "id": "Import Document",
+            "message": "Import Document",
+            "translation": "Import Document",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Import",
+            "message": "Import",
+            "translation": "Import",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Exported to {Path}",
+            "message": "Exported to {Path}",
+            "translation": "Exported to {Path}",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "out.Path"
+                }
+            ]
+        },
+        {
+            "id": "Exported to {Path}, but these parts are missing: {LeftOut__}",
+            "message": "Exported to {Path}, but these parts are missing: {LeftOut__}",
+            "translation": "Exported to {Path}, but these parts are missing: {LeftOut__}",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "out.Path"
+                },
+                {
+                    "id": "LeftOut__",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "strings.Join(out.LeftOut, \", \")"
+                }
+            ]
+        },
+        {
+            "id": "Text, headings, tables, images, formulas, footnotes and references are exported. The layout of the pages and the design of templates may not carry over.",
+            "message": "Text, headings, tables, images, formulas, footnotes and references are exported. The layout of the pages and the design of templates may not carry over.",
+            "translation": "Text, headings, tables, images, formulas, footnotes and references are exported. The layout of the pages and the design of templates may not carry over.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Please install Pandoc first.",
+            "message": "Please install Pandoc first.",
+            "translation": "Please install Pandoc first.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Downloading Pandoc…",
+            "message": "Downloading Pandoc…",
+            "translation": "Downloading Pandoc…",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Pandoc converts the document, and has to be installed once. It is downloaded from GitHub ({Size} MB).",
+            "message": "Pandoc converts the document, and has to be installed once. It is downloaded from GitHub ({Size} MB).",
+            "translation": "Pandoc converts the document, and has to be installed once. It is downloaded from GitHub ({Size} MB).",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "megabytes(asset.Size)"
+                }
+            ]
+        },
+        {
+            "id": "Install Pandoc",
+            "message": "Install Pandoc",
+            "translation": "Install Pandoc",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Pandoc converts the document. There is no download for this computer, please install it yourself from pandoc.org.",
+            "message": "Pandoc converts the document. There is no download for this computer, please install it yourself from pandoc.org.",
+            "translation": "Pandoc converts the document. There is no download for this computer, please install it yourself from pandoc.org.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Please select a Word (.docx) or Markdown (.md) file.",
+            "message": "Please select a Word (.docx) or Markdown (.md) file.",
+            "translation": "Please select a Word (.docx) or Markdown (.md) file.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Please select the folder for the new file.",
+            "message": "Please select the folder for the new file.",
+            "translation": "Please select the folder for the new file.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Importing the document…",
+            "message": "Importing the document…",
+            "translation": "Importing the document…",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Imported as {Path}",
+            "message": "Imported as {Path}",
+            "translation": "Imported as {Path}",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(out.Path)"
+                }
+            ]
+        },
+        {
+            "id": "Imported as {Path}, but some parts could not be converted. Images: {Images}, formulas: {Formulas}",
+            "message": "Imported as {Path}, but some parts could not be converted. Images: {Images}, formulas: {Formulas}",
+            "translation": "Imported as {Path}, but some parts could not be converted. Images: {Images}, formulas: {Formulas}",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(out.Path)"
+                },
+                {
+                    "id": "Images",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "out.Images"
+                },
+                {
+                    "id": "Formulas",
+                    "string": "%[3]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 3,
+                    "expr": "out.Formulas"
+                }
+            ]
+        },
+        {
+            "id": "Document",
+            "message": "Document",
+            "translation": "Document",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Folder",
+            "message": "Folder",
+            "translation": "Folder",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Select a file",
+            "message": "Select a file",
+            "translation": "Select a file",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "A Word (.docx) or Markdown (.md) file. It is not changed.",
+            "message": "A Word (.docx) or Markdown (.md) file. It is not changed.",
+            "translation": "A Word (.docx) or Markdown (.md) file. It is not changed.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "A new Typst file is created in this folder, with a folder for the images next to it. Existing files are not overwritten.",
+            "message": "A new Typst file is created in this folder, with a folder for the images next to it. Existing files are not overwritten.",
+            "translation": "A new Typst file is created in this folder, with a folder for the images next to it. Existing files are not overwritten.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Text, headings, tables, images, formulas, footnotes and links are imported. The fonts and the layout of the pages are not.",
+            "message": "Text, headings, tables, images, formulas, footnotes and links are imported. The fonts and the layout of the pages are not.",
+            "translation": "Text, headings, tables, images, formulas, footnotes and links are imported. The fonts and the layout of the pages are not.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
         }
     ]
 }

@@ -33,6 +33,7 @@ const (
 	NextTab             ID = "tab.next"
 	PrevTab             ID = "tab.previous"
 	Export              ID = "document.export"
+	Import              ID = "document.import"
 	ShowHistory         ID = "document.history"
 
 	ToggleExplorer  ID = "view.explorer"
@@ -133,6 +134,7 @@ var commands = []Command{
 	{NextTab, "File", "Next Tab", Global, []string{"ctrl+tab", "mod+shift+]"}},
 	{PrevTab, "File", "Previous Tab", Global, []string{"ctrl+shift+tab", "mod+shift+["}},
 	{Export, "File", "Export Document", Global, []string{"mod+e"}},
+	{Import, "File", "Import Document", Global, nil},
 	{ShowHistory, "File", "Show Version History", Global, []string{"mod+shift+h"}},
 
 	{ToggleExplorer, "View", "Toggle File Explorer", Global, []string{"mod+shift+e"}},

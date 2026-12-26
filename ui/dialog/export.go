@@ -1,6 +1,7 @@
 package dialog
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -11,9 +12,11 @@ import (
 	"acribo/service"
 	"acribo/service/bus"
 	"acribo/typst"
+	"acribo/typst/convert"
 	"acribo/typst/export"
 	"acribo/ui/settings/form"
 	"acribo/ui/statusbar"
+	"acribo/utils"
 	"gioui.org/layout"
 	"gioui.org/text"
 	"gioui.org/unit"
@@ -35,7 +38,11 @@ var (
 var ppiRange = []float32{72, 300}
 
 type ExportDialog struct {
+	*DialogModal
 	srv             *service.ServiceFacade
+	queue           utils.UIQueue
+	pandoc          pandocSetup
+	cancel          context.CancelFunc
 	formatEnum      widget.Enum
 	pagesInput      gw.TextField
 	ppiInput        *form.FloatBinder
@@ -57,10 +64,23 @@ func NewExportDialog(srv *service.ServiceFacade) view.View {
 		compilerOutput: srv.Console(),
 	}
 
-	dialog := NewDialogModal(ExportDialogViewID, i18n.Translate("Build And Export"), i18n.Translate("Export"))
-	dialog.Dialog = d
+	d.queue.Invalidate = srv.RefreshWindow
+	d.pandoc.srv = srv
+	d.DialogModal = NewDialogModal(ExportDialogViewID, i18n.Translate("Build And Export"), i18n.Translate("Export"))
+	d.DialogModal.Dialog = d
+	return d
+}
 
-	return dialog
+func (d *ExportDialog) OnFinish() {
+	d.DialogModal.OnFinish()
+	if d.cancel != nil {
+		d.cancel()
+	}
+}
+
+func (d *ExportDialog) Layout(gtx C, th *theme.Theme) D {
+	d.queue.Run()
+	return d.DialogModal.Layout(gtx, th)
 }
 
 func (d *ExportDialog) OnInit(intent view.Intent) error {
@@ -105,6 +125,9 @@ func (d *ExportDialog) OnInit(intent view.Intent) error {
 }
 
 func (d *ExportDialog) OnConfirm() error {
+	if format := typst.OutFormat(d.formatEnum.Value); convert.IsFormat(format) {
+		return d.convert(format)
+	}
 	compiler := export.NewCompileHelper(d.srv.CurrentProjectDir(), d.srv.Settings().Typst())
 
 	compiler.Pages = d.pagesInput.Text()
@@ -137,19 +160,68 @@ func (d *ExportDialog) OnConfirm() error {
 	return nil
 }
 
+// convert exports the document with Pandoc. The dialog stays open until it is finished.
+func (d *ExportDialog) convert(format typst.OutFormat) error {
+	pandoc, err := d.pandoc.converter()
+	if err != nil {
+		return err
+	}
+	root := d.srv.CurrentProjectDir()
+	compiler := export.NewCompileHelper(root, d.srv.Settings().Typst())
+	compiler.Format = typst.HTML
+	params, err := compiler.BuildParams(d.targetFile, d.nameInput.Text())
+	if err != nil {
+		return err
+	}
+
+	var ctx context.Context
+	ctx, d.cancel = context.WithTimeout(context.Background(), convertTimeout)
+	cancel, save := d.cancel, d.srv.SaveDocuments()
+	d.begin(i18n.Translate("Exporting file..."))
+	go func() {
+		defer cancel()
+		var out convert.Exported
+		err := save()
+		if err == nil {
+			out, err = pandoc.Export(ctx, root, params, format)
+		}
+		d.queue.Post(func() { d.converted(out, err) })
+	}()
+	return nil
+}
+
+func (d *ExportDialog) converted(out convert.Exported, err error) {
+	if !d.end(err) || err != nil {
+		return
+	}
+	msg := statusbar.Notification{Content: i18n.Translate("Exported to %s", out.Path)}
+	if len(out.LeftOut) > 0 {
+		msg.Level = 1
+		msg.Content = i18n.Translate("Exported to %s, but these parts are missing: %s", out.Path, strings.Join(out.LeftOut, ", "))
+	}
+	d.srv.EventBus().Emit(bus.TopicStatusbarNotifyEvent, msg)
+}
+
 func (d *ExportDialog) LayoutBody(gtx C, th *theme.Theme) D {
 	if d.ppiInput == nil {
 		d.ppiInput = form.NewFloatBinder(float32(144), ppiRange)
 	}
 
 	if d.formatChoices == nil {
-		for _, name := range []typst.OutFormat{typst.PDF, typst.PNG, typst.SVG, typst.HTML} {
-			name := name
+		for _, name := range []typst.OutFormat{typst.PDF, typst.PNG, typst.SVG, typst.HTML, convert.Word, convert.Markdown} {
+			label := strings.ToUpper(string(name))
+			switch name {
+			case convert.Word:
+				label = "Word"
+			case convert.Markdown:
+				label = "Markdown"
+			}
 			d.formatChoices = append(d.formatChoices, layout.Rigid(func(gtx C) D {
-				return material.RadioButton(th.Theme, &d.formatEnum, string(name), strings.ToUpper(string(name))).Layout(gtx)
+				return material.RadioButton(th.Theme, &d.formatEnum, string(name), label).Layout(gtx)
 			}))
 		}
 	}
+	converts := convert.IsFormat(typst.OutFormat(d.formatEnum.Value))
 
 	return layout.Flex{
 		Axis: layout.Vertical,
@@ -181,6 +253,21 @@ func (d *ExportDialog) LayoutBody(gtx C, th *theme.Theme) D {
 		}),
 
 		layout.Rigid(func(gtx C) D {
+			if !converts {
+				return D{}
+			}
+			return layout.Inset{Bottom: unit.Dp(24)}.Layout(gtx, func(gtx C) D {
+				return layout.Flex{Axis: layout.Vertical, Gap: gtx.Dp(unit.Dp(12))}.Layout(gtx,
+					layout.Rigid(material.Label(th.Theme, th.TextSize*0.9, i18n.Translate("Text, headings, tables, images, formulas, footnotes and references are exported. The layout of the pages and the design of templates may not carry over.")).Layout),
+					layout.Rigid(func(gtx C) D { return d.pandoc.Layout(gtx, th) }),
+				)
+			})
+		}),
+
+		layout.Rigid(func(gtx C) D {
+			if converts {
+				return D{} // there are no pages
+			}
 			return formItem{Axis: layout.Vertical}.Layout(gtx, th, i18n.Translate("Pages"),
 				i18n.Translate("Which pages to export. Valid value can be comma seperated page numbers and page ranges, for example, 1,3,5,6-9. When unspecified, all document pages are exported."),
 				func(gtx C) D {

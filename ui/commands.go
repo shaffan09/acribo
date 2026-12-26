@@ -71,6 +71,8 @@ func (hv *HomeView) Run(id keymap.ID) {
 		if hv.srv.CurrentProjectDir() != "" {
 			hv.request(view.Intent{Target: dialog.ExportDialogViewID, ShowAsModal: true})
 		}
+	case keymap.Import:
+		hv.request(view.Intent{Target: dialog.ImportDialogViewID, ShowAsModal: true})
 
 	case keymap.ShowHistory:
 		if nav, ok := hv.CurrentView().(sourceNavigator); ok {

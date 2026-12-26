@@ -4969,6 +4969,185 @@
             "id": "It is written to the document with every comment you add, so that others can see who it is from. Leave it empty to add comments without a name.",
             "message": "It is written to the document with every comment you add, so that others can see who it is from. Leave it empty to add comments without a name.",
             "translation": "Er wird mit jedem Kommentar, den Sie hinzufügen, in das Dokument geschrieben, damit andere sehen können, von wem er stammt. Lassen Sie das Feld leer, um Kommentare ohne Namen hinzuzufügen."
+        },
+        {
+            "id": "Import Document",
+            "message": "Import Document",
+            "translation": "Dokument importieren"
+        },
+        {
+            "id": "Import",
+            "message": "Import",
+            "translation": "Importieren"
+        },
+        {
+            "id": "Exported to {Path}",
+            "message": "Exported to {Path}",
+            "translation": "Exportiert nach {Path}",
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "out.Path"
+                }
+            ]
+        },
+        {
+            "id": "Exported to {Path}, but these parts are missing: {LeftOut__}",
+            "message": "Exported to {Path}, but these parts are missing: {LeftOut__}",
+            "translation": "Exportiert nach {Path}, aber diese Teile fehlen: {LeftOut__}",
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "out.Path"
+                },
+                {
+                    "id": "LeftOut__",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "strings.Join(out.LeftOut, \", \")"
+                }
+            ]
+        },
+        {
+            "id": "Text, headings, tables, images, formulas, footnotes and references are exported. The layout of the pages and the design of templates may not carry over.",
+            "message": "Text, headings, tables, images, formulas, footnotes and references are exported. The layout of the pages and the design of templates may not carry over.",
+            "translation": "Text, Überschriften, Tabellen, Bilder, Formeln, Fußnoten und Verweise werden exportiert. Das Layout der Seiten und die Gestaltung von Vorlagen werden möglicherweise nicht übernommen."
+        },
+        {
+            "id": "Please install Pandoc first.",
+            "message": "Please install Pandoc first.",
+            "translation": "Bitte installieren Sie zuerst Pandoc."
+        },
+        {
+            "id": "Downloading Pandoc…",
+            "message": "Downloading Pandoc…",
+            "translation": "Pandoc wird heruntergeladen …"
+        },
+        {
+            "id": "Pandoc converts the document, and has to be installed once. It is downloaded from GitHub ({Size} MB).",
+            "message": "Pandoc converts the document, and has to be installed once. It is downloaded from GitHub ({Size} MB).",
+            "translation": "Pandoc wandelt das Dokument um und muss einmal installiert werden. Es wird von GitHub heruntergeladen ({Size} MB).",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "megabytes(asset.Size)"
+                }
+            ]
+        },
+        {
+            "id": "Install Pandoc",
+            "message": "Install Pandoc",
+            "translation": "Pandoc installieren"
+        },
+        {
+            "id": "Pandoc converts the document. There is no download for this computer, please install it yourself from pandoc.org.",
+            "message": "Pandoc converts the document. There is no download for this computer, please install it yourself from pandoc.org.",
+            "translation": "Pandoc wandelt das Dokument um. Für diesen Computer gibt es keinen Download, bitte installieren Sie es selbst von pandoc.org."
+        },
+        {
+            "id": "Please select a Word (.docx) or Markdown (.md) file.",
+            "message": "Please select a Word (.docx) or Markdown (.md) file.",
+            "translation": "Bitte wählen Sie eine Word- (.docx) oder Markdown-Datei (.md) aus."
+        },
+        {
+            "id": "Please select the folder for the new file.",
+            "message": "Please select the folder for the new file.",
+            "translation": "Bitte wählen Sie den Ordner für die neue Datei aus."
+        },
+        {
+            "id": "Importing the document…",
+            "message": "Importing the document…",
+            "translation": "Das Dokument wird importiert …"
+        },
+        {
+            "id": "Imported as {Path}",
+            "message": "Imported as {Path}",
+            "translation": "Importiert als {Path}",
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(out.Path)"
+                }
+            ]
+        },
+        {
+            "id": "Imported as {Path}, but some parts could not be converted. Images: {Images}, formulas: {Formulas}",
+            "message": "Imported as {Path}, but some parts could not be converted. Images: {Images}, formulas: {Formulas}",
+            "translation": "Importiert als {Path}, aber einige Teile konnten nicht umgewandelt werden. Bilder: {Images}, Formeln: {Formulas}",
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(out.Path)"
+                },
+                {
+                    "id": "Images",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "out.Images"
+                },
+                {
+                    "id": "Formulas",
+                    "string": "%[3]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 3,
+                    "expr": "out.Formulas"
+                }
+            ]
+        },
+        {
+            "id": "Document",
+            "message": "Document",
+            "translation": "Dokument"
+        },
+        {
+            "id": "Folder",
+            "message": "Folder",
+            "translation": "Ordner"
+        },
+        {
+            "id": "Select a file",
+            "message": "Select a file",
+            "translation": "Datei auswählen"
+        },
+        {
+            "id": "A Word (.docx) or Markdown (.md) file. It is not changed.",
+            "message": "A Word (.docx) or Markdown (.md) file. It is not changed.",
+            "translation": "Eine Word- (.docx) oder Markdown-Datei (.md). Sie wird nicht verändert."
+        },
+        {
+            "id": "A new Typst file is created in this folder, with a folder for the images next to it. Existing files are not overwritten.",
+            "message": "A new Typst file is created in this folder, with a folder for the images next to it. Existing files are not overwritten.",
+            "translation": "In diesem Ordner wird eine neue Typst-Datei erstellt, daneben ein Ordner für die Bilder. Vorhandene Dateien werden nicht überschrieben."
+        },
+        {
+            "id": "Text, headings, tables, images, formulas, footnotes and links are imported. The fonts and the layout of the pages are not.",
+            "message": "Text, headings, tables, images, formulas, footnotes and links are imported. The fonts and the layout of the pages are not.",
+            "translation": "Text, Überschriften, Tabellen, Bilder, Formeln, Fußnoten und Links werden importiert, die Schriftarten und das Layout der Seiten nicht."
         }
     ]
 }

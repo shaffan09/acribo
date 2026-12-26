@@ -49,7 +49,7 @@ type setupRow struct {
 // is missing, or if the grammar checker is missing and has not been offered before.
 func NeedsSetup(srv *service.ServiceFacade) bool {
 	for _, c := range toolchain.Components() {
-		if srv.FindComponent(c.ID) != "" {
+		if c.OnDemand || srv.FindComponent(c.ID) != "" {
 			continue
 		}
 		_, available := c.Asset()
@@ -71,6 +71,9 @@ func (d *SetupDialog) OnNavTo(intent view.Intent) error {
 	d.BaseView.OnNavTo(intent)
 	d.rows = nil
 	for _, c := range toolchain.Components() {
+		if c.OnDemand {
+			continue
+		}
 		row := &setupRow{component: c, found: d.srv.FindComponent(c.ID) != ""}
 		row.asset, row.available = c.Asset()
 		row.selected.Value = !row.found && row.available

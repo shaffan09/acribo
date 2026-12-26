@@ -23,6 +23,7 @@ func CommandTexts() []string {
 		i18n.Translate("Next Tab"),
 		i18n.Translate("Previous Tab"),
 		i18n.Translate("Export Document"),
+		i18n.Translate("Import Document"),
 		i18n.Translate("Show Version History"),
 		i18n.Translate("View"),
 		i18n.Translate("Toggle File Explorer"),

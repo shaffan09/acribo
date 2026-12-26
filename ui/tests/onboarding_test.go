@@ -107,6 +107,9 @@ func TestSetupDialog(t *testing.T) {
 		t.Fatal("the tour is shown together with the dialog")
 	}
 	for _, c := range toolchain.Components() {
+		if c.OnDemand {
+			continue
+		}
 		if _, available := c.Asset(); setup.Found(c.ID) || setup.Selected(c.ID) != available {
 			t.Errorf("%s: found %v, selected %v", c.Name, setup.Found(c.ID), setup.Selected(c.ID))
 		}

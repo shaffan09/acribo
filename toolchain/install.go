@@ -20,8 +20,8 @@ import (
 	"github.com/xi2/xz"
 )
 
-// Limits to guard against broken or malicious downloads. The archives are up to 34MB, and the
-// executables up to 78MB.
+// Limits to guard against broken or malicious downloads. The archives are up to 47MB, and the
+// executables up to 251MB, which is Pandoc for Windows.
 const (
 	maxArchiveSize = 64 << 20
 	maxBinarySize  = 256 << 20

@@ -66,6 +66,14 @@ The *References* panel (`Ctrl+Shift+R`, `Cmd+Shift+R` on macOS) lists the books,
 
 *New Project* shows the public Typst templates with their pictures. Search them, or choose a category such as thesis, paper or CV. No account is needed. The list and the pictures are loaded from packages.typst.org when the dialog is opened. Without a connection, the templates which were used before are shown.
 
+### Word and Markdown
+
+*Export Document* also writes Word (`.docx`) and Markdown (`.md`) files. Text, headings, tables, images, formulas, footnotes, citations and references are exported as they are in the finished document. The layout of the pages and the design of templates may not carry over, and drawings made with Typst code, such as CeTZ, are left out. Acribo tells you which parts are missing.
+
+*Import Document* in the command palette turns a Word or Markdown file into a new Typst file, and puts its images into a folder next to it. Existing files are never overwritten, and the original is not changed.
+
+Both use [Pandoc](https://pandoc.org), which is downloaded from GitHub (up to 47 MB) when you press *Install Pandoc* in the dialog. Your documents are converted on your computer. There is no download for Windows on ARM, install Pandoc yourself there.
+
 ### Replace in the project
 
 *Replace in Project* (`Ctrl+Alt+F`, `Cmd+Option+F` on macOS) finds a text in all files, and shows every place with its new text. Deselect the ones you want to keep. The change of an open file can be undone in its editor, and a version of every file is kept before.

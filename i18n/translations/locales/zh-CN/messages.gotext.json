@@ -4969,6 +4969,185 @@
             "id": "It is written to the document with every comment you add, so that others can see who it is from. Leave it empty to add comments without a name.",
             "message": "It is written to the document with every comment you add, so that others can see who it is from. Leave it empty to add comments without a name.",
             "translation": "您添加的每条批注都会将其写入文档，以便他人知道批注来自谁。留空则添加不带姓名的批注。"
+        },
+        {
+            "id": "Import Document",
+            "message": "Import Document",
+            "translation": "导入文档"
+        },
+        {
+            "id": "Import",
+            "message": "Import",
+            "translation": "导入"
+        },
+        {
+            "id": "Exported to {Path}",
+            "message": "Exported to {Path}",
+            "translation": "已导出到 {Path}",
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "out.Path"
+                }
+            ]
+        },
+        {
+            "id": "Exported to {Path}, but these parts are missing: {LeftOut__}",
+            "message": "Exported to {Path}, but these parts are missing: {LeftOut__}",
+            "translation": "已导出到 {Path}，但缺少以下部分：{LeftOut__}",
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "out.Path"
+                },
+                {
+                    "id": "LeftOut__",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "strings.Join(out.LeftOut, \", \")"
+                }
+            ]
+        },
+        {
+            "id": "Text, headings, tables, images, formulas, footnotes and references are exported. The layout of the pages and the design of templates may not carry over.",
+            "message": "Text, headings, tables, images, formulas, footnotes and references are exported. The layout of the pages and the design of templates may not carry over.",
+            "translation": "将导出文字、标题、表格、图片、公式、脚注和引用。页面布局和模板设计可能无法保留。"
+        },
+        {
+            "id": "Please install Pandoc first.",
+            "message": "Please install Pandoc first.",
+            "translation": "请先安装 Pandoc。"
+        },
+        {
+            "id": "Downloading Pandoc…",
+            "message": "Downloading Pandoc…",
+            "translation": "正在下载 Pandoc…"
+        },
+        {
+            "id": "Pandoc converts the document, and has to be installed once. It is downloaded from GitHub ({Size} MB).",
+            "message": "Pandoc converts the document, and has to be installed once. It is downloaded from GitHub ({Size} MB).",
+            "translation": "文档由 Pandoc 转换，只需安装一次。它将从 GitHub 下载（{Size} MB）。",
+            "placeholders": [
+                {
+                    "id": "Size",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "megabytes(asset.Size)"
+                }
+            ]
+        },
+        {
+            "id": "Install Pandoc",
+            "message": "Install Pandoc",
+            "translation": "安装 Pandoc"
+        },
+        {
+            "id": "Pandoc converts the document. There is no download for this computer, please install it yourself from pandoc.org.",
+            "message": "Pandoc converts the document. There is no download for this computer, please install it yourself from pandoc.org.",
+            "translation": "文档由 Pandoc 转换。没有适用于此计算机的下载，请自行从 pandoc.org 安装。"
+        },
+        {
+            "id": "Please select a Word (.docx) or Markdown (.md) file.",
+            "message": "Please select a Word (.docx) or Markdown (.md) file.",
+            "translation": "请选择 Word（.docx）或 Markdown（.md）文件。"
+        },
+        {
+            "id": "Please select the folder for the new file.",
+            "message": "Please select the folder for the new file.",
+            "translation": "请选择新文件所在的文件夹。"
+        },
+        {
+            "id": "Importing the document…",
+            "message": "Importing the document…",
+            "translation": "正在导入文档…"
+        },
+        {
+            "id": "Imported as {Path}",
+            "message": "Imported as {Path}",
+            "translation": "已导入为 {Path}",
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(out.Path)"
+                }
+            ]
+        },
+        {
+            "id": "Imported as {Path}, but some parts could not be converted. Images: {Images}, formulas: {Formulas}",
+            "message": "Imported as {Path}, but some parts could not be converted. Images: {Images}, formulas: {Formulas}",
+            "translation": "已导入为 {Path}，但部分内容无法转换。图片：{Images}，公式：{Formulas}",
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(out.Path)"
+                },
+                {
+                    "id": "Images",
+                    "string": "%[2]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 2,
+                    "expr": "out.Images"
+                },
+                {
+                    "id": "Formulas",
+                    "string": "%[3]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 3,
+                    "expr": "out.Formulas"
+                }
+            ]
+        },
+        {
+            "id": "Document",
+            "message": "Document",
+            "translation": "文档"
+        },
+        {
+            "id": "Folder",
+            "message": "Folder",
+            "translation": "文件夹"
+        },
+        {
+            "id": "Select a file",
+            "message": "Select a file",
+            "translation": "选择文件"
+        },
+        {
+            "id": "A Word (.docx) or Markdown (.md) file. It is not changed.",
+            "message": "A Word (.docx) or Markdown (.md) file. It is not changed.",
+            "translation": "Word（.docx）或 Markdown（.md）文件。原文件不会被更改。"
+        },
+        {
+            "id": "A new Typst file is created in this folder, with a folder for the images next to it. Existing files are not overwritten.",
+            "message": "A new Typst file is created in this folder, with a folder for the images next to it. Existing files are not overwritten.",
+            "translation": "将在此文件夹中创建新的 Typst 文件，并在旁边创建图片文件夹。不会覆盖现有文件。"
+        },
+        {
+            "id": "Text, headings, tables, images, formulas, footnotes and links are imported. The fonts and the layout of the pages are not.",
+            "message": "Text, headings, tables, images, formulas, footnotes and links are imported. The fonts and the layout of the pages are not.",
+            "translation": "将导入文字、标题、表格、图片、公式、脚注和链接，但不包括字体和页面布局。"
         }
     ]
 }

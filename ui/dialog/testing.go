@@ -71,3 +71,38 @@ func (c CreateProjectForTest) Create(name, dir string) {
 func (c CreateProjectForTest) State() (progress string, err error, closed bool) {
 	return c.dialog.progress, c.dialog.err, c.dialog.Finished()
 }
+
+// ConvertForTest gives access to the dialogs which use Pandoc: the export and the import. It must
+// not be used by other code than tests.
+type ConvertForTest struct {
+	modal  *DialogModal
+	pandoc *pandocSetup
+	export *ExportDialog
+	imp    *ImportDialog
+}
+
+func NewConvertForTest(vw view.View) ConvertForTest {
+	if d, ok := vw.(*ExportDialog); ok {
+		return ConvertForTest{modal: d.DialogModal, pandoc: &d.pandoc, export: d}
+	}
+	d := vw.(*ImportDialog)
+	return ConvertForTest{modal: d.DialogModal, pandoc: &d.pandoc, imp: d}
+}
+
+func (c ConvertForTest) SetFormat(format string) { c.export.formatEnum.Value = format }
+
+func (c ConvertForTest) SetSource(path string) { c.imp.setSource(path) }
+
+func (c ConvertForTest) Folder() string { return c.imp.folder }
+
+func (c ConvertForTest) InstallPandoc() { c.pandoc.installBtn.Click() }
+
+// Pandoc reports whether Pandoc is found, and whether it is being installed.
+func (c ConvertForTest) Pandoc() (found, running bool) { return c.pandoc.path != "", c.pandoc.running }
+
+func (c ConvertForTest) Confirm() { c.modal.confirmBtn.Click() }
+
+// State returns what is displayed next to the buttons.
+func (c ConvertForTest) State() (progress string, err error, closed bool) {
+	return c.modal.progress, c.modal.err, c.modal.Finished()
+}

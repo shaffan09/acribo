@@ -144,6 +144,11 @@ func (ui *UI) registerViews() {
 	vm.Register(dialog.SetupDialogViewID, func() view.View { return dialog.NewSetupDialog(ui.srv) })
 	vm.Register(dialog.CreateProjectDialogViewID, func() view.View { return dialog.NewCreateProjectDialog(ui.srv) })
 	vm.Register(dialog.ExportDialogViewID, func() view.View { return dialog.NewExportDialog(ui.srv) })
+	vm.Register(dialog.ImportDialogViewID, func() view.View {
+		return dialog.NewImportDialog(ui.srv, func(path string) {
+			vm.queue.Post(func() { vm.sidebar.Explorer().OpenPath(path); vm.focusEditor = true })
+		})
+	})
 	vm.Register(dialog.DeleteFileDialogViewID, func() view.View { return dialog.NewDeleteFileDialog() })
 	vm.Register(dialog.DndDropFileDialogViewID, func() view.View { return dialog.NewDndDropFileDialog() })
 	vm.Register(dialog.ChangeIndentationDialogViewID, func() view.View { return dialog.NewChangeIndentationDialog() })
