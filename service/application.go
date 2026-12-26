@@ -27,6 +27,8 @@ type Application struct {
 	history  *history.Store
 	// installer downloads the executables. A component is installed for all windows.
 	installer *toolchain.Installer
+	// packageServer replaces the server of the templates in tests.
+	packageServer string
 
 	mu       sync.Mutex
 	services []*ServiceFacade

@@ -4671,6 +4671,106 @@
                     "expr": "f.message"
                 }
             ]
+        },
+        {
+            "id": "The full name of a public template or of one of your teams, for example: @preview/aero-check:0.1.1",
+            "message": "The full name of a public template or of one of your teams, for example: @preview/aero-check:0.1.1",
+            "translation": "公共模板或您团队模板的完整名称，例如：@preview/aero-check:0.1.1"
+        },
+        {
+            "id": "Please select the location of the project.",
+            "message": "Please select the location of the project.",
+            "translation": "请选择项目的位置。"
+        },
+        {
+            "id": "The location of the project does not exist.",
+            "message": "The location of the project does not exist.",
+            "translation": "项目的位置不存在。"
+        },
+        {
+            "id": "The name of the project can't be used for a folder.",
+            "message": "The name of the project can't be used for a folder.",
+            "translation": "项目名称不能用作文件夹名称。"
+        },
+        {
+            "id": "Creating the project…",
+            "message": "Creating the project…",
+            "translation": "正在创建项目…"
+        },
+        {
+            "id": "Type the name of a template…",
+            "message": "Type the name of a template…",
+            "translation": "输入模板名称…"
+        },
+        {
+            "id": "Choose from the list…",
+            "message": "Choose from the list…",
+            "translation": "从列表中选择…"
+        },
+        {
+            "id": "Select a directory",
+            "message": "Select a directory",
+            "translation": "选择目录"
+        },
+        {
+            "id": "Thesis",
+            "message": "Thesis",
+            "translation": "学位论文"
+        },
+        {
+            "id": "Paper",
+            "message": "Paper",
+            "translation": "论文"
+        },
+        {
+            "id": "Presentation",
+            "message": "Presentation",
+            "translation": "演示文稿"
+        },
+        {
+            "id": "CV",
+            "message": "CV",
+            "translation": "简历"
+        },
+        {
+            "id": "Poster",
+            "message": "Poster",
+            "translation": "海报"
+        },
+        {
+            "id": "Office",
+            "message": "Office",
+            "translation": "办公"
+        },
+        {
+            "id": "Flyer",
+            "message": "Flyer",
+            "translation": "传单"
+        },
+        {
+            "id": "Search templates, for example: thesis, IEEE, letter",
+            "message": "Search templates, for example: thesis, IEEE, letter",
+            "translation": "搜索模板，例如：thesis、IEEE、letter"
+        },
+        {
+            "id": "Loading the templates…",
+            "message": "Loading the templates…",
+            "translation": "正在加载模板…"
+        },
+        {
+            "id": "The templates can't be loaded without a connection. Only the ones on this computer are shown.",
+            "message": "The templates can't be loaded without a connection. Only the ones on this computer are shown.",
+            "translation": "没有网络连接，无法加载模板。仅显示此计算机上的模板。"
+        },
+        {
+            "id": "A blank document has only an empty file.",
+            "message": "A blank document has only an empty file.",
+            "translation": "空白文档只包含一个空文件。"
+        },
+        {
+            "id": "Blank document",
+            "message": "Blank document",
+            "translation": "空白文档"
         }
     ]
 }

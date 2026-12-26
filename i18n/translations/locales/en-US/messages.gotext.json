@@ -6055,6 +6055,146 @@
                     "expr": "f.message"
                 }
             ]
+        },
+        {
+            "id": "The full name of a public template or of one of your teams, for example: @preview/aero-check:0.1.1",
+            "message": "The full name of a public template or of one of your teams, for example: @preview/aero-check:0.1.1",
+            "translation": "The full name of a public template or of one of your teams, for example: @preview/aero-check:0.1.1",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Please select the location of the project.",
+            "message": "Please select the location of the project.",
+            "translation": "Please select the location of the project.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The location of the project does not exist.",
+            "message": "The location of the project does not exist.",
+            "translation": "The location of the project does not exist.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The name of the project can't be used for a folder.",
+            "message": "The name of the project can't be used for a folder.",
+            "translation": "The name of the project can't be used for a folder.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Creating the project…",
+            "message": "Creating the project…",
+            "translation": "Creating the project…",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Type the name of a template…",
+            "message": "Type the name of a template…",
+            "translation": "Type the name of a template…",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Choose from the list…",
+            "message": "Choose from the list…",
+            "translation": "Choose from the list…",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Select a directory",
+            "message": "Select a directory",
+            "translation": "Select a directory",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Thesis",
+            "message": "Thesis",
+            "translation": "Thesis",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Paper",
+            "message": "Paper",
+            "translation": "Paper",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Presentation",
+            "message": "Presentation",
+            "translation": "Presentation",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "CV",
+            "message": "CV",
+            "translation": "CV",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Poster",
+            "message": "Poster",
+            "translation": "Poster",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Office",
+            "message": "Office",
+            "translation": "Office",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Flyer",
+            "message": "Flyer",
+            "translation": "Flyer",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Search templates, for example: thesis, IEEE, letter",
+            "message": "Search templates, for example: thesis, IEEE, letter",
+            "translation": "Search templates, for example: thesis, IEEE, letter",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Loading the templates…",
+            "message": "Loading the templates…",
+            "translation": "Loading the templates…",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The templates can't be loaded without a connection. Only the ones on this computer are shown.",
+            "message": "The templates can't be loaded without a connection. Only the ones on this computer are shown.",
+            "translation": "The templates can't be loaded without a connection. Only the ones on this computer are shown.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "A blank document has only an empty file.",
+            "message": "A blank document has only an empty file.",
+            "translation": "A blank document has only an empty file.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Blank document",
+            "message": "Blank document",
+            "translation": "Blank document",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
         }
     ]
 }

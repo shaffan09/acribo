@@ -62,6 +62,10 @@ The *References* panel (`Ctrl+Shift+R`, `Cmd+Shift+R` on macOS) lists the books,
 - Files which are synchronized with TPIX can't be changed in the form, as the next synchronization would replace the changes.
 - The first citation adds the list of references to the document, and a `references.bib` file if the project has no bibliography.
 
+### Templates
+
+*New Project* shows the public Typst templates with their pictures. Search them, or choose a category such as thesis, paper or CV. No account is needed. The list and the pictures are loaded from packages.typst.org when the dialog is opened. Without a connection, the templates which were used before are shown.
+
 ### Replace in the project
 
 *Replace in Project* (`Ctrl+Alt+F`, `Cmd+Option+F` on macOS) finds a text in all files, and shows every place with its new text. Deselect the ones you want to keep. The change of an open file can be undone in its editor, and a version of every file is kept before.

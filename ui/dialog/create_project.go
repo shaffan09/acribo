@@ -2,19 +2,19 @@ package dialog
 
 import (
 	"errors"
-	"log"
 	"path/filepath"
 	"strings"
-	"time"
 
 	"acribo/i18n"
 	"acribo/service"
 	"acribo/service/bus"
 	"acribo/typst"
-	"acribo/ui/statusbar"
+	"acribo/utils"
+	"acribo/widgets"
 	"acribo/widgets/icons"
 	"gioui.org/layout"
 	"gioui.org/text"
+	"gioui.org/unit"
 	"gioui.org/widget"
 	"gioui.org/widget/material"
 	"github.com/oligo/gioview/theme"
@@ -39,9 +39,14 @@ type ProjectCreateReq struct {
 }
 
 type CreateProjectDialog struct {
+	*DialogModal
 	srv             *service.ServiceFacade
+	queue           utils.UIQueue
 	kindEnum        widget.Enum
+	gallery         *gallery
 	templateInput   gw.TextField
+	typeNameBtn     widget.Clickable
+	typeName        bool
 	nameInput       gw.TextField
 	projectDir      string
 	projectDirInput gw.TextField
@@ -54,9 +59,6 @@ var CreateProjectDialogViewID = view.NewViewID("CreateProjectDialogView")
 
 var (
 	tip1 = `Choose document if you want to write articles ,books, slides, etc. For package or template development, please choose the other two.`
-	tip2 = `Find the desired template in Typst Packages explorer. Both local and remote templates can be used. 
-A template name should have the form @namespace/package-name:version, for example: '@preview/aero-check:0.1.1'.
-If you want to create project without template, just leave it empty.`
 )
 
 var projectKinds = []ProjectKind{DocumentKind, PackageKind, TemplateKind}
@@ -66,22 +68,45 @@ var (
 )
 
 func NewCreateProjectDialog(srv *service.ServiceFacade) view.View {
-	createDialog := &CreateProjectDialog{srv: srv}
-
-	dialog := NewDialogModal(CreateProjectDialogViewID, i18n.Translate("Create New Project"), i18n.Translate("Create"))
-	dialog.Dialog = createDialog
-	return dialog
+	d := &CreateProjectDialog{srv: srv}
+	d.queue.Invalidate = srv.RefreshWindow
+	d.gallery = newGallery(srv.PkgService(), &d.queue)
+	d.DialogModal = NewDialogModal(CreateProjectDialogViewID, i18n.Translate("Create New Project"), i18n.Translate("Create"))
+	d.DialogModal.Dialog = d
+	return d
 }
 
 func (d *CreateProjectDialog) OnInit(intent view.Intent) error {
 	d.kindEnum.Value = string(DocumentKind)
-	val, ok := intent.Params["template"]
-	if !ok {
-		return nil
+	if dir := d.srv.CurrentProjectDir(); dir != "" {
+		d.projectDir = filepath.Dir(dir) // next to the current project
 	}
-
-	d.templateInput.SetText(val.(string))
+	if val, ok := intent.Params["template"].(string); ok {
+		d.templateInput.SetText(val)
+		d.typeName = true
+	}
 	return nil
+}
+
+func (d *CreateProjectDialog) OnFinish() {
+	d.DialogModal.OnFinish()
+	d.gallery.close()
+}
+
+func (d *CreateProjectDialog) Layout(gtx C, th *theme.Theme) D {
+	d.queue.Run()
+	return d.DialogModal.Layout(gtx, th)
+}
+
+// template returns the full name of the selected template, or an empty string.
+func (d *CreateProjectDialog) template() string {
+	if d.typeName {
+		return strings.TrimSpace(d.templateInput.Text())
+	}
+	if p := d.gallery.selected; p != nil {
+		return p.ImportPath()
+	}
+	return ""
 }
 
 func (d *CreateProjectDialog) createDocumentProject(req *ProjectCreateReq) (string, error) {
@@ -94,7 +119,7 @@ func (d *CreateProjectDialog) createDocumentProject(req *ProjectCreateReq) (stri
 	}
 
 	if req.ProjectDir == "" {
-		return "", errors.New(i18n.Translate("Please open a folder in File Explorer to place the project files."))
+		return "", errors.New(i18n.Translate("Please select the location of the project."))
 	}
 
 	if req.TemplateName != "" && !strings.HasPrefix(req.TemplateName, "@") {
@@ -103,11 +128,7 @@ func (d *CreateProjectDialog) createDocumentProject(req *ProjectCreateReq) (stri
 
 	if req.TemplateName != "" {
 		dir := filepath.Join(req.ProjectDir, req.Name)
-		_, _, err := d.srv.PkgService().DownloadWithSpec(req.TemplateName)
-		if err != nil {
-			return "", err
-		}
-		err = typst.InitCmd(req.TemplateName, dir, &typst.InitCmdOptions{
+		err := d.srv.PkgService().CreateFromTemplate(req.TemplateName, dir, &typst.InitCmdOptions{
 			PackagePath:      d.srv.Settings().Typst().PackageDir,
 			PackageCachePath: d.srv.Settings().Typst().PackageCacheDir,
 		})
@@ -131,67 +152,58 @@ func (d *CreateProjectDialog) createPackageProject(req *ProjectCreateReq) (strin
 		return "", errors.New(i18n.Translate("Please set a name for your package/template."))
 	}
 
-	dir, err := d.srv.PkgService().CreatePkg(req.ProjectDir, req.Name, req.Kind == TemplateKind)
-	if err != nil {
-		log.Println("create package error: ", err)
+	if req.ProjectDir == "" {
+		return "", errors.New(i18n.Translate("Please select the location of the project."))
 	}
 
-	return dir, nil
+	return d.srv.PkgService().CreatePkg(req.ProjectDir, req.Name, req.Kind == TemplateKind)
 }
 
 func (d *CreateProjectDialog) OnConfirm() error {
+	req := ProjectCreateReq{
+		Kind:       ProjectKind(d.kindEnum.Value),
+		Name:       strings.TrimSpace(d.nameInput.Text()),
+		ProjectDir: d.projectDir,
+	}
+	if req.Name != "" && (!filepath.IsLocal(req.Name) || strings.ContainsAny(req.Name, `/\`)) {
+		return errors.New(i18n.Translate("The name of the project can't be used for a folder."))
+	}
+	if req.ProjectDir != "" {
+		if exists, isDir := utils.CheckFileExists(req.ProjectDir); !exists || !isDir {
+			return errors.New(i18n.Translate("The location of the project does not exist."))
+		}
+	}
+	create := d.createPackageProject
+	if req.Kind == DocumentKind {
+		req.TemplateName = d.template()
+		create = d.createDocumentProject
+	}
+
+	d.begin(i18n.Translate("Creating the project…"))
 	go func() {
-		var req ProjectCreateReq
-		var err error
-		var dir string
-
-		switch d.kindEnum.Value {
-		case string(DocumentKind):
-			req = ProjectCreateReq{
-				Kind:         DocumentKind,
-				Name:         d.nameInput.Text(),
-				ProjectDir:   d.projectDir,
-				TemplateName: d.templateInput.Text(),
-			}
-			dir, err = d.createDocumentProject(&req)
-		case string(PackageKind):
-			req = ProjectCreateReq{
-				ProjectDir: d.projectDir,
-				Kind:       PackageKind,
-				Name:       d.nameInput.Text(),
-			}
-
-			dir, err = d.createPackageProject(&req)
-		case string(TemplateKind):
-			req = ProjectCreateReq{
-				ProjectDir: d.projectDir,
-				Kind:       TemplateKind,
-				Name:       d.nameInput.Text(),
-			}
-
-			dir, err = d.createPackageProject(&req)
-		}
-
-		if err != nil {
-			d.srv.EventBus().Emit(bus.TopicStatusbarNotifyEvent, statusbar.Notification{
-				Content:  i18n.Translate("Create project error: %s", err.Error()),
-				Level:    2,
-				Duration: time.Second * 8,
-			})
-			return
-		}
-
-		d.srv.EventBus().Emit(bus.TopicProjectCreate, dir)
+		dir, err := create(&req)
+		d.queue.Post(func() { d.created(dir, err) })
 	}()
-
 	return nil
+}
+
+// created opens the new project, or shows the error in the dialog.
+func (d *CreateProjectDialog) created(dir string, err error) {
+	if d.end(err) && err == nil {
+		d.srv.EventBus().Emit(bus.TopicProjectCreate, dir)
+	}
 }
 
 func (d *CreateProjectDialog) LayoutBody(gtx C, th *theme.Theme) D {
 	if d.openFolderBtn.Clicked(gtx) {
 		go func() {
-			d.projectDir, _ = d.srv.FileChooser().ChooseFolder()
+			if dir, err := d.srv.FileChooser().ChooseFolder(); err == nil && dir != "" {
+				d.queue.Post(func() { d.projectDir = dir })
+			}
 		}()
+	}
+	if d.typeNameBtn.Clicked(gtx) {
+		d.typeName = !d.typeName
 	}
 
 	if d.kindChoices == nil {
@@ -216,43 +228,58 @@ func (d *CreateProjectDialog) LayoutBody(gtx C, th *theme.Theme) D {
 		}),
 
 		layout.Rigid(func(gtx C) D {
-			return formItem{Axis: layout.Vertical}.Layout(gtx, th, i18n.Translate("Project Location"),
-				i18n.Translate("Select the location where the project will be created."),
-				func(gtx C) D {
-					return d.openFolderBtn.Layout(gtx, func(gtx C) D {
-						d.projectDirInput.Alignment = text.Start
-						d.projectDirInput.SingleLine = true
-						d.projectDirInput.State().ReadOnly = true
-						d.projectDirInput.Leading = func(gtx layout.Context) layout.Dimensions {
-							return folderOpenIcon.Layout(gtx, th.ContrastBg, th.TextSize*1.2)
-						}
-						if d.projectDir != d.projectDirInput.Text() {
-							d.projectDirInput.SetText(d.projectDir)
-						}
+			return layout.Flex{Gap: gtx.Dp(unit.Dp(24))}.Layout(gtx,
+				layout.Flexed(1, func(gtx C) D {
+					return formItem{Axis: layout.Vertical}.Layout(gtx, th, i18n.Translate("Project Name"),
+						i18n.Translate("The name of your project. A new folder will be created inside of the directory selected."),
+						func(gtx C) D {
+							d.nameInput.Alignment = text.Start
+							d.nameInput.SingleLine = true
+							return d.nameInput.Layout(gtx, th, "")
+						})
+				}),
+				layout.Flexed(1, func(gtx C) D {
+					return formItem{Axis: layout.Vertical}.Layout(gtx, th, i18n.Translate("Project Location"),
+						i18n.Translate("Select the location where the project will be created."),
+						func(gtx C) D {
+							return d.openFolderBtn.Layout(gtx, func(gtx C) D {
+								d.projectDirInput.Alignment = text.Start
+								d.projectDirInput.SingleLine = true
+								d.projectDirInput.State().ReadOnly = true
+								d.projectDirInput.Leading = func(gtx layout.Context) layout.Dimensions {
+									return folderOpenIcon.Layout(gtx, th.ContrastBg, th.TextSize*1.2)
+								}
+								if d.projectDir != d.projectDirInput.Text() {
+									d.projectDirInput.SetText(d.projectDir)
+								}
 
-						return d.projectDirInput.Layout(gtx, th, "Select a directory")
-					})
-				})
+								return d.projectDirInput.Layout(gtx, th, i18n.Translate("Select a directory"))
+							})
+						})
+				}),
+			)
 		}),
 
 		layout.Rigid(func(gtx C) D {
 			if d.kindEnum.Value != string(DocumentKind) {
 				return D{}
 			}
-			return formItem{Axis: layout.Vertical}.Layout(gtx, th, i18n.Translate("Typst Template"), i18n.Translate(tip2), func(gtx C) D {
-				d.templateInput.Alignment = text.Start
-				return d.templateInput.Layout(gtx, th, "")
+			tip, other := "", i18n.Translate("Type the name of a template…")
+			body := func(gtx C) D { return d.gallery.Layout(gtx, th) }
+			if d.typeName {
+				tip, other = i18n.Translate("The full name of a public template or of one of your teams, for example: @preview/aero-check:0.1.1"), i18n.Translate("Choose from the list…")
+				body = func(gtx C) D {
+					d.templateInput.Alignment = text.Start
+					d.templateInput.SingleLine = true
+					return d.templateInput.Layout(gtx, th, "")
+				}
+			}
+			return formItem{Axis: layout.Vertical}.Layout(gtx, th, i18n.Translate("Typst Template"), tip, func(gtx C) D {
+				return layout.Flex{Axis: layout.Vertical, Gap: gtx.Dp(unit.Dp(8))}.Layout(gtx,
+					layout.Rigid(body),
+					layout.Rigid(func(gtx C) D { return widgets.Choice(gtx, th, &d.typeNameBtn, other, false) }),
+				)
 			})
-		}),
-
-		layout.Rigid(func(gtx C) D {
-			return formItem{Axis: layout.Vertical}.Layout(gtx, th, i18n.Translate("Project Name"),
-				i18n.Translate("The name of your project. A new folder will be created inside of the directory selected."),
-				func(gtx C) D {
-					d.nameInput.Alignment = text.Start
-					d.nameInput.SingleLine = true
-					return d.nameInput.Layout(gtx, th, "")
-				})
 		}),
 	)
 

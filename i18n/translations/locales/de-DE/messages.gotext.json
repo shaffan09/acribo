@@ -4671,6 +4671,106 @@
                     "expr": "f.message"
                 }
             ]
+        },
+        {
+            "id": "The full name of a public template or of one of your teams, for example: @preview/aero-check:0.1.1",
+            "message": "The full name of a public template or of one of your teams, for example: @preview/aero-check:0.1.1",
+            "translation": "Der vollständige Name einer öffentlichen Vorlage oder einer Vorlage Ihrer Teams, zum Beispiel: @preview/aero-check:0.1.1"
+        },
+        {
+            "id": "Please select the location of the project.",
+            "message": "Please select the location of the project.",
+            "translation": "Bitte wählen Sie den Speicherort des Projekts aus."
+        },
+        {
+            "id": "The location of the project does not exist.",
+            "message": "The location of the project does not exist.",
+            "translation": "Der Speicherort des Projekts existiert nicht."
+        },
+        {
+            "id": "The name of the project can't be used for a folder.",
+            "message": "The name of the project can't be used for a folder.",
+            "translation": "Der Name des Projekts kann nicht für einen Ordner verwendet werden."
+        },
+        {
+            "id": "Creating the project…",
+            "message": "Creating the project…",
+            "translation": "Projekt wird erstellt …"
+        },
+        {
+            "id": "Type the name of a template…",
+            "message": "Type the name of a template…",
+            "translation": "Namen einer Vorlage eingeben …"
+        },
+        {
+            "id": "Choose from the list…",
+            "message": "Choose from the list…",
+            "translation": "Aus der Liste auswählen …"
+        },
+        {
+            "id": "Select a directory",
+            "message": "Select a directory",
+            "translation": "Ordner auswählen"
+        },
+        {
+            "id": "Thesis",
+            "message": "Thesis",
+            "translation": "Abschlussarbeit"
+        },
+        {
+            "id": "Paper",
+            "message": "Paper",
+            "translation": "Artikel"
+        },
+        {
+            "id": "Presentation",
+            "message": "Presentation",
+            "translation": "Präsentation"
+        },
+        {
+            "id": "CV",
+            "message": "CV",
+            "translation": "Lebenslauf"
+        },
+        {
+            "id": "Poster",
+            "message": "Poster",
+            "translation": "Poster"
+        },
+        {
+            "id": "Office",
+            "message": "Office",
+            "translation": "Büro"
+        },
+        {
+            "id": "Flyer",
+            "message": "Flyer",
+            "translation": "Flyer"
+        },
+        {
+            "id": "Search templates, for example: thesis, IEEE, letter",
+            "message": "Search templates, for example: thesis, IEEE, letter",
+            "translation": "Vorlagen suchen, zum Beispiel: thesis, IEEE, letter"
+        },
+        {
+            "id": "Loading the templates…",
+            "message": "Loading the templates…",
+            "translation": "Vorlagen werden geladen …"
+        },
+        {
+            "id": "The templates can't be loaded without a connection. Only the ones on this computer are shown.",
+            "message": "The templates can't be loaded without a connection. Only the ones on this computer are shown.",
+            "translation": "Die Vorlagen können ohne Verbindung nicht geladen werden. Es werden nur die auf diesem Computer angezeigt."
+        },
+        {
+            "id": "A blank document has only an empty file.",
+            "message": "A blank document has only an empty file.",
+            "translation": "Ein leeres Dokument enthält nur eine leere Datei."
+        },
+        {
+            "id": "Blank document",
+            "message": "Blank document",
+            "translation": "Leeres Dokument"
         }
     ]
 }

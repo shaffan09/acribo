@@ -80,11 +80,17 @@ func newService(app *Application) *ServiceFacade {
 		consoleState: console.NewConsoleState(1000),
 	}
 
-	pkgSrv := pkg.NewTypstPkgService(st.Typst(), st.Tpix(), s.consoleState)
-	s.pkgService = pkgSrv
+	createPkgService := func() {
+		service := pkg.NewTypstPkgService(st.Typst(), st.Tpix(), s.consoleState)
+		if app.packageServer != "" {
+			service.SetServer(app.packageServer)
+		}
+		s.pkgService = service
+	}
+	createPkgService()
 
 	eventbus.Subscribe(s, "service.onSettingUpdate", bus.TopicSettingsUpdated, func(topic string, data interface{}) {
-		s.pkgService = pkg.NewTypstPkgService(st.Typst(), st.Tpix(), s.consoleState)
+		createPkgService()
 	})
 
 	s.grammarSrv = lsp.NewGrammarService(func() {

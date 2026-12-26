@@ -29,8 +29,13 @@ func NewApplicationForTest(ctx context.Context, rootDir string) (*Application, e
 	if err := general.Save(); err != nil {
 		return nil, err
 	}
-	return newApplication(ctx, eventbus, st), nil
+	app := newApplication(ctx, eventbus, st)
+	app.packageServer = noServer
+	return app, nil
 }
+
+// noServer is an address where nothing answers.
+const noServer = "http://127.0.0.1:1/"
 
 // NewWorkspaceServiceForTest returns a service which stores its data in dataDir, and a
 // function to close it.

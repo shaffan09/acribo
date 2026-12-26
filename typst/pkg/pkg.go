@@ -21,6 +21,7 @@ type TypstPkg struct {
 	// If the package is a remote package, it may have beed cached.
 	IsCached bool
 	Versions []api.PackageVersionInfo
+	Keywords []string
 }
 
 func (p *TypstPkg) ImportPath() string {
@@ -33,6 +34,7 @@ type TypstPkgService struct {
 	tpixConfig  *settings.TpixSettings
 	tpixClient  *tpix.TpixSdk
 	searchState searchState
+	templates   templateIndex
 }
 
 // searchState caches the latest TPIX search response. Searches are issued from
@@ -41,17 +43,6 @@ type searchState struct {
 	mu   sync.Mutex
 	key  string
 	data *api.SearchResponse
-}
-
-func (p *TypstPkg) ThumbUrl(size string) string {
-	if !p.IsTemplate {
-		return ""
-	}
-
-	if size == "" {
-		return fmt.Sprintf("https://packages.typst.org/preview/thumbnails/%s-%s.webp", p.Name, p.Versions[0].Version)
-	}
-	return fmt.Sprintf("https://packages.typst.org/preview/thumbnails/%s-%s-%s.webp", p.Name, p.Versions[0].Version, size)
 }
 
 func ImportPath(namespace string, name string, version string) string {
@@ -104,6 +95,7 @@ func NewTypstPkgService(config *settings.TypstSettings, tpixConfig *settings.Tpi
 		pkgCache:   store,
 		tpixConfig: tpixConfig,
 		tpixClient: client,
+		templates:  templateIndex{server: packageServer},
 	}
 }
 

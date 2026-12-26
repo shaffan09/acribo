@@ -1,6 +1,7 @@
 package dialog
 
 import (
+	"image"
 	"image/color"
 	"time"
 
@@ -52,6 +53,10 @@ type DialogModal struct {
 	// OnConfirm    func() error
 	name         string
 	confirmLabel string
+	// progress is displayed while something is done in the background.
+	progress string
+	// keepErr is set for errors which are displayed until the next try.
+	keepErr bool
 	Dialog
 	//Body         view.Widget
 }
@@ -84,11 +89,8 @@ func (d *DialogModal) OnFinish() {
 }
 
 func (d *DialogModal) Layout(gtx C, th *theme.Theme) D {
-	if d.confirmBtn.Clicked(gtx) {
-		d.err = d.OnConfirm()
-		if d.err == nil {
-			d.OnFinish()
-		}
+	if d.confirmBtn.Clicked(gtx) && d.progress == "" {
+		d.confirm()
 	}
 
 	if d.cancelBtn.Clicked(gtx) {
@@ -100,22 +102,50 @@ func (d *DialogModal) Layout(gtx C, th *theme.Theme) D {
 	return layout.Inset{
 		Top: unit.Dp(16),
 	}.Layout(gtx, func(gtx C) D {
-		return material.List(th.Theme, &d.list).Layout(gtx, 1, func(gtx C, index int) D {
+		// The buttons stay visible while the content is scrolled.
+		gap := gtx.Dp(unit.Dp(32))
+		macro := op.Record(gtx.Ops)
+		buttons := func() D {
+			gtx := gtx
+			gtx.Constraints.Min.Y = 0
+			return d.layoutBtnArea(gtx, th)
+		}()
+		call := macro.Stop()
 
-			return layout.Flex{
-				Axis: layout.Vertical,
-				Gap:  gtx.Dp(unit.Dp(32)),
-			}.Layout(gtx,
-				layout.Rigid(func(gtx C) D {
-					return d.LayoutBody(gtx, th)
-				}),
-				layout.Rigid(func(gtx C) D {
-					return d.layoutBtnArea(gtx, th)
-				}),
-			)
-		})
+		content := func() D {
+			gtx := gtx
+			gtx.Constraints.Min.Y = 0
+			gtx.Constraints.Max.Y = max(gtx.Constraints.Max.Y-buttons.Size.Y-gap, 0)
+			return material.List(th.Theme, &d.list).Layout(gtx, 1, func(gtx C, index int) D { return d.LayoutBody(gtx, th) })
+		}()
+		defer op.Offset(image.Pt(0, content.Size.Y+gap)).Push(gtx.Ops).Pop()
+		call.Add(gtx.Ops)
+		return D{Size: image.Pt(max(content.Size.X, buttons.Size.X), content.Size.Y+gap+buttons.Size.Y)}
 	})
+}
 
+func (d *DialogModal) confirm() {
+	d.keepErr, d.errShowAt = false, time.Time{}
+	d.err = d.OnConfirm()
+	if d.err == nil && d.progress == "" {
+		d.OnFinish()
+	}
+}
+
+// begin keeps the dialog open after it is confirmed, until end is called.
+func (d *DialogModal) begin(progress string) { d.progress = progress }
+
+// end closes the dialog, or shows why something failed. It reports whether the dialog was still
+// open. It has to be called by the UI goroutine.
+func (d *DialogModal) end(err error) bool {
+	d.progress = ""
+	if d.Finished() {
+		return false
+	}
+	if d.err, d.keepErr = err, err != nil; err == nil {
+		d.OnFinish()
+	}
+	return true
 }
 
 func (d *DialogModal) layoutBtnArea(gtx C, th *theme.Theme) D {
@@ -147,6 +177,9 @@ func (d *DialogModal) layoutBtnArea(gtx C, th *theme.Theme) D {
 					if d.confirmLabel == "" {
 						d.confirmLabel = "OK"
 					}
+					if d.progress != "" {
+						gtx = gtx.Disabled()
+					}
 					btn := material.Button(th.Theme, &d.confirmBtn, d.confirmLabel)
 					btn.Inset = layout.UniformInset(unit.Dp(6))
 					return btn.Layout(gtx)
@@ -157,11 +190,16 @@ func (d *DialogModal) layoutBtnArea(gtx C, th *theme.Theme) D {
 }
 
 func (d *DialogModal) layoutError(gtx C, th *theme.Theme) D {
+	if d.progress != "" {
+		return layout.Inset{Right: unit.Dp(36)}.Layout(gtx, material.Label(th.Theme, th.TextSize, d.progress).Layout)
+	}
 	if d.err == nil {
 		return D{}
 	}
 
-	if d.errShowAt.IsZero() {
+	if d.keepErr {
+		// It is shown until the next try.
+	} else if d.errShowAt.IsZero() {
 		d.errShowAt = gtx.Now
 		gtx.Execute(op.InvalidateCmd{At: d.errShowAt.Add(errorShowDuration)})
 	} else if d.errShowAt.Add(errorShowDuration).Before(gtx.Now) {

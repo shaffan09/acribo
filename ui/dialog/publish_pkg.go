@@ -39,7 +39,7 @@ var PublishPkgDialogViewID = view.NewViewID("PublishPkgDialogView")
 func NewPublishPkgDialog(srv *service.ServiceFacade) view.View {
 	createDialog := &PublishPkgDialog{srv: srv}
 
-	dialog := NewDialogModal(CreateProjectDialogViewID, i18n.Translate("Publish Package"), i18n.Translate("Submit"))
+	dialog := NewDialogModal(PublishPkgDialogViewID, i18n.Translate("Publish Package"), i18n.Translate("Submit"))
 	dialog.Dialog = createDialog
 	return dialog
 }

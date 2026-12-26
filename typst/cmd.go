@@ -4,8 +4,10 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"log"
+	"os/exec"
 	"regexp"
 	"strconv"
 	"strings"
@@ -46,7 +48,10 @@ func InitCmd(template string, dir string, opts *InitCmdOptions) error {
 		log.Println("typst init output: ")
 		log.Println(string(out))
 	}
-
+	var exit *exec.ExitError
+	if errors.As(err, &exit) && len(exit.Stderr) > 0 {
+		return errors.New(strings.TrimPrefix(strings.TrimSpace(string(exit.Stderr)), "error: "))
+	}
 	return err
 }
 
