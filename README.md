@@ -62,6 +62,14 @@ The *References* panel (`Ctrl+Shift+R`, `Cmd+Shift+R` on macOS) lists the books,
 - Files which are synchronized with TPIX can't be changed in the form, as the next synchronization would replace the changes.
 - The first citation adds the list of references to the document, and a `references.bib` file if the project has no bibliography.
 
+### Version history
+
+Acribo keeps older versions of the files you edit. *Show Version History* (`Ctrl+Shift+H`, `Cmd+Shift+H` on macOS), or the button above the text, lists them and shows what was changed.
+
+- A version is added when a file is opened or closed, every few minutes while you write, and before a large part of the text is removed. *Restore* brings one back, and can be undone.
+- *Save Version* keeps the current text with a name, such as *Sent to my supervisor*. Versions with a name are never removed. Of the others, one for each hour is kept after a day, and one for each day after a week.
+- The versions are stored on this computer in the data folder of Acribo, and not in the project. They are no replacement for a backup.
+
 ### Layout and keyboard shortcuts
 
 The file explorer can be moved to the left or right side of the window. The AI assistant can be docked at either side, or opened in a tab.
@@ -73,6 +81,7 @@ Change both in *Settings > General*, with the menus of the panels, or with the c
 | Search text in the project | `Cmd+Shift+F` | `Ctrl+Shift+F` |
 | Show all commands | `Cmd+Shift+P`, `F1` | `Ctrl+Shift+P`, `F1` |
 | Open a file or folder | `Cmd+O` | `Ctrl+O` |
+| Version history | `Cmd+Shift+H` | `Ctrl+Shift+H` |
 | Close the project | `Cmd+K` `F` | `Ctrl+K` `F` |
 | New window | `Cmd+Shift+N` | `Ctrl+Shift+N` |
 | Close the window | `Cmd+Shift+W` | `Ctrl+Shift+W` |

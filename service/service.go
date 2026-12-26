@@ -17,6 +17,7 @@ import (
 	"acribo/keymap"
 	"acribo/lsp"
 	"acribo/service/bus"
+	"acribo/service/history"
 	"acribo/service/mcp"
 	"acribo/service/settings"
 	"acribo/toolchain"
@@ -138,6 +139,9 @@ func (s *ServiceFacade) Workspace() *WorkspaceService {
 func (s *ServiceFacade) Bibliography() *BibliographyService {
 	return s.bibliographySrv
 }
+
+// History returns the older versions of the files. It is never nil.
+func (s *ServiceFacade) History() *history.Store { return s.app.history }
 
 // References returns the references of the current project. It is never nil.
 func (s *ServiceFacade) References() *ReferenceService {

@@ -13,6 +13,7 @@ import (
 	"acribo/ui/assistant"
 	"acribo/ui/dialog"
 	"acribo/ui/editors"
+	"acribo/ui/history"
 	"acribo/ui/navpanel"
 	"acribo/ui/pkgmgmt"
 	"acribo/ui/references"
@@ -67,6 +68,11 @@ func (hv *HomeView) Run(id keymap.ID) {
 	case keymap.Export:
 		if hv.srv.CurrentProjectDir() != "" {
 			hv.request(view.Intent{Target: dialog.ExportDialogViewID, ShowAsModal: true})
+		}
+
+	case keymap.ShowHistory:
+		if nav, ok := hv.CurrentView().(sourceNavigator); ok {
+			hv.request(history.Intent(nav.File()))
 		}
 
 	case keymap.ToggleExplorer:

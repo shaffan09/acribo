@@ -4313,6 +4313,131 @@
             "id": "Open Folder Location",
             "message": "Open Folder Location",
             "translation": "打开文件夹所在位置"
+        },
+        {
+            "id": "Show Version History",
+            "message": "Show Version History",
+            "translation": "显示版本历史"
+        },
+        {
+            "id": "Version History",
+            "message": "Version History",
+            "translation": "版本历史"
+        },
+        {
+            "id": "Name of the Version",
+            "message": "Name of the Version",
+            "translation": "版本名称"
+        },
+        {
+            "id": "For example: First draft. Empty to remove the name",
+            "message": "For example: First draft. Empty to remove the name",
+            "translation": "例如：初稿。留空则删除名称"
+        },
+        {
+            "id": "Save Version",
+            "message": "Save Version",
+            "translation": "保存版本"
+        },
+        {
+            "id": "The name of the version, for example: Sent to my supervisor",
+            "message": "The name of the version, for example: Sent to my supervisor",
+            "translation": "版本名称，例如：已发给导师"
+        },
+        {
+            "id": "Versions",
+            "message": "Versions",
+            "translation": "版本"
+        },
+        {
+            "id": "There are no versions yet. They are added while you edit the file.",
+            "message": "There are no versions yet. They are added while you edit the file.",
+            "translation": "还没有版本。编辑文件时会自动添加。"
+        },
+        {
+            "id": "Today",
+            "message": "Today",
+            "translation": "今天"
+        },
+        {
+            "id": "Yesterday",
+            "message": "Yesterday",
+            "translation": "昨天"
+        },
+        {
+            "id": "Opened",
+            "message": "Opened",
+            "translation": "打开时"
+        },
+        {
+            "id": "Closed",
+            "message": "Closed",
+            "translation": "关闭时"
+        },
+        {
+            "id": "Before text was removed",
+            "message": "Before text was removed",
+            "translation": "删除文本之前"
+        },
+        {
+            "id": "Changed by another program",
+            "message": "Changed by another program",
+            "translation": "被其他程序更改"
+        },
+        {
+            "id": "Before a version was restored",
+            "message": "Before a version was restored",
+            "translation": "恢复版本之前"
+        },
+        {
+            "id": "Before text was replaced in the project",
+            "message": "Before text was replaced in the project",
+            "translation": "在项目中替换文本之前"
+        },
+        {
+            "id": "Edited",
+            "message": "Edited",
+            "translation": "已编辑"
+        },
+        {
+            "id": "Changes since then",
+            "message": "Changes since then",
+            "translation": "此后的更改"
+        },
+        {
+            "id": "Changes in this version",
+            "message": "Changes in this version",
+            "translation": "此版本中的更改"
+        },
+        {
+            "id": "Restore",
+            "message": "Restore",
+            "translation": "恢复"
+        },
+        {
+            "id": "This version is the same as the current text.",
+            "message": "This version is the same as the current text.",
+            "translation": "此版本与当前文本相同。"
+        },
+        {
+            "id": "Nothing was changed in this version.",
+            "message": "Nothing was changed in this version.",
+            "translation": "此版本没有任何更改。"
+        },
+        {
+            "id": "History: {Path}",
+            "message": "History: {Path}",
+            "translation": "历史：{Path}",
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(v.path)"
+                }
+            ]
         }
     ]
 }

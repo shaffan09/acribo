@@ -220,6 +220,20 @@ func Row(gtx C, th *theme.Theme, click *widget.Clickable, selected bool, inset l
 	})
 }
 
+// Choice is a small button which can be selected.
+func Choice(gtx C, th *theme.Theme, btn *widget.Clickable, text string, active bool) D {
+	gtx.Constraints.Min = image.Point{}
+	inset := layout.Inset{Top: unit.Dp(3), Bottom: unit.Dp(3), Left: unit.Dp(8), Right: unit.Dp(8)}
+	return Row(gtx, th, btn, active, inset, func(gtx C) D {
+		lb := material.Label(th.Theme, th.TextSize*0.92, text)
+		lb.MaxLines = 1
+		if active {
+			lb.Color = th.ContrastBg
+		}
+		return lb.Layout(gtx)
+	})
+}
+
 // FillBackground fills the available area.
 func FillBackground(gtx C, fill color.NRGBA) {
 	paint.FillShape(gtx.Ops, fill, clip.Rect{Max: gtx.Constraints.Max}.Op())

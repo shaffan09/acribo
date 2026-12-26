@@ -11,6 +11,7 @@ import (
 
 	"acribo/keymap"
 	"acribo/service/bus"
+	"acribo/service/history"
 	"acribo/service/settings"
 	"acribo/toolchain"
 	"acribo/utils"
@@ -23,6 +24,7 @@ type Application struct {
 	ctx      context.Context
 	settings *settings.Settings
 	store    *workspaceStore
+	history  *history.Store
 	// installer downloads the executables. A component is installed for all windows.
 	installer *toolchain.Installer
 
@@ -44,9 +46,16 @@ func newApplication(ctx context.Context, eventbus *bus.EventBus, st *settings.Se
 		ctx:       ctx,
 		settings:  st,
 		store:     newWorkspaceStore(st.General().RootDir),
+		history:   history.NewStore(filepath.Join(st.General().RootDir, "history")),
 		installer: toolchain.NewInstaller(),
 		projects:  make(map[string]*ServiceFacade),
 	}
+
+	app.history.Go(func() {
+		if err := app.history.Clean(); err != nil {
+			log.Println("remove old versions failed: ", err)
+		}
+	})
 
 	// The settings can be changed in any window.
 	eventbus.Subscribe(app, "application.onSettingUpdate", bus.TopicSettingsUpdated, func(topic string, data interface{}) {
@@ -171,6 +180,7 @@ func (app *Application) OpenWindow(path string) {
 // Close releases the shared state. All windows have to be closed before.
 func (app *Application) Close() {
 	app.installer.Close()
+	app.history.Close()
 	gvimage.ClearCache()
 	app.store.Close()
 }

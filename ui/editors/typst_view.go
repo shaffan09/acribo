@@ -274,6 +274,7 @@ func (te *TypstEditor) headerActions() []editorHeaderAction {
 			Icon:      citationIcon,
 			OnClicked: func(gtx C) { te.Cite() },
 		},
+		historyAction(te.srv, te.File),
 		{
 			Name:     i18n.Translate("Find & Replace"),
 			Shortcut: func() string { return te.srv.Keymap().Label(keymap.Find) },

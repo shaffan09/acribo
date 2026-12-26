@@ -133,6 +133,7 @@ func (be *BibEditor) headerActions() []editorHeaderAction {
 			Active:    func() bool { return be.visualMode },
 			OnClicked: func(gtx C) { be.ToggleVisual() },
 		},
+		historyAction(be.srv, be.File),
 		{
 			Name:     i18n.Translate("Find & Replace"),
 			Shortcut: func() string { return be.srv.Keymap().Label(keymap.Find) },

@@ -230,7 +230,7 @@ func (p *Panel) layoutFilters(gtx C, th *theme.Theme) D {
 		if count := p.counts[i]; count > 0 {
 			title += " " + strconv.Itoa(count)
 		}
-		children[i] = func(gtx C) D { return choice(gtx, th, &p.filterBtns[i], title, p.filter == filter(i)) }
+		children[i] = func(gtx C) D { return widgets.Choice(gtx, th, &p.filterBtns[i], title, p.filter == filter(i)) }
 	}
 	return widgets.Flow{Gap: unit.Dp(2)}.Layout(gtx, children...)
 }

@@ -14,10 +14,10 @@ import (
 	"strings"
 	"sync/atomic"
 	"time"
-	"unicode/utf8"
 
 	"acribo/i18n"
 	"acribo/service/bus"
+	"acribo/service/history"
 	"acribo/typst/bibtex"
 	"acribo/typst/markup"
 )
@@ -476,56 +476,7 @@ func parseBibliography(path string, src []rune) *ReferenceFile {
 // Change changes a file. If it is open in an editor, the change can be undone there.
 func (r *ReferenceService) Change(path string, change func(src []rune) (markup.Change, bool)) error {
 	defer r.Refresh()
-	if doc := r.document(path); doc != nil {
-		c, ok := change([]rune(doc.Text()))
-		if !ok {
-			return errors.New(i18n.Translate("The document can't be changed."))
-		}
-		if c.Start == c.End && c.Text == "" {
-			return nil
-		}
-		if !doc.ApplyChange(c) {
-			return errors.New(i18n.Translate("The document is read-only."))
-		}
-		return nil
-	}
-	data, err := os.ReadFile(path)
-	if err != nil {
-		return err
-	}
-	if !utf8.Valid(data) {
-		return errors.New(i18n.Translate("The document can't be changed."))
-	}
-	src := []rune(string(data))
-	c, ok := change(src)
-	if !ok {
-		return errors.New(i18n.Translate("The document can't be changed."))
-	}
-	if c.Start == c.End && c.Text == "" {
-		return nil
-	}
-	return writeFile(path, []byte(string(c.Apply(src))))
-}
-
-// writeFile replaces the content of a file in one step, so that it is never incomplete.
-func writeFile(path string, data []byte) error {
-	info, err := os.Stat(path)
-	if err != nil {
-		return err
-	}
-	if target, err := filepath.EvalSymlinks(path); err == nil {
-		path = target
-	}
-	tmp, err := os.CreateTemp(filepath.Dir(path), "."+filepath.Base(path)+".*.tmp")
-	if err != nil {
-		return err
-	}
-	defer os.Remove(tmp.Name())
-	_, err = tmp.Write(data)
-	if err := errors.Join(err, tmp.Chmod(info.Mode().Perm()), tmp.Close()); err != nil {
-		return err
-	}
-	return os.Rename(tmp.Name(), path)
+	return r.srv.ChangeFile(path, history.Edited, change)
 }
 
 // SetStyle changes the style of the citations.

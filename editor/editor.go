@@ -45,6 +45,7 @@ import (
 	"acribo/lsp/protocol"
 	"acribo/service"
 	"acribo/service/bus"
+	"acribo/service/history"
 	"acribo/service/settings"
 	"acribo/typst"
 	"acribo/utils"
@@ -62,6 +63,9 @@ type TextEditor struct {
 	// originalHash is the digest of the file when it was read or saved last. It is
 	// guarded by autoSaver.Exclusive.
 	originalHash string
+	// initial is the content of the file when it was opened. It is only set until the editor
+	// is bound to a workspace.
+	initial []byte
 	// saveErr is the reason why the file could not be saved or reloaded, if any.
 	saveErr     atomic.Pointer[error]
 	filename    string // for syntax highlight
@@ -591,6 +595,8 @@ func (me *TextEditor) hasPendingChanges() bool {
 
 func (me *TextEditor) BindWorkspaceWatcher(srv *service.ServiceFacade) error {
 	me.srv = srv
+	srv.History().AddLater(me.filename, me.initial, history.Opened)
+	me.initial = nil
 
 	if err := srv.Workspace().WatchFile(me.filename); err != nil {
 		return err
@@ -662,6 +668,10 @@ func (me *TextEditor) checkExternalChanges() {
 }
 
 func (me *TextEditor) reloadContent(content []byte, hash string) error {
+	if me.srv != nil {
+		me.srv.History().AddLater(me.filename, []byte(me.state.PrepareForSave(me.state.Text())), history.Edited)
+		me.srv.History().AddLater(me.filename, content, history.Changed)
+	}
 	start, end := me.state.Selection()
 	me.state.SetText(string(content))
 
@@ -808,6 +818,10 @@ func (me *TextEditor) Close() error {
 	me.autoSaver.Stop() // logs its error
 	me.highlighter.Close()
 	if me.srv != nil {
+		if me.revision > 0 {
+			// Also if it could not be saved.
+			me.srv.History().AddLater(me.filename, []byte(me.state.PrepareForSave(me.state.Text())), history.Closed)
+		}
 		me.srv.EventBus().Unsubscribe(me)
 		if err := me.srv.Workspace().UnwatchFile(me.filename); err != nil && !errors.Is(err, fsnotify.ErrNonExistentWatch) {
 			log.Println("unwatch file failed: ", err)
@@ -929,6 +943,7 @@ func NewTextEditor(path string, showDiff bool, settings *settings.EditorSettings
 
 	ed.state.SetText(string(content))
 	ed.originalHash = calcDigest(content)
+	ed.initial = content
 
 	// For empty files, auto-detection returns defaults. Apply settings tab options
 	// after SetText so they take effect.
@@ -994,6 +1009,14 @@ func (ed *TextEditor) writeFile(newContent []byte) error {
 	// Also after a partial write, so that the next save does not take it for a
 	// modification by another program.
 	ed.originalHash = calcDigest(newContent[:written])
+	if ed.srv != nil {
+		store := ed.srv.History()
+		store.Go(func() {
+			if err := store.Save(ed.filename, content, newContent); err != nil {
+				log.Printf("keep a version of %s failed: %v", ed.filename, err)
+			}
+		})
+	}
 	return err
 }
 

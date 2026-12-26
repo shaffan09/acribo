@@ -4313,6 +4313,131 @@
             "id": "Open Folder Location",
             "message": "Open Folder Location",
             "translation": "Ordnerspeicherort öffnen"
+        },
+        {
+            "id": "Show Version History",
+            "message": "Show Version History",
+            "translation": "Versionsverlauf anzeigen"
+        },
+        {
+            "id": "Version History",
+            "message": "Version History",
+            "translation": "Versionsverlauf"
+        },
+        {
+            "id": "Name of the Version",
+            "message": "Name of the Version",
+            "translation": "Name der Version"
+        },
+        {
+            "id": "For example: First draft. Empty to remove the name",
+            "message": "For example: First draft. Empty to remove the name",
+            "translation": "Zum Beispiel: Erster Entwurf. Leer lassen, um den Namen zu entfernen"
+        },
+        {
+            "id": "Save Version",
+            "message": "Save Version",
+            "translation": "Version speichern"
+        },
+        {
+            "id": "The name of the version, for example: Sent to my supervisor",
+            "message": "The name of the version, for example: Sent to my supervisor",
+            "translation": "Der Name der Version, zum Beispiel: An die Betreuung geschickt"
+        },
+        {
+            "id": "Versions",
+            "message": "Versions",
+            "translation": "Versionen"
+        },
+        {
+            "id": "There are no versions yet. They are added while you edit the file.",
+            "message": "There are no versions yet. They are added while you edit the file.",
+            "translation": "Es gibt noch keine Versionen. Sie entstehen, während Sie die Datei bearbeiten."
+        },
+        {
+            "id": "Today",
+            "message": "Today",
+            "translation": "Heute"
+        },
+        {
+            "id": "Yesterday",
+            "message": "Yesterday",
+            "translation": "Gestern"
+        },
+        {
+            "id": "Opened",
+            "message": "Opened",
+            "translation": "Geöffnet"
+        },
+        {
+            "id": "Closed",
+            "message": "Closed",
+            "translation": "Geschlossen"
+        },
+        {
+            "id": "Before text was removed",
+            "message": "Before text was removed",
+            "translation": "Bevor Text entfernt wurde"
+        },
+        {
+            "id": "Changed by another program",
+            "message": "Changed by another program",
+            "translation": "Von einem anderen Programm geändert"
+        },
+        {
+            "id": "Before a version was restored",
+            "message": "Before a version was restored",
+            "translation": "Bevor eine Version wiederhergestellt wurde"
+        },
+        {
+            "id": "Before text was replaced in the project",
+            "message": "Before text was replaced in the project",
+            "translation": "Bevor Text im Projekt ersetzt wurde"
+        },
+        {
+            "id": "Edited",
+            "message": "Edited",
+            "translation": "Bearbeitet"
+        },
+        {
+            "id": "Changes since then",
+            "message": "Changes since then",
+            "translation": "Änderungen seitdem"
+        },
+        {
+            "id": "Changes in this version",
+            "message": "Changes in this version",
+            "translation": "Änderungen in dieser Version"
+        },
+        {
+            "id": "Restore",
+            "message": "Restore",
+            "translation": "Wiederherstellen"
+        },
+        {
+            "id": "This version is the same as the current text.",
+            "message": "This version is the same as the current text.",
+            "translation": "Diese Version entspricht dem aktuellen Text."
+        },
+        {
+            "id": "Nothing was changed in this version.",
+            "message": "Nothing was changed in this version.",
+            "translation": "In dieser Version wurde nichts geändert."
+        },
+        {
+            "id": "History: {Path}",
+            "message": "History: {Path}",
+            "translation": "Verlauf: {Path}",
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(v.path)"
+                }
+            ]
         }
     ]
 }

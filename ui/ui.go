@@ -26,6 +26,7 @@ import (
 	"acribo/ui/dialog"
 	"acribo/ui/editors"
 	"acribo/ui/formula"
+	"acribo/ui/history"
 	"acribo/ui/palette"
 	"acribo/ui/pkgmgmt"
 	"acribo/ui/references"
@@ -150,6 +151,12 @@ func (ui *UI) registerViews() {
 	vm.Register(dialog.ViewBibInfoDialogViewID, func() view.View { return dialog.NewBibInfoDialog(ui.srv) })
 	vm.Register(dialog.LinkDialogViewID, dialog.NewLinkDialog)
 	vm.Register(formula.DialogViewID, func() view.View { return formula.NewDialog(vm.Invalidate) })
+	vm.Register(history.ViewID, func() view.View {
+		return history.NewView(ui.srv, func(path string) {
+			// The editor can only be focused in a frame in which it is laid out.
+			vm.queue.Post(func() { vm.navigateTo(path); vm.focusEditor = true })
+		})
+	})
 	vm.Register(assistant.AgentChatViewID, func() view.View { return assistant.NewAgentChatView(vm.assistant) })
 
 	ui.vm = vm

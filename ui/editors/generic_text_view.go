@@ -74,6 +74,7 @@ func (te *GenericTextEditor) OnNavTo(intent view.Intent) error {
 
 func (te *GenericTextEditor) headerActions() []editorHeaderAction {
 	return []editorHeaderAction{
+		historyAction(te.srv, te.File),
 		{
 			Name:     i18n.Translate("Find & Replace"),
 			Shortcut: func() string { return te.srv.Keymap().Label(keymap.Find) },

@@ -5605,6 +5605,177 @@
             "translation": "Open Folder Location",
             "translatorComment": "Copied from source.",
             "fuzzy": true
+        },
+        {
+            "id": "Show Version History",
+            "message": "Show Version History",
+            "translation": "Show Version History",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Version History",
+            "message": "Version History",
+            "translation": "Version History",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Name of the Version",
+            "message": "Name of the Version",
+            "translation": "Name of the Version",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "For example: First draft. Empty to remove the name",
+            "message": "For example: First draft. Empty to remove the name",
+            "translation": "For example: First draft. Empty to remove the name",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Save Version",
+            "message": "Save Version",
+            "translation": "Save Version",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The name of the version, for example: Sent to my supervisor",
+            "message": "The name of the version, for example: Sent to my supervisor",
+            "translation": "The name of the version, for example: Sent to my supervisor",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Versions",
+            "message": "Versions",
+            "translation": "Versions",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "There are no versions yet. They are added while you edit the file.",
+            "message": "There are no versions yet. They are added while you edit the file.",
+            "translation": "There are no versions yet. They are added while you edit the file.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Today",
+            "message": "Today",
+            "translation": "Today",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Yesterday",
+            "message": "Yesterday",
+            "translation": "Yesterday",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Opened",
+            "message": "Opened",
+            "translation": "Opened",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Closed",
+            "message": "Closed",
+            "translation": "Closed",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Before text was removed",
+            "message": "Before text was removed",
+            "translation": "Before text was removed",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Changed by another program",
+            "message": "Changed by another program",
+            "translation": "Changed by another program",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Before a version was restored",
+            "message": "Before a version was restored",
+            "translation": "Before a version was restored",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Before text was replaced in the project",
+            "message": "Before text was replaced in the project",
+            "translation": "Before text was replaced in the project",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Edited",
+            "message": "Edited",
+            "translation": "Edited",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Changes since then",
+            "message": "Changes since then",
+            "translation": "Changes since then",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Changes in this version",
+            "message": "Changes in this version",
+            "translation": "Changes in this version",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Restore",
+            "message": "Restore",
+            "translation": "Restore",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "This version is the same as the current text.",
+            "message": "This version is the same as the current text.",
+            "translation": "This version is the same as the current text.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Nothing was changed in this version.",
+            "message": "Nothing was changed in this version.",
+            "translation": "Nothing was changed in this version.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "History: {Path}",
+            "message": "History: {Path}",
+            "translation": "History: {Path}",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "Path",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "filepath.Base(v.path)"
+                }
+            ]
         }
     ]
 }

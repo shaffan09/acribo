@@ -15,6 +15,7 @@ import (
 	"acribo/toolchain"
 	"acribo/ui/dialog"
 	"acribo/ui/editors"
+	"acribo/ui/history"
 	"acribo/ui/statusbar"
 	"acribo/ui/viewer"
 	"acribo/utils"
@@ -452,6 +453,15 @@ func LayoutProject(gtx C, th *theme.Theme, click *widget.Clickable, project widg
 
 // onFileUpdated close opened view, and then re-open the updated file.
 func (tn *FileTreeNav) onFileUpdated(node *filetree.FileNode, oldPath string) {
+	// The versions are moved after the last one is added by the closed editor.
+	defer func(path string) {
+		store := tn.srv.History()
+		store.Go(func() {
+			if err := store.Rename(oldPath, path); err != nil {
+				log.Printf("move the versions of %s failed: %v", oldPath, err)
+			}
+		})
+	}(node.Path)
 	if node.IsDir() {
 		return
 	}
@@ -466,10 +476,10 @@ func (tn *FileTreeNav) onFileUpdated(node *filetree.FileNode, oldPath string) {
 	}
 
 	views := tn.vm.OpenedViews()
-	for idx, vw := range views {
+	for idx, vw := range slices.Backward(views) { // closing a tab moves the ones after it
 		location := vw.Location()
 		switch vw.ID() {
-		case editors.GenericTextEditorViewID, editors.TypstEditorViewID, editors.BibEditorViewID, viewer.ImgViewerViewID:
+		case editors.GenericTextEditorViewID, editors.TypstEditorViewID, editors.BibEditorViewID, viewer.ImgViewerViewID, history.ViewID:
 			filePath := location.Query().Get("path")
 			if filePath == oldPath {
 				tn.vm.CloseTab(idx)
@@ -699,6 +709,15 @@ func (tn *FileTreeNav) extraMenuOptions(node *filetree.FileNode) [][]menu.MenuOp
 		state := tn.tree.GetState(node.Path)
 		if state.Marker != nil && state.Marker.Kind == "bib" {
 			options = append(options, []menu.MenuOption{bibInfoOpt})
+		}
+
+		if utils.IsTextFile(node.Path) {
+			options = append(options, []menu.MenuOption{{
+				OnClicked: func(gtx layout.Context) error { return tn.vm.RequestSwitch(history.Intent(node.Path)) },
+				Layout: func(gtx layout.Context, th *theme.Theme) layout.Dimensions {
+					return material.Label(th.Theme, th.TextSize, i18n.Translate("Version History")).Layout(gtx)
+				},
+			}})
 		}
 
 		if node.FileType() == ".typ" {

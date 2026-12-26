@@ -149,3 +149,22 @@ func TestCitationsInTypst(t *testing.T) {
 		t.Errorf("%v: %s", err, stderr.String())
 	}
 }
+
+func TestDifference(t *testing.T) {
+	for _, c := range []struct {
+		from, to string
+		want     markup.Change
+	}{
+		{"same", "same", markup.Change{Start: 4, End: 4}},
+		{"", "new", markup.Change{Text: "new"}},
+		{"old", "", markup.Change{End: 3}},
+		{"a größe b", "a größer b", markup.Change{Start: 7, End: 7, Text: "r"}},
+		{"aaa", "aa", markup.Change{Start: 2, End: 3}},
+		{"one two three", "one 2 three", markup.Change{Start: 4, End: 7, Text: "2"}},
+	} {
+		got := markup.Difference([]rune(c.from), []rune(c.to))
+		if got != c.want || string(got.Apply([]rune(c.from))) != c.to {
+			t.Errorf("Difference(%q, %q) = %v, want %v", c.from, c.to, got, c.want)
+		}
+	}
+}

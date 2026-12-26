@@ -322,7 +322,7 @@ func formTitle(form string) string {
 func (d *CiteDialog) layoutForms(gtx C, th *theme.Theme) D {
 	children := make([]layout.Widget, len(markup.Forms))
 	for i, form := range markup.Forms {
-		children[i] = func(gtx C) D { return choice(gtx, th, &d.formBtns[i], formTitle(form), form == d.form) }
+		children[i] = func(gtx C) D { return widgets.Choice(gtx, th, &d.formBtns[i], formTitle(form), form == d.form) }
 	}
 	return widgets.Flow{Gap: unit.Dp(4)}.Layout(gtx, children...)
 }

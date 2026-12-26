@@ -5,6 +5,10 @@ import (
 	"path/filepath"
 	"strings"
 
+	"acribo/i18n"
+	"acribo/keymap"
+	"acribo/service"
+	"acribo/ui/history"
 	"acribo/widgets"
 	appIcons "acribo/widgets/icons"
 	"gioui.org/layout"
@@ -16,6 +20,7 @@ import (
 
 var (
 	headerChevronIcon = appIcons.NewSvgIcon(appIcons.ChevronRight)
+	historyIcon       = appIcons.NewSvgIcon(appIcons.History)
 )
 
 // HeaderHeight is the height of the bar above the text.
@@ -209,4 +214,14 @@ func splitBreadcrumbPath(path string) []string {
 	}
 
 	return parts
+}
+
+// historyAction shows the older versions of the file.
+func historyAction(srv *service.ServiceFacade, file func() string) editorHeaderAction {
+	return editorHeaderAction{
+		Name:      i18n.Translate("Version History"),
+		Shortcut:  func() string { return srv.Keymap().Label(keymap.ShowHistory) },
+		Icon:      historyIcon,
+		OnClicked: func(gtx C) { srv.RequestSwitch(history.Intent(file())) },
+	}
 }

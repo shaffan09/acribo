@@ -17,6 +17,20 @@ func (c Change) Apply(src []rune) []rune {
 	return slices.Concat(src[:c.Start], []rune(c.Text), src[c.End:])
 }
 
+// Difference returns the smallest replacement which turns one text into another.
+func Difference(from, to []rune) Change {
+	start := 0
+	for start < len(from) && start < len(to) && from[start] == to[start] {
+		start++
+	}
+	end, last := len(from), len(to)
+	for end > start && last > start && from[end-1] == to[last-1] {
+		end--
+		last--
+	}
+	return Change{Start: start, End: end, Text: string(to[start:last])}
+}
+
 // Citation refers to an entry of the bibliography. References to other labels look the same.
 type Citation struct {
 	Start, End int
