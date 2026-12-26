@@ -5800,6 +5800,122 @@
                     "expr": "strconv.Itoa(int(problem.Position.Line) + 1)"
                 }
             ]
+        },
+        {
+            "id": "Selection",
+            "message": "Selection",
+            "translation": "Selection",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Section",
+            "message": "Section",
+            "translation": "Section",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "This file",
+            "message": "This file",
+            "translation": "This file",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Whole document",
+            "message": "Whole document",
+            "translation": "Whole document",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Goal for this file",
+            "message": "Goal for this file",
+            "translation": "Goal for this file",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Words",
+            "message": "Words",
+            "translation": "Words",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Word Count and Goal",
+            "message": "Word Count and Goal",
+            "translation": "Word Count and Goal",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "{File} words",
+            "message": "{File} words",
+            "translation": "{File} words",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "File",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "w.File"
+                }
+            ]
+        },
+        {
+            "id": "{Selection} of {File} words",
+            "message": "{Selection} of {File} words",
+            "translation": "{Selection} of {File} words",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "Selection",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(w.Selection)"
+                },
+                {
+                    "id": "File",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "strconv.Itoa(w.File)"
+                }
+            ]
+        },
+        {
+            "id": "{File} / {Goal} words",
+            "message": "{File} / {Goal} words",
+            "translation": "{File} / {Goal} words",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "File",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(w.File)"
+                },
+                {
+                    "id": "Goal",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "strconv.Itoa(w.Goal)"
+                }
+            ]
         }
     ]
 }

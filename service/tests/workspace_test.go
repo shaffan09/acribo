@@ -192,3 +192,34 @@ func TestLegacyProjectDataIsCopied(t *testing.T) {
 		t.Fatalf("temporary directories are left: %v", dirs)
 	}
 }
+
+func TestWordGoals(t *testing.T) {
+	projectDir := t.TempDir()
+	first, second := filepath.Join(projectDir, "parts", "1.typ"), filepath.Join(projectDir, "parts2.typ")
+	ws := newTestWorkspace(t)
+	ws.SetWordGoal(first, 100) // without a project
+	ws.SwitchWorkspace(projectDir)
+	if err := os.WriteFile(filepath.Join(projectDir, "main.typ"), nil, 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := ws.SetEntryFile("main.typ"); err != nil {
+		t.Fatal(err)
+	}
+
+	ws.SetWordGoal(first, 5000)
+	ws.SetWordGoal(second, 200)
+	ws.SetWordGoal(filepath.Join(filepath.Dir(projectDir), "outside.typ"), 7)
+	settings := ws.LoadWorkspaceSettings()
+	if len(settings.WordGoals) != 2 || settings.WordGoals["parts/1.typ"] != 5000 || settings.EntryFile != "main.typ" {
+		t.Fatalf("got the settings %+v", settings)
+	}
+
+	ws.RenameWordGoals(filepath.Join(projectDir, "parts"), filepath.Join(projectDir, "chapters"))
+	if ws.WordGoal(filepath.Join(projectDir, "chapters", "1.typ")) != 5000 || ws.WordGoal(first) != 0 || ws.WordGoal(second) != 200 {
+		t.Errorf("got the goals %v after the folder was renamed", ws.LoadWorkspaceSettings().WordGoals)
+	}
+	ws.SetWordGoal(second, 0)
+	if goals := ws.LoadWorkspaceSettings().WordGoals; len(goals) != 1 {
+		t.Errorf("got the goals %v after one was removed", goals)
+	}
+}

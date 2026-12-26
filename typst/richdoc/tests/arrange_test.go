@@ -197,3 +197,35 @@ func TestWords(t *testing.T) {
 		}
 	}
 }
+
+func TestWordsIn(t *testing.T) {
+	src := "Before it.\n\n= First one\n\nSome *bold* text.\n\n== Inner\n\nMore\n\n= Second\n\nEnd here"
+	d := richdoc.New([]rune(src))
+	for text, want := range map[string]int{
+		"Before it.":        2,
+		"efore i":           2,
+		"*bold*":            1,
+		"\n\n":              0,
+		"text.\n\n== Inner": 2,
+		src:                 12,
+	} {
+		start := strings.Index(src, text)
+		if got := d.WordsIn(start, start+len(text)); got != want {
+			t.Errorf("%q has %d words, want %d", text, got, want)
+		}
+	}
+	for at, want := range map[string][2]string{
+		"Some":     {"First one", "= First one\n\nSome *bold* text.\n\n== Inner\n\nMore\n\n"},
+		"More":     {"Inner", "== Inner\n\nMore\n\n"},
+		"= Second": {"Second", "= Second\n\nEnd here"},
+		"here":     {"Second", "= Second\n\nEnd here"},
+	} {
+		title, start, end, ok := d.Section(strings.Index(src, at))
+		if got := [2]string{title, src[start:end]}; !ok || got != want {
+			t.Errorf("the section at %q is %q, want %q", at, got, want)
+		}
+	}
+	if title, _, _, ok := d.Section(3); ok {
+		t.Errorf("there is the section %q before the first heading", title)
+	}
+}

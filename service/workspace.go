@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -27,6 +28,9 @@ type WorkspaceSettings struct {
 	// It is a path relative to the project root. Empty means no entry file is
 	// pinned, in which case the focused document is used.
 	EntryFile string `json:"entry_file,omitempty"`
+	// WordGoals are the numbers of words to reach by file. The paths are relative to the
+	// project root, with slashes.
+	WordGoals map[string]int `json:"word_goals,omitempty"`
 }
 
 type GitRepoState struct {
@@ -338,6 +342,78 @@ func (rp *WorkspaceService) SetPreviewMode(mode string) {
 	settings := rp.loadWorkspaceSettingsForPath(projectDir)
 	settings.PreviewMode = mode
 	rp.saveWorkspaceSettingForPath(projectDir, settings)
+}
+
+// WordGoal returns the number of words which the user wants to write in a file, or zero.
+func (rp *WorkspaceService) WordGoal(path string) int {
+	rp.mu.Lock()
+	defer rp.mu.Unlock()
+
+	relPath, ok := rp.relativeLocked(path)
+	if !ok {
+		return 0
+	}
+	return rp.loadWorkspaceSettingsForPath(rp.currentWorkspace.Path).WordGoals[relPath]
+}
+
+// SetWordGoal saves the goal of a file. Zero removes it.
+func (rp *WorkspaceService) SetWordGoal(path string, words int) {
+	rp.changeWordGoals(path, func(goals map[string]int, relPath string) {
+		if words > 0 {
+			goals[relPath] = words
+		} else {
+			delete(goals, relPath)
+		}
+	})
+}
+
+// RenameWordGoals keeps the goals of a file or folder which was renamed.
+func (rp *WorkspaceService) RenameWordGoals(oldPath, newPath string) {
+	rp.changeWordGoals(oldPath, func(goals map[string]int, from string) {
+		to, ok := rp.relativeLocked(newPath)
+		if !ok {
+			return
+		}
+		for path, words := range maps.Clone(goals) {
+			if rest, ok := strings.CutPrefix(path, from); ok && (rest == "" || rest[0] == '/') {
+				delete(goals, path)
+				goals[to+rest] = words
+			}
+		}
+	})
+}
+
+func (rp *WorkspaceService) changeWordGoals(path string, change func(goals map[string]int, relPath string)) {
+	rp.mu.Lock()
+	defer rp.mu.Unlock()
+
+	relPath, ok := rp.relativeLocked(path)
+	if !ok {
+		return
+	}
+	settings := rp.loadWorkspaceSettingsForPath(rp.currentWorkspace.Path)
+	goals := maps.Clone(settings.WordGoals)
+	if goals == nil {
+		goals = map[string]int{}
+	}
+	change(goals, relPath)
+	if maps.Equal(goals, settings.WordGoals) {
+		return
+	}
+	settings.WordGoals = goals
+	rp.saveWorkspaceSettingForPath(rp.currentWorkspace.Path, settings)
+}
+
+// relativeLocked returns the path in the project with slashes. rp.mu must be held.
+func (rp *WorkspaceService) relativeLocked(path string) (string, bool) {
+	if rp.currentWorkspace.Path == "" {
+		return "", false
+	}
+	relPath, err := filepath.Rel(rp.currentWorkspace.Path, path)
+	if err != nil || !filepath.IsLocal(relPath) {
+		return "", false
+	}
+	return filepath.ToSlash(relPath), true
 }
 
 // EntryFile returns the absolute path of the entry file pinned for preview and

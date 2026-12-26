@@ -463,11 +463,22 @@ func (d *Doc) ReplaceMatches(matches []Match, text string) (Edit, bool) {
 }
 
 // Words returns the number of words in the displayed text.
-func (d *Doc) Words() int {
+func (d *Doc) Words() int { return d.WordsIn(0, len(d.Src)) }
+
+// WordsIn returns the number of words between two offsets of the source code. A part of a word
+// is counted as a word.
+func (d *Doc) WordsIn(start, end int) int {
 	count := 0
 	for i := range d.Blocks {
+		if d.Blocks[i].End < start || d.Blocks[i].Start > end {
+			continue
+		}
 		inWord := false
 		for _, s := range d.Blocks[i].spans {
+			from, to := max(s.Start, start), min(s.End, end)
+			if from >= to {
+				continue
+			}
 			switch s.Kind {
 			case markup.Marker:
 				continue
@@ -476,7 +487,7 @@ func (d *Doc) Words() int {
 				inWord = false
 				continue
 			}
-			for _, r := range d.Src[s.Start:s.End] {
+			for _, r := range d.Src[from:to] {
 				switch {
 				case unicode.In(r, unicode.Han, unicode.Hiragana, unicode.Katakana):
 					count++ // They are counted one by one.
@@ -493,4 +504,29 @@ func (d *Doc) Words() int {
 		}
 	}
 	return count
+}
+
+// Section returns the title and the range of the section which contains the offset, with all
+// sections inside of it. It fails before the first heading.
+func (d *Doc) Section(offset int) (title string, start, end int, ok bool) {
+	block := -1
+	for i := range d.Blocks {
+		if d.Blocks[i].Start > offset {
+			break
+		}
+		if d.Blocks[i].Kind == Heading {
+			block = i
+		}
+	}
+	if block < 0 {
+		return "", 0, 0, false
+	}
+	end = len(d.Src)
+	for i := block + 1; i < len(d.Blocks); i++ {
+		if d.Blocks[i].Kind == Heading && d.Blocks[i].Level <= d.Blocks[block].Level {
+			end = d.Blocks[i].Start
+			break
+		}
+	}
+	return d.plainText(block), d.Blocks[block].Start, end, true
 }

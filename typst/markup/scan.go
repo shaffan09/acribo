@@ -2,6 +2,7 @@ package markup
 
 import (
 	"slices"
+	"strconv"
 	"strings"
 	"unicode"
 )
@@ -53,6 +54,8 @@ type scanner struct {
 	src []rune
 	// onCall is called for references and for the functions in reported, if it is set.
 	onCall func(call)
+	// onInclude is called for the paths of included files, if it is set.
+	onInclude func(path string)
 }
 
 // call is a function call, or a reference like @name. Start includes the # or the @, and Open
@@ -204,6 +207,7 @@ func (s scanner) code(pos int, found func(Equation)) (end int, statement bool) {
 	case unicode.IsLetter(c) || c == '_':
 		end := s.word(i)
 		if slices.Contains(statements, string(s.src[i:end])) {
+			s.reportInclude(i, end)
 			return s.statement(end, found), true
 		}
 		i = end
@@ -277,6 +281,10 @@ func (s scanner) codeToken(i int, found func(Equation)) int {
 	case '/':
 		if end := s.comment(i); end != 0 {
 			return end
+		}
+	case 'i':
+		if !isWord(s.char(i-1)) && s.char(i-1) != '.' {
+			s.reportInclude(i, s.word(i))
 		}
 	case 'b', 'c':
 		if s.onCall == nil || isWord(s.char(i-1)) || s.char(i-1) == '.' {
@@ -383,6 +391,31 @@ func (s scanner) open() bool {
 		i = next
 	}
 	return false
+}
+
+// reportInclude is called with the offsets of a word in code.
+func (s scanner) reportInclude(start, end int) {
+	if s.onInclude == nil || string(s.src[start:end]) != "include" {
+		return
+	}
+	for unicode.IsSpace(s.char(end)) {
+		end++
+	}
+	if s.char(end) != '"' {
+		return
+	}
+	if last := s.str(end); last > 0 {
+		if path, err := strconv.Unquote(string(s.src[end:last])); err == nil {
+			s.onInclude(path)
+		}
+	}
+}
+
+// Includes returns the paths of the files which are included in a document, in their order.
+func Includes(src []rune) []string {
+	var paths []string
+	scanner{src: src, onInclude: func(path string) { paths = append(paths, path) }}.markup(0, false, nil)
+	return paths
 }
 
 // Equations returns all formulas of the source code, also inside of code.

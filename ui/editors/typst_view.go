@@ -65,6 +65,7 @@ type TypstEditor struct {
 	header     *editorHeader
 	// problemsBtn is the label of a failed compilation.
 	problemsBtn widget.Clickable
+	words       wordCounter
 	lspReady    bool
 	lspClient   *lsp.Client
 

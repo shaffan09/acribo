@@ -32,6 +32,7 @@ func CommandTexts() []string {
 		i18n.Translate("Toggle Preview"),
 		i18n.Translate("Toggle Console"),
 		i18n.Translate("Toggle Problems"),
+		i18n.Translate("Word Count and Goal"),
 		i18n.Translate("Open Package Center"),
 		i18n.Translate("Open Settings"),
 		i18n.Translate("Open Keyboard Shortcuts"),

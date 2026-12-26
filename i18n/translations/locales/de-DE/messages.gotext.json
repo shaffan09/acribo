@@ -4458,6 +4458,102 @@
                     "expr": "strconv.Itoa(int(problem.Position.Line) + 1)"
                 }
             ]
+        },
+        {
+            "id": "Selection",
+            "message": "Selection",
+            "translation": "Auswahl"
+        },
+        {
+            "id": "Section",
+            "message": "Section",
+            "translation": "Abschnitt"
+        },
+        {
+            "id": "This file",
+            "message": "This file",
+            "translation": "Diese Datei"
+        },
+        {
+            "id": "Whole document",
+            "message": "Whole document",
+            "translation": "Gesamtes Dokument"
+        },
+        {
+            "id": "Goal for this file",
+            "message": "Goal for this file",
+            "translation": "Ziel für diese Datei"
+        },
+        {
+            "id": "Words",
+            "message": "Words",
+            "translation": "Wörter"
+        },
+        {
+            "id": "Word Count and Goal",
+            "message": "Word Count and Goal",
+            "translation": "Wortzahl und Ziel"
+        },
+        {
+            "id": "{File} words",
+            "message": "{File} words",
+            "translation": "{File} Wörter",
+            "placeholders": [
+                {
+                    "id": "File",
+                    "string": "%[1]d",
+                    "type": "int",
+                    "underlyingType": "int",
+                    "argNum": 1,
+                    "expr": "w.File"
+                }
+            ]
+        },
+        {
+            "id": "{Selection} of {File} words",
+            "message": "{Selection} of {File} words",
+            "translation": "{Selection} von {File} Wörtern",
+            "placeholders": [
+                {
+                    "id": "Selection",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(w.Selection)"
+                },
+                {
+                    "id": "File",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "strconv.Itoa(w.File)"
+                }
+            ]
+        },
+        {
+            "id": "{File} / {Goal} words",
+            "message": "{File} / {Goal} words",
+            "translation": "{File} / {Goal} Wörter",
+            "placeholders": [
+                {
+                    "id": "File",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(w.File)"
+                },
+                {
+                    "id": "Goal",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "strconv.Itoa(w.Goal)"
+                }
+            ]
         }
     ]
 }

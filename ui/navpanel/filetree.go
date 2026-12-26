@@ -462,6 +462,7 @@ func (tn *FileTreeNav) onFileUpdated(node *filetree.FileNode, oldPath string) {
 			}
 		})
 	}(node.Path)
+	tn.srv.Workspace().RenameWordGoals(oldPath, node.Path)
 	if node.IsDir() {
 		return
 	}

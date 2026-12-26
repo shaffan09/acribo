@@ -276,10 +276,7 @@ func (r *ReferenceService) Update(now time.Time) time.Time {
 	}
 	r.project, r.active, r.entry, r.revisions, r.changedAt = project, active, entry, revisions, time.Time{}
 
-	request := scanRequest{project: project, active: active, entry: entry, texts: map[string]string{}}
-	for _, doc := range documents {
-		request.texts[filepath.Clean(doc.File())] = doc.Text()
-	}
+	request := scanRequest{project: project, active: active, entry: entry, texts: r.srv.OpenTexts()}
 	request.managed = r.synced()
 	go func() {
 		result := r.scan(request)

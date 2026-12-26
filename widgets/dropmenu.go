@@ -4,17 +4,13 @@ import (
 	"image"
 
 	"acribo/widgets/icons"
-	"gioui.org/io/event"
 	"gioui.org/io/key"
 	"gioui.org/io/pointer"
 	"gioui.org/layout"
 	"gioui.org/op"
-	"gioui.org/op/clip"
-	"gioui.org/op/paint"
 	"gioui.org/unit"
 	"gioui.org/widget"
 	"gioui.org/widget/material"
-	"github.com/oligo/gioview/misc"
 	"github.com/oligo/gioview/theme"
 )
 
@@ -138,60 +134,16 @@ func (m *DropMenu) Layout(gtx C, th *theme.Theme, button layout.Widget, items []
 		return dims
 	}
 
-	// Close the menu if the pointer is pressed anywhere else.
-	macro := op.Record(gtx.Ops)
-	scrim := clip.Rect{Min: image.Pt(-1e6, -1e6), Max: image.Pt(1e6, 1e6)}.Push(gtx.Ops)
-	event.Op(gtx.Ops, &m.open)
-	scrim.Pop()
-
-	panel := op.Record(gtx.Ops)
-	size := m.layoutPanel(gtx, th, items)
-	call := panel.Stop()
-
-	gap := gtx.Dp(unit.Dp(4))
-	pos := image.Pt(0, dims.Size.Y+gap)
-	if m.AlignEnd {
-		pos.X = dims.Size.X - size.X
-	}
-	if m.Above {
-		pos.Y = -size.Y - gap
-	}
-	pos.X += m.Shift
-	offset := op.Offset(pos).Push(gtx.Ops)
-	call.Add(gtx.Ops)
-	offset.Pop()
-	op.Defer(gtx.Ops, macro.Stop())
-
-	return dims
-}
-
-func (m *DropMenu) layoutPanel(gtx C, th *theme.Theme, items []MenuItem) image.Point {
-	width := m.Width
-	if width == 0 {
-		width = unit.Dp(220)
-	}
-	gtx.Constraints = layout.Constraints{
-		Min: image.Pt(gtx.Dp(width), 0),
-		Max: image.Pt(gtx.Dp(width), gtx.Dp(unit.Dp(380))),
-	}
-
-	macro := op.Record(gtx.Ops)
-	dims := layout.UniformInset(unit.Dp(4)).Layout(gtx, func(gtx C) D {
-		m.list.Axis = layout.Vertical
-		return m.list.List.Layout(gtx, len(items), func(gtx C, i int) D {
-			gtx.Constraints.Min.X = gtx.Constraints.Max.X
-			return m.layoutItem(gtx, th, i, items[i])
+	drop{width: m.Width, alignEnd: m.AlignEnd, above: m.Above, shift: m.Shift, scrim: &m.open, panel: m}.layout(gtx, th, dims.Size, func(gtx C) D {
+		return layout.UniformInset(unit.Dp(4)).Layout(gtx, func(gtx C) D {
+			m.list.Axis = layout.Vertical
+			return m.list.List.Layout(gtx, len(items), func(gtx C, i int) D {
+				gtx.Constraints.Min.X = gtx.Constraints.Max.X
+				return m.layoutItem(gtx, th, i, items[i])
+			})
 		})
 	})
-	call := macro.Stop()
-
-	Shadow(gtx, dims.Size, unit.Dp(8))
-	defer clip.UniformRRect(image.Rectangle{Max: dims.Size}, gtx.Dp(unit.Dp(8))).Push(gtx.Ops).Pop()
-	paint.Fill(gtx.Ops, misc.WithAlpha(th.Bg, 0xff))
-	event.Op(gtx.Ops, m)
-	call.Add(gtx.Ops)
-	StrokeRounded(gtx, dims.Size, unit.Dp(8), unit.Dp(1), LineColor(th))
-	return dims.Size
+	return dims
 }
 
 func (m *DropMenu) layoutItem(gtx C, th *theme.Theme, i int, item MenuItem) D {

@@ -3,6 +3,7 @@ package tests
 import (
 	"bytes"
 	"os/exec"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -166,5 +167,21 @@ func TestDifference(t *testing.T) {
 		if got != c.want || string(got.Apply([]rune(c.from))) != c.to {
 			t.Errorf("Difference(%q, %q) = %v, want %v", c.from, c.to, got, c.want)
 		}
+	}
+}
+
+func TestIncludes(t *testing.T) {
+	src := `#include "a.typ"
+// #include "comment.typ"
+#include("b \"c\".typ")
+` + "`#include \"raw.typ\"`" + `
+#[text #include "/d.typ"]
+#{ include "e.typ"; let included = "x"; "include"; a.include }
+#let part = include "f.typ"
+#if true { include "g.typ" }
+include "text.typ" #include file`
+	want := []string{"a.typ", "/d.typ", "e.typ", "f.typ", "g.typ"}
+	if got := markup.Includes([]rune(src)); !slices.Equal(got, want) {
+		t.Errorf("got %q, want %q", got, want)
 	}
 }

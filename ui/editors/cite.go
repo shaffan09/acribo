@@ -6,18 +6,12 @@ import (
 	"slices"
 	"strings"
 
-	"gioui.org/layout"
-	"gioui.org/unit"
-	"gioui.org/widget/material"
-	"github.com/oligo/gioview/theme"
-
 	"acribo/i18n"
 	"acribo/service"
 	"acribo/service/bus"
 	"acribo/typst/markup"
 	"acribo/ui/references"
 	"acribo/ui/statusbar"
-	"acribo/widgets"
 )
 
 // Cite opens the dialog for the citation at the caret, or for a new one.
@@ -109,17 +103,4 @@ func notifyError(srv *service.ServiceFacade, err error) {
 	if err != nil {
 		srv.EventBus().Emit(bus.TopicStatusbarNotifyEvent, statusbar.Notification{Content: err.Error(), Level: 2})
 	}
-}
-
-// layoutWords displays the number of words. Only the visual editor knows what is text.
-func (te *TypstEditor) layoutWords(gtx C, th *theme.Theme) D {
-	if !te.visualMode || te.visual == nil {
-		return D{}
-	}
-	return layout.Inset{Right: unit.Dp(12)}.Layout(gtx, func(gtx C) D {
-		label := material.Label(th.Theme, th.TextSize*0.9, i18n.Translate("%d words", te.visual.Words()))
-		label.Color = widgets.MutedColor(th)
-		label.MaxLines = 1
-		return label.Layout(gtx)
-	})
 }

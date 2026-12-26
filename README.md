@@ -66,6 +66,10 @@ The *References* panel (`Ctrl+Shift+R`, `Cmd+Shift+R` on macOS) lists the books,
 
 The errors and warnings of the project are listed in the *Problems* panel (`Ctrl+Shift+J`, `Cmd+Shift+J` on macOS). Click one to go there. It also opens when you click *Compile error* in the status bar.
 
+### Word count and goals
+
+The status bar shows the number of words, in the source and in the visual editor. Only text is counted, and no code, formulas or comments. Click it, or use *Word Count and Goal* in the command palette, to see the words of the selection, of the section and of the whole document with all included files. Set a goal there to follow your progress. Goals are saved in the `.acribo` folder of the project.
+
 ### Version history
 
 Acribo keeps older versions of the files you edit. *Show Version History* (`Ctrl+Shift+H`, `Cmd+Shift+H` on macOS), or the button above the text, lists them and shows what was changed.

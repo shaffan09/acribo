@@ -24,6 +24,16 @@ func (s *ServiceFacade) Document(path string) OpenDocument {
 	return nil
 }
 
+// OpenTexts returns the texts of all open Typst and bibliography files by their paths. They may
+// not be saved yet.
+func (s *ServiceFacade) OpenTexts() map[string]string {
+	texts := map[string]string{}
+	for _, doc := range s.References().documents() {
+		texts[filepath.Clean(doc.File())] = doc.Text()
+	}
+	return texts
+}
+
 // ChangeFile changes a file. If it is open in an editor, the change can be undone there.
 // Otherwise the old content is kept in the history. With a reason, that is always done. It has
 // to be called by the UI goroutine.

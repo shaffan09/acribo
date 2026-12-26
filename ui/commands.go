@@ -103,6 +103,10 @@ func (hv *HomeView) Run(id keymap.ID) {
 		hv.toggleBottomPanel(false)
 	case keymap.ToggleProblems:
 		hv.toggleBottomPanel(true)
+	case keymap.ShowWords:
+		if editor := hv.document(); editor != nil {
+			editor.ShowWords()
+		}
 	case keymap.OpenPackages:
 		hv.request(view.Intent{Target: pkgmgmt.PkgListViewID})
 	case keymap.OpenSettings:

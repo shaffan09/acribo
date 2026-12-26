@@ -125,9 +125,6 @@ type View struct {
 	resizing *resize
 	// actions are executed in the next update.
 	actions []func(gtx C)
-	// words is the number of words of wordsDoc.
-	words    int
-	wordsDoc *richdoc.Doc
 }
 
 type typing struct {
@@ -171,13 +168,8 @@ func (v *View) Focus() { v.focus = true }
 // Focused reports whether the view has the keyboard focus.
 func (v *View) Focused(gtx C) bool { return gtx.Focused(v) }
 
-// Words returns the number of words in the document.
-func (v *View) Words() int {
-	if v.wordsDoc != v.doc && v.doc != nil {
-		v.words, v.wordsDoc = v.doc.Words(), v.doc
-	}
-	return v.words
-}
+// Doc returns the displayed document, or nil before the first layout. It must not be changed.
+func (v *View) Doc() *richdoc.Doc { return v.doc }
 
 // Reveal scrolls to the caret.
 func (v *View) Reveal() { v.reveal = true }
