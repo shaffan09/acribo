@@ -46,6 +46,8 @@ type GeneralSettings struct {
 	TextSize float32 `key:"textSize" json:"textSize"`
 	TypeFace string  `key:"fontType" json:"fontType"`
 	Theme    string  `key:"theme" json:"theme"`
+	// Author is the name in the comments. It is written to the documents.
+	Author string `key:"author" json:"author"`
 
 	ExternalTypst    string `key:"externalTypst" json:"externalTypst"`       // typst executable path
 	ExternalTinymist string `key:"externalTinymist" json:"externalTinymist"` // tinymist executable path

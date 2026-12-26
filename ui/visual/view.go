@@ -59,6 +59,9 @@ type Host struct {
 	// Cite opens the dialog for citations, which replace the text between two offsets. An
 	// existing citation can be changed.
 	Cite func(start, end int, c *markup.Citation)
+	// AddNote asks for a comment to the selected text, and EditNote changes the one at an offset.
+	AddNote  func()
+	EditNote func(start int)
 	// Cited is called after a citation was inserted, and AddBibliography to insert the list of
 	// references.
 	Cited, AddBibliography func()

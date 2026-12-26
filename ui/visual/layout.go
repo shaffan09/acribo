@@ -255,6 +255,10 @@ func (s *shaper) atom(it richdoc.Item, ts textStyle) cell {
 			return cell{width: float32(size.X), ascent: float32(l.Baseline()), descent: float32(size.Y - l.Baseline()), formula: l}
 		}
 	}
+	if it.Kind == markup.Comment {
+		// Only a marker is displayed. It has a color if it is listed in the sidebar.
+		return cell{chip: true, cite: markup.IsNote(it.Text), width: ts.size * 1.15}
+	}
 	label, cite, missing := it.Text, false, false
 	if s.cite != nil {
 		if text, unknown, ok := s.cite(it.Text); ok {

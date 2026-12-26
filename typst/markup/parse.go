@@ -6,6 +6,7 @@
 package markup
 
 import (
+	"slices"
 	"strings"
 	"unicode"
 )
@@ -78,6 +79,8 @@ const (
 	Label
 	// Call is an expression with an unknown result.
 	Call
+	// Comment is a comment like /* text */ in one line. It has no result.
+	Comment
 )
 
 // Style is a set of styles.
@@ -174,23 +177,28 @@ func (p *parser) marker(pos int) (kind BlockKind, content int) {
 		for p.char(end) == '=' {
 			end++
 		}
-		if isSpaceOrEnd(p.char(end)) {
+		if p.endsMarker(end) {
 			return Heading, end
 		}
-	case c == '-' && isSpaceOrEnd(p.char(pos+1)):
+	case c == '-' && p.endsMarker(pos+1):
 		return Bullet, pos + 1
-	case c == '+' && isSpaceOrEnd(p.char(pos+1)):
+	case c == '+' && p.endsMarker(pos+1):
 		return Numbered, pos + 1
 	case c >= '0' && c <= '9':
 		end := pos
 		for p.char(end) >= '0' && p.char(end) <= '9' {
 			end++
 		}
-		if p.char(end) == '.' && isSpaceOrEnd(p.char(end+1)) {
+		if p.char(end) == '.' && p.endsMarker(end+1) {
 			return Numbered, end + 1
 		}
 	}
 	return Paragraph, pos
+}
+
+// endsMarker reports whether a marker can end here. A comment is like a space for Typst.
+func (p *parser) endsMarker(pos int) bool {
+	return isSpaceOrEnd(p.char(pos)) || p.at(pos, "//") || p.at(pos, "/*")
 }
 
 func (p *parser) block(start int) Block {
@@ -255,7 +263,7 @@ func (p *parser) special(start, pos int) (Block, bool) {
 	case c == '/' && isSpaceOrEnd(p.char(pos+1)):
 		return p.term(start), true
 	case c == '/':
-		if end = p.comment(pos); end == 0 {
+		if end = p.comment(pos); end == 0 || p.startsText(pos) {
 			return Block{}, false
 		}
 	case p.at(pos, "```"):
@@ -306,6 +314,26 @@ func (p *parser) special(start, pos int) (Block, bool) {
 		return p.source(start), true
 	}
 	return p.sourceUntil(start, end), true
+}
+
+// inlineComment returns the end of a comment which is closed in the same line, or 0.
+func (p *parser) inlineComment(pos int) int {
+	if end := p.comment(pos); end > 0 && p.at(pos, "/*") && end <= p.lineEnd(pos) {
+		return end
+	}
+	return 0
+}
+
+// startsText reports whether there is ordinary text after the comments at the start of a line.
+func (p *parser) startsText(pos int) bool {
+	for end := p.inlineComment(pos); end > 0; end = p.inlineComment(pos) {
+		pos = p.skipSpaces(end)
+	}
+	if p.isBlank(pos) || strings.ContainsRune("#$`/<", p.char(pos)) {
+		return false
+	}
+	kind, _ := p.marker(pos)
+	return kind == Paragraph
 }
 
 func (p *parser) sourceUntil(start, end int) Block {
@@ -440,6 +468,8 @@ func (in *inline) parse(pos int, style Style, url string, closing rune) (int, bo
 	for {
 		c := in.char(pos)
 		switch {
+		case c == '*' && in.char(pos+1) == '/':
+			return 0, false // Typst expects a comment before it.
 		case c == '[':
 			brackets++
 			span(Text, pos, pos+1, "")
@@ -529,7 +559,12 @@ func (in *inline) parse(pos int, style Style, url string, closing rune) (int, bo
 			span(InlineMath, pos, end, "")
 			pos = end
 		case c == '/' && in.comment(pos) != 0:
-			return 0, false // Text which is typed after it would be a part of it.
+			end := in.inlineComment(pos)
+			if end == 0 || !in.canHide(pos, end) {
+				return 0, false // Text which is typed after it would be a part of it.
+			}
+			span(Comment, pos, end, "")
+			pos = end
 		case c == '<' && isWord(in.char(pos+1)):
 			end := in.label(pos)
 			if end == 0 {
@@ -552,7 +587,7 @@ func (in *inline) parse(pos int, style Style, url string, closing rune) (int, bo
 			pos = end
 		case c == ']':
 			return 0, false // It is an error without an opening bracket.
-		case c == 'h' && !unicode.IsLetter(in.char(pos-1)) && (in.at(pos, "https://") || in.at(pos, "http://")):
+		case c == 'h' && in.isAddress(pos):
 			end := in.address(pos)
 			in.add(Span{Kind: Text, Start: pos, End: end, Style: style | Link, URL: string(in.src[pos:end])})
 			pos = end
@@ -561,6 +596,25 @@ func (in *inline) parse(pos int, style Style, url string, closing rune) (int, bo
 			pos++
 		}
 	}
+}
+
+// canHide reports whether the text around a comment has the same meaning without it.
+func (in *inline) canHide(pos, end int) bool {
+	spans := in.block.Spans
+	for len(spans) > 0 {
+		last := spans[len(spans)-1]
+		if last.Kind == Call && slices.Contains(in.src[last.Start:last.End], '\n') {
+			return false // It is a block with a comment after it.
+		}
+		if last.Kind != Comment && (last.Kind != Text || strings.TrimSpace(string(in.src[last.Start:last.End])) != "") {
+			return true
+		}
+		spans = spans[:len(spans)-1]
+	}
+	// A heading or a list can start after it.
+	next := in.skipSpaces(end)
+	kind, _ := in.marker(next)
+	return kind == Paragraph && !(in.char(next) == '/' && isSpaceOrEnd(in.char(next+1)))
 }
 
 func hexValue(r rune) rune {
@@ -608,31 +662,6 @@ func (in *inline) reference(pos int) int {
 	end := in.referenceName(pos)
 	if in.char(end) == '[' {
 		return in.group(end, nil)
-	}
-	return end
-}
-
-// address returns the end of a web address, without punctuation at its end.
-func (in *inline) address(pos int) int {
-	end := pos
-	depth := 0
-	for end < len(in.src) {
-		c := in.src[end]
-		if unicode.IsSpace(c) || strings.ContainsRune("\"<>\\`{}|^*$", c) {
-			break
-		}
-		if c == '(' || c == '[' {
-			depth++
-		} else if c == ')' || c == ']' {
-			if depth == 0 {
-				break
-			}
-			depth--
-		}
-		end++
-	}
-	for end > pos && strings.ContainsRune(".,:;?!'", in.src[end-1]) {
-		end--
 	}
 	return end
 }

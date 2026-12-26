@@ -160,6 +160,19 @@ func TestEdits(t *testing.T) {
 		{"insert a display formula", "a| b", insert("$ x $", true), "a\n\n$ x $|\n\nb"},
 		{"insert a display formula at the end", "a\n\n|", insert("$ x $", true), "a\n\n$ x $|"},
 
+		{"type before a comment", "a|/* n */ c", typed("b"), "ab|/* n */ c"},
+		{"type after a comment", "a/* n */| c", typed("b"), "a/* n */b| c"},
+		{"type a slash before a comment", "a|/* n */ c", typed("/"), `a\/|/* n */ c`},
+		{"delete the text before a comment", "«ab»/* n */ c", backspace, "|/* n */ c"},
+		{"delete the text around a comment", "x\n\n«ab»/* n */\n\ny", backspace, "x\n\n/* n */|\n\ny"},
+		{"no list after a comment", "«ab»/* n */- c", backspace, `|/* n */\- c`},
+		{"delete a comment", "a/* n */| c", backspace, "a| c"},
+		{"bold with a comment", "«a/* n */ b» c", style(markup.Bold, true, ""), "*a/* n */ b|* c"},
+		{"split at a comment", "a/* n */| c", enter, "a/* n */\n\n|c"},
+		{"split before a comment", "a|/* n */ c", enter, "a\n\n|/* n */ c"},
+		{"a heading with a comment", "a/* n */ c|", kind(richdoc.Heading, 1), "= a/* n */ c|"},
+		{"join with a comment", "a/* n */\n\n|b", backspace, "a/* n */|b"},
+
 		{"paste text", "a |b", paste("x *y*"), "a x #strong[y|]b"},
 		{"paste blocks", "a|b", paste("x\n\n- y\n- z\n"), "ax\n\n- y\n- z|b"},
 		{"paste invalid code", "a|", paste(" 5$ #!"), `a 5\$ \#!|`},
@@ -210,6 +223,7 @@ const sample = "#import \"a.typ\"\n\n= Title <t>\nSome *bold _text_* and $x^2$ w
 func FuzzEdits(f *testing.F) {
 	f.Add(sample, []byte{0, 10, 20, 1, 30, 30, 5, 60, 60, 7, 40, 80})
 	f.Add(elementSample, []byte{12, 0, 60, 17, 30, 30, 5, 60, 60, 20, 40, 80})
+	f.Add("a/* n */ *b/* - m */* c\n\n- /* n */d /* n */", []byte{2, 0, 5, 3, 4, 4, 0, 9, 9, 2, 60, 90, 5, 0, 200})
 	f.Add("a *b* c\n\n- d", []byte{1, 2, 5, 3, 4, 4, 4, 4, 4})
 	f.Fuzz(func(t *testing.T, src string, ops []byte) {
 		d := richdoc.New([]rune(src))

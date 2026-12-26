@@ -86,6 +86,14 @@ Acribo keeps older versions of the files you edit. *Show Version History* (`Ctrl
 - *Save Version* keeps the current text with a name, such as *Sent to my supervisor*. Versions with a name are never removed. Of the others, one for each hour is kept after a day, and one for each day after a week.
 - The versions are stored on this computer in the data folder of Acribo, and not in the project. They are no replacement for a backup.
 
+### Comments and to-dos
+
+Select some words, and use *Add Comment* (`Ctrl+Alt+M`, `Cmd+Option+M` on macOS). *Comments* in the sidebar (`Ctrl+Shift+K`, `Cmd+Shift+K` on macOS) lists the ones of the whole project, for example the remarks of your supervisor. Click one to go to its place, change it, or resolve it, which removes it from the document.
+
+- A comment is saved in the document like `/* @note(name, date): text */`. Typst ignores it, so it is never a part of the PDF. The visual editor shows a small marker, which can be double-clicked.
+- Comments which start with `TODO` or `FIXME` are listed too.
+- The name is empty, unless you set one in *Settings > General*.
+
 ### Changes and commits
 
 If the project is in a Git repository, *Changes* in the sidebar (`Ctrl+Shift+G`, `Cmd+Shift+G` on macOS) lists the files which were changed since the last commit. Click a file to see its differences. Select the files, describe what you changed, and press *Commit*. Open files are saved before.
@@ -113,6 +121,7 @@ Change both in *Settings > General*, with the menus of the panels, or with the c
 | File explorer | `Cmd+Shift+E` | `Ctrl+Shift+E` |
 | Outline | `Cmd+Shift+O` | `Ctrl+Shift+O` |
 | References | `Cmd+Shift+R` | `Ctrl+Shift+R` |
+| Comments | `Cmd+Shift+K` | `Ctrl+Shift+K` |
 | Changes | `Cmd+Shift+G` | `Ctrl+Shift+G` |
 | Show or hide the sidebar | `Cmd+B` | `Ctrl+B` |
 | AI assistant | `Cmd+L` | `Ctrl+L` |
@@ -122,6 +131,7 @@ Change both in *Settings > General*, with the menus of the panels, or with the c
 | Settings | `Cmd+,` | `Ctrl+,` |
 | Insert or edit a formula | `Cmd+Shift+M` | `Ctrl+Shift+M` |
 | Insert or edit a citation | `Cmd+Shift+C` | `Ctrl+Shift+C` |
+| Add a comment | `Cmd+Option+M` | `Ctrl+Alt+M` |
 | Switch between source and visual editor | `Cmd+Option+E` | `Ctrl+Alt+E` |
 | Bold, italic and underlined text in the visual editor | `Cmd+B`, `Cmd+I`, `Cmd+U` | `Ctrl+B`, `Ctrl+I`, `Ctrl+U` |
 

@@ -4914,6 +4914,61 @@
             "id": "The text is the same as in the last commit.",
             "message": "The text is the same as in the last commit.",
             "translation": "文本与上次提交相同。"
+        },
+        {
+            "id": "Comments",
+            "message": "Comments",
+            "translation": "批注"
+        },
+        {
+            "id": "Toggle Comments",
+            "message": "Toggle Comments",
+            "translation": "切换批注"
+        },
+        {
+            "id": "Add Comment",
+            "message": "Add Comment",
+            "translation": "添加批注"
+        },
+        {
+            "id": "Edit Comment",
+            "message": "Edit Comment",
+            "translation": "编辑批注"
+        },
+        {
+            "id": "Your comment",
+            "message": "Your comment",
+            "translation": "您的批注"
+        },
+        {
+            "id": "Select some words, and add a comment to them. Comments are saved in the document, but are not a part of the PDF. Texts like /* TODO: check this */ are listed here too.",
+            "message": "Select some words, and add a comment to them. Comments are saved in the document, but are not a part of the PDF. Texts like /* TODO: check this */ are listed here too.",
+            "translation": "选择一些文字并添加批注。批注保存在文档中，但不会出现在 PDF 中。类似 /* TODO: check this */ 的文本也会在此列出。"
+        },
+        {
+            "id": "Resolve (Removes the Comment)",
+            "message": "Resolve (Removes the Comment)",
+            "translation": "解决（删除批注）"
+        },
+        {
+            "id": "A comment can't be added here. Select some words of the text.",
+            "message": "A comment can't be added here. Select some words of the text.",
+            "translation": "无法在此处添加批注。请选择一些正文文字。"
+        },
+        {
+            "id": "Name in Comments",
+            "message": "Name in Comments",
+            "translation": "批注中的姓名"
+        },
+        {
+            "id": "Your name",
+            "message": "Your name",
+            "translation": "您的姓名"
+        },
+        {
+            "id": "It is written to the document with every comment you add, so that others can see who it is from. Leave it empty to add comments without a name.",
+            "message": "It is written to the document with every comment you add, so that others can see who it is from. Leave it empty to add comments without a name.",
+            "translation": "您添加的每条批注都会将其写入文档，以便他人知道批注来自谁。留空则添加不带姓名的批注。"
         }
     ]
 }

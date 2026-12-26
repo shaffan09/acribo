@@ -5,6 +5,7 @@ import (
 	"errors"
 	"math/rand/v2"
 	"os/exec"
+	"slices"
 	"strings"
 	"testing"
 
@@ -83,6 +84,9 @@ func describe(d *richdoc.Doc) string {
 		if i > 0 {
 			out.WriteString("¶")
 		}
+		if strings.HasPrefix(d.Source(i), "/*") && b.Kind == richdoc.Source {
+			continue
+		}
 		if b.Kind == richdoc.Source || b.Kind == richdoc.Math {
 			out.WriteString("(source)")
 			continue
@@ -91,6 +95,9 @@ func describe(d *richdoc.Doc) string {
 		names := map[markup.Style]string{markup.Bold: "strong", markup.Italic: "emph", markup.Code: "raw"}
 		items := d.Items(i)
 		for _, it := range append(items, richdoc.Item{}) {
+			if it.Kind == markup.Comment {
+				it.Text = "" // Typst ignores it.
+			}
 			if open != 0 && it.Style != open {
 				out.WriteString(")")
 				open = 0
@@ -103,6 +110,15 @@ func describe(d *richdoc.Doc) string {
 		}
 	}
 	return out.String()
+}
+
+// withNote inserts a comment, if it is possible.
+func withNote(d *richdoc.Doc, at int) *richdoc.Doc {
+	c, ok := markup.InsertNote(d.Src, at, at, markup.Note{Text: "= n"})
+	if !ok {
+		return d
+	}
+	return richdoc.New(c.Apply(d.Src))
 }
 
 var shorthands = strings.NewReplacer("–", "--", "—", "---", "…", "...", "−", "-", "’", "'", "‘", "'", "“", `"`, "”", `"`)
@@ -123,6 +139,9 @@ func TestTypedText(t *testing.T) {
 			style, url := d.StyleAt(at)
 			if random.IntN(5) == 0 {
 				style = []markup.Style{0, markup.Bold, markup.Italic, markup.Code}[random.IntN(4)]
+			}
+			if random.IntN(12) == 0 {
+				d = withNote(d, at)
 			}
 			if edit, ok := d.Type(at, at, char, style, url); ok {
 				d, at = edit.Doc, edit.Caret
@@ -162,10 +181,16 @@ func outline(d *richdoc.Doc) string {
 		case richdoc.Bullet, richdoc.Numbered:
 			out.WriteString("(item:")
 		case richdoc.Source, richdoc.Math:
+			if strings.HasPrefix(d.Source(i), "/*") {
+				continue
+			}
 			out.WriteString("(" + d.Source(i))
 		}
 		bold := false
 		for _, it := range d.Items(i) {
+			if it.Kind == markup.Comment {
+				continue
+			}
 			if isBold := it.Style&markup.Bold != 0; isBold != bold {
 				bold = isBold
 				if bold {
@@ -190,7 +215,9 @@ func TestBlockStructure(t *testing.T) {
 			start, end := pos(), pos()
 			var edit richdoc.Edit
 			var ok bool
-			switch random.IntN(9) {
+			switch random.IntN(10) {
+			case 9:
+				d = withNote(d, start)
 			case 0, 1:
 				edit, ok = d.Enter(start)
 			case 2:
@@ -212,6 +239,11 @@ func TestBlockStructure(t *testing.T) {
 				d = edit.Doc
 			}
 		}
+		if slices.ContainsFunc(d.Blocks, func(b richdoc.Block) bool {
+			return b.Kind == richdoc.Source && strings.TrimSpace(strings.ReplaceAll(string(d.Src[b.Start:b.End]), "/* @note: = n */", "")) != ""
+		}) {
+			continue // The source code of a comment was edited.
+		}
 		docs = append(docs, d)
 		sources = append(sources, string(d.Src))
 	}
@@ -219,7 +251,8 @@ func TestBlockStructure(t *testing.T) {
 	failed := 0
 	ignored := strings.NewReplacer(")", "", " ", "", "¶", "", "\n", "")
 	for i, got := range compileAll(t, sources) {
-		if want := ignored.Replace(outline(docs[i])); ignored.Replace(strings.ReplaceAll(shorthands.Replace(got), ")(strong:", "")) != want {
+		// Only a comment is bold in (strong:).
+		if want := ignored.Replace(outline(docs[i])); ignored.Replace(strings.ReplaceAll(strings.ReplaceAll(shorthands.Replace(got), "(strong:)", ""), ")(strong:", "")) != want {
 			if failed++; failed <= 12 {
 				t.Errorf("%q is displayed as\n     %q\nwant %q", sources[i], got, want)
 			}

@@ -66,7 +66,7 @@ func describe(doc *markup.Document) []string {
 					continue
 				case markup.InlineMath:
 					content = string(doc.Src[s.Start:s.End])
-				case markup.Reference, markup.Call, markup.Label, markup.InlineCode:
+				case markup.Reference, markup.Call, markup.Label, markup.InlineCode, markup.Comment:
 					content = "{" + content + "}"
 				}
 				for style, name := range []string{"B", "I", "U", "S", "L", "C"} {
@@ -119,6 +119,36 @@ func TestParse(t *testing.T) {
 		if g != w {
 			t.Errorf("block %d:\n got %q\nwant %q", i, g, w)
 		}
+	}
+}
+
+func TestComments(t *testing.T) {
+	for src, want := range map[string]string{
+		"a/* b */ c":              "par: a{} c",
+		"*a/* b */* c":            "par: B(a)B({}) c",
+		"/* a */ b":               "par: {} b",
+		"/* a */ /* b */ c /*d*/": "par: {} {} c {}",
+		"= a /* b */ <c>":         "head1: a {} {c}",
+		"- a /* /* b */ */":       "bullet1: a {}",
+		"a\n/* b */ c":            "par: a {} c",
+		"a /* b\nc */ d":          "src: a /* b\nc */ d",
+		"/* a */":                 "src: /* a */",
+		"/* a */ /* b */":         "src: /* a */ /* b */",
+		"/* a */= b":              "src: /* a */= b",
+		"- /* a */- b":            "src: - /* a */- b",
+		"/* a */ // b":            "src: /* a */ // b",
+		"/* a */#set text(red)":   "src: /* a */#set text(red)",
+		"a /* b":                  "src: a /* b",
+		"*a*/* b */":              "src: *a*/* b */",
+		"*a*/b":                   "src: *a*/b",
+		"-/* a */ b":              "bullet1: {} b",
+		"=/* a */":                "head1: {}",
+		"a // b":                  "src: a // b",
+	} {
+		if got := strings.Join(describe(markup.Parse([]rune(src))), "|"); got != want {
+			t.Errorf("%q:\n got %q\nwant %q", src, got, want)
+		}
+		checkLossless(t, src)
 	}
 }
 
@@ -193,6 +223,7 @@ func FuzzLossless(f *testing.F) {
 	for src := range elements {
 		f.Add(src)
 	}
+	f.Add("a /* b */ *c/* d */* /* e */= f")
 	f.Fuzz(func(t *testing.T, src string) {
 		checkLossless(t, src)
 		for _, e := range markup.Equations([]rune(src)) {

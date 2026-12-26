@@ -56,6 +56,8 @@ type scanner struct {
 	onCall func(call)
 	// onInclude is called for the paths of included files, if it is set.
 	onInclude func(path string)
+	// onComment is called for closed comments, if it is set.
+	onComment func(start, end int)
 }
 
 // call is a function call, or a reference like @name. Start includes the # or the @, and Open
@@ -280,6 +282,7 @@ func (s scanner) codeToken(i int, found func(Equation)) int {
 		return s.group(i, found)
 	case '/':
 		if end := s.comment(i); end != 0 {
+			s.reportComment(i, end)
 			return end
 		}
 	case 'i':
@@ -333,7 +336,12 @@ func (s scanner) markup(pos int, nested bool, found func(Equation)) int {
 			next, _ = s.code(i, found)
 		case '/':
 			if end := s.comment(i); end != 0 {
+				s.reportComment(i, end)
 				next = end
+			}
+		case 'h':
+			if s.isAddress(i) {
+				next = s.address(i) // It can contain the start of a comment.
 			}
 		case '@':
 			if s.onCall != nil && isWord(s.char(i+1)) {
@@ -367,6 +375,36 @@ func (s scanner) markup(pos int, nested bool, found func(Equation)) int {
 	return len(s.src)
 }
 
+// address returns the end of a web address, without punctuation at its end.
+func (s scanner) address(pos int) int {
+	end := pos
+	depth := 0
+	for end < len(s.src) {
+		c := s.src[end]
+		if unicode.IsSpace(c) || strings.ContainsRune("\"<>\\`{}|^*$", c) {
+			break
+		}
+		if c == '(' || c == '[' {
+			depth++
+		} else if c == ')' || c == ']' {
+			if depth == 0 {
+				break
+			}
+			depth--
+		}
+		end++
+	}
+	for end > pos && strings.ContainsRune(".,:;?!'", s.src[end-1]) {
+		end--
+	}
+	return end
+}
+
+// isAddress reports whether a web address starts here.
+func (s scanner) isAddress(pos int) bool {
+	return !unicode.IsLetter(s.char(pos-1)) && (s.at(pos, "https://") || s.at(pos, "http://"))
+}
+
 // open reports whether an element is not closed.
 func (s scanner) open() bool {
 	for i := 0; i < len(s.src); {
@@ -391,6 +429,12 @@ func (s scanner) open() bool {
 		i = next
 	}
 	return false
+}
+
+func (s scanner) reportComment(start, end int) {
+	if s.onComment != nil && end > 0 {
+		s.onComment(start, end)
+	}
 }
 
 // reportInclude is called with the offsets of a word in code.

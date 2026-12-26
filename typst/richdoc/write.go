@@ -147,6 +147,13 @@ func (w *writer) item(it Item) {
 		w.lineStart = w.Len()
 	case it.Style&markup.Code != 0:
 		w.WriteString(it.Text)
+	case it.Kind == markup.Comment:
+		w.WriteString(it.source)
+		// The text after it is still the first one.
+		w.afterFunction, w.afterReference = afterFunction, afterReference
+		if first {
+			w.lineStart = w.Len()
+		}
 	case !it.IsText():
 		w.WriteString(it.source)
 		w.afterFunction = strings.HasPrefix(it.source, "#")

@@ -40,6 +40,7 @@ type GeneralView struct {
 	langPref      widget.Enum
 	textSizeInput *form.FloatBinder
 	typeface      gvwidget.TextField
+	author        gvwidget.TextField
 	themeChoice   widget.Enum
 
 	externalTypstInput    gvwidget.TextField
@@ -134,6 +135,7 @@ func layoutChoices(gtx C, th *theme.Theme, enum *widget.Enum, choices ...choice)
 
 func (g *GeneralView) Layout(gtx C, th *theme.Theme) D {
 	g.typeface.SingleLine = true
+	g.author.SingleLine = true
 
 	if !g.isInitialized {
 		g.externalTypstInput.SetText(g.setting.ExternalTypst)
@@ -142,6 +144,7 @@ func (g *GeneralView) Layout(gtx C, th *theme.Theme) D {
 		g.textSizeInput = form.NewFloatBinder(float32(g.setting.TextSize), []float32{10, 18})
 		g.typeface.SetText(string(g.setting.TypeFace))
 		g.themeChoice.Value = string(g.setting.Theme)
+		g.author.SetText(g.setting.Author)
 
 		g.isInitialized = true
 	} else {
@@ -159,6 +162,11 @@ func (g *GeneralView) Layout(gtx C, th *theme.Theme) D {
 
 		if g.typeface.Changed() || g.typeface.Submitted() {
 			g.setting.TypeFace = g.typeface.Text()
+			doUpdate = true
+		}
+
+		if g.author.Changed() || g.author.Submitted() {
+			g.setting.Author = strings.TrimSpace(g.author.Text())
 			doUpdate = true
 		}
 
@@ -301,6 +309,15 @@ func (g *GeneralView) Layout(gtx C, th *theme.Theme) D {
 						choice{settings.PlaceRight, i18n.Translate("Right")},
 						choice{settings.PlaceTab, i18n.Translate("Tab")},
 					)
+				})
+		}),
+
+		layout.Rigid(func(gtx C) D {
+			return settingItem{}.Layout(gtx, th, i18n.Translate("Name in Comments"),
+				i18n.Translate("It is written to the document with every comment you add, so that others can see who it is from. Leave it empty to add comments without a name."),
+				func(gtx C) D {
+					g.author.Alignment = text.Start
+					return g.author.Layout(gtx, th, i18n.Translate("Your name"))
 				})
 		}),
 

@@ -350,5 +350,8 @@ var Heading []byte
 //go:embed lucide/quote.svg
 var Quote []byte
 
+//go:embed lucide/message-square-text.svg
+var MessageSquareText []byte
+
 //go:embed lucide/book-open.svg
 var BookOpen []byte

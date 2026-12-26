@@ -1,6 +1,7 @@
 package richdoc
 
 import (
+	"cmp"
 	"slices"
 	"strconv"
 	"strings"
@@ -215,6 +216,20 @@ func (c *change) normalize(index int) {
 		remove(len(items))
 	}
 	*p = p.with(items)
+	if p.kind != Paragraph || slices.ContainsFunc(items, func(it Item) bool { return it.Kind != markup.Comment && strings.TrimSpace(it.Text) != "" }) {
+		return
+	}
+	// Only comments are left. They are displayed as code.
+	var source strings.Builder
+	for _, it := range items {
+		source.WriteString(cmp.Or(it.source, it.Text))
+	}
+	p.kind, p.source, p.items = Source, strings.TrimSpace(source.String()), nil
+	for _, pos := range []*Pos{&c.caret, &c.anchor} {
+		if pos.Block == index {
+			pos.Index = len([]rune(p.source))
+		}
+	}
 }
 
 // padding returns line breaks which are needed around the changed blocks.

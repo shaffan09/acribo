@@ -114,6 +114,9 @@ func (v *View) contextItems() []widgets.MenuItem {
 	if b.Kind.IsText() && v.host.Cite != nil {
 		items = append(items, widgets.MenuItem{Label: i18n.Translate("Insert Citation"), Icon: citationIcon, Detail: key(keymap.InsertCitation), OnClick: v.insertCitation})
 	}
+	if b.Kind.IsText() && v.host.AddNote != nil {
+		items = append(items, widgets.MenuItem{Label: i18n.Translate("Add Comment"), Icon: noteIcon, Detail: key(keymap.AddComment), OnClick: v.host.AddNote})
+	}
 	if labeled := v.labelBlock(); labeled >= 0 {
 		items = append(items, widgets.MenuItem{Label: i18n.Translate("Label"), Detail: v.doc.Label(labeled), OnClick: v.editLabel})
 	}

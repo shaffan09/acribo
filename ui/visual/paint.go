@@ -250,6 +250,29 @@ func (v *View) paintHint(gtx C, th *theme.Theme, l *blockLayout, index int) {
 	paintGlyphs(gtx.Ops, th.Shaper, v.shaper.shape(f, size, hint), line.stops[0], line.y, misc.WithAlpha(th.Fg, 0x60))
 }
 
+// paintNote displays the marker of a comment, a small speech bubble.
+func paintNote(gtx C, th *theme.Theme, p piece, line *line) {
+	fill := misc.WithAlpha(th.Fg, 0x50)
+	if p.cite {
+		fill = color.NRGBA{R: 0xe8, G: 0xa3, B: 0x17, A: 0xff}
+	}
+	size := p.width * 0.72
+	x0, y1 := p.x+(p.width-size)/2, line.y-size*0.1
+	y0 := y1 - size*0.72
+	fillRect(gtx.Ops, x0, y0, x0+size, y1, size*0.2, fill)
+	var tail clip.Path
+	tail.Begin(gtx.Ops)
+	tail.MoveTo(f32.Pt(x0+size*0.2, y1-1))
+	tail.LineTo(f32.Pt(x0+size*0.55, y1-1))
+	tail.LineTo(f32.Pt(x0+size*0.2, y1+size*0.28))
+	tail.Close()
+	paint.FillShape(gtx.Ops, fill, clip.Outline{Path: tail.End()}.Op())
+	for i := range 3 {
+		x, y, r := x0+size*(0.26+0.24*float32(i)), (y0+y1)/2, max(size*0.06, 1)
+		fillRect(gtx.Ops, x-r, y-r, x+r, y+r, r, misc.WithAlpha(th.Bg, 0xff))
+	}
+}
+
 func (v *View) paintLine(gtx C, th *theme.Theme, l *blockLayout, line *line) {
 	thin := float32(max(1, gtx.Dp(unit.Dp(1))))
 	radius := float32(gtx.Dp(unit.Dp(4)))
@@ -260,6 +283,9 @@ func (v *View) paintLine(gtx C, th *theme.Theme, l *blockLayout, line *line) {
 			stack := op.Affine(f32.AffineId().Offset(f32.Pt(p.x, line.y-float32(p.formula.Baseline())))).Push(gtx.Ops)
 			p.formula.Paint(gtx.Ops, th.Shaper, formula.ThemeColors(th))
 			stack.Pop()
+			continue
+		case p.kind == markup.Comment:
+			paintNote(gtx, th, p, line)
 			continue
 		case p.chip:
 			fg = widgets.MutedColor(th)

@@ -46,6 +46,8 @@ type References struct {
 	Files []ReferenceFile
 	// Uses are the citations in the project by their key. They include references to labels.
 	Uses map[string][]Use
+	// Notes are the comments in the documents of the project.
+	Notes []NoteUse
 
 	labels map[string]bool
 	index  map[string][2]int
@@ -69,6 +71,14 @@ func (f *ReferenceFile) IsBibTeX() bool { return isBibTeX(f.Path) }
 type Use struct {
 	File       string
 	Start, End int
+}
+
+// NoteUse is a comment in a file.
+type NoteUse struct {
+	File string
+	markup.Note
+	// Source is the source code of the comment.
+	Source string
 }
 
 // Find returns the reference with a key and its file.
@@ -149,6 +159,7 @@ type typstFile struct {
 	hasBibliography bool
 	citations       []markup.Citation
 	labels          []string
+	notes           []NoteUse
 }
 
 type cachedFile struct {
@@ -389,6 +400,10 @@ func (r *ReferenceService) scan(request scanRequest) *References {
 		for _, citation := range c.typst.citations {
 			result.Uses[citation.Key] = append(result.Uses[citation.Key], Use{path, citation.Start, citation.End})
 		}
+		for _, note := range c.typst.notes {
+			note.File = path
+			result.Notes = append(result.Notes, note)
+		}
 		for _, label := range c.typst.labels {
 			result.labels[label] = true
 		}
@@ -449,6 +464,9 @@ func (r *ReferenceService) read(path string, texts map[string]string, parse func
 func parseTypst(src []rune) *typstFile {
 	f := &typstFile{citations: markup.Citations(src)}
 	f.bibliography, f.hasBibliography = markup.FindBibliography(src)
+	for _, n := range markup.Notes(src) {
+		f.notes = append(f.notes, NoteUse{Note: n, Source: string(src[n.Start:n.End])})
+	}
 	text := string(src)
 	for _, m := range labelPattern.FindAllStringSubmatchIndex(text, -1) {
 		// Uses like #cite(<name>) don't define it.
@@ -474,6 +492,18 @@ func parseBibliography(path string, src []rune) *ReferenceFile {
 func (r *ReferenceService) Change(path string, change func(src []rune) (markup.Change, bool)) error {
 	defer r.Refresh()
 	return r.srv.ChangeFile(path, history.Edited, change)
+}
+
+// ChangeNote replaces a comment, or removes it. It is searched again, as the document may have
+// been edited.
+func (r *ReferenceService) ChangeNote(note NoteUse, change func(src []rune, n markup.Note) markup.Change) error {
+	return r.Change(note.File, func(src []rune) (markup.Change, bool) {
+		n, ok := markup.FindNote(src, note.Source, note.Start)
+		if !ok {
+			return markup.Change{}, false
+		}
+		return change(src, n), true
+	})
 }
 
 // SetStyle changes the style of the citations.

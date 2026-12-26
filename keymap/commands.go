@@ -49,6 +49,7 @@ const (
 
 	ToggleReferences ID = "view.references"
 	ToggleChanges    ID = "view.changes"
+	ToggleComments   ID = "view.comments"
 
 	MoveExplorer   ID = "layout.explorer.switchSide"
 	AssistantLeft  ID = "layout.assistant.left"
@@ -70,6 +71,7 @@ const (
 	ToggleVisual  ID = "editor.toggleVisual"
 
 	InsertCitation ID = "editor.citation"
+	AddComment     ID = "editor.comment"
 	AddReference   ID = "references.add"
 
 	Bold   ID = "visual.bold"
@@ -136,6 +138,7 @@ var commands = []Command{
 	{ToggleExplorer, "View", "Toggle File Explorer", Global, []string{"mod+shift+e"}},
 	{ToggleOutline, "View", "Toggle Outline", Global, []string{"mod+shift+o"}},
 	{ToggleReferences, "View", "Toggle References", Global, []string{"mod+shift+r"}},
+	{ToggleComments, "View", "Toggle Comments", Global, []string{"mod+shift+k"}},
 	{ToggleChanges, "View", "Toggle Changes", Global, []string{"mod+shift+g"}},
 	{ToggleSidebar, "View", "Toggle Sidebar", Global, []string{"mod+b"}},
 	{ToggleAssistant, "View", "Toggle AI Assistant", Global, []string{"mod+l"}},
@@ -164,6 +167,7 @@ var commands = []Command{
 	{ToggleLock, "Editor", "Toggle Read-Only", Editor, nil},
 	{InsertFormula, "Editor", "Insert or Edit Formula", Editor, []string{"mod+shift+m"}},
 	{InsertCitation, "Editor", "Insert or Edit Citation", Global, []string{"mod+shift+c"}},
+	{AddComment, "Editor", "Add Comment", Global, []string{"mod+alt+m"}},
 	{AddReference, "Editor", "Add Reference", Global, nil},
 	{ToggleVisual, "Editor", "Switch between Source and Visual Editor", Global, []string{"mod+alt+e"}},
 

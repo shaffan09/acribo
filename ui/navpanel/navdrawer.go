@@ -5,6 +5,7 @@ import (
 	"acribo/keymap"
 	"acribo/service"
 	"acribo/ui/changes"
+	"acribo/ui/notes"
 	"acribo/ui/references"
 	"acribo/widgets"
 	"github.com/oligo/gioview/theme"
@@ -25,6 +26,7 @@ const (
 	OutlineSection
 	ReferencesSection
 	ChangesSection
+	NotesSection
 )
 
 type navSection interface {
@@ -39,6 +41,7 @@ type NavDrawer struct {
 	explorer   *FileTreeNav
 	references *references.Panel
 	changes    *changes.Panel
+	notes      *notes.Panel
 	sections   []navSection
 	current    Section
 }
@@ -55,11 +58,13 @@ func NewNavDrawer(vm view.ViewManager, srv *service.ServiceFacade, run RunComman
 	explorer := NewFileTreeNav(i18n.Translate("File Explorer"), srv, vm, run)
 	panel := references.NewPanel(srv, host)
 	changed := changes.NewPanel(srv, repository)
+	comments := notes.NewPanel(srv, notes.Host{Open: host.Open, Run: host.Run})
 	return &NavDrawer{
 		explorer:   explorer,
 		references: panel,
 		changes:    changed,
-		sections:   []navSection{ExplorerSection: explorer, OutlineSection: outline, ReferencesSection: panel, ChangesSection: changed},
+		notes:      comments,
+		sections:   []navSection{ExplorerSection: explorer, OutlineSection: outline, ReferencesSection: panel, ChangesSection: changed, NotesSection: comments},
 	}
 }
 
@@ -68,6 +73,8 @@ func (nv *NavDrawer) Explorer() *FileTreeNav { return nv.explorer }
 func (nv *NavDrawer) References() *references.Panel { return nv.references }
 
 func (nv *NavDrawer) Changes() *changes.Panel { return nv.changes }
+
+func (nv *NavDrawer) Notes() *notes.Panel { return nv.notes }
 
 func (nv *NavDrawer) Current() Section { return nv.current }
 

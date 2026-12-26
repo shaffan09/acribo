@@ -598,6 +598,10 @@ func (v *View) showChip(gtx C, th *theme.Theme, p f32.Point) bool {
 		return false
 	}
 	it := v.doc.Items(block)[piece.from]
+	if v.host.EditNote != nil && it.Kind == markup.Comment && markup.IsNote(it.Text) {
+		v.host.EditNote(it.Start)
+		return true
+	}
 	if note, ok := footnoteText(it.Text); ok {
 		v.editFootnote(it.Start, it.End, note)
 		return true

@@ -85,6 +85,12 @@ func (hv *HomeView) Run(id keymap.ID) {
 		hv.toggleSection(navpanel.ReferencesSection)
 	case keymap.ToggleChanges:
 		hv.toggleSection(navpanel.ChangesSection)
+	case keymap.ToggleComments:
+		hv.toggleSection(navpanel.NotesSection)
+	case keymap.AddComment:
+		if editor := hv.document(); editor != nil {
+			editor.AddNote()
+		}
 	case keymap.InsertCitation:
 		if editor := hv.document(); editor != nil {
 			editor.Cite()

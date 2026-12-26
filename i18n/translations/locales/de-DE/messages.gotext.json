@@ -4914,6 +4914,61 @@
             "id": "The text is the same as in the last commit.",
             "message": "The text is the same as in the last commit.",
             "translation": "Der Text ist derselbe wie im letzten Commit."
+        },
+        {
+            "id": "Comments",
+            "message": "Comments",
+            "translation": "Kommentare"
+        },
+        {
+            "id": "Toggle Comments",
+            "message": "Toggle Comments",
+            "translation": "Kommentare ein-/ausblenden"
+        },
+        {
+            "id": "Add Comment",
+            "message": "Add Comment",
+            "translation": "Kommentar hinzufügen"
+        },
+        {
+            "id": "Edit Comment",
+            "message": "Edit Comment",
+            "translation": "Kommentar bearbeiten"
+        },
+        {
+            "id": "Your comment",
+            "message": "Your comment",
+            "translation": "Ihr Kommentar"
+        },
+        {
+            "id": "Select some words, and add a comment to them. Comments are saved in the document, but are not a part of the PDF. Texts like /* TODO: check this */ are listed here too.",
+            "message": "Select some words, and add a comment to them. Comments are saved in the document, but are not a part of the PDF. Texts like /* TODO: check this */ are listed here too.",
+            "translation": "Wählen Sie einige Wörter aus und fügen Sie einen Kommentar hinzu. Kommentare werden im Dokument gespeichert, sind aber kein Teil der PDF-Datei. Texte wie /* TODO: check this */ werden hier ebenfalls aufgeführt."
+        },
+        {
+            "id": "Resolve (Removes the Comment)",
+            "message": "Resolve (Removes the Comment)",
+            "translation": "Erledigt (entfernt den Kommentar)"
+        },
+        {
+            "id": "A comment can't be added here. Select some words of the text.",
+            "message": "A comment can't be added here. Select some words of the text.",
+            "translation": "Hier kann kein Kommentar hinzugefügt werden. Wählen Sie einige Wörter des Textes aus."
+        },
+        {
+            "id": "Name in Comments",
+            "message": "Name in Comments",
+            "translation": "Name in Kommentaren"
+        },
+        {
+            "id": "Your name",
+            "message": "Your name",
+            "translation": "Ihr Name"
+        },
+        {
+            "id": "It is written to the document with every comment you add, so that others can see who it is from. Leave it empty to add comments without a name.",
+            "message": "It is written to the document with every comment you add, so that others can see who it is from. Leave it empty to add comments without a name.",
+            "translation": "Er wird mit jedem Kommentar, den Sie hinzufügen, in das Dokument geschrieben, damit andere sehen können, von wem er stammt. Lassen Sie das Feld leer, um Kommentare ohne Namen hinzuzufügen."
         }
     ]
 }

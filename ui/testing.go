@@ -9,6 +9,7 @@ import (
 
 	"acribo/service"
 	"acribo/ui/changes"
+	"acribo/ui/notes"
 	"acribo/ui/problems"
 	"acribo/ui/references"
 	"acribo/ui/search"
@@ -112,3 +113,5 @@ func (ui *UIForTest) PreviewVisible() bool {
 func (ui *UIForTest) References() *references.Panel { return ui.vm.sidebar.References() }
 
 func (ui *UIForTest) Changes() *changes.Panel { return ui.vm.sidebar.Changes() }
+
+func (ui *UIForTest) Notes() *notes.Panel { return ui.vm.sidebar.Notes() }

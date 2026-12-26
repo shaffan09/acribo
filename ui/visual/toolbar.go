@@ -52,6 +52,7 @@ var (
 	headingIcon    = icons.NewSvgIcon(icons.Heading)
 	quoteIcon      = icons.NewSvgIcon(icons.Quote)
 	citationIcon   = icons.NewSvgIcon(icons.BookOpen)
+	noteIcon       = icons.NewSvgIcon(icons.MessageSquareText)
 	caseIcon       = icons.NewSvgIcon(icons.CaseSensitive)
 	upIcon         = icons.NewSvgIcon(icons.ArrowUp)
 	nextIcon       = icons.NewSvgIcon(icons.ArrowDown)

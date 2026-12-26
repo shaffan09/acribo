@@ -98,7 +98,7 @@ func referenceLabel(source string) string {
 func (d *Doc) plainText(block int) string {
 	var out strings.Builder
 	for _, it := range d.Items(block) {
-		if it.Kind != markup.Label {
+		if it.Kind != markup.Label && it.Kind != markup.Comment {
 			out.WriteString(it.Text)
 		}
 	}
@@ -480,7 +480,7 @@ func (d *Doc) WordsIn(start, end int) int {
 				continue
 			}
 			switch s.Kind {
-			case markup.Marker:
+			case markup.Marker, markup.Comment:
 				continue
 			case markup.Text:
 			default:

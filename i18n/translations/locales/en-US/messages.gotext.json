@@ -6380,6 +6380,83 @@
             "translation": "The text is the same as in the last commit.",
             "translatorComment": "Copied from source.",
             "fuzzy": true
+        },
+        {
+            "id": "Comments",
+            "message": "Comments",
+            "translation": "Comments",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Toggle Comments",
+            "message": "Toggle Comments",
+            "translation": "Toggle Comments",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Add Comment",
+            "message": "Add Comment",
+            "translation": "Add Comment",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Edit Comment",
+            "message": "Edit Comment",
+            "translation": "Edit Comment",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Your comment",
+            "message": "Your comment",
+            "translation": "Your comment",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Select some words, and add a comment to them. Comments are saved in the document, but are not a part of the PDF. Texts like /* TODO: check this */ are listed here too.",
+            "message": "Select some words, and add a comment to them. Comments are saved in the document, but are not a part of the PDF. Texts like /* TODO: check this */ are listed here too.",
+            "translation": "Select some words, and add a comment to them. Comments are saved in the document, but are not a part of the PDF. Texts like /* TODO: check this */ are listed here too.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Resolve (Removes the Comment)",
+            "message": "Resolve (Removes the Comment)",
+            "translation": "Resolve (Removes the Comment)",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "A comment can't be added here. Select some words of the text.",
+            "message": "A comment can't be added here. Select some words of the text.",
+            "translation": "A comment can't be added here. Select some words of the text.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Name in Comments",
+            "message": "Name in Comments",
+            "translation": "Name in Comments",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Your name",
+            "message": "Your name",
+            "translation": "Your name",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "It is written to the document with every comment you add, so that others can see who it is from. Leave it empty to add comments without a name.",
+            "message": "It is written to the document with every comment you add, so that others can see who it is from. Leave it empty to add comments without a name.",
+            "translation": "It is written to the document with every comment you add, so that others can see who it is from. Leave it empty to add comments without a name.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
         }
     ]
 }

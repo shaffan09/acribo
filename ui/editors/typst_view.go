@@ -224,6 +224,8 @@ func (te *TypstEditor) setupEditor(path string) error {
 		References:  func() *service.References { return te.srv.References().Get() },
 		Cite:        te.cite,
 		Cited:       te.cited,
+		AddNote:     te.AddNote,
+		EditNote:    te.editNote,
 		// The list is added to the main document, unless it exists already.
 		AddBibliography: te.addBibliography,
 		LayoutStyles:    te.styles.Layout,
