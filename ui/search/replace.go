@@ -32,8 +32,6 @@ import (
 // ReplaceViewID identifies the view to replace text in the whole project.
 var ReplaceViewID = view.NewViewID("ReplaceView")
 
-var checkIcon = icons.NewSvgIcon(icons.Check)
-
 const (
 	replacePadding = unit.Dp(14)
 	replaceDelay   = 250 * time.Millisecond
@@ -432,7 +430,7 @@ func (v *ReplaceView) layoutRow(gtx C, th *theme.Theme, i int) D {
 	}
 	return inset.Layout(gtx, func(gtx C) D {
 		return layout.Flex{Alignment: layout.Middle, Gap: gtx.Dp(unit.Dp(4))}.Layout(gtx,
-			layout.Rigid(func(gtx C) D { return layoutCheck(gtx, th, &v.checks[i], on) }),
+			layout.Rigid(func(gtx C) D { return widgets.Check(gtx, th, &v.checks[i], on) }),
 			layout.Flexed(1, func(gtx C) D {
 				gtx.Constraints.Min.X = gtx.Constraints.Max.X
 				rowInset := layout.Inset{Top: unit.Dp(4), Bottom: unit.Dp(4), Left: unit.Dp(6), Right: unit.Dp(6)}
@@ -493,19 +491,4 @@ func (v *ReplaceView) layoutMatch(gtx C, th *theme.Theme, m projectMatch) D {
 	}
 	children = append(children, rigid(part(m.text[m.start+m.length:])))
 	return layout.Flex{Alignment: layout.Baseline}.Layout(gtx, children...)
-}
-
-func layoutCheck(gtx C, th *theme.Theme, btn *widget.Clickable, on bool) D {
-	return btn.Layout(gtx, func(gtx C) D {
-		return layout.UniformInset(unit.Dp(5)).Layout(gtx, func(gtx C) D {
-			size := image.Pt(gtx.Dp(unit.Dp(16)), gtx.Dp(unit.Dp(16)))
-			gtx.Constraints = layout.Exact(size)
-			if !on {
-				widgets.StrokeRounded(gtx, size, unit.Dp(4), unit.Dp(1), widgets.FaintColor(th))
-				return D{Size: size}
-			}
-			widgets.FillRounded(gtx, size, unit.Dp(4), th.ContrastBg)
-			return layout.Center.Layout(gtx, func(gtx C) D { return checkIcon.Layout(gtx, th.ContrastFg, unit.Sp(12)) })
-		})
-	})
 }

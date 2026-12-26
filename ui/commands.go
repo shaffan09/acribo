@@ -83,6 +83,8 @@ func (hv *HomeView) Run(id keymap.ID) {
 		hv.toggleSection(navpanel.OutlineSection)
 	case keymap.ToggleReferences:
 		hv.toggleSection(navpanel.ReferencesSection)
+	case keymap.ToggleChanges:
+		hv.toggleSection(navpanel.ChangesSection)
 	case keymap.InsertCitation:
 		if editor := hv.document(); editor != nil {
 			editor.Cite()
@@ -236,6 +238,8 @@ func (hv *HomeView) toggleSection(section navpanel.Section) {
 		hv.sidebar.Explorer().Focus()
 	} else if section == navpanel.ReferencesSection {
 		hv.sidebar.References().Focus()
+	} else if section == navpanel.ChangesSection {
+		hv.sidebar.Changes().Focus()
 	}
 }
 

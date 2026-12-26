@@ -589,6 +589,14 @@ func (me *TextEditor) setSaveErr(err error) {
 	me.saveErr.Store(&err)
 }
 
+// SavePending saves the changes which are not saved yet. It can be called by any goroutine.
+func (me *TextEditor) SavePending() error {
+	if me.autoSaver == nil {
+		return nil
+	}
+	return me.autoSaver.Save()
+}
+
 func (me *TextEditor) hasPendingChanges() bool {
 	return me.autoSaver != nil && me.autoSaver.HasPendingChanges()
 }

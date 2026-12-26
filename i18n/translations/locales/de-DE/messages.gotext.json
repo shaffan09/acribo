@@ -4771,6 +4771,149 @@
             "id": "Blank document",
             "message": "Blank document",
             "translation": "Leeres Dokument"
+        },
+        {
+            "id": "Changes",
+            "message": "Changes",
+            "translation": "Änderungen"
+        },
+        {
+            "id": "Toggle Changes",
+            "message": "Toggle Changes",
+            "translation": "Änderungen ein-/ausblenden"
+        },
+        {
+            "id": "Committed files: {Itoalenfiles}",
+            "message": "Committed files: {Itoalenfiles}",
+            "translation": "Übernommene Dateien: {Itoalenfiles}",
+            "placeholders": [
+                {
+                    "id": "Itoalenfiles",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(len(files))"
+                }
+            ]
+        },
+        {
+            "id": "Commit",
+            "message": "Commit",
+            "translation": "Commit erstellen"
+        },
+        {
+            "id": "Please wait…",
+            "message": "Please wait…",
+            "translation": "Bitte warten …"
+        },
+        {
+            "id": "Nothing was changed since the last commit.",
+            "message": "Nothing was changed since the last commit.",
+            "translation": "Seit dem letzten Commit wurde nichts geändert."
+        },
+        {
+            "id": "{Selected} of {Files} files",
+            "message": "{Selected} of {Files} files",
+            "translation": "{Selected} von {Files} Dateien",
+            "placeholders": [
+                {
+                    "id": "Selected",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(len(p.selected()))"
+                },
+                {
+                    "id": "Files",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "strconv.Itoa(len(p.files))"
+                }
+            ]
+        },
+        {
+            "id": "What did you change?",
+            "message": "What did you change?",
+            "translation": "Was haben Sie geändert?"
+        },
+        {
+            "id": "New",
+            "message": "New",
+            "translation": "Neu"
+        },
+        {
+            "id": "Deleted",
+            "message": "Deleted",
+            "translation": "Gelöscht"
+        },
+        {
+            "id": "Renamed",
+            "message": "Renamed",
+            "translation": "Umbenannt"
+        },
+        {
+            "id": "Conflict",
+            "message": "Conflict",
+            "translation": "Konflikt"
+        },
+        {
+            "id": "Changed",
+            "message": "Changed",
+            "translation": "Geändert"
+        },
+        {
+            "id": "Git keeps the steps of your work, and lets you share them with others. Create a repository for this project to commit its files.",
+            "message": "Git keeps the steps of your work, and lets you share them with others. Create a repository for this project to commit its files.",
+            "translation": "Git bewahrt die Schritte Ihrer Arbeit auf und lässt Sie diese mit anderen teilen. Erstellen Sie ein Repository für dieses Projekt, um seine Dateien zu übernehmen."
+        },
+        {
+            "id": "Open a project to see its changes.",
+            "message": "Open a project to see its changes.",
+            "translation": "Öffnen Sie ein Projekt, um seine Änderungen zu sehen."
+        },
+        {
+            "id": "Git is not installed. Get it from git-scm.com, and start Acribo again.",
+            "message": "Git is not installed. Get it from git-scm.com, and start Acribo again.",
+            "translation": "Git ist nicht installiert. Laden Sie es von git-scm.com herunter und starten Sie Acribo neu."
+        },
+        {
+            "id": "Create Repository",
+            "message": "Create Repository",
+            "translation": "Repository erstellen"
+        },
+        {
+            "id": "Changes: {File}",
+            "message": "Changes: {File}",
+            "translation": "Änderungen: {File}",
+            "placeholders": [
+                {
+                    "id": "File",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "path.Base(v.file)"
+                }
+            ]
+        },
+        {
+            "id": "Open File",
+            "message": "Open File",
+            "translation": "Datei öffnen"
+        },
+        {
+            "id": "The changes of this file can't be displayed.",
+            "message": "The changes of this file can't be displayed.",
+            "translation": "Die Änderungen dieser Datei können nicht angezeigt werden."
+        },
+        {
+            "id": "The text is the same as in the last commit.",
+            "message": "The text is the same as in the last commit.",
+            "translation": "Der Text ist derselbe wie im letzten Commit."
         }
     ]
 }

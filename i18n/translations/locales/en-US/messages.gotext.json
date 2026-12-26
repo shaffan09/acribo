@@ -6195,6 +6195,191 @@
             "translation": "Blank document",
             "translatorComment": "Copied from source.",
             "fuzzy": true
+        },
+        {
+            "id": "Changes",
+            "message": "Changes",
+            "translation": "Changes",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Toggle Changes",
+            "message": "Toggle Changes",
+            "translation": "Toggle Changes",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Committed files: {Itoalenfiles}",
+            "message": "Committed files: {Itoalenfiles}",
+            "translation": "Committed files: {Itoalenfiles}",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "Itoalenfiles",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(len(files))"
+                }
+            ]
+        },
+        {
+            "id": "Commit",
+            "message": "Commit",
+            "translation": "Commit",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Please wait…",
+            "message": "Please wait…",
+            "translation": "Please wait…",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Nothing was changed since the last commit.",
+            "message": "Nothing was changed since the last commit.",
+            "translation": "Nothing was changed since the last commit.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "{Selected} of {Files} files",
+            "message": "{Selected} of {Files} files",
+            "translation": "{Selected} of {Files} files",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "Selected",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(len(p.selected()))"
+                },
+                {
+                    "id": "Files",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "strconv.Itoa(len(p.files))"
+                }
+            ]
+        },
+        {
+            "id": "What did you change?",
+            "message": "What did you change?",
+            "translation": "What did you change?",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "New",
+            "message": "New",
+            "translation": "New",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Deleted",
+            "message": "Deleted",
+            "translation": "Deleted",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Renamed",
+            "message": "Renamed",
+            "translation": "Renamed",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Conflict",
+            "message": "Conflict",
+            "translation": "Conflict",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Changed",
+            "message": "Changed",
+            "translation": "Changed",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Git keeps the steps of your work, and lets you share them with others. Create a repository for this project to commit its files.",
+            "message": "Git keeps the steps of your work, and lets you share them with others. Create a repository for this project to commit its files.",
+            "translation": "Git keeps the steps of your work, and lets you share them with others. Create a repository for this project to commit its files.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Open a project to see its changes.",
+            "message": "Open a project to see its changes.",
+            "translation": "Open a project to see its changes.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Git is not installed. Get it from git-scm.com, and start Acribo again.",
+            "message": "Git is not installed. Get it from git-scm.com, and start Acribo again.",
+            "translation": "Git is not installed. Get it from git-scm.com, and start Acribo again.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Create Repository",
+            "message": "Create Repository",
+            "translation": "Create Repository",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "Changes: {File}",
+            "message": "Changes: {File}",
+            "translation": "Changes: {File}",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true,
+            "placeholders": [
+                {
+                    "id": "File",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "path.Base(v.file)"
+                }
+            ]
+        },
+        {
+            "id": "Open File",
+            "message": "Open File",
+            "translation": "Open File",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The changes of this file can't be displayed.",
+            "message": "The changes of this file can't be displayed.",
+            "translation": "The changes of this file can't be displayed.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The text is the same as in the last commit.",
+            "message": "The text is the same as in the last commit.",
+            "translation": "The text is the same as in the last commit.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
         }
     ]
 }

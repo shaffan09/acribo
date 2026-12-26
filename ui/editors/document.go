@@ -38,6 +38,14 @@ func (d *document) Revision() int { return d.srcEditor.Revision() }
 func (d *document) IsReady() bool { return d.srcEditor != nil && d.srcEditor.IsReady() }
 func (d *document) CanEdit() bool { return d.srcEditor.CanEdit() }
 
+// Save writes the changes which are not saved yet.
+func (d *document) Save() error {
+	if d.srcEditor == nil {
+		return nil
+	}
+	return d.srcEditor.SavePending()
+}
+
 // ApplyChange changes the text. The caret stays at the same text.
 func (d *document) ApplyChange(c markup.Change) bool {
 	caret, _ := d.srcEditor.Selection()

@@ -28,6 +28,7 @@ func CommandTexts() []string {
 		i18n.Translate("Toggle File Explorer"),
 		i18n.Translate("Toggle Outline"),
 		i18n.Translate("Toggle References"),
+		i18n.Translate("Toggle Changes"),
 		i18n.Translate("Toggle Sidebar"),
 		i18n.Translate("Toggle AI Assistant"),
 		i18n.Translate("Toggle Preview"),

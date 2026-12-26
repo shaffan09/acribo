@@ -48,6 +48,7 @@ const (
 	OpenShortcuts   ID = "view.shortcuts"
 
 	ToggleReferences ID = "view.references"
+	ToggleChanges    ID = "view.changes"
 
 	MoveExplorer   ID = "layout.explorer.switchSide"
 	AssistantLeft  ID = "layout.assistant.left"
@@ -135,6 +136,7 @@ var commands = []Command{
 	{ToggleExplorer, "View", "Toggle File Explorer", Global, []string{"mod+shift+e"}},
 	{ToggleOutline, "View", "Toggle Outline", Global, []string{"mod+shift+o"}},
 	{ToggleReferences, "View", "Toggle References", Global, []string{"mod+shift+r"}},
+	{ToggleChanges, "View", "Toggle Changes", Global, []string{"mod+shift+g"}},
 	{ToggleSidebar, "View", "Toggle Sidebar", Global, []string{"mod+b"}},
 	{ToggleAssistant, "View", "Toggle AI Assistant", Global, []string{"mod+l"}},
 	{TogglePreview, "View", "Toggle Preview", Global, []string{"mod+shift+v"}},

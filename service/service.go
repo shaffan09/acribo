@@ -105,6 +105,11 @@ func newService(app *Application) *ServiceFacade {
 	})
 
 	s.workspaceSrv = newWorkspaceService(app.store, eventbus)
+	eventbus.Subscribe(s, "service.onRepositoryUpdated", bus.TopicRepositoryUpdated, func(topic string, data interface{}) {
+		if s.vm != nil {
+			s.RefreshWindow()
+		}
+	})
 	s.referenceSrv = newReferenceService(s)
 
 	// init executable lookup path.

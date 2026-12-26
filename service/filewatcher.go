@@ -16,6 +16,8 @@ type WorkspaceFileWatcher struct {
 	mu           sync.Mutex
 	watchedFiles map[string]int
 	watchedDirs  map[string]int
+	// gitDir is the folder with the data of the repository.
+	gitDir string
 }
 
 func NewWorkspaceFileWatcher(eventbus *bus.EventBus) *WorkspaceFileWatcher {
@@ -78,6 +80,12 @@ func (w *WorkspaceFileWatcher) UnwatchFile(path string) error {
 	return nil
 }
 
+func (w *WorkspaceFileWatcher) setGitDir(dir string) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	w.gitDir = dir
+}
+
 func (w *WorkspaceFileWatcher) Close() error {
 	return w.watcher.Close()
 }
@@ -108,6 +116,7 @@ func (w *WorkspaceFileWatcher) handleEvent(event fsnotify.Event) {
 
 	w.mu.Lock()
 	_, watched := w.watchedFiles[cleanPath]
+	gitDir := w.gitDir
 	w.mu.Unlock()
 
 	if !watched {
@@ -116,7 +125,7 @@ func (w *WorkspaceFileWatcher) handleEvent(event fsnotify.Event) {
 
 	// Emit git-specific events for .git repo state changes, skip the
 	// generic workspace.file.changed event for these internal files.
-	if filepath.Base(filepath.Dir(cleanPath)) == ".git" {
+	if gitDir != "" && filepath.Dir(cleanPath) == gitDir {
 		switch filepath.Base(cleanPath) {
 		case "HEAD":
 			w.eventbus.Emit(bus.TopicGitBranchChanged, nil)

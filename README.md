@@ -86,6 +86,14 @@ Acribo keeps older versions of the files you edit. *Show Version History* (`Ctrl
 - *Save Version* keeps the current text with a name, such as *Sent to my supervisor*. Versions with a name are never removed. Of the others, one for each hour is kept after a day, and one for each day after a week.
 - The versions are stored on this computer in the data folder of Acribo, and not in the project. They are no replacement for a backup.
 
+### Changes and commits
+
+If the project is in a Git repository, *Changes* in the sidebar (`Ctrl+Shift+G`, `Cmd+Shift+G` on macOS) lists the files which were changed since the last commit. Click a file to see its differences. Select the files, describe what you changed, and press *Commit*. Open files are saved before.
+
+- Only the selected files are committed, with all of their changes. Other files which you have staged stay staged.
+- *Create Repository* starts with Git in a project which has no repository yet.
+- Git has to be installed. Its settings are not changed, and nothing is uploaded: push, pull and merge with your usual tool.
+
 ### Layout and keyboard shortcuts
 
 The file explorer can be moved to the left or right side of the window. The AI assistant can be docked at either side, or opened in a tab.
@@ -105,6 +113,7 @@ Change both in *Settings > General*, with the menus of the panels, or with the c
 | File explorer | `Cmd+Shift+E` | `Ctrl+Shift+E` |
 | Outline | `Cmd+Shift+O` | `Ctrl+Shift+O` |
 | References | `Cmd+Shift+R` | `Ctrl+Shift+R` |
+| Changes | `Cmd+Shift+G` | `Ctrl+Shift+G` |
 | Show or hide the sidebar | `Cmd+B` | `Ctrl+B` |
 | AI assistant | `Cmd+L` | `Ctrl+L` |
 | Preview | `Cmd+Shift+V` | `Ctrl+Shift+V` |

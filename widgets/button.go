@@ -238,3 +238,19 @@ func Choice(gtx C, th *theme.Theme, btn *widget.Clickable, text string, active b
 func FillBackground(gtx C, fill color.NRGBA) {
 	paint.FillShape(gtx.Ops, fill, clip.Rect{Max: gtx.Constraints.Max}.Op())
 }
+
+// Check is a checkbox without a text.
+func Check(gtx C, th *theme.Theme, btn *widget.Clickable, on bool) D {
+	return btn.Layout(gtx, func(gtx C) D {
+		return layout.UniformInset(unit.Dp(5)).Layout(gtx, func(gtx C) D {
+			size := image.Pt(gtx.Dp(unit.Dp(16)), gtx.Dp(unit.Dp(16)))
+			gtx.Constraints = layout.Exact(size)
+			if !on {
+				StrokeRounded(gtx, size, unit.Dp(4), unit.Dp(1), FaintColor(th))
+				return D{Size: size}
+			}
+			FillRounded(gtx, size, unit.Dp(4), th.ContrastBg)
+			return layout.Center.Layout(gtx, func(gtx C) D { return checkIcon.Layout(gtx, th.ContrastFg, unit.Sp(12)) })
+		})
+	})
+}

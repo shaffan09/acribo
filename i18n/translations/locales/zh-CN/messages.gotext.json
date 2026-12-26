@@ -4771,6 +4771,149 @@
             "id": "Blank document",
             "message": "Blank document",
             "translation": "空白文档"
+        },
+        {
+            "id": "Changes",
+            "message": "Changes",
+            "translation": "更改"
+        },
+        {
+            "id": "Toggle Changes",
+            "message": "Toggle Changes",
+            "translation": "切换更改"
+        },
+        {
+            "id": "Committed files: {Itoalenfiles}",
+            "message": "Committed files: {Itoalenfiles}",
+            "translation": "已提交的文件：{Itoalenfiles}",
+            "placeholders": [
+                {
+                    "id": "Itoalenfiles",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(len(files))"
+                }
+            ]
+        },
+        {
+            "id": "Commit",
+            "message": "Commit",
+            "translation": "提交"
+        },
+        {
+            "id": "Please wait…",
+            "message": "Please wait…",
+            "translation": "请稍候…"
+        },
+        {
+            "id": "Nothing was changed since the last commit.",
+            "message": "Nothing was changed since the last commit.",
+            "translation": "自上次提交以来没有更改。"
+        },
+        {
+            "id": "{Selected} of {Files} files",
+            "message": "{Selected} of {Files} files",
+            "translation": "{Selected} / {Files} 个文件",
+            "placeholders": [
+                {
+                    "id": "Selected",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "strconv.Itoa(len(p.selected()))"
+                },
+                {
+                    "id": "Files",
+                    "string": "%[2]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 2,
+                    "expr": "strconv.Itoa(len(p.files))"
+                }
+            ]
+        },
+        {
+            "id": "What did you change?",
+            "message": "What did you change?",
+            "translation": "您更改了什么？"
+        },
+        {
+            "id": "New",
+            "message": "New",
+            "translation": "新增"
+        },
+        {
+            "id": "Deleted",
+            "message": "Deleted",
+            "translation": "已删除"
+        },
+        {
+            "id": "Renamed",
+            "message": "Renamed",
+            "translation": "已重命名"
+        },
+        {
+            "id": "Conflict",
+            "message": "Conflict",
+            "translation": "冲突"
+        },
+        {
+            "id": "Changed",
+            "message": "Changed",
+            "translation": "已更改"
+        },
+        {
+            "id": "Git keeps the steps of your work, and lets you share them with others. Create a repository for this project to commit its files.",
+            "message": "Git keeps the steps of your work, and lets you share them with others. Create a repository for this project to commit its files.",
+            "translation": "Git 会保留您工作的每个步骤，并可与他人共享。为此项目创建仓库即可提交其文件。"
+        },
+        {
+            "id": "Open a project to see its changes.",
+            "message": "Open a project to see its changes.",
+            "translation": "打开项目以查看其更改。"
+        },
+        {
+            "id": "Git is not installed. Get it from git-scm.com, and start Acribo again.",
+            "message": "Git is not installed. Get it from git-scm.com, and start Acribo again.",
+            "translation": "未安装 Git。请从 git-scm.com 获取，然后重新启动 Acribo。"
+        },
+        {
+            "id": "Create Repository",
+            "message": "Create Repository",
+            "translation": "创建仓库"
+        },
+        {
+            "id": "Changes: {File}",
+            "message": "Changes: {File}",
+            "translation": "更改：{File}",
+            "placeholders": [
+                {
+                    "id": "File",
+                    "string": "%[1]s",
+                    "type": "string",
+                    "underlyingType": "string",
+                    "argNum": 1,
+                    "expr": "path.Base(v.file)"
+                }
+            ]
+        },
+        {
+            "id": "Open File",
+            "message": "Open File",
+            "translation": "打开文件"
+        },
+        {
+            "id": "The changes of this file can't be displayed.",
+            "message": "The changes of this file can't be displayed.",
+            "translation": "无法显示此文件的更改。"
+        },
+        {
+            "id": "The text is the same as in the last commit.",
+            "message": "The text is the same as in the last commit.",
+            "translation": "文本与上次提交相同。"
         }
     ]
 }

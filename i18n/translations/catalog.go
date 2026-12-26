@@ -45,781 +45,802 @@ var messageKeyToIndex = map[string]int{
 	"%d h ago":                             109,
 	"%d min ago":                           108,
 	"%d of %d":                             62,
-	"%d pages":                             259,
-	"%d rows, %d columns":                  746,
-	"%d words":                             265,
+	"%d pages":                             279,
+	"%d rows, %d columns":                  767,
+	"%d words":                             285,
 	"%d writing issues":                    47,
-	"%s / %s words":                        264,
-	"%s already has a list of references.": 257,
-	"%s can't be displayed":                734,
+	"%s / %s words":                        284,
+	"%s already has a list of references.": 277,
+	"%s can't be displayed":                755,
 	"%s is installed.":                     88,
 	"%s is read-only.":                     77,
-	"%s of %s words":                       263,
-	"%s was not changed: %s":               557,
-	"'%s' into '%s'":                       169,
-	"+ Column":                             281,
-	"+ Row":                                280,
-	"1 page":                               258,
+	"%s of %s files":                       129,
+	"%s of %s words":                       283,
+	"%s was not changed: %s":               578,
+	"'%s' into '%s'":                       190,
+	"+ Column":                             301,
+	"+ Row":                                300,
+	"1 page":                               278,
 	"1 writing issue":                      46,
-	"A blank document has only an empty file.": 204,
-	"A citation can't be inserted here.":       256,
-	"A line starting with = is a heading, *stars* make text bold and $dollar signs$ enclose formulas. Suggestions appear while you type, and your changes are saved automatically.": 691,
-	"A project is a folder with your documents, images and bibliographies. Its files are listed here. The bar at the side switches to the outline of the document.":                 689,
-	"A unique name for references, for example fig:results": 726,
+	"A blank document has only an empty file.": 224,
+	"A citation can't be inserted here.":       276,
+	"A line starting with = is a heading, *stars* make text bold and $dollar signs$ enclose formulas. Suggestions appear while you type, and your changes are saved automatically.": 712,
+	"A project is a folder with your documents, images and bibliographies. Its files are listed here. The bar at the side switches to the outline of the document.":                 710,
+	"A unique name for references, for example fig:results": 747,
 	"AI Assistant":          84,
-	"AI Assistant Position": 640,
-	"API Key:":              680,
-	"About":                 684,
+	"AI Assistant Position": 661,
+	"API Key:":              701,
+	"About":                 705,
 	"About TPIX":            99,
-	"Absolute Value":        294,
-	"Abstract":              467,
-	"Accessed On":           465,
+	"Absolute Value":        314,
+	"Abstract":              487,
+	"Accessed On":           485,
 	"Acribo":                100,
-	"Acribo uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.": 594,
-	"Acribo works with these programs. Missing ones are downloaded from GitHub into the data folder of Acribo, nothing else on your computer is changed.":      229,
-	"Add":                                   407,
-	"Add %d References":                     408,
-	"Add Field":                             432,
-	"Add Reference":                         245,
-	"Add Shortcut":                          622,
+	"Acribo uses Harper to check English spelling and grammar in Typst, Markdown and text files. It runs on your computer, your documents are never uploaded.": 615,
+	"Acribo works with these programs. Missing ones are downloaded from GitHub into the data folder of Acribo, nothing else on your computer is changed.":      249,
+	"Add":                                   427,
+	"Add %d References":                     428,
+	"Add Field":                             452,
+	"Add Reference":                         265,
+	"Add Shortcut":                          643,
 	"Add to file dictionary":                40,
 	"Add to project dictionary":             39,
 	"Add to user dictionary":                38,
-	"Agent":                                 558,
-	"Agent Name":                            584,
-	"Agent Registry":                        560,
+	"Agent":                                 579,
+	"Agent Name":                            605,
+	"Agent Registry":                        581,
 	"Agent Settings":                        117,
-	"Align Column Left":                     769,
-	"Align Column Right":                    771,
-	"All":                                   199,
+	"Align Column Left":                     790,
+	"Align Column Right":                    792,
+	"All":                                   126,
 	"Allow Always":                          24,
 	"Allow Once":                            23,
-	"Already in the bibliography":           406,
-	"Already used by: %s":                   626,
-	"An entry can't be read":                472,
+	"Already in the bibliography":           426,
+	"Already used by: %s":                   647,
+	"An entry can't be read":                492,
 	"Another reference has this key.":       76,
-	"Apply":                                 213,
-	"Are you sure you want to delete '%s'?": 164,
-	"Are you sure you want to move":         168,
-	"Are you sure you want to open file '%s'?": 216,
+	"Apply":                                 233,
+	"Are you sure you want to delete '%s'?": 185,
+	"Are you sure you want to move":         189,
+	"Are you sure you want to open file '%s'?": 236,
 	"Args":                             8,
-	"Arrows":                           317,
+	"Arrows":                           337,
 	"Ask anything about your document": 21,
 	"Ask the AI assistant":             91,
-	"Author Only":                      417,
-	"Authors":                          444,
-	"Authors:":                         569,
-	"Auto Save Interval":               650,
-	"Back":                             707,
-	"Back to the List":                 253,
-	"Bar":                              306,
-	"Before a version was restored":    336,
-	"Before text was removed":          334,
-	"Before text was replaced in the project": 337,
-	"Bibliography File Name":                  127,
-	"Big Operators":                           319,
-	"Binomial":                                303,
-	"Blackboard Bold":                         310,
-	"Blank document":                          205,
-	"Bold":                                    312,
-	"Book":                                    193,
-	"Brace Above":                             309,
-	"Brace Below":                             308,
-	"Braces":                                  293,
-	"Brackets":                                292,
+	"Author Only":                      437,
+	"Authors":                          464,
+	"Authors:":                         590,
+	"Auto Save Interval":               671,
+	"Back":                             728,
+	"Back to the List":                 273,
+	"Bar":                              326,
+	"Before a version was restored":    356,
+	"Before text was removed":          354,
+	"Before text was replaced in the project": 357,
+	"Bibliography File Name":                  148,
+	"Big Operators":                           339,
+	"Binomial":                                323,
+	"Blackboard Bold":                         330,
+	"Blank document":                          225,
+	"Bold":                                    332,
+	"Book":                                    214,
+	"Brace Above":                             329,
+	"Brace Below":                             328,
+	"Braces":                                  313,
+	"Brackets":                                312,
 	"Browse packages and templates":           96,
-	"Browsing thousands of packages and templates on TPIX server, including public namespaces, and private namespaces of your teams.": 379,
-	"Build":            222,
-	"Build And Export": 171,
-	"Bullet List":      759,
-	"Bundle":           220,
-	"Bundle the project files to a valid Typst package/template.":                                                                                  221,
-	"By default a tagged PDF is generated to provide base accessibility. In some cases this may be not desired. You can check this to disable it.": 188,
-	"CV":                       195,
-	"Cached":                   373,
-	"Calligraphic":             311,
-	"Cancel":                   166,
-	"Caption":                  756,
-	"Cases":                    302,
-	"Category":                 375,
-	"Center Column":            770,
-	"Change File Indentation":  206,
-	"Change tab display size.": 210,
-	"Change the theme, the fonts and all keyboard shortcuts in the settings.": 704,
-	"Changed by another program": 335,
-	"Changes in this version":    340,
-	"Changes since then":         339,
-	"Chapter":                    456,
-	"Chapter in a Collection":    435,
-	"Checks English spelling and grammar. Your documents are never uploaded.": 241,
-	"Choose a BibTeX file with the extension .bib.":                           398,
-	"Choose a CSL File…":                                       487,
-	"Choose a file with the extension .csl.":                   490,
-	"Choose from the list…":                                    160,
-	"Choose the indentation style for the current file.":       208,
-	"Choose your favorite color theme for the user interface.": 635,
-	"Citation":                           742,
-	"Citation Style":                     485,
-	"Citations: %d":                      252,
-	"Cite at the Caret":                  477,
-	"Cited":                              475,
-	"Cited, but not in the bibliography": 473,
-	"Clear":                              376,
+	"Browsing thousands of packages and templates on TPIX server, including public namespaces, and private namespaces of your teams.": 399,
+	"Build":            242,
+	"Build And Export": 192,
+	"Bullet List":      780,
+	"Bundle":           240,
+	"Bundle the project files to a valid Typst package/template.":                                                                                  241,
+	"By default a tagged PDF is generated to provide base accessibility. In some cases this may be not desired. You can check this to disable it.": 209,
+	"CV":                       216,
+	"Cached":                   393,
+	"Calligraphic":             331,
+	"Cancel":                   187,
+	"Caption":                  777,
+	"Cases":                    322,
+	"Category":                 395,
+	"Center Column":            791,
+	"Change File Indentation":  226,
+	"Change tab display size.": 230,
+	"Change the theme, the fonts and all keyboard shortcuts in the settings.": 725,
+	"Changed":                    135,
+	"Changed by another program": 355,
+	"Changes":                    123,
+	"Changes in this version":    360,
+	"Changes since then":         359,
+	"Changes: %s":                140,
+	"Chapter":                    476,
+	"Chapter in a Collection":    455,
+	"Checks English spelling and grammar. Your documents are never uploaded.": 261,
+	"Choose a BibTeX file with the extension .bib.":                           418,
+	"Choose a CSL File…":                                       507,
+	"Choose a file with the extension .csl.":                   510,
+	"Choose from the list…":                                    181,
+	"Choose the indentation style for the current file.":       228,
+	"Choose your favorite color theme for the user interface.": 656,
+	"Citation":                           763,
+	"Citation Style":                     505,
+	"Citations: %d":                      272,
+	"Cite at the Caret":                  497,
+	"Cited":                              495,
+	"Cited, but not in the bibliography": 493,
+	"Clear":                              396,
 	"Close":                              87,
-	"Close Project":                      349,
-	"Close Tab":                          498,
-	"Close Window":                       497,
-	"Closed":                             333,
-	"Code":                               765,
-	"Code Block":                         740,
-	"Collapse Folders":                   352,
-	"Collection: %s":                     142,
-	"Collections":                        129,
-	"Column":                             768,
-	"Command":                            586,
-	"Commands":                           544,
-	"Compile error":                      260,
-	"Components":                         643,
-	"Conference Paper":                   436,
-	"Conference Proceedings":             437,
-	"Configure agent for AI assitant. You can either manually configure your own agent, or select one from the Agent Registry below.": 559,
-	"Confirm":                 163,
+	"Close Project":                      369,
+	"Close Tab":                          518,
+	"Close Window":                       517,
+	"Closed":                             353,
+	"Code":                               786,
+	"Code Block":                         761,
+	"Collapse Folders":                   372,
+	"Collection: %s":                     163,
+	"Collections":                        150,
+	"Column":                             789,
+	"Command":                            607,
+	"Commands":                           565,
+	"Commit":                             125,
+	"Committed files: %s":                124,
+	"Compile error":                      280,
+	"Components":                         664,
+	"Conference Paper":                   456,
+	"Conference Proceedings":             457,
+	"Configure agent for AI assitant. You can either manually configure your own agent, or select one from the Agent Registry below.": 580,
+	"Confirm":                 184,
+	"Conflict":                134,
 	"Console":                 80,
-	"Continue":                235,
-	"Continue in Background":  236,
+	"Continue":                255,
+	"Continue in Background":  256,
 	"Conversations":           110,
-	"Convert the indentation": 211,
-	"Convert the indentation from spaces to tabs or from tabs to spaces, depending on what you choosed.": 212,
+	"Convert the indentation": 231,
+	"Convert the indentation from spaces to tabs or from tabs to spaces, depending on what you choosed.": 232,
 	"Copy": 50,
 	"Crafting Typst documents at the speed of thought.": 101,
-	"Create":             144,
-	"Create New Project": 143,
-	"Created Bundle: %s": 223,
-	"Creating managed bibliography error: %s":     125,
-	"Creating managed bibliography succeeded: %s": 126,
-	"Creating the project…":                       151,
+	"Create":             165,
+	"Create New Project": 164,
+	"Create Repository":  139,
+	"Created Bundle: %s": 243,
+	"Creating managed bibliography error: %s":     146,
+	"Creating managed bibliography succeeded: %s": 147,
+	"Creating the project…":                       172,
 	"Cut":                                         51,
-	"DOI, arXiv number, ISBN or BibTeX":           401,
-	"Date":                                        452,
-	"Debug Log":                                   614,
-	"Delete":                                      725,
-	"Delete Column":                               719,
-	"Delete File/Folder":                          162,
-	"Delete Reference":                            254,
-	"Delete Row":                                  718,
+	"DOI, arXiv number, ISBN or BibTeX":           421,
+	"Date":                                        472,
+	"Debug Log":                                   635,
+	"Delete":                                      746,
+	"Delete Column":                               740,
+	"Delete File/Folder":                          183,
+	"Delete Reference":                            274,
+	"Delete Row":                                  739,
+	"Deleted":                                     132,
 	"Description":                                 5,
-	"Disable PDF Tags":                            187,
-	"Divider":                                     761,
-	"Dock AI Assistant Left":                      517,
-	"Dock AI Assistant Right":                     518,
+	"Disable PDF Tags":                            208,
+	"Divider":                                     782,
+	"Dock AI Assistant Left":                      538,
+	"Dock AI Assistant Right":                     539,
 	"Dock Left":                                   114,
 	"Dock Right":                                  115,
-	"Doctoral Thesis":                             438,
-	"Dot Accent":                                  307,
-	"Download package failed: ":                   384,
-	"Download the archive for your platform, extract it, and ensure the binary is on your PATH.": 580,
-	"Downloaded package %s and %d transitive dependencies.":                                      386,
-	"Downloaded package %s. ":              385,
-	"Downloading... %s":                    605,
-	"Duplicate":                            722,
-	"Duplicate Block or Row":               537,
-	"Edit Citation":                        409,
-	"Edit Formula":                         273,
-	"Edit Reference":                       478,
-	"Edit Typst Code":                      724,
-	"Edited":                               338,
-	"Edition":                              457,
-	"Editor":                               524,
-	"Editors":                              445,
-	"Enable Grammar Check":                 595,
-	"Enable Partial Preview":               612,
-	"English Dialect":                      597,
-	"Enter a DOI, or fill in the form.":    399,
-	"Enter to save, or press a second key": 625,
-	"Entry File":                           174,
-	"Entry file pinned to %s":              362,
-	"Entry file unpinned, preview and export follow the focused document.": 361,
+	"Doctoral Thesis":                             458,
+	"Dot Accent":                                  327,
+	"Download package failed: ":                   404,
+	"Download the archive for your platform, extract it, and ensure the binary is on your PATH.": 601,
+	"Downloaded package %s and %d transitive dependencies.":                                      406,
+	"Downloaded package %s. ":              405,
+	"Downloading... %s":                    626,
+	"Duplicate":                            743,
+	"Duplicate Block or Row":               558,
+	"Edit Citation":                        429,
+	"Edit Formula":                         293,
+	"Edit Reference":                       498,
+	"Edit Typst Code":                      745,
+	"Edited":                               358,
+	"Edition":                              477,
+	"Editor":                               545,
+	"Editors":                              465,
+	"Enable Grammar Check":                 616,
+	"Enable Partial Preview":               633,
+	"English Dialect":                      618,
+	"Enter a DOI, or fill in the form.":    419,
+	"Enter to save, or press a second key": 646,
+	"Entry File":                           195,
+	"Entry file pinned to %s":              382,
+	"Entry file unpinned, preview and export follow the focused document.": 381,
 	"Env":                                    9,
-	"Environment":                            589,
+	"Environment":                            610,
 	"Error: %s":                              67,
 	"Exit":                                   78,
-	"Explorer":                               344,
+	"Explorer":                               364,
 	"Export":                                 83,
-	"Export Dir":                             669,
-	"Export Document":                        501,
-	"Export and get help":                    700,
-	"Export your document as PDF or images.": 701,
-	"Exported File Format":                   176,
-	"Exporting file...":                      173,
-	"Exports your documents as PDF and draws formulas.": 239,
-	"External Harper Path":                              603,
-	"External LSP Server(Tinymist) Path":                647,
-	"External Typst Compiler Path":                      645,
-	"Extra Font Path":                                   667,
-	"Extra environment variables, space-separated KEY=value pairs, e.g. FOO=bar BAZ=qux": 590,
-	"FOO=bar BAZ=qux":                 591,
-	"Figure %d:":                      733,
-	"File":                            495,
-	"File Explorer":                   366,
-	"File Explorer Position":          636,
-	"File Name":                       179,
-	"Files":                           538,
-	"Find":                            548,
+	"Export Dir":                             690,
+	"Export Document":                        521,
+	"Export and get help":                    721,
+	"Export your document as PDF or images.": 722,
+	"Exported File Format":                   197,
+	"Exporting file...":                      194,
+	"Exports your documents as PDF and draws formulas.": 259,
+	"External Harper Path":                              624,
+	"External LSP Server(Tinymist) Path":                668,
+	"External Typst Compiler Path":                      666,
+	"Extra Font Path":                                   688,
+	"Extra environment variables, space-separated KEY=value pairs, e.g. FOO=bar BAZ=qux": 611,
+	"FOO=bar BAZ=qux":                 612,
+	"Figure %d:":                      754,
+	"File":                            515,
+	"File Explorer":                   386,
+	"File Explorer Position":          657,
+	"File Name":                       200,
+	"Files":                           559,
+	"Find":                            569,
 	"Find & Replace":                  53,
-	"Find and Replace":                526,
+	"Find and Replace":                547,
 	"Find and fix the compile errors": 13,
-	"Find everything":                 697,
-	"Fit Width to Content":            751,
-	"Flyer":                           198,
-	"Font Family":                     633,
-	"Font Weight":                     655,
-	"Footnote":                        735,
-	"For example: First draft. Empty to remove the name": 325,
-	"Format:":                        138,
-	"Formula":                        739,
-	"Found %d packages.":             387,
-	"Fraction":                       285,
-	"Full Reference":                 419,
-	"General":                        649,
-	"Generate Dependencies file":     677,
-	"Goal for this file":             270,
-	"Grammar":                        592,
-	"Grammar Checker":                593,
+	"Find everything":                 718,
+	"Fit Width to Content":            772,
+	"Flyer":                           219,
+	"Font Family":                     654,
+	"Font Weight":                     676,
+	"Footnote":                        756,
+	"For example: First draft. Empty to remove the name": 345,
+	"Format:":                    159,
+	"Formula":                    760,
+	"Found %d packages.":         407,
+	"Fraction":                   305,
+	"Full Reference":             439,
+	"General":                    670,
+	"Generate Dependencies file": 698,
+	"Git is not installed. Get it from git-scm.com, and start Acribo again.":                                                           138,
+	"Git keeps the steps of your work, and lets you share them with others. Create a repository for this project to commit its files.": 136,
+	"Goal for this file":             290,
+	"Grammar":                        613,
+	"Grammar Checker":                614,
 	"Grammar checker failed":         44,
 	"Grammar checker is not running": 41,
-	"Greek":                          314,
-	"Hat":                            304,
-	"Header Row":                     772,
-	"Heading":                        755,
-	"Heading %d":                     757,
-	"Help":                           521,
-	"Highlight":                      764,
-	"History: %s":                    323,
-	"Horizontal Line":                744,
-	"How Published":                  464,
+	"Greek":                          334,
+	"Hat":                            324,
+	"Header Row":                     793,
+	"Heading":                        776,
+	"Heading %d":                     778,
+	"Help":                           542,
+	"Highlight":                      785,
+	"History: %s":                    343,
+	"Horizontal Line":                765,
+	"How Published":                  484,
 	"ID":                             3,
-	"ID:":                            566,
-	"If the agent fails to start, try installing manually: npm install -g %s": 573,
-	"If the agent fails to start, try installing manually: uv pip install %s": 577,
+	"ID:":                            587,
+	"If the agent fails to start, try installing manually: npm install -g %s": 594,
+	"If the agent fails to start, try installing manually: uv pip install %s": 598,
 	"Ignore":                         37,
-	"Ignore Compiler Embedded Fonts": 675,
-	"Ignore System Fonts":            673,
-	"Ignore embedded Fonts or not. This only works when exporting files.":                                                        676,
-	"Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.": 674,
-	"Image":        738,
-	"Import File…": 403,
+	"Ignore Compiler Embedded Fonts": 696,
+	"Ignore System Fonts":            694,
+	"Ignore embedded Fonts or not. This only works when exporting files.":                                                        697,
+	"Ignore system fonts or not. For code linter, auto-completion and previewing, it needs to restart or reload to take effect.": 695,
+	"Image":        759,
+	"Import File…": 423,
 	"Improve the writing of the current section": 12,
-	"In Text":                    278,
-	"In the Sentence":            416,
-	"Indent with spaces or tabs": 207,
-	"Indentation":                659,
-	"Insert":                     284,
-	"Insert Citation":            410,
-	"Insert Column After":        717,
-	"Insert Column Before":       748,
-	"Insert Formula":             272,
-	"Insert Row Above":           747,
-	"Insert Row Below":           716,
-	"Insert Table":               766,
-	"Insert or Edit Citation":    262,
+	"In Text":                    298,
+	"In the Sentence":            436,
+	"Indent with spaces or tabs": 227,
+	"Indentation":                680,
+	"Insert":                     304,
+	"Insert Citation":            430,
+	"Insert Column After":        738,
+	"Insert Column Before":       769,
+	"Insert Formula":             292,
+	"Insert Row Above":           768,
+	"Insert Row Below":           737,
+	"Insert Table":               787,
+	"Insert or Edit Citation":    282,
 	"Insert or Edit Formula":     48,
-	"Install":                    238,
-	"Install Components":         523,
-	"Install Harper":             606,
-	"Installation":               581,
-	"Installation (Binary)":      579,
-	"Installation (npx)":         574,
-	"Installation (uvx)":         578,
-	"Installed":                  233,
-	"Institution":                462,
-	"Integral":                   298,
-	"Italic":                     531,
-	"Journal":                    449,
-	"Journal Article":            433,
+	"Install":                    258,
+	"Install Components":         544,
+	"Install Harper":             627,
+	"Installation":               602,
+	"Installation (Binary)":      600,
+	"Installation (npx)":         595,
+	"Installation (uvx)":         599,
+	"Installed":                  253,
+	"Institution":                482,
+	"Integral":                   318,
+	"Italic":                     552,
+	"Journal":                    469,
+	"Journal Article":            453,
 	"Just now":                   107,
-	"Key":                        428,
-	"Keyboard Shortcuts":         619,
-	"Keywords":                   468,
-	"Label":                      723,
-	"Language":                   627,
-	"Language Server":            618,
-	"Last Name, First Name and Last Name, First Name": 469,
-	"Layout":               516,
-	"Left":                 638,
-	"Library: %s":          141,
-	"License:":             568,
-	"Limit":                299,
-	"Line %s":              389,
-	"Line Height Scale":    657,
+	"Key":                        448,
+	"Keyboard Shortcuts":         640,
+	"Keywords":                   488,
+	"Label":                      744,
+	"Language":                   648,
+	"Language Server":            639,
+	"Last Name, First Name and Last Name, First Name": 489,
+	"Layout":               537,
+	"Left":                 659,
+	"Library: %s":          162,
+	"License:":             589,
+	"Limit":                319,
+	"Line %s":              409,
+	"Line Height Scale":    678,
 	"Link":                 6,
-	"List of References":   745,
-	"Listing %d:":          732,
-	"Live preview":         694,
+	"List of References":   766,
+	"Listing %d:":          753,
+	"Live preview":         715,
 	"Ln %d, Col %d":        65,
-	"Load External Inputs": 671,
-	"Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.": 672,
-	"Loading collecions...":                131,
+	"Load External Inputs": 692,
+	"Load external inputs from a file named sys-inputs.json as sys.inputs. If there is no such one, it is created at the root dir. \nA sys-inputs.json file contains user defined key-value pairs which can be accessed via Typst's sys.inputs. The values should always be string encoded data.\nNeed to restart or reload to take effect for code linter, auto-completion, and preview when changed.": 693,
+	"Loading collecions...":                152,
 	"Loading conversations...":             105,
-	"Loading namespaces...":                226,
-	"Loading packages...":                  374,
-	"Loading the templates…":               201,
+	"Loading namespaces...":                246,
+	"Loading packages...":                  394,
+	"Loading the templates…":               221,
 	"Lock":                                 54,
-	"Look Up":                              402,
-	"Look Up sends only the number to %s.": 405,
-	"Look Up sends only the number to doi.org, arxiv.org or openlibrary.org.": 404,
-	"MCP":             562,
-	"Make it yours":   703,
-	"Manual":          443,
-	"Master's Thesis": 439,
+	"Look Up":                              422,
+	"Look Up sends only the number to %s.": 425,
+	"Look Up sends only the number to doi.org, arxiv.org or openlibrary.org.": 424,
+	"MCP":             583,
+	"Make it yours":   724,
+	"Manual":          463,
+	"Master's Thesis": 459,
 	"Match Case":      58,
-	"Matches: %s, in files: %s, selected: %s": 556,
-	"Matrix":                          300,
-	"Merge Cells":                     714,
-	"Miscellaneous":                   320,
-	"Missing":                         425,
-	"Missing: %s":                     484,
-	"Month":                           453,
+	"Matches: %s, in files: %s, selected: %s": 577,
+	"Matrix":                          320,
+	"Merge Cells":                     735,
+	"Miscellaneous":                   340,
+	"Missing":                         445,
+	"Missing: %s":                     504,
+	"Month":                           473,
 	"More Actions":                    112,
-	"More Styles":                     489,
-	"Move Block or Row Down":          534,
-	"Move Block or Row Up":            533,
-	"Move Column Left":                535,
-	"Move Column Right":               536,
-	"Move Down":                       721,
-	"Move Explorer to the Other Side": 348,
-	"Move File/Folder":                167,
-	"Move Left":                       749,
-	"Move Right":                      750,
-	"Move Up":                         720,
+	"More Styles":                     509,
+	"Move Block or Row Down":          555,
+	"Move Block or Row Up":            554,
+	"Move Column Left":                556,
+	"Move Column Right":               557,
+	"Move Down":                       742,
+	"Move Explorer to the Other Side": 368,
+	"Move File/Folder":                188,
+	"Move Left":                       770,
+	"Move Right":                      771,
+	"Move Up":                         741,
 	"Name":                            4,
-	"Name of another field":           431,
-	"Name of the Version":             324,
-	"Names which are defined in the document are not known here.": 277,
-	"Namespace":                            224,
-	"Namespace: %s":                        140,
-	"New AI Assistant Chat":                520,
+	"Name of another field":           451,
+	"Name of the Version":             344,
+	"Names which are defined in the document are not known here.": 297,
+	"Namespace":                            244,
+	"Namespace: %s":                        161,
+	"New":                                  131,
+	"New AI Assistant Chat":                541,
 	"New Chat":                             111,
-	"New File":                             350,
-	"New Folder":                           351,
-	"New Project":                          346,
-	"New Window":                           347,
+	"New File":                             370,
+	"New Folder":                           371,
+	"New Project":                          366,
+	"New Window":                           367,
 	"New file":                             90,
 	"New project":                          95,
-	"Next":                                 708,
-	"Next Match":                           728,
-	"Next Tab":                             499,
-	"No PDF Tags":                          189,
-	"No collections found":                 132,
+	"Next":                                 729,
+	"Next Match":                           749,
+	"Next Tab":                             519,
+	"No PDF Tags":                          210,
+	"No collections found":                 153,
 	"No conversations found.":              106,
 	"No details.":                          32,
-	"No document to export.":               172,
+	"No document to export.":               193,
 	"No messages.":                         27,
-	"No packages/templates found":          203,
-	"No problems were found.":              388,
+	"No packages/templates found":          223,
+	"No problems were found.":              408,
 	"No quick fixes available":             42,
-	"No reference was found in this text.": 390,
+	"No reference was found in this text.": 410,
 	"No results":                           61,
-	"No writable namespaces":               227,
-	"Norm":                                 295,
-	"Normal":                               420,
-	"Not Cited":                            476,
-	"Not Now":                              237,
-	"Not cited":                            251,
-	"Not readable: %s":                     483,
-	"Not saved, as Typst needs a number with up to four digits.":             422,
-	"Not saved, as a dollar sign is missing. Write \\$ for the sign itself.": 423,
-	"Not saved, as the curly brackets are not balanced.":                     421,
-	"Note":                                  466,
-	"Nothing was changed in this version.":  343,
-	"Nothing was found.":                    554,
-	"Number":                                455,
-	"Numbered List":                         760,
-	"Off":                                   19,
-	"Office":                                197,
-	"On":                                    20,
-	"Only Check English Text":               601,
-	"Only text":                             545,
-	"Open":                                  119,
-	"Open AI Assistant as Tab":              519,
-	"Open Bibliography":                     774,
-	"Open File Location":                    775,
-	"Open File With...":                     215,
-	"Open File or Folder":                   345,
-	"Open File or Folder in New Window":     496,
-	"Open Folder Location":                  776,
-	"Open Keyboard Shortcuts":               515,
-	"Open Package Center":                   513,
-	"Open Settings":                         514,
-	"Open a Typst document first.":          71,
-	"Open a file or folder":                 93,
-	"Open a folder to see its files here.":  354,
-	"Open a project first.":                 74,
-	"Open a project to search its files.":   540,
-	"Open a project to see its references.": 480,
-	"Open a project to use the assistant.":  118,
-	"Open as Tab":                           116,
-	"Opened":                                332,
-	"Operators":                             315,
-	"Optional":                              230,
-	"Organization":                          461,
-	"Original Size":                         753,
-	"Other":                                 441,
-	"Other Fields":                          424,
-	"Other Style":                           486,
-	"Outline":                               367,
-	"Own Line":                              279,
-	"PDF Standards":                         185,
-	"PDF Versions":                          183,
-	"PDF standards that Acribo will enforce conformance with.": 186,
-	"PDF version that Acribo will enforce conformance with.":   184,
-	"PPI":                     181,
-	"Package Cache Dir":       665,
-	"Package Dir":             663,
-	"Package kind":            377,
-	"Page Break":              729,
-	"Page, for example p. 12": 414,
-	"Pages":                   177,
-	"Paper":                   191,
-	"Parentheses":             291,
-	"Part of a Book":          434,
+	"No writable namespaces":               247,
+	"Norm":                                 315,
+	"Normal":                               440,
+	"Not Cited":                            496,
+	"Not Now":                              257,
+	"Not cited":                            271,
+	"Not readable: %s":                     503,
+	"Not saved, as Typst needs a number with up to four digits.":             442,
+	"Not saved, as a dollar sign is missing. Write \\$ for the sign itself.": 443,
+	"Not saved, as the curly brackets are not balanced.":                     441,
+	"Note":                                 486,
+	"Nothing was changed in this version.": 363,
+	"Nothing was changed since the last commit.": 128,
+	"Nothing was found.":                         575,
+	"Number":                                     475,
+	"Numbered List":                              781,
+	"Off":                                        19,
+	"Office":                                     218,
+	"On":                                         20,
+	"Only Check English Text":                    622,
+	"Only text":                                  566,
+	"Open":                                       119,
+	"Open AI Assistant as Tab":                   540,
+	"Open Bibliography":                          795,
+	"Open File":                                  141,
+	"Open File Location":                         796,
+	"Open File With...":                          235,
+	"Open File or Folder":                        365,
+	"Open File or Folder in New Window":          516,
+	"Open Folder Location":                       797,
+	"Open Keyboard Shortcuts":                    536,
+	"Open Package Center":                        534,
+	"Open Settings":                              535,
+	"Open a Typst document first.":               71,
+	"Open a file or folder":                      93,
+	"Open a folder to see its files here.":       374,
+	"Open a project first.":                      74,
+	"Open a project to search its files.":        561,
+	"Open a project to see its changes.":         137,
+	"Open a project to see its references.":      500,
+	"Open a project to use the assistant.":       118,
+	"Open as Tab":                                116,
+	"Opened":                                     352,
+	"Operators":                                  335,
+	"Optional":                                   250,
+	"Organization":                               481,
+	"Original Size":                              774,
+	"Other":                                      461,
+	"Other Fields":                               444,
+	"Other Style":                                506,
+	"Outline":                                    387,
+	"Own Line":                                   299,
+	"PDF Standards":                              206,
+	"PDF Versions":                               204,
+	"PDF standards that Acribo will enforce conformance with.": 207,
+	"PDF version that Acribo will enforce conformance with.":   205,
+	"PPI":                     202,
+	"Package Cache Dir":       686,
+	"Package Dir":             684,
+	"Package kind":            397,
+	"Page Break":              750,
+	"Page, for example p. 12": 434,
+	"Pages":                   198,
+	"Paper":                   212,
+	"Parentheses":             311,
+	"Part of a Book":          454,
 	"Paste":                   52,
-	"Paste your API Key issued from TPIX server to start using TPIX service.": 681,
-	"Pin as Entry File":    363,
-	"Place":                460,
+	"Paste your API Key issued from TPIX server to start using TPIX service.": 702,
+	"Pin as Entry File":    383,
+	"Place":                480,
 	"Plan (%d of %d done)": 29,
 	"Please choose a method to authenticate the agent:": 1,
-	"Please input a valid full template name.":          147,
-	"Please select the location of the project.":        146,
-	"Please set a name for your package/template.":      148,
-	"Please set a name for your project.":               145,
+	"Please input a valid full template name.":          168,
+	"Please select the location of the project.":        167,
+	"Please set a name for your package/template.":      169,
+	"Please set a name for your project.":               166,
+	"Please wait…":                                      127,
 	"Position":                                          113,
-	"Poster":                                            196,
-	"Power Saving":                                      616,
-	"Presentation":                                      194,
-	"Press the new shortcut, or Esc to cancel":          624,
+	"Poster":                                            217,
+	"Power Saving":                                      637,
+	"Presentation":                                      215,
+	"Press the new shortcut, or Esc to cancel":          645,
 	"Preview":                 82,
-	"Preview In Browser":      610,
-	"Previous Match":          727,
-	"Previous Tab":            500,
+	"Preview In Browser":      631,
+	"Previous Match":          748,
+	"Previous Tab":            520,
 	"Problems":                79,
-	"Product":                 297,
-	"Project Location":        155,
-	"Project Name":            153,
-	"Project Type":            152,
-	"Publish Package":         217,
-	"Publisher":               459,
-	"Query packages failed: ": 382,
-	"Query packages...":       381,
+	"Product":                 317,
+	"Project Location":        176,
+	"Project Name":            174,
+	"Project Type":            173,
+	"Publish Package":         237,
+	"Publisher":               479,
+	"Query packages failed: ": 402,
+	"Query packages...":       401,
 	"Quick Fix":               49,
-	"Quote":                   741,
+	"Quote":                   762,
 	"Raw Input":               30,
 	"Raw Output":              31,
-	"Ready — npx is available on your system.": 571,
-	"Ready — uvx is available on your system.": 575,
-	"Recent":                321,
+	"Ready — npx is available on your system.": 592,
+	"Ready — uvx is available on your system.": 596,
+	"Recent":                341,
 	"Recent Projects":       97,
-	"Redo":                  250,
-	"Reference":             743,
-	"References":            370,
-	"Refresh":               565,
+	"Redo":                  270,
+	"Reference":             764,
+	"References":            390,
+	"Refresh":               586,
 	"Reject":                25,
 	"Reject Always":         26,
-	"Relations":             316,
+	"Relations":             336,
 	"Reload":                86,
-	"Remove":                415,
+	"Remove":                435,
 	"Remove duplicate word": 36,
 	"Remove “%s”":           35,
-	"Rename":                429,
-	"Renaming also changes the citations in the project: %d": 430,
+	"Rename":                449,
+	"Renamed":               133,
+	"Renaming also changes the citations in the project: %d": 450,
 	"Replace":            63,
 	"Replace All":        64,
-	"Replace Selected":   550,
-	"Replace in Project": 493,
-	"Replace with":       549,
+	"Replace Selected":   571,
+	"Replace in Project": 513,
+	"Replace with":       570,
 	"Replace with:":      34,
-	"Replaced: %s, in files: %s. Every file can be brought back with its version history.": 552,
-	"Replacing…":                      551,
-	"Report":                          192,
-	"Repository:":                     570,
-	"Required":                        231,
+	"Replaced: %s, in files: %s. Every file can be brought back with its version history.": 573,
+	"Replacing…":                      572,
+	"Report":                          213,
+	"Repository:":                     591,
+	"Required":                        251,
 	"Required environment variables:": 7,
-	"Requires Node.js. Install from https://nodejs.org, then restart Acribo.":                       572,
-	"Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Acribo.": 576,
-	"Reset All":                            621,
-	"Reset to Default":                     623,
-	"Restore":                              341,
-	"Right":                                639,
-	"Root":                                 290,
-	"Row":                                  767,
-	"Same Width for All Columns":           752,
-	"Save":                                 525,
-	"Save Version":                         326,
+	"Requires Node.js. Install from https://nodejs.org, then restart Acribo.":                       593,
+	"Requires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, then restart Acribo.": 597,
+	"Reset All":                            642,
+	"Reset to Default":                     644,
+	"Restore":                              361,
+	"Right":                                660,
+	"Root":                                 310,
+	"Row":                                  788,
+	"Same Width for All Columns":           773,
+	"Save":                                 546,
+	"Save Version":                         346,
 	"Search":                               81,
-	"Search %d references":                 248,
-	"Search Files":                         491,
-	"Search TPIX...":                       380,
-	"Search Text in Project":               492,
-	"Search by author, title, year or key": 411,
-	"Search by name or shortcut":           620,
+	"Search %d references":                 268,
+	"Search Files":                         511,
+	"Search TPIX...":                       400,
+	"Search Text in Project":               512,
+	"Search by author, title, year or key": 431,
+	"Search by name or shortcut":           641,
 	"Search conversations":                 104,
 	"Search files and text":                89,
-	"Search for files and text in your project.":          698,
-	"Search packages/templates on TPIX":                   378,
-	"Search symbols":                                      322,
-	"Search templates, for example: thesis, IEEE, letter": 200,
-	"Searching...":                                        541,
-	"Searching…":                                          392,
-	"Section":                                             267,
-	"See https://agentclientprotocol.com/get-started/registry": 583,
-	"Select":             543,
-	"Select All":         713,
-	"Select a directory": 157,
-	"Select an agent below or edit directly, e.g. npx -y @scope/package":                                                                     587,
-	"Select an agent below or type a name directly.":                                                                                         585,
-	"Select an agent from the registry. Click use to overwrite the above configuration.":                                                     561,
-	"Select one or more references.":                                                                                                         413,
-	"Select the collection to sync with. Make sure you or your team have added Zotero API key on TPIX server. ":                              130,
-	"Select the location where the project will be created.":                                                                                 156,
-	"Select the namespace to publish to. Make sure you have logged in TPIX in the app and have accessible namespaces of your TPIX account. ": 225,
-	"Selection":                 266,
+	"Search for files and text in your project.":          719,
+	"Search packages/templates on TPIX":                   398,
+	"Search symbols":                                      342,
+	"Search templates, for example: thesis, IEEE, letter": 220,
+	"Searching...":                                        562,
+	"Searching…":                                          412,
+	"Section":                                             287,
+	"See https://agentclientprotocol.com/get-started/registry": 604,
+	"Select":             564,
+	"Select All":         734,
+	"Select a directory": 178,
+	"Select an agent below or edit directly, e.g. npx -y @scope/package":                                                                     608,
+	"Select an agent below or type a name directly.":                                                                                         606,
+	"Select an agent from the registry. Click use to overwrite the above configuration.":                                                     582,
+	"Select one or more references.":                                                                                                         433,
+	"Select the collection to sync with. Make sure you or your team have added Zotero API key on TPIX server. ":                              151,
+	"Select the location where the project will be created.":                                                                                 177,
+	"Select the namespace to publish to. Make sure you have logged in TPIX in the app and have accessible namespaces of your TPIX account. ": 245,
+	"Selection":                 286,
 	"Send":                      17,
-	"Series":                    458,
-	"Set Up Acribo":             228,
-	"Set entry file failed: %s": 360,
-	"Set font size for the editor. The unit is in scale-independent pixel (sp).":                                                                                                             654,
-	"Set font size for the user interface. The unit is in scale-independent pixel (sp).":                                                                                                     630,
-	"Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.":                             661,
-	"Set the auto save delay (in seconds), cannot be completely disabled.":                                                                                                                   651,
-	"Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.":     632,
-	"Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.": 652,
-	"Set the displaying language of the user interface.":                                                                                                                                     628,
-	"Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.":                  660,
-	"Set the expected weight (or boldness) of the text. This is for variable fonts only.":                                                                                                    656,
-	"Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.":                                             658,
-	"Set the variety of English used in your documents.":                                                                                                                                     598,
-	"Sets and Logic":       318,
-	"Settings":             372,
-	"Show All Commands":    494,
-	"Show Me Around":       710,
-	"Show Tour":            522,
-	"Show Version History": 502,
+	"Series":                    478,
+	"Set Up Acribo":             248,
+	"Set entry file failed: %s": 380,
+	"Set font size for the editor. The unit is in scale-independent pixel (sp).":                                                                                                             675,
+	"Set font size for the user interface. The unit is in scale-independent pixel (sp).":                                                                                                     651,
+	"Set how many number of spaces the Tab is equal to. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.":                             682,
+	"Set the auto save delay (in seconds), cannot be completely disabled.":                                                                                                                   672,
+	"Set the desired fonts for the UI. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.":     653,
+	"Set the desired fonts for the editor. Use CSS style font family syntax which is a list of comma separated names. You can also leave it empty to let the application choose a fallback.": 673,
+	"Set the displaying language of the user interface.":                                                                                                                                     649,
+	"Set the expected characters to use when pressing the Tab key. Please be noted that this works only for empty file. Indentation for non-empty files are auto detected.":                  681,
+	"Set the expected weight (or boldness) of the text. This is for variable fonts only.":                                                                                                    677,
+	"Set the line height scale of the lines in editor. Line height scale is multiplied by line height to determine the final gap between lines.":                                             679,
+	"Set the variety of English used in your documents.":                                                                                                                                     619,
+	"Sets and Logic":       338,
+	"Settings":             392,
+	"Show All Commands":    514,
+	"Show Me Around":       731,
+	"Show Tour":            543,
+	"Show Version History": 522,
 	"Show all commands":    94,
 	"Show as Slides":       85,
-	"Show in Source":       247,
+	"Show in Source":       267,
 	"Show the preview":     92,
-	"Shows the live preview, suggestions and errors while you write.": 240,
-	"Sign In":       369,
+	"Shows the live preview, suggestions and errors while you write.": 260,
+	"Sign In":       389,
 	"Sign in to %s": 0,
-	"Skip":          706,
-	"Some entries can't be read, and are left out: %d": 391,
-	"Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.":       648,
-	"Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.": 646,
-	"Specifies a path to your own version of the harper-ls executable. Leave it empty to use the installed one.":                                                                            604,
-	"Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.":                                                                                  664,
-	"Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.":                                                  666,
-	"Spell Check":               599,
-	"Split Cell":                715,
-	"Square Root":               289,
-	"Start Writing":             709,
+	"Skip":          727,
+	"Some entries can't be read, and are left out: %d": 411,
+	"Specifies a path to your own version of Tinymist. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.":       669,
+	"Specifies a path to your own version of Typst compiler. Leave it empty to use the built-in one. Please check the compatibility before you switch. It needs to restart to take effect.": 667,
+	"Specifies a path to your own version of the harper-ls executable. Leave it empty to use the installed one.":                                                                            625,
+	"Specifies where to store your local Typst packages/templates. Leave it empty to use the default dir.":                                                                                  685,
+	"Specifies where to store your the cached Typst packages/templates retrieved from the network. Leave it empty to use the default dir.":                                                  687,
+	"Spell Check":               620,
+	"Split Cell":                736,
+	"Square Root":               309,
+	"Start Writing":             730,
 	"Starting AI Assistant...":  122,
 	"Stop":                      18,
-	"Strikethrough":             763,
-	"Style":                     474,
-	"Submit":                    124,
-	"Subscript":                 287,
-	"Subscript and Superscript": 288,
-	"Subtitle":                  448,
-	"Sum":                       296,
+	"Strikethrough":             784,
+	"Style":                     494,
+	"Submit":                    145,
+	"Subscript":                 307,
+	"Subscript and Superscript": 308,
+	"Subtitle":                  468,
+	"Sum":                       316,
 	"Summarize this document":   11,
-	"Superscript":               286,
-	"Switch between Source and Visual Editor": 530,
-	"Sync Bibliographies":                     358,
-	"Sync Bibliography":                       123,
-	"Sync Dependencies":                       357,
-	"TPIX":                                    679,
-	"TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.": 682,
-	"Tab":               642,
-	"Tab Width":         209,
-	"Table":             758,
-	"Table %d:":         731,
-	"Table of Contents": 730,
+	"Superscript":               306,
+	"Switch between Source and Visual Editor": 551,
+	"Sync Bibliographies":                     378,
+	"Sync Bibliography":                       144,
+	"Sync Dependencies":                       377,
+	"TPIX":                                    700,
+	"TPIX is a cloud service that you can use to find & manage personal or team packages, and even bibliographies.": 703,
+	"Tab":               663,
+	"Tab Width":         229,
+	"Table":             779,
+	"Table %d:":         752,
+	"Table of Contents": 751,
 	"Take the Tour":     98,
 	"Terminal: %s":      33,
-	"Text":              313,
-	"Text Size":         653,
-	"Text in Files":     539,
-	"The AI assistant answers questions and edits your documents. It is only started when you open it.": 702,
-	"The PPI (pixels per inch) to use for PNG export.":                                                  182,
-	"The Typst compiler, the language server and the grammar checker. Missing ones can be downloaded.":  644,
+	"Text":              333,
+	"Text Size":         674,
+	"Text in Files":     560,
+	"The AI assistant answers questions and edits your documents. It is only started when you open it.": 723,
+	"The PPI (pixels per inch) to use for PNG export.":                                                  203,
+	"The Typst compiler, the language server and the grammar checker. Missing ones can be downloaded.":  665,
 	"The assistant asks for permission":                                                                 22,
-	"The assistant can be docked at a side of the window, or opened in a tab.":                          641,
+	"The assistant can be docked at a side of the window, or opened in a tab.":                          662,
 	"The assistant could not be started.":                                                               120,
 	"The assistant is not available.":                                                                   103,
-	"The bibliography already has all of these references.":                                             400,
-	"The bibliography already has this reference: %s":                                                   393,
-	"The books, articles and websites of the project are listed here. Add the first one, or import a BibTeX file from Zotero or another program.":                                                                                                                                                                         479,
-	"The built-in MCP server use dynamic network port by default, and it registers itself to agent at runtime. \nSome agents does not support runtime registration, you have to fix the MCP server port and register the server manually. When using static port, the server address is 127.0.0.1:5322, transport: http.": 563,
-	"The button with the pen opens the visual editor. It shows headings, tables, images and formulas instead of their code. Switch whenever you like, both edit the same text.":                                                                                                                                           693,
-	"The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.":                                                                                                                                                         670,
-	"The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.":                                                                                                              668,
+	"The bibliography already has all of these references.":                                             420,
+	"The bibliography already has this reference: %s":                                                   413,
+	"The books, articles and websites of the project are listed here. Add the first one, or import a BibTeX file from Zotero or another program.":                                                                                                                                                                         499,
+	"The built-in MCP server use dynamic network port by default, and it registers itself to agent at runtime. \nSome agents does not support runtime registration, you have to fix the MCP server port and register the server manually. When using static port, the server address is 127.0.0.1:5322, transport: http.": 584,
+	"The button with the pen opens the visual editor. It shows headings, tables, images and formulas instead of their code. Switch whenever you like, both edit the same text.":                                                                                                                                           714,
+	"The changes of this file can't be displayed.": 142,
+	"The directory to save exported files to, including the deps.json. If not set, the exported files will be saved to a 'output' folder beside the source file.":                                            691,
+	"The directory where to search for fonts when exporting, previewing and auto-completing. Be aware that the current project root directory is always searched. Need to restart or reload to take effect.": 689,
 	"The document can't be changed.":                                  68,
 	"The document is read-only.":                                      69,
-	"The document was changed by another program.":                    255,
-	"The file does not exist":                                         471,
+	"The document was changed by another program.":                    275,
+	"The file does not exist":                                         491,
 	"The file has to be in the folder of the project.":                73,
-	"The file is synchronized with TPIX, which replaces all changes.": 547,
+	"The file is synchronized with TPIX, which replaces all changes.": 568,
 	"The file is too large.":                                          70,
-	"The file to be exported. When an entry file is pinned in the file tree, the pinned file is used no matter which document is open.": 175,
-	"The file was changed in the meantime. Please check its matches again.":                                                             546,
-	"The folder does not exist anymore:": 365,
-	"The format of the output file.":     170,
-	"The full name of a public template or of one of your teams, for example: @preview/aero-check:0.1.1":                          159,
-	"The headings of the open Typst document are shown here.":                                                                     368,
-	"The key is used more than once":                                                                                              482,
+	"The file to be exported. When an entry file is pinned in the file tree, the pinned file is used no matter which document is open.": 196,
+	"The file was changed in the meantime. Please check its matches again.":                                                             567,
+	"The folder does not exist anymore:": 385,
+	"The format of the output file.":     191,
+	"The full name of a public template or of one of your teams, for example: @preview/aero-check:0.1.1":                          180,
+	"The headings of the open Typst document are shown here.":                                                                     388,
+	"The key is used more than once":                                                                                              502,
 	"The key must not contain spaces or special characters.":                                                                      75,
-	"The language of the code, for example python":                                                                                737,
-	"The location of the project does not exist.":                                                                                 150,
-	"The name of the managed bibliography file, such as 'bib-file-name.bib'. You can leave it empty to use a auto generated one.": 128,
-	"The name of the project can't be used for a folder.":                                                                         149,
-	"The name of the version, for example: Sent to my supervisor":                                                                 327,
-	"The name of your project. A new folder will be created inside of the directory selected.":                                    154,
-	"The pages are updated while you type. Click on a text in the preview to jump to its place in the editor.":                    695,
-	"The path of the managed bibliography file. Clicking unlink below will turn it to a regular file, and it will not sync with remote Zotero collection anymore.": 137,
-	"The previewer will only render pages inside the viewport if enabled. This improves performance especially for large document.":                                613,
+	"The language of the code, for example python":                                                                                758,
+	"The location of the project does not exist.":                                                                                 171,
+	"The name of the managed bibliography file, such as 'bib-file-name.bib'. You can leave it empty to use a auto generated one.": 149,
+	"The name of the project can't be used for a folder.":                                                                         170,
+	"The name of the version, for example: Sent to my supervisor":                                                                 347,
+	"The name of your project. A new folder will be created inside of the directory selected.":                                    175,
+	"The pages are updated while you type. Click on a text in the preview to jump to its place in the editor.":                    716,
+	"The path of the managed bibliography file. Clicking unlink below will turn it to a regular file, and it will not sync with remote Zotero collection anymore.": 158,
+	"The previewer will only render pages inside the viewport if enabled. This improves performance especially for large document.":                                634,
 	"The project has another file with the name %s.":                                                72,
-	"The project has no references yet.":                                                            412,
-	"The reference can't be displayed: %s":                                                          481,
-	"The same window lists all commands of Acribo.":                                                 699,
-	"The search failed: %s":                                                                         397,
-	"The server did not answer in time.":                                                            396,
-	"The side of the window where the file explorer is shown.":                                      637,
-	"The templates can't be loaded without a connection. Only the ones on this computer are shown.": 202,
+	"The project has no references yet.":                                                            432,
+	"The reference can't be displayed: %s":                                                          501,
+	"The same window lists all commands of Acribo.":                                                 720,
+	"The search failed: %s":                                                                         417,
+	"The server did not answer in time.":                                                            416,
+	"The side of the window where the file explorer is shown.":                                      658,
+	"The templates can't be loaded without a connection. Only the ones on this computer are shown.": 222,
 	"The text has not been checked yet, please try again":                                           43,
-	"The text is replaced in the source code of all files, and also inside of commands.":            553,
-	"The text of the footnote, or empty to remove it":                                               736,
-	"Theme": 634,
-	"There are no versions yet. They are added while you edit the file.":                                                       329,
-	"There are too many matches. Only the first ones are shown.":                                                               555,
-	"There is no Harper download for this platform. Please set the path of the harper-ls executable below.":                    608,
-	"There is no download for this computer. Please install it yourself, and set its path in the settings if it is not found.": 232,
-	"There is no reference with this number.":                                                                                  394,
-	"Thesis":   190,
+	"The text is replaced in the source code of all files, and also inside of commands.":            574,
+	"The text is the same as in the last commit.":                                                   143,
+	"The text of the footnote, or empty to remove it":                                               757,
+	"Theme": 655,
+	"There are no versions yet. They are added while you edit the file.":                                                       349,
+	"There are too many matches. Only the first ones are shown.":                                                               576,
+	"There is no Harper download for this platform. Please set the path of the harper-ls executable below.":                    629,
+	"There is no download for this computer. Please install it yourself, and set its path in the settings if it is not found.": 252,
+	"There is no reference with this number.":                                                                                  414,
+	"Thesis":   211,
 	"Thinking": 28,
-	"This agent is not directly available for your platform. Visit the ACP registry for more details.": 582,
-	"This bibliography is empty.": 244,
-	"This button shows the pages of your document, which are updated while you type.": 696,
-	"This file": 268,
-	"This file is synchronized with TPIX, which replaces all changes. Change the references there.": 243,
-	"This formula can only be edited as code.":                                                      275,
-	"This is not a DOI, arXiv number, ISBN or BibTeX entry.":                                        395,
-	"This specifies the output file name. If multiple files is generated, the file name will be suffixed with a number. When not specified, the name of the source file is used.": 180,
-	"This version is the same as the current text.":                                                    342,
-	"Thousands of styles are available at zotero.org/styles.":                                          488,
-	"Tinymist is missing, so there is no preview. Use the command “Install Components” to install it.": 353,
-	"Title":                            447,
-	"Title of the Book":                450,
-	"To learn more about TPIX, go to ": 683,
-	"Today":                            330,
-	"Toggle AI Assistant":              508,
-	"Toggle Console":                   510,
-	"Toggle File Explorer":             504,
-	"Toggle Line Wrap":                 528,
-	"Toggle Outline":                   505,
-	"Toggle Preview":                   509,
-	"Toggle Problems":                  511,
-	"Toggle Read-Only":                 529,
-	"Toggle References":                506,
-	"Toggle Sidebar":                   507,
+	"This agent is not directly available for your platform. Visit the ACP registry for more details.": 603,
+	"This bibliography is empty.": 264,
+	"This button shows the pages of your document, which are updated while you type.": 717,
+	"This file": 288,
+	"This file is synchronized with TPIX, which replaces all changes. Change the references there.": 263,
+	"This formula can only be edited as code.":                                                      295,
+	"This is not a DOI, arXiv number, ISBN or BibTeX entry.":                                        415,
+	"This specifies the output file name. If multiple files is generated, the file name will be suffixed with a number. When not specified, the name of the source file is used.": 201,
+	"This version is the same as the current text.":                                                    362,
+	"Thousands of styles are available at zotero.org/styles.":                                          508,
+	"Tinymist is missing, so there is no preview. Use the command “Install Components” to install it.": 373,
+	"Title":                            467,
+	"Title of the Book":                470,
+	"To learn more about TPIX, go to ": 704,
+	"Today":                            350,
+	"Toggle AI Assistant":              529,
+	"Toggle Changes":                   527,
+	"Toggle Console":                   531,
+	"Toggle File Explorer":             524,
+	"Toggle Line Wrap":                 549,
+	"Toggle Outline":                   525,
+	"Toggle Preview":                   530,
+	"Toggle Problems":                  532,
+	"Toggle Read-Only":                 550,
+	"Toggle References":                526,
+	"Toggle Sidebar":                   528,
 	"Too large for grammar check":      45,
-	"Translators":                      446,
-	"Trigger Suggestions":              527,
+	"Translators":                      466,
+	"Trigger Suggestions":              548,
 	"Try Again":                        121,
-	"Type":                             427,
+	"Type":                             447,
 	"Type @ to mention a file and / to use a command.":            15,
-	"Type a formula, for example x^2, 1/2, or alpha and a space.": 274,
-	"Type the name of a template…":                                158,
-	"Type the text to look for.":                                  542,
-	"Typst":                                                       662,
-	"Typst Code":                                                  762,
-	"Typst Package Center":                                        371,
-	"Typst Template":                                              161,
-	"Typst can't read this file, as it has mistakes: %d":          246,
-	"Typst can't read this value, and doesn't show any reference of this file.": 426,
-	"Typst code":                            276,
-	"Typst packages info loaded.":           383,
-	"UI Font Family":                        631,
-	"UI Text Size":                          629,
-	"Underline":                             532,
-	"Undo":                                  249,
-	"University":                            463,
-	"Unlink":                                134,
-	"Unlink managed bibliography error: %s": 135,
-	"Unlink managed bibliography succeeded: %s": 136,
+	"Type a formula, for example x^2, 1/2, or alpha and a space.": 294,
+	"Type the name of a template…":                                179,
+	"Type the text to look for.":                                  563,
+	"Typst":                                                       683,
+	"Typst Code":                                                  783,
+	"Typst Package Center":                                        391,
+	"Typst Template":                                              182,
+	"Typst can't read this file, as it has mistakes: %d":          266,
+	"Typst can't read this value, and doesn't show any reference of this file.": 446,
+	"Typst code":                            296,
+	"Typst packages info loaded.":           403,
+	"UI Font Family":                        652,
+	"UI Text Size":                          650,
+	"Underline":                             553,
+	"Undo":                                  269,
+	"University":                            483,
+	"Unlink":                                155,
+	"Unlink managed bibliography error: %s": 156,
+	"Unlink managed bibliography succeeded: %s": 157,
 	"Unlock":            55,
-	"Unpin Entry File":  364,
-	"Unpublished Work":  442,
+	"Unpin Entry File":  384,
+	"Unpublished Work":  462,
 	"Unwrap Lines":      56,
-	"Use":               564,
+	"Use":               585,
 	"Use Regex":         60,
-	"Vector":            301,
-	"Vector Arrow":      305,
-	"Version":           609,
-	"Version %s, %d MB": 234,
-	"Version %s, about 16 MB, downloaded from GitHub": 607,
-	"Version History":           261,
-	"Version:":                  567,
-	"Versions":                  328,
-	"View":                      503,
-	"View Bibliography Info":    359,
-	"View Managed Bibliography": 133,
-	"Visual Editor":             242,
-	"Volume":                    454,
+	"Vector":            321,
+	"Vector Arrow":      325,
+	"Version":           630,
+	"Version %s, %d MB": 254,
+	"Version %s, about 16 MB, downloaded from GitHub": 628,
+	"Version History":           281,
+	"Version:":                  588,
+	"Versions":                  348,
+	"View":                      523,
+	"View Bibliography Info":    379,
+	"View Managed Bibliography": 154,
+	"Visual Editor":             262,
+	"Volume":                    474,
 	"Waiting for the authentication to finish...": 2,
-	"Website":                 440,
-	"Welcome to Acribo":       686,
+	"Website":                 460,
+	"Welcome to Acribo":       707,
 	"Welcome, %s!":            102,
+	"What did you change?":    130,
 	"What should we work on?": 14,
-	"When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.": 617,
-	"When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.":                                                                                611,
-	"When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.":                                                 615,
-	"When checked, sentences that do not look like English are skipped. Enable it for documents written in multiple languages.":                                                                                 602,
-	"When checked, spelling and grammar issues are underlined in the editor.":                                                                                                                                   596,
-	"When checked, unknown words are reported in addition to grammar issues.":                                                                                                                                   600,
-	"Which pages to export. Valid value can be comma seperated page numbers and page ranges, for example, 1,3,5,6-9. When unspecified, all document pages are exported.":                                        178,
+	"When checked, LSP server runs in power saving mode, only basic syntax checking and code completion are avaliable, diagnostics and previewing will not work. It needs to restart or reload to take effect.": 638,
+	"When checked, document preview will be opening in your default browser. Otherwise the preview will use built-in previewer.":                                                                                632,
+	"When checked, logs from the built-in LSP (Language Server Procotol) server is written to the console panel. It needs to restart or reload to take effect.":                                                 636,
+	"When checked, sentences that do not look like English are skipped. Enable it for documents written in multiple languages.":                                                                                 623,
+	"When checked, spelling and grammar issues are underlined in the editor.":                                                                                                                                   617,
+	"When checked, unknown words are reported in addition to grammar issues.":                                                                                                                                   621,
+	"Which pages to export. Valid value can be comma seperated page numbers and page ranges, for example, 1,3,5,6-9. When unspecified, all document pages are exported.":                                        199,
 	"Whole Word":            59,
-	"Whole document":        269,
-	"Width: %d, Height: %d": 711,
-	"Width: %s":             773,
-	"Without code":          692,
-	"Word Count and Goal":   512,
-	"Words":                 271,
+	"Whole document":        289,
+	"Width: %d, Height: %d": 732,
+	"Width: %s":             794,
+	"Without code":          713,
+	"Word Count and Goal":   533,
+	"Words":                 291,
 	"Working...":            10,
 	"Wrap Lines":            57,
-	"Write dependencies of the file compiled to a file named deps.json in your project directory.":                                    678,
-	"Write documents with Typst and see the result while you type. This short tour shows you the most important parts of the window.": 687,
-	"Write here": 690,
-	"Write, or type = for a heading, - for a list, or # for code.": 754,
-	"YYYY-MM-DD": 470,
-	"Year":       451,
-	"Year Only":  418,
-	"Yesterday":  331,
-	"You can repeat this tour from the welcome page or with the command “Show Tour”.": 705,
-	"You can restore this file from the Trash.":                                       165,
-	"Your project":                                        688,
-	"Zotero Collection Info":                              139,
-	"git checkout %s failed: %v":                          685,
-	"https://example.com, or empty to remove the link":    214,
-	"npx -y @scope/package":                               588,
-	"popup and display the preview in a dedicated window": 712,
-	"publish package error: %s":                           218,
-	"publish package succeeded: %s":                       219,
-	"pull dependencies error: %s":                         355,
-	"pull dependencies succeeded!":                        356,
-	"− Column":                                            283,
-	"− Row":                                               282,
+	"Write dependencies of the file compiled to a file named deps.json in your project directory.":                                    699,
+	"Write documents with Typst and see the result while you type. This short tour shows you the most important parts of the window.": 708,
+	"Write here": 711,
+	"Write, or type = for a heading, - for a list, or # for code.": 775,
+	"YYYY-MM-DD": 490,
+	"Year":       471,
+	"Year Only":  438,
+	"Yesterday":  351,
+	"You can repeat this tour from the welcome page or with the command “Show Tour”.": 726,
+	"You can restore this file from the Trash.":                                       186,
+	"Your project":                                        709,
+	"Zotero Collection Info":                              160,
+	"git checkout %s failed: %v":                          706,
+	"https://example.com, or empty to remove the link":    234,
+	"npx -y @scope/package":                               609,
+	"popup and display the preview in a dedicated window": 733,
+	"publish package error: %s":                           238,
+	"publish package succeeded: %s":                       239,
+	"pull dependencies error: %s":                         375,
+	"pull dependencies succeeded!":                        376,
+	"− Column":                                            303,
+	"− Row":                                               302,
 }
 
-var de_DEIndex = []uint32{ // 778 elements
+var de_DEIndex = []uint32{ // 799 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000013, 0x00000055, 0x00000087,
 	0x0000008a, 0x0000008f, 0x0000009c, 0x000000a1,
@@ -855,194 +876,199 @@ var de_DEIndex = []uint32{ // 778 elements
 	0x000009ad, 0x000009be, 0x000009c7, 0x000009d6,
 	0x000009e6, 0x000009f6, 0x00000a0a, 0x00000a44,
 	0x00000a4c, 0x00000a79, 0x00000a8a, 0x00000aa9,
-	0x00000ac6, 0x00000acf, 0x00000b09, 0x00000b3d,
+	0x00000ab5, 0x00000ad1, 0x00000ae2, 0x00000ae7,
 	// Entry 80 - 9F
-	0x00000b54, 0x00000beb, 0x00000bf6, 0x00000c9c,
-	0x00000cb9, 0x00000cd3, 0x00000cf4, 0x00000d0a,
-	0x00000d44, 0x00000d7c, 0x00000e34, 0x00000e3c,
-	0x00000e51, 0x00000e62, 0x00000e74, 0x00000e84,
-	0x00000e9c, 0x00000ea6, 0x00000ed7, 0x00000f0b,
-	0x00000f4d, 0x00000f89, 0x00000fce, 0x00000ffc,
-	0x00001016, 0x00001021, 0x0000102d, 0x00001083,
-	0x00001093, 0x000010c5, 0x000010d7, 0x000010f8,
+	0x00000af8, 0x00000b28, 0x00000b40, 0x00000b59,
+	0x00000b5d, 0x00000b67, 0x00000b71, 0x00000b7a,
+	0x00000b84, 0x00000c2a, 0x00000c62, 0x00000cbf,
+	0x00000cd4, 0x00000ce7, 0x00000cf5, 0x00000d32,
+	0x00000d5f, 0x00000d7c, 0x00000d85, 0x00000dbf,
+	0x00000df3, 0x00000e0a, 0x00000ea1, 0x00000eac,
+	0x00000f52, 0x00000f6f, 0x00000f89, 0x00000faa,
+	0x00000fc0, 0x00000ffa, 0x00001032, 0x000010ea,
 	// Entry A0 - BF
-	0x00001173, 0x00001190, 0x0000119e, 0x000011b4,
-	0x000011c0, 0x000011e8, 0x00001225, 0x0000122f,
-	0x00001248, 0x0000125e, 0x00001280, 0x0000129d,
-	0x000012b7, 0x000012d6, 0x000012ef, 0x000012fa,
-	0x00001381, 0x0000139a, 0x000013a1, 0x0000145b,
-	0x00001465, 0x00001517, 0x0000151b, 0x00001558,
-	0x00001566, 0x00001597, 0x000015a5, 0x000015d8,
-	0x000015ee, 0x000016c6, 0x000016d5, 0x000016e5,
+	0x000010f2, 0x00001107, 0x00001118, 0x0000112a,
+	0x0000113a, 0x00001152, 0x0000115c, 0x0000118d,
+	0x000011c1, 0x00001203, 0x0000123f, 0x00001284,
+	0x000012b2, 0x000012cc, 0x000012d7, 0x000012e3,
+	0x00001339, 0x00001349, 0x0000137b, 0x0000138d,
+	0x000013ae, 0x00001429, 0x00001446, 0x00001454,
+	0x0000146a, 0x00001476, 0x0000149e, 0x000014db,
+	0x000014e5, 0x000014fe, 0x00001514, 0x00001536,
 	// Entry C0 - DF
-	0x000016ed, 0x000016f5, 0x000016fa, 0x00001708,
-	0x00001713, 0x0000171a, 0x00001720, 0x00001726,
-	0x0000172b, 0x0000175f, 0x0000177b, 0x000017e7,
-	0x00001806, 0x00001839, 0x00001849, 0x0000185d,
-	0x0000187e, 0x000018b3, 0x000018be, 0x000018da,
-	0x000018ee, 0x0000194b, 0x00001954, 0x0000198d,
-	0x0000199c, 0x000019cd, 0x000019e4, 0x00001a13,
-	0x00001a3c, 0x00001a45, 0x00001a8f, 0x00001a99,
+	0x00001553, 0x0000156d, 0x0000158c, 0x000015a5,
+	0x000015b0, 0x00001637, 0x00001650, 0x00001657,
+	0x00001711, 0x0000171b, 0x000017cd, 0x000017d1,
+	0x0000180e, 0x0000181c, 0x0000184d, 0x0000185b,
+	0x0000188e, 0x000018a4, 0x0000197c, 0x0000198b,
+	0x0000199b, 0x000019a3, 0x000019ab, 0x000019b0,
+	0x000019be, 0x000019c9, 0x000019d0, 0x000019d6,
+	0x000019dc, 0x00001a10, 0x00001a2c, 0x00001a98,
 	// Entry E0 - FF
-	0x00001ab1, 0x00001abb, 0x00001b6c, 0x00001b89,
-	0x00001ba9, 0x00001bbb, 0x00001c5c, 0x00001c65,
-	0x00001c72, 0x00001d0f, 0x00001d1b, 0x00001d33,
-	0x00001d3a, 0x00001d54, 0x00001d60, 0x00001d6d,
-	0x00001da5, 0x00001de5, 0x00001e3c, 0x00001e4d,
-	0x00001ebc, 0x00001ed9, 0x00001eec, 0x00001f2e,
-	0x00001f44, 0x00001f5e, 0x00001f6b, 0x00001f77,
-	0x00001f85, 0x00001f93, 0x00001fa5, 0x00001fb5,
+	0x00001ab7, 0x00001aea, 0x00001afa, 0x00001b0e,
+	0x00001b2f, 0x00001b64, 0x00001b6f, 0x00001b8b,
+	0x00001b9f, 0x00001bfc, 0x00001c05, 0x00001c3e,
+	0x00001c4d, 0x00001c7e, 0x00001c95, 0x00001cc4,
+	0x00001ced, 0x00001cf6, 0x00001d40, 0x00001d4a,
+	0x00001d62, 0x00001d6c, 0x00001e1d, 0x00001e3a,
+	0x00001e5a, 0x00001e6c, 0x00001f0d, 0x00001f16,
+	0x00001f23, 0x00001fc0, 0x00001fcc, 0x00001fe4,
 	// Entry 100 - 11F
-	0x00001fee, 0x00002016, 0x00002042, 0x0000204a,
-	0x00002057, 0x0000206b, 0x0000207b, 0x0000209b,
-	0x000020b4, 0x000020ca, 0x000020d8, 0x000020e0,
-	0x000020ea, 0x000020f6, 0x00002108, 0x0000211e,
-	0x00002126, 0x00002137, 0x00002149, 0x0000219a,
-	0x000021cc, 0x000021d7, 0x00002217, 0x0000221f,
-	0x0000222c, 0x00002234, 0x0000223d, 0x00002247,
-	0x00002252, 0x0000225c, 0x00002262, 0x0000226f,
+	0x00001feb, 0x00002005, 0x00002011, 0x0000201e,
+	0x00002056, 0x00002096, 0x000020ed, 0x000020fe,
+	0x0000216d, 0x0000218a, 0x0000219d, 0x000021df,
+	0x000021f5, 0x0000220f, 0x0000221c, 0x00002228,
+	0x00002236, 0x00002244, 0x00002256, 0x00002266,
+	0x0000229f, 0x000022c7, 0x000022f3, 0x000022fb,
+	0x00002308, 0x0000231c, 0x0000232c, 0x0000234c,
+	0x00002365, 0x0000237b, 0x00002389, 0x00002391,
 	// Entry 120 - 13F
-	0x0000227c, 0x00002293, 0x000022a1, 0x000022a8,
-	0x000022b7, 0x000022c7, 0x000022dc, 0x000022e3,
-	0x000022e8, 0x000022ee, 0x000022f6, 0x000022ff,
-	0x00002309, 0x00002310, 0x00002317, 0x0000232a,
-	0x0000233e, 0x00002343, 0x0000234f, 0x0000235b,
-	0x0000236a, 0x0000237b, 0x0000238c, 0x00002399,
-	0x000023a7, 0x000023ac, 0x000023b1, 0x000023bc,
-	0x000023c7, 0x000023d2, 0x000023d9, 0x000023ea,
+	0x0000239b, 0x000023a7, 0x000023b9, 0x000023cf,
+	0x000023d7, 0x000023e8, 0x000023fa, 0x0000244b,
+	0x0000247d, 0x00002488, 0x000024c8, 0x000024d0,
+	0x000024dd, 0x000024e5, 0x000024ee, 0x000024f8,
+	0x00002503, 0x0000250d, 0x00002513, 0x00002520,
+	0x0000252d, 0x00002544, 0x00002552, 0x00002559,
+	0x00002568, 0x00002578, 0x0000258d, 0x00002594,
+	0x00002599, 0x0000259f, 0x000025a7, 0x000025b0,
 	// Entry 140 - 15F
-	0x000023fc, 0x0000240a, 0x0000241c, 0x0000242b,
-	0x0000243a, 0x0000244b, 0x00002490, 0x000024a2,
-	0x000024e1, 0x000024eb, 0x0000253b, 0x00002541,
-	0x00002549, 0x00002553, 0x0000255f, 0x00002579,
-	0x0000259e, 0x000025c9, 0x000025ed, 0x000025f8,
-	0x0000260c, 0x0000262a, 0x0000263b, 0x00002668,
-	0x00002692, 0x0000269b, 0x000026b5, 0x000026c3,
-	0x000026d1, 0x000026fb, 0x0000270e, 0x00002719,
+	0x000025ba, 0x000025c1, 0x000025c8, 0x000025db,
+	0x000025ef, 0x000025f4, 0x00002600, 0x0000260c,
+	0x0000261b, 0x0000262c, 0x0000263d, 0x0000264a,
+	0x00002658, 0x0000265d, 0x00002662, 0x0000266d,
+	0x00002678, 0x00002683, 0x0000268a, 0x0000269b,
+	0x000026ad, 0x000026bb, 0x000026cd, 0x000026dc,
+	0x000026eb, 0x000026fc, 0x00002741, 0x00002753,
+	0x00002792, 0x0000279c, 0x000027ec, 0x000027f2,
 	// Entry 160 - 17F
-	0x00002726, 0x00002738, 0x000027a9, 0x000027e3,
-	0x00002812, 0x00002839, 0x00002859, 0x00002877,
-	0x00002892, 0x000028c1, 0x00002906, 0x00002926,
-	0x0000293e, 0x00002950, 0x00002971, 0x00002980,
-	0x0000298b, 0x000029d5, 0x000029de, 0x000029e6,
-	0x000029f9, 0x00002a07, 0x00002a1b, 0x00002a34,
-	0x00002a3e, 0x00002a47, 0x00002a50, 0x00002a70,
-	0x00002b05, 0x00002b19, 0x00002b2c, 0x00002b4e,
+	0x000027fa, 0x00002804, 0x00002810, 0x0000282a,
+	0x0000284f, 0x0000287a, 0x0000289e, 0x000028a9,
+	0x000028bd, 0x000028db, 0x000028ec, 0x00002919,
+	0x00002943, 0x0000294c, 0x00002966, 0x00002974,
+	0x00002982, 0x000029ac, 0x000029bf, 0x000029ca,
+	0x000029d7, 0x000029e9, 0x00002a5a, 0x00002a94,
+	0x00002ac3, 0x00002aea, 0x00002b0a, 0x00002b28,
+	0x00002b43, 0x00002b72, 0x00002bb7, 0x00002bd7,
 	// Entry 180 - 19F
-	0x00002b70, 0x00002b94, 0x00002bb6, 0x00002bf8,
-	0x00002c0f, 0x00002c32, 0x00002c3e, 0x00002c6a,
-	0x00002cab, 0x00002cbb, 0x00002cf1, 0x00002d18,
-	0x00002d57, 0x00002d85, 0x00002da9, 0x00002ddc,
-	0x00002e16, 0x00002e4c, 0x00002e70, 0x00002e7d,
-	0x00002e92, 0x00002ee7, 0x00002f1a, 0x00002f36,
-	0x00002f42, 0x00002f5c, 0x00002f6d, 0x00002f7d,
-	0x00002fac, 0x00002fd0, 0x00002ff7, 0x00003011,
+	0x00002bef, 0x00002c01, 0x00002c22, 0x00002c31,
+	0x00002c3c, 0x00002c86, 0x00002c8f, 0x00002c97,
+	0x00002caa, 0x00002cb8, 0x00002ccc, 0x00002ce5,
+	0x00002cef, 0x00002cf8, 0x00002d01, 0x00002d21,
+	0x00002db6, 0x00002dca, 0x00002ddd, 0x00002dff,
+	0x00002e21, 0x00002e45, 0x00002e67, 0x00002ea9,
+	0x00002ec0, 0x00002ee3, 0x00002eef, 0x00002f1b,
+	0x00002f5c, 0x00002f6c, 0x00002fa2, 0x00002fc9,
 	// Entry 1A0 - 1BF
-	0x0000301b, 0x00003023, 0x0000302d, 0x00003036,
-	0x0000304b, 0x00003052, 0x00003085, 0x000030ce,
-	0x00003127, 0x00003136, 0x0000313c, 0x0000318b,
-	0x0000318f, 0x0000319a, 0x000031a5, 0x000031e8,
-	0x00003202, 0x00003213, 0x00003228, 0x00003239,
-	0x00003255, 0x00003266, 0x00003272, 0x0000327f,
-	0x0000328c, 0x00003294, 0x0000329e, 0x000032b7,
-	0x000032c0, 0x000032c8, 0x000032d4, 0x000032e0,
+	0x00003008, 0x00003036, 0x0000305a, 0x0000308d,
+	0x000030c7, 0x000030fd, 0x00003121, 0x0000312e,
+	0x00003143, 0x00003198, 0x000031cb, 0x000031e7,
+	0x000031f3, 0x0000320d, 0x0000321e, 0x0000322e,
+	0x0000325d, 0x00003281, 0x000032a8, 0x000032c2,
+	0x000032cc, 0x000032d4, 0x000032de, 0x000032e7,
+	0x000032fc, 0x00003303, 0x00003336, 0x0000337f,
+	0x000033d8, 0x000033e7, 0x000033ed, 0x0000343c,
 	// Entry 1C0 - 1DF
-	0x000032e6, 0x000032f1, 0x000032fd, 0x0000330d,
-	0x00003312, 0x00003318, 0x0000331e, 0x00003323,
-	0x0000332a, 0x00003332, 0x0000333a, 0x00003340,
-	0x00003347, 0x0000334b, 0x00003358, 0x00003364,
-	0x00003371, 0x0000338b, 0x00003398, 0x0000339e,
-	0x000033ae, 0x000033bc, 0x000033e4, 0x000033ef,
-	0x00003409, 0x00003426, 0x0000344e, 0x00003453,
-	0x0000345b, 0x00003469, 0x00003487, 0x00003499,
+	0x00003440, 0x0000344b, 0x00003456, 0x00003499,
+	0x000034b3, 0x000034c4, 0x000034d9, 0x000034ea,
+	0x00003506, 0x00003517, 0x00003523, 0x00003530,
+	0x0000353d, 0x00003545, 0x0000354f, 0x00003568,
+	0x00003571, 0x00003579, 0x00003585, 0x00003591,
+	0x00003597, 0x000035a2, 0x000035ae, 0x000035be,
+	0x000035c3, 0x000035c9, 0x000035cf, 0x000035d4,
+	0x000035db, 0x000035e3, 0x000035eb, 0x000035f1,
 	// Entry 1E0 - 1FF
-	0x00003552, 0x00003586, 0x000035b4, 0x000035db,
-	0x000035ef, 0x000035fc, 0x00003607, 0x00003614,
-	0x0000362c, 0x0000365f, 0x0000366d, 0x00003699,
-	0x000036a8, 0x000036bf, 0x000036d3, 0x000036e9,
-	0x000036ef, 0x0000371a, 0x0000372d, 0x0000373c,
-	0x0000374a, 0x00003759, 0x0000376e, 0x00003787,
-	0x0000378f, 0x000037ae, 0x000037c9, 0x000037e6,
-	0x00003803, 0x00003820, 0x00003839, 0x00003851,
+	0x000035f8, 0x000035fc, 0x00003609, 0x00003615,
+	0x00003622, 0x0000363c, 0x00003649, 0x0000364f,
+	0x0000365f, 0x0000366d, 0x00003695, 0x000036a0,
+	0x000036ba, 0x000036d7, 0x000036ff, 0x00003704,
+	0x0000370c, 0x0000371a, 0x00003738, 0x0000374a,
+	0x00003803, 0x00003837, 0x00003865, 0x0000388c,
+	0x000038a0, 0x000038ad, 0x000038b8, 0x000038c5,
+	0x000038dd, 0x00003910, 0x0000391e, 0x0000394a,
 	// Entry 200 - 21F
-	0x0000386a, 0x0000387c, 0x00003891, 0x000038a7,
-	0x000038bd, 0x000038c4, 0x000038e0, 0x000038fd,
-	0x0000391a, 0x00003943, 0x00003949, 0x00003957,
-	0x00003970, 0x00003977, 0x00003981, 0x00003995,
-	0x000039aa, 0x000039c3, 0x000039dc, 0x00003a0d,
-	0x00003a14, 0x00003a22, 0x00003a4a, 0x00003a73,
-	0x00003a91, 0x00003ab0, 0x00003ace, 0x00003ad6,
-	0x00003ae6, 0x00003b20, 0x00003b30, 0x00003b52,
+	0x00003959, 0x00003970, 0x00003984, 0x0000399a,
+	0x000039a0, 0x000039cb, 0x000039de, 0x000039ed,
+	0x000039fb, 0x00003a0a, 0x00003a1f, 0x00003a38,
+	0x00003a40, 0x00003a5f, 0x00003a7a, 0x00003a97,
+	0x00003ab3, 0x00003ad0, 0x00003aed, 0x00003b06,
+	0x00003b1e, 0x00003b37, 0x00003b49, 0x00003b5e,
+	0x00003b74, 0x00003b8a, 0x00003b91, 0x00003bad,
+	0x00003bca, 0x00003be7, 0x00003c10, 0x00003c16,
 	// Entry 220 - 23F
-	0x00003b5d, 0x00003b65, 0x00003b6e, 0x00003bbb,
-	0x00003c0c, 0x00003c13, 0x00003c22, 0x00003c38,
-	0x00003c49, 0x00003cb1, 0x00003d00, 0x00003d1a,
-	0x00003d55, 0x00003d8b, 0x00003dae, 0x00003db4,
-	0x00003e6b, 0x00003e7c, 0x00003ef1, 0x00003ef5,
-	0x00004062, 0x0000406c, 0x0000407a, 0x0000407e,
-	0x00004087, 0x0000408f, 0x00004098, 0x000040a4,
-	0x000040d4, 0x00004133, 0x0000418f, 0x000041a2,
+	0x00003c24, 0x00003c3d, 0x00003c44, 0x00003c4e,
+	0x00003c62, 0x00003c77, 0x00003c90, 0x00003ca9,
+	0x00003cda, 0x00003ce1, 0x00003cef, 0x00003d17,
+	0x00003d40, 0x00003d5e, 0x00003d7d, 0x00003d9b,
+	0x00003da3, 0x00003db3, 0x00003ded, 0x00003dfd,
+	0x00003e1f, 0x00003e2a, 0x00003e32, 0x00003e3b,
+	0x00003e88, 0x00003ed9, 0x00003ee0, 0x00003eef,
+	0x00003f05, 0x00003f16, 0x00003f7e, 0x00003fcd,
 	// Entry 240 - 25F
-	0x000041d2, 0x0000424c, 0x000042a8, 0x000042bb,
-	0x000042d1, 0x00004355, 0x00004362, 0x000043d4,
-	0x0000440f, 0x0000441b, 0x00004466, 0x0000446d,
-	0x000044c9, 0x000044df, 0x000044e8, 0x00004552,
-	0x00004562, 0x0000456c, 0x0000457e, 0x00004640,
-	0x0000465d, 0x000046b1, 0x000046ca, 0x00004710,
-	0x00004725, 0x00004777, 0x00004793, 0x00004813,
-	0x00004828, 0x000048ac, 0x000048ca, 0x000048de,
+	0x00003fe7, 0x00004022, 0x00004058, 0x0000407b,
+	0x00004081, 0x00004138, 0x00004149, 0x000041be,
+	0x000041c2, 0x0000432f, 0x00004339, 0x00004347,
+	0x0000434b, 0x00004354, 0x0000435c, 0x00004365,
+	0x00004371, 0x000043a1, 0x00004400, 0x0000445c,
+	0x0000446f, 0x0000449f, 0x00004519, 0x00004575,
+	0x00004588, 0x0000459e, 0x00004622, 0x0000462f,
+	0x000046a1, 0x000046dc, 0x000046e8, 0x00004733,
 	// Entry 260 - 27F
-	0x00004919, 0x00004993, 0x0000499b, 0x000049af,
-	0x00004a32, 0x00004a50, 0x00004acb, 0x00004adb,
-	0x00004b81, 0x00004b92, 0x00004c71, 0x00004c7e,
-	0x00004c8c, 0x00004cb0, 0x00004cc3, 0x00004cdd,
-	0x00004cf8, 0x00004d2d, 0x00004d62, 0x00004d7f,
-	0x00004d87, 0x00004dc2, 0x00004dd4, 0x00004e48,
-	0x00004e5a, 0x00004f37, 0x00004f46, 0x00004f4d,
-	0x00004f92, 0x00004faf, 0x00004ff2, 0x00004ff8,
+	0x0000473a, 0x00004796, 0x000047ac, 0x000047b5,
+	0x0000481f, 0x0000482f, 0x00004839, 0x0000484b,
+	0x0000490d, 0x0000492a, 0x0000497e, 0x00004997,
+	0x000049dd, 0x000049f2, 0x00004a44, 0x00004a60,
+	0x00004ae0, 0x00004af5, 0x00004b79, 0x00004b97,
+	0x00004bab, 0x00004be6, 0x00004c60, 0x00004c68,
+	0x00004c7c, 0x00004cff, 0x00004d1d, 0x00004d98,
+	0x00004da8, 0x00004e4e, 0x00004e5f, 0x00004f3e,
 	// Entry 280 - 29F
-	0x00004fff, 0x0000501b, 0x00005078, 0x0000507c,
-	0x00005088, 0x000050f1, 0x0000510e, 0x000051ed,
-	0x00005211, 0x000052e9, 0x000052f3, 0x00005313,
-	0x0000538e, 0x0000546f, 0x0000547e, 0x000054e5,
-	0x000054f4, 0x0000555e, 0x00005571, 0x00005625,
-	0x0000562c, 0x000056fd, 0x000057ab, 0x000057b1,
-	0x000057c2, 0x00005848, 0x00005860, 0x00005910,
-	0x00005930, 0x00005a25, 0x00005a37, 0x00005af8,
+	0x00004f4b, 0x00004f59, 0x00004f7d, 0x00004f90,
+	0x00004faa, 0x00004fc5, 0x00004ffa, 0x0000502f,
+	0x0000504c, 0x00005054, 0x0000508f, 0x000050a1,
+	0x00005115, 0x00005127, 0x00005204, 0x00005213,
+	0x0000521a, 0x0000525f, 0x0000527c, 0x000052bf,
+	0x000052c5, 0x000052cc, 0x000052e8, 0x00005345,
+	0x00005349, 0x00005355, 0x000053be, 0x000053db,
+	0x000054ba, 0x000054de, 0x000055b6, 0x000055c0,
 	// Entry 2A0 - 2BF
-	0x00005b0f, 0x00005cea, 0x00005d08, 0x00005d97,
-	0x00005dc5, 0x00005e2a, 0x00005e49, 0x00005eb9,
-	0x00005ebe, 0x00005ece, 0x00005f2f, 0x00005faa,
-	0x00005fdc, 0x00005fe2, 0x0000600b, 0x00006021,
-	0x000060b2, 0x000060be, 0x00006176, 0x00006189,
-	0x0000625c, 0x00006266, 0x00006326, 0x00006334,
-	0x000063b7, 0x00006412, 0x0000641f, 0x00006452,
-	0x00006487, 0x000064a6, 0x000064dc, 0x0000654d,
+	0x000055e0, 0x0000565b, 0x0000573c, 0x0000574b,
+	0x000057b2, 0x000057c1, 0x0000582b, 0x0000583e,
+	0x000058f2, 0x000058f9, 0x000059ca, 0x00005a78,
+	0x00005a7e, 0x00005a8f, 0x00005b15, 0x00005b2d,
+	0x00005bdd, 0x00005bfd, 0x00005cf2, 0x00005d04,
+	0x00005dc5, 0x00005ddc, 0x00005fb7, 0x00005fd5,
+	0x00006064, 0x00006092, 0x000060f7, 0x00006116,
+	0x00006186, 0x0000618b, 0x0000619b, 0x000061fc,
 	// Entry 2C0 - 2DF
-	0x00006567, 0x000065bd, 0x00006622, 0x00006630,
-	0x00006638, 0x0000663f, 0x0000664f, 0x0000665d,
-	0x00006679, 0x000066a6, 0x000066b7, 0x000066c8,
-	0x000066d5, 0x000066ef, 0x00006707, 0x00006716,
-	0x00006726, 0x00006730, 0x0000673b, 0x00006747,
-	0x0000674d, 0x00006763, 0x0000676c, 0x000067ac,
-	0x000067bf, 0x000067d1, 0x000067df, 0x000067f2,
-	0x00006801, 0x00006810, 0x00006821, 0x00006843,
+	0x00006277, 0x000062a9, 0x000062af, 0x000062d8,
+	0x000062ee, 0x0000637f, 0x0000638b, 0x00006443,
+	0x00006456, 0x00006529, 0x00006533, 0x000065f3,
+	0x00006601, 0x00006684, 0x000066df, 0x000066ec,
+	0x0000671f, 0x00006754, 0x00006773, 0x000067a9,
+	0x0000681a, 0x00006834, 0x0000688a, 0x000068ef,
+	0x000068fd, 0x00006905, 0x0000690c, 0x0000691c,
+	0x0000692a, 0x00006946, 0x00006973, 0x00006984,
 	// Entry 2E0 - 2FF
-	0x0000684c, 0x00006882, 0x000068ad, 0x000068b2,
-	0x000068b9, 0x000068c3, 0x000068c9, 0x000068cf,
-	0x000068d7, 0x000068e9, 0x000068fe, 0x0000691a,
-	0x00006933, 0x0000694a, 0x00006955, 0x00006961,
-	0x0000697b, 0x00006995, 0x000069a5, 0x00006a02,
-	0x00006a0f, 0x00006a1c, 0x00006a2f, 0x00006a37,
-	0x00006a43, 0x00006a55, 0x00006a60, 0x00006a6b,
-	0x00006a7b, 0x00006a87, 0x00006a8c, 0x00006a9e,
+	0x00006995, 0x000069a2, 0x000069bc, 0x000069d4,
+	0x000069e3, 0x000069f3, 0x000069fd, 0x00006a08,
+	0x00006a14, 0x00006a1a, 0x00006a30, 0x00006a39,
+	0x00006a79, 0x00006a8c, 0x00006a9e, 0x00006aac,
+	0x00006abf, 0x00006ace, 0x00006add, 0x00006aee,
+	0x00006b10, 0x00006b19, 0x00006b4f, 0x00006b7a,
+	0x00006b7f, 0x00006b86, 0x00006b90, 0x00006b96,
+	0x00006b9c, 0x00006ba4, 0x00006bb6, 0x00006bcb,
 	// Entry 300 - 31F
-	0x00006aa4, 0x00006aab, 0x00006aca, 0x00006adc,
-	0x00006afc, 0x00006b06, 0x00006b14, 0x00006b29,
-	0x00006b42, 0x00006b5c,
-} // Size: 3136 bytes
+	0x00006be7, 0x00006c00, 0x00006c17, 0x00006c22,
+	0x00006c2e, 0x00006c48, 0x00006c62, 0x00006c72,
+	0x00006ccf, 0x00006cdc, 0x00006ce9, 0x00006cfc,
+	0x00006d04, 0x00006d10, 0x00006d22, 0x00006d2d,
+	0x00006d38, 0x00006d48, 0x00006d54, 0x00006d59,
+	0x00006d6b, 0x00006d71, 0x00006d78, 0x00006d97,
+	0x00006da9, 0x00006dc9, 0x00006dd3, 0x00006de1,
+	0x00006df6, 0x00006e0f, 0x00006e29,
+} // Size: 3220 bytes
 
-const de_DEData string = "" + // Size: 27484 bytes
+const de_DEData string = "" + // Size: 28201 bytes
 	"\x02Bei %[1]s anmelden\x02Bitte wählen Sie eine Methode zur Authentifizi" +
 	"erung des Agenten:\x02Warten auf den Abschluss der Authentifizierung..." +
 	"\x02ID\x02Name\x02Beschreibung\x02Link\x02Erforderliche Umgebungsvariabl" +
@@ -1085,377 +1111,388 @@ const de_DEData string = "" + // Size: 27484 bytes
 	"tere Aktionen\x02Position\x02Links andocken\x02Rechts andocken\x02Als Ta" +
 	"b öffnen\x02Agent-Einstellungen\x02Öffnen Sie ein Projekt, um den Assist" +
 	"enten zu verwenden.\x02Öffnen\x02Der Assistent konnte nicht gestartet we" +
-	"rden.\x02Erneut versuchen\x02KI-Assistent wird gestartet...\x02Bibliogra" +
-	"fie synchronisieren\x02Absenden\x02Fehler beim Erstellen der verwalteten" +
-	" Bibliografie: %[1]s\x02Verwaltete Bibliografie erfolgreich erstellt: %[" +
-	"1]s\x02Bibliografie-Dateiname\x02Der Name der verwalteten Bibliografie-D" +
-	"atei, z. B. 'bib-file-name.bib'. Lassen Sie das Feld leer, um einen auto" +
-	"matisch generierten Namen zu verwenden.\x02Sammlungen\x04\x00\x01 \xa0" +
-	"\x01\x02Wählen Sie die zu synchronisierende Sammlung aus. Stellen Sie si" +
-	"cher, dass Sie oder Ihr Team den Zotero-API-Schlüssel auf dem TPIX-Serve" +
-	"r hinzugefügt haben.\x02Sammlungen werden geladen...\x02Keine Sammlungen" +
-	" gefunden\x02Verwaltete Bibliografie anzeigen\x02Verknüpfung aufheben" +
-	"\x02Fehler beim Aufheben der Bibliografie-Verknüpfung: %[1]s\x02Bibliogr" +
-	"afie-Verknüpfung erfolgreich aufgehoben: %[1]s\x02Der Pfad der verwaltet" +
-	"en Bibliografie-Datei. Durch Klicken auf Verknüpfung aufheben wird sie z" +
-	"u einer normalen Datei und nicht mehr mit der entfernten Zotero-Sammlung" +
-	" synchronisiert.\x02Format:\x02Zotero-Sammlungsinfo\x02Namespace: %[1]s" +
-	"\x02Bibliothek: %[1]s\x02Sammlung: %[1]s\x02Neues Projekt erstellen\x02E" +
-	"rstellen\x02Bitte geben Sie einen Namen für Ihr Projekt an.\x02Bitte wäh" +
-	"len Sie den Speicherort des Projekts aus.\x02Bitte geben Sie einen gülti" +
-	"gen vollständigen Vorlagennamen ein.\x02Bitte geben Sie einen Namen für " +
-	"Ihr Paket/Ihre Vorlage an.\x02Der Name des Projekts kann nicht für einen" +
-	" Ordner verwendet werden.\x02Der Speicherort des Projekts existiert nich" +
-	"t.\x02Projekt wird erstellt …\x02Projekttyp\x02Projektname\x02Der Name I" +
-	"hres Projekts. Im ausgewählten Verzeichnis wird ein neuer Ordner erstell" +
-	"t.\x02Projektstandort\x02Wählen Sie den Speicherort für das Projekt aus." +
-	"\x02Ordner auswählen\x02Namen einer Vorlage eingeben …\x02Der vollständi" +
-	"ge Name einer öffentlichen Vorlage oder einer Vorlage Ihrer Teams, zum B" +
-	"eispiel: @preview/aero-check:0.1.1\x02Aus der Liste auswählen …\x02Typst" +
-	"-Vorlage\x02Datei/Ordner löschen\x02Bestätigen\x02Möchten Sie '%[1]s' wi" +
-	"rklich löschen?\x02Sie können diese Datei aus dem Papierkorb wiederherst" +
-	"ellen.\x02Abbrechen\x02Datei/Ordner verschieben\x02Möchten Sie wirklich" +
-	"\x02'%[1]s' nach '%[2]s' verschieben?\x02Das Format der Ausgabedatei." +
-	"\x02Erstellen und Exportieren\x02Kein Dokument zum Exportieren.\x02Datei" +
-	" wird exportiert...\x02Hauptdatei\x02Die zu exportierende Datei. Wenn im" +
-	" Dateibaum eine Hauptdatei angeheftet ist, wird sie unabhängig vom geöff" +
-	"neten Dokument verwendet.\x02Exportiertes Dateiformat\x02Seiten\x02Welch" +
-	"e Seiten exportiert werden sollen. Gültige Werte sind durch Kommas getre" +
-	"nnte Seitenzahlen und Seitenbereiche, z. B. 1,3,5,6-9. Wenn nicht angege" +
-	"ben, werden alle Seiten exportiert.\x02Dateiname\x02Gibt den Ausgabedate" +
-	"inamen an. Wenn mehrere Dateien generiert werden, wird der Dateiname mit" +
-	" einer Nummer versehen. Wenn nicht angegeben, wird der Name der Quelldat" +
-	"ei verwendet.\x02PPI\x02Die für den PNG-Export zu verwendende PPI (Pixel" +
-	" pro Zoll).\x02PDF-Versionen\x02PDF-Version, deren Konformität Acribo er" +
-	"zwingt.\x02PDF-Standards\x02PDF-Standards, deren Konformität Acribo erzw" +
-	"ingt.\x02PDF-Tags deaktivieren\x02Standardmäßig wird ein getaggtes PDF g" +
-	"eneriert, um grundlegende Barrierefreiheit zu gewährleisten. In einigen " +
-	"Fällen ist dies möglicherweise nicht erwünscht. Aktivieren Sie diese Opt" +
-	"ion, um es zu deaktivieren.\x02Keine PDF-Tags\x02Abschlussarbeit\x02Arti" +
-	"kel\x02Bericht\x02Buch\x02Präsentation\x02Lebenslauf\x02Poster\x02Büro" +
-	"\x02Flyer\x02Alle\x02Vorlagen suchen, zum Beispiel: thesis, IEEE, letter" +
-	"\x02Vorlagen werden geladen …\x02Die Vorlagen können ohne Verbindung nic" +
-	"ht geladen werden. Es werden nur die auf diesem Computer angezeigt.\x02K" +
-	"eine Pakete/Vorlagen gefunden\x02Ein leeres Dokument enthält nur eine le" +
-	"ere Datei.\x02Leeres Dokument\x02Dateieinzug ändern\x02Einzug mit Leerze" +
-	"ichen oder Tabs\x02Wählen Sie den Einzugsstil für die aktuelle Datei." +
-	"\x02Tab-Breite\x02Tab-Anzeigegröße ändern.\x02Einzug konvertieren\x02Kon" +
-	"vertiert den Einzug je nach Auswahl von Leerzeichen zu Tabs oder von Tab" +
-	"s zu Leerzeichen.\x02Anwenden\x02https://example.com, oder leer, um den " +
-	"Link zu entfernen\x02Öffnen mit...\x02Möchten Sie die Datei '%[1]s' wirk" +
-	"lich öffnen?\x02Paket veröffentlichen\x02Fehler beim Veröffentlichen des" +
-	" Pakets: %[1]s\x02Paket erfolgreich veröffentlicht: %[1]s\x02Bündeln\x02" +
-	"Die Projektdateien zu einem gültigen Typst-Paket/einer Vorlage bündeln." +
-	"\x02Erstellen\x02Bündel erstellt: %[1]s\x02Namespace\x04\x00\x01 \xab" +
-	"\x01\x02Wählen Sie den Namespace für die Veröffentlichung. Stellen Sie s" +
-	"icher, dass Sie in der App bei TPIX angemeldet sind und Zugriff auf Name" +
-	"spaces Ihres TPIX-Kontos haben.\x02Namespaces werden geladen...\x02Keine" +
-	" beschreibbaren Namespaces\x02Acribo einrichten\x02Acribo arbeitet mit d" +
-	"iesen Programmen. Fehlende werden von GitHub in den Datenordner von Acri" +
-	"bo heruntergeladen, sonst wird auf Ihrem Computer nichts geändert.\x02Op" +
-	"tional\x02Erforderlich\x02Für diesen Computer gibt es keinen Download. B" +
-	"itte installieren Sie es selbst und geben Sie den Pfad in den Einstellun" +
-	"gen an, falls es nicht gefunden wird.\x02Installiert\x02Version %[1]s, %" +
-	"[2]d MB\x02Weiter\x02Im Hintergrund fortsetzen\x02Nicht jetzt\x02Install" +
-	"ieren\x02Exportiert Ihre Dokumente als PDF und zeichnet Formeln.\x02Zeig" +
-	"t beim Schreiben die Live-Vorschau, Vorschläge und Fehler.\x02Prüft engl" +
-	"ische Rechtschreibung und Grammatik. Ihre Dokumente werden nie hochgelad" +
-	"en.\x02Visueller Editor\x02Diese Datei wird mit TPIX synchronisiert, wob" +
-	"ei alle Änderungen ersetzt werden. Ändern Sie die Quellen dort.\x02Diese" +
-	" Bibliografie ist leer.\x02Quelle hinzufügen\x02Typst kann diese Datei n" +
-	"icht lesen, da sie Fehler enthält: %[1]d\x02Im Quelltext anzeigen\x02%[1" +
-	"]d Quellen durchsuchen\x02Rückgängig\x02Wiederholen\x02Nicht zitiert\x02" +
-	"Zitate: %[1]d\x02Zurück zur Liste\x02Quelle löschen\x02Das Dokument wurd" +
-	"e von einem anderen Programm geändert.\x02Hier kann kein Zitat eingefügt" +
-	" werden.\x02%[1]s hat bereits ein Literaturverzeichnis.\x021 Seite\x02%[" +
-	"1]d Seiten\x02Kompilierungsfehler\x02Versionsverlauf\x02Zitat einfügen o" +
-	"der bearbeiten\x02%[1]s von %[2]s Wörtern\x02%[1]s / %[2]s Wörter\x02%[1" +
-	"]d Wörter\x02Auswahl\x02Abschnitt\x02Diese Datei\x02Gesamtes Dokument" +
-	"\x02Ziel für diese Datei\x02Wörter\x02Formel einfügen\x02Formel bearbeit" +
-	"en\x02Geben Sie eine Formel ein, zum Beispiel x^2, 1/2 oder alpha und ei" +
-	"n Leerzeichen.\x02Diese Formel kann nur als Code bearbeitet werden.\x02T" +
-	"ypst-Code\x02Namen, die im Dokument definiert sind, sind hier nicht beka" +
-	"nnt.\x02Im Text\x02Eigene Zeile\x02+ Zeile\x02+ Spalte\x02− Zeile\x02− S" +
-	"palte\x02Einfügen\x02Bruch\x02Hochgestellt\x02Tiefgestellt\x02Tief- und " +
-	"hochgestellt\x02Quadratwurzel\x02Wurzel\x02Runde Klammern\x02Eckige Klam" +
-	"mern\x02Geschweifte Klammern\x02Betrag\x02Norm\x02Summe\x02Produkt\x02In" +
-	"tegral\x02Grenzwert\x02Matrix\x02Vektor\x02Fallunterscheidung\x02Binomia" +
-	"lkoeffizient\x02Dach\x02Vektorpfeil\x02Überstrich\x02Punkt darüber\x02Kl" +
-	"ammer darunter\x02Klammer darüber\x02Doppelstrich\x02Kalligrafisch\x02Fe" +
-	"tt\x02Text\x02Griechisch\x02Operatoren\x02Relationen\x02Pfeile\x02Mengen" +
-	" und Logik\x02Große Operatoren\x02Verschiedenes\x02Zuletzt verwendet\x02" +
-	"Symbole suchen\x02Verlauf: %[1]s\x02Name der Version\x02Zum Beispiel: Er" +
-	"ster Entwurf. Leer lassen, um den Namen zu entfernen\x02Version speicher" +
-	"n\x02Der Name der Version, zum Beispiel: An die Betreuung geschickt\x02V" +
-	"ersionen\x02Es gibt noch keine Versionen. Sie entstehen, während Sie die" +
-	" Datei bearbeiten.\x02Heute\x02Gestern\x02Geöffnet\x02Geschlossen\x02Bev" +
-	"or Text entfernt wurde\x02Von einem anderen Programm geändert\x02Bevor e" +
-	"ine Version wiederhergestellt wurde\x02Bevor Text im Projekt ersetzt wur" +
-	"de\x02Bearbeitet\x02Änderungen seitdem\x02Änderungen in dieser Version" +
-	"\x02Wiederherstellen\x02Diese Version entspricht dem aktuellen Text.\x02" +
-	"In dieser Version wurde nichts geändert.\x02Explorer\x02Datei oder Ordne" +
-	"r öffnen\x02Neues Projekt\x02Neues Fenster\x02Explorer auf die andere Se" +
-	"ite verschieben\x02Projekt schließen\x02Neue Datei\x02Neuer Ordner\x02Or" +
-	"dner einklappen\x02Tinymist fehlt, daher gibt es keine Vorschau. Install" +
-	"ieren Sie es mit dem Befehl „Komponenten installieren“.\x02Öffnen Sie ei" +
-	"nen Ordner, um hier seine Dateien zu sehen.\x02Fehler beim Abrufen der A" +
-	"bhängigkeiten: %[1]s\x02Abhängigkeiten erfolgreich abgerufen!\x02Abhängi" +
-	"gkeiten synchronisieren\x02Bibliografien synchronisieren\x02Bibliografie" +
-	"-Info anzeigen\x02Festlegen der Hauptdatei fehlgeschlagen: %[1]s\x02Haup" +
-	"tdatei gelöst, Vorschau und Export folgen dem aktiven Dokument.\x02Haupt" +
-	"datei auf %[1]s festgelegt\x02Als Hauptdatei anheften\x02Hauptdatei löse" +
-	"n\x02Der Ordner existiert nicht mehr:\x02Datei-Explorer\x02Gliederung" +
-	"\x02Hier werden die Überschriften des geöffneten Typst-Dokuments angezei" +
-	"gt.\x02Anmelden\x02Quellen\x02Typst-Paketzentrum\x02Einstellungen\x02Zwi" +
-	"schengespeichert\x02Pakete werden geladen...\x02Kategorie\x02Löschen\x02" +
-	"Paketart\x02Pakete/Vorlagen auf TPIX suchen\x02Durchsuchen Sie Tausende " +
-	"von Paketen und Vorlagen auf dem TPIX-Server, einschließlich öffentliche" +
-	"r Namespaces und privater Namespaces Ihrer Teams.\x02TPIX durchsuchen..." +
-	"\x02Pakete abfragen...\x04\x00\x01 \x1d\x02Paketabfrage fehlgeschlagen:" +
-	"\x02Typst-Paketinformationen geladen.\x04\x00\x01 \x1f\x02Paket-Download" +
-	" fehlgeschlagen:\x04\x00\x01 \x1d\x02Paket %[1]s heruntergeladen.\x02Pak" +
-	"et %[1]s und %[2]d transitive Abhängigkeiten heruntergeladen.\x02%[1]d P" +
-	"akete gefunden.\x02Es wurden keine Probleme gefunden.\x02Zeile %[1]s\x02" +
-	"In diesem Text wurde keine Quelle gefunden.\x02Einige Einträge sind nich" +
-	"t lesbar und werden ausgelassen: %[1]d\x02Suche läuft…\x02Die Bibliograf" +
-	"ie enthält diese Quelle bereits: %[1]s\x02Zu dieser Nummer gibt es keine" +
-	" Quelle.\x02Das ist keine DOI, arXiv-Nummer, ISBN und kein BibTeX-Eintra" +
-	"g.\x02Der Server hat nicht rechtzeitig geantwortet.\x02Die Suche ist feh" +
-	"lgeschlagen: %[1]s\x02Wählen Sie eine BibTeX-Datei mit der Endung .bib." +
-	"\x02Geben Sie eine DOI ein oder füllen Sie das Formular aus.\x02Die Bibl" +
-	"iografie enthält alle diese Quellen bereits.\x02DOI, arXiv-Nummer, ISBN " +
-	"oder BibTeX\x02Nachschlagen\x02Datei importieren…\x02„Nachschlagen“ send" +
-	"et nur die Nummer an doi.org, arxiv.org oder openlibrary.org.\x02„Nachsc" +
-	"hlagen“ sendet nur die Nummer an %[1]s.\x02Bereits in der Bibliografie" +
-	"\x02Hinzufügen\x02%[1]d Quellen hinzufügen\x02Zitat bearbeiten\x02Zitat " +
-	"einfügen\x02Nach Autor, Titel, Jahr oder Schlüssel suchen\x02Das Projekt" +
-	" hat noch keine Quellen.\x02Wählen Sie eine oder mehrere Quellen.\x02Sei" +
-	"te, zum Beispiel S. 12\x02Entfernen\x02Im Satz\x02Nur Autor\x02Nur Jahr" +
-	"\x02Vollständige Angabe\x02Normal\x02Nicht gespeichert, da geschweifte K" +
-	"lammern fehlen.\x02Nicht gespeichert, da Typst eine Zahl mit bis zu vier" +
-	" Ziffern benötigt.\x02Nicht gespeichert, da ein Dollarzeichen fehlt. Sch" +
-	"reiben Sie \\$ für das Zeichen selbst.\x02Weitere Felder\x02Fehlt\x02Typ" +
-	"st kann diesen Wert nicht lesen und zeigt keine Quelle aus dieser Datei " +
-	"an.\x02Typ\x02Schlüssel\x02Umbenennen\x02Beim Umbenennen werden auch die" +
-	" Zitate im Projekt geändert: %[1]d\x02Name eines weiteren Felds\x02Feld " +
-	"hinzufügen\x02Zeitschriftenartikel\x02Teil eines Buchs\x02Beitrag in ein" +
-	"em Sammelband\x02Konferenzbeitrag\x02Tagungsband\x02Dissertation\x02Mast" +
-	"erarbeit\x02Website\x02Sonstiges\x02Unveröffentlichtes Werk\x02Handbuch" +
-	"\x02Autoren\x02Herausgeber\x02Übersetzer\x02Titel\x02Untertitel\x02Zeits" +
-	"chrift\x02Titel des Buchs\x02Jahr\x02Datum\x02Monat\x02Band\x02Nummer" +
-	"\x02Kapitel\x02Auflage\x02Reihe\x02Verlag\x02Ort\x02Organisation\x02Inst" +
-	"itution\x02Universität\x02Art der Veröffentlichung\x02Abgerufen am\x02No" +
-	"tiz\x02Zusammenfassung\x02Schlagwörter\x02Nachname, Vorname and Nachname" +
-	", Vorname\x02JJJJ-MM-TT\x02Die Datei existiert nicht\x02Ein Eintrag ist " +
-	"nicht lesbar\x02Zitiert, aber nicht in der Bibliografie\x02Stil\x02Zitie" +
-	"rt\x02Nicht zitiert\x02An der Einfügemarke zitieren\x02Quelle bearbeiten" +
-	"\x02Hier werden die Bücher, Artikel und Websites des Projekts aufgeliste" +
-	"t. Fügen Sie die erste Quelle hinzu oder importieren Sie eine BibTeX-Dat" +
-	"ei aus Zotero oder einem anderen Programm.\x02Öffnen Sie ein Projekt, um" +
-	" seine Quellen zu sehen.\x02Die Quelle kann nicht angezeigt werden: %[1]" +
-	"s\x02Der Schlüssel wird mehrfach verwendet\x02Nicht lesbar: %[1]s\x02Feh" +
-	"lt: %[1]s\x02Zitierstil\x02Anderer Stil\x02CSL-Datei auswählen…\x02Auf z" +
-	"otero.org/styles gibt es Tausende von Stilen.\x02Weitere Stile\x02Wählen" +
-	" Sie eine Datei mit der Endung .csl.\x02Dateien suchen\x02Text im Projek" +
-	"t suchen\x02Im Projekt ersetzen\x02Alle Befehle anzeigen\x02Datei\x02Dat" +
-	"ei oder Ordner in neuem Fenster öffnen\x02Fenster schließen\x02Tab schli" +
-	"eßen\x02Nächster Tab\x02Vorheriger Tab\x02Dokument exportieren\x02Versio" +
-	"nsverlauf anzeigen\x02Ansicht\x02Datei-Explorer ein-/ausblenden\x02Glied" +
-	"erung ein-/ausblenden\x02Quellen ein- oder ausblenden\x02Seitenleiste ei" +
-	"n-/ausblenden\x02KI-Assistent ein-/ausblenden\x02Vorschau ein-/ausblende" +
-	"n\x02Konsole ein-/ausblenden\x02Probleme ein-/ausblenden\x02Wortzahl und" +
-	" Ziel\x02Paketzentrum öffnen\x02Einstellungen öffnen\x02Tastenkürzel öff" +
-	"nen\x02Layout\x02KI-Assistent links andocken\x02KI-Assistent rechts ando" +
-	"cken\x02KI-Assistent als Tab öffnen\x02Neue Unterhaltung mit dem KI-Assi" +
-	"stenten\x02Hilfe\x02Tour anzeigen\x02Komponenten installieren\x02Editor" +
-	"\x02Speichern\x02Suchen und Ersetzen\x02Vorschläge anzeigen\x02Zeilenumb" +
-	"ruch umschalten\x02Schreibschutz umschalten\x02Zwischen Quelltext und vi" +
-	"suellem Editor wechseln\x02Kursiv\x02Unterstrichen\x02Absatz oder Zeile " +
-	"nach oben verschieben\x02Absatz oder Zeile nach unten verschieben\x02Spa" +
-	"lte nach links verschieben\x02Spalte nach rechts verschieben\x02Absatz o" +
-	"der Zeile duplizieren\x02Dateien\x02Text in Dateien\x02Öffnen Sie ein Pr" +
-	"ojekt, um seine Dateien zu durchsuchen.\x02Suche läuft...\x02Geben Sie d" +
-	"en gesuchten Text ein.\x02Auswählen\x02Befehle\x02Nur Text\x02Die Datei " +
-	"wurde inzwischen geändert. Bitte prüfen Sie ihre Treffer erneut.\x02Die " +
-	"Datei wird mit TPIX synchronisiert, wodurch alle Änderungen ersetzt werd" +
-	"en.\x02Suchen\x02Ersetzen durch\x02Ausgewählte ersetzen\x02Wird ersetzt " +
-	"…\x02Ersetzt: %[1]s, in Dateien: %[2]s. Jede Datei lässt sich über ihr" +
-	"en Versionsverlauf wiederherstellen.\x02Der Text wird im Quelltext aller" +
-	" Dateien ersetzt, auch innerhalb von Befehlen.\x02Es wurde nichts gefund" +
-	"en.\x02Es gibt zu viele Treffer. Nur die ersten werden angezeigt.\x02Tre" +
-	"ffer: %[1]s, in Dateien: %[2]s, ausgewählt: %[3]s\x02%[1]s wurde nicht g" +
-	"eändert: %[2]s\x02Agent\x02Konfigurieren Sie den Agenten für den KI-Assi" +
-	"stenten. Sie können entweder Ihren eigenen Agenten manuell konfigurieren" +
-	" oder einen aus der untenstehenden Agenten-Registry auswählen.\x02Agente" +
-	"n-Registry\x02Wählen Sie einen Agenten aus der Registry. Klicken Sie auf" +
-	" Verwenden, um die obige Konfiguration zu überschreiben.\x02MCP\x02Der i" +
-	"ntegrierte MCP-Server verwendet standardmäßig einen dynamischen Netzwerk" +
-	"port und registriert sich zur Laufzeit beim Agenten.\x0aEinige Agenten u" +
-	"nterstützen keine Laufzeitregistrierung. Sie müssen den MCP-Server-Port " +
-	"festlegen und den Server manuell registrieren. Bei Verwendung eines stat" +
-	"ischen Ports lautet die Serveradresse 127.0.0.1:5322, Transport: http." +
-	"\x02Verwenden\x02Aktualisieren\x02ID:\x02Version:\x02Lizenz:\x02Autoren:" +
-	"\x02Repository:\x02Bereit — npx ist auf Ihrem System verfügbar.\x02Erfor" +
-	"dert Node.js. Installieren Sie es von https://nodejs.org und starten Sie" +
-	" dann Acribo neu.\x02Wenn der Agent nicht startet, versuchen Sie die man" +
-	"uelle Installation: npm install -g %[1]s\x02Installation (npx)\x02Bereit" +
-	" — uvx ist auf Ihrem System verfügbar.\x02Erfordert uvx. Installieren Si" +
-	"e es über `pip install uv` oder https://docs.astral.sh/uv und starten Si" +
-	"e dann Acribo neu.\x02Wenn der Agent nicht startet, versuchen Sie die ma" +
-	"nuelle Installation: uv pip install %[1]s\x02Installation (uvx)\x02Insta" +
-	"llation (Binär)\x02Laden Sie das Archiv für Ihre Plattform herunter, ent" +
-	"packen Sie es und stellen Sie sicher, dass die Binärdatei in Ihrem PATH " +
-	"ist.\x02Installation\x02Dieser Agent ist für Ihre Plattform nicht direkt" +
-	" verfügbar. Besuchen Sie die ACP-Registry für weitere Details.\x02Siehe " +
-	"https://agentclientprotocol.com/get-started/registry\x02Agentenname\x02W" +
-	"ählen Sie unten einen Agenten aus oder geben Sie direkt einen Namen ein" +
-	".\x02Befehl\x02Wählen Sie unten einen Agenten aus oder bearbeiten Sie di" +
-	"rekt, z. B. npx -y @scope/package\x02npx -y @scope/package\x02Umgebung" +
-	"\x02Zusätzliche Umgebungsvariablen, durch Leerzeichen getrennte SCHLÜSSE" +
-	"L=Wert-Paare, z. B. FOO=bar BAZ=qux\x02FOO=bar BAZ=qux\x02Grammatik\x02G" +
-	"rammatikprüfung\x02Acribo verwendet Harper, um englische Rechtschreibung" +
-	" und Grammatik in Typst-, Markdown- und Textdateien zu prüfen. Harper lä" +
-	"uft auf Ihrem Computer, Ihre Dokumente werden niemals hochgeladen.\x02Gr" +
-	"ammatikprüfung aktivieren\x02Wenn aktiviert, werden Rechtschreib- und Gr" +
-	"ammatikprobleme im Editor unterstrichen.\x02Englische Sprachvariante\x02" +
-	"Legt die in Ihren Dokumenten verwendete Variante des Englischen fest." +
-	"\x02Rechtschreibprüfung\x02Wenn aktiviert, werden neben Grammatikproblem" +
-	"en auch unbekannte Wörter gemeldet.\x02Nur englischen Text prüfen\x02Wen" +
-	"n aktiviert, werden Sätze übersprungen, die nicht wie Englisch aussehen." +
-	" Aktivieren Sie dies für mehrsprachige Dokumente.\x02Externer Harper-Pfa" +
-	"d\x02Gibt den Pfad zu Ihrer eigenen Version der ausführbaren Datei harpe" +
-	"r-ls an. Leer lassen, um die installierte Version zu verwenden.\x02Wird " +
-	"heruntergeladen... %[1]s\x02Harper installieren\x02Version %[1]s, etwa 1" +
-	"6 MB, wird von GitHub heruntergeladen\x02Für diese Plattform gibt es kei" +
-	"nen Harper-Download. Bitte geben Sie unten den Pfad zur ausführbaren Dat" +
-	"ei harper-ls an.\x02Version\x02Vorschau im Browser\x02Wenn aktiviert, wi" +
-	"rd die Dokumentvorschau in Ihrem Standardbrowser geöffnet. Andernfalls w" +
-	"ird die integrierte Vorschau verwendet.\x02Teilweise Vorschau aktivieren" +
-	"\x02Wenn aktiviert, werden nur die sichtbaren Seiten gerendert. Das verb" +
-	"essert die Leistung, besonders bei großen Dokumenten.\x02Debug-Protokoll" +
-	"\x02Wenn aktiviert, werden Protokolle des integrierten LSP-Servers (Lang" +
-	"uage Server Protocol) im Konsolenbereich ausgegeben. Ein Neustart oder N" +
-	"euladen ist erforderlich.\x02Energiesparmodus\x02Wenn aktiviert, läuft d" +
-	"er LSP-Server im Energiesparmodus. Nur grundlegende Syntaxprüfung und Co" +
-	"devervollständigung sind verfügbar, Diagnose und Vorschau funktionieren " +
-	"nicht. Ein Neustart oder Neuladen ist erforderlich.\x02Sprachserver\x02T" +
-	"astenkürzel\x02Nach Name oder Tastenkürzel suchen\x02Alle zurücksetzen" +
-	"\x02Tastenkürzel hinzufügen\x02Auf Standard zurücksetzen\x02Neues Tasten" +
-	"kürzel drücken, oder Esc zum Abbrechen\x02Enter zum Speichern, oder eine" +
-	" zweite Taste drücken\x02Bereits verwendet von: %[1]s\x02Sprache\x02Lege" +
-	"n Sie die Anzeigesprache der Benutzeroberfläche fest.\x02UI-Schriftgröße" +
-	"\x02Legen Sie die Schriftgröße für die Benutzeroberfläche fest. Die Einh" +
-	"eit ist skalierungsunabhängige Pixel (sp).\x02UI-Schriftfamilie\x02Legen" +
-	" Sie die gewünschten Schriftarten für die UI fest. Verwenden Sie die CSS" +
-	"-Schriftfamilien-Syntax als kommagetrennte Liste. Sie können das Feld au" +
-	"ch leer lassen, damit die Anwendung eine Fallback-Schriftart wählt.\x02S" +
-	"chriftfamilie\x02Design\x02Wählen Sie Ihr bevorzugtes Farbdesign für die" +
-	" Benutzeroberfläche.\x02Position des Datei-Explorers\x02Die Seite des Fe" +
-	"nsters, auf der der Datei-Explorer angezeigt wird.\x02Links\x02Rechts" +
-	"\x02Position des KI-Assistenten\x02Der Assistent kann an einer Seite des" +
-	" Fensters angedockt oder in einem Tab geöffnet werden.\x02Tab\x02Kompone" +
-	"nten\x02Der Typst-Compiler, der Sprachserver und die Grammatikprüfung. F" +
-	"ehlende können heruntergeladen werden.\x02Externer Typst-Compiler-Pfad" +
-	"\x02Gibt einen Pfad zu Ihrer eigenen Version des Typst-Compilers an. Las" +
-	"sen Sie das Feld leer, um die integrierte Version zu verwenden. Bitte üb" +
-	"erprüfen Sie die Kompatibilität vor dem Wechsel. Ein Neustart ist erford" +
-	"erlich.\x02Externer LSP-Server-Pfad (Tinymist)\x02Gibt einen Pfad zu Ihr" +
-	"er eigenen Version von Tinymist an. Lassen Sie das Feld leer, um die int" +
-	"egrierte Version zu verwenden. Bitte überprüfen Sie die Kompatibilität v" +
-	"or dem Wechsel. Ein Neustart ist erforderlich.\x02Allgemein\x02Automatis" +
-	"ches Speicherintervall\x02Legen Sie die Verzögerung für das automatische" +
-	" Speichern fest (in Sekunden). Kann nicht vollständig deaktiviert werden" +
-	".\x02Legen Sie die gewünschten Schriftarten für den Editor fest. Verwend" +
-	"en Sie die CSS-Schriftfamilien-Syntax als kommagetrennte Liste. Sie könn" +
-	"en das Feld auch leer lassen, damit die Anwendung eine Fallback-Schrifta" +
-	"rt wählt.\x02Schriftgröße\x02Legen Sie die Schriftgröße für den Editor f" +
-	"est. Die Einheit ist skalierungsunabhängige Pixel (sp).\x02Schriftstärke" +
-	"\x02Legen Sie die erwartete Stärke (oder Fettung) des Textes fest. Dies " +
-	"gilt nur für variable Schriftarten.\x02Zeilenhöhenfaktor\x02Legen Sie de" +
-	"n Zeilenhöhenfaktor für den Editor fest. Der Zeilenhöhenfaktor wird mit " +
-	"der Zeilenhöhe multipliziert, um den endgültigen Abstand zwischen den Ze" +
-	"ilen zu bestimmen.\x02Einzug\x02Legen Sie die erwarteten Zeichen fest, d" +
-	"ie beim Drücken der Tabulatortaste verwendet werden. Beachten Sie, dass " +
-	"dies nur für leere Dateien gilt. Der Einzug für nicht-leere Dateien wird" +
-	" automatisch erkannt.\x02Legen Sie fest, wie vielen Leerzeichen ein Tab " +
-	"entspricht. Beachten Sie, dass dies nur für leere Dateien gilt. Der Einz" +
-	"ug für nicht-leere Dateien wird automatisch erkannt.\x02Typst\x02Paketve" +
-	"rzeichnis\x02Gibt an, wo Ihre lokalen Typst-Pakete/Vorlagen gespeichert " +
-	"werden. Lassen Sie das Feld leer, um das Standardverzeichnis zu verwende" +
-	"n.\x02Paket-Cache-Verzeichnis\x02Gibt an, wo die aus dem Netzwerk abgeru" +
-	"fenen zwischengespeicherten Typst-Pakete/Vorlagen gespeichert werden. La" +
-	"ssen Sie das Feld leer, um das Standardverzeichnis zu verwenden.\x02Zusä" +
-	"tzlicher Schriftarten-Pfad\x02Das Verzeichnis, in dem beim Exportieren, " +
-	"Vorschauen und automatischen Vervollständigen nach Schriftarten gesucht " +
-	"wird. Beachten Sie, dass das aktuelle Projektstammverzeichnis immer durc" +
-	"hsucht wird. Ein Neustart oder Neuladen ist erforderlich.\x02Exportverze" +
-	"ichnis\x02Das Verzeichnis zum Speichern exportierter Dateien, einschließ" +
-	"lich deps.json. Wenn nicht festgelegt, werden die exportierten Dateien i" +
-	"n einem 'output'-Ordner neben der Quelldatei gespeichert.\x02Externe Ein" +
-	"gaben laden\x02Lädt externe Eingaben aus einer Datei namens sys-inputs.j" +
-	"son als sys.inputs. Wenn keine vorhanden ist, wird sie im Stammverzeichn" +
-	"is erstellt.\x0aEine sys-inputs.json-Datei enthält benutzerdefinierte Sc" +
-	"hlüssel-Wert-Paare, auf die über Typsts sys.inputs zugegriffen werden ka" +
-	"nn. Die Werte sollten immer als Zeichenkette codierte Daten sein.\x0aEin" +
-	" Neustart oder Neuladen ist erforderlich, damit Änderungen für Code-Prüf" +
-	"ung, Autovervollständigung und Vorschau wirksam werden.\x02Systemschrift" +
-	"arten ignorieren\x02Systemschriftarten ignorieren oder nicht. Für Code-P" +
-	"rüfung, Autovervollständigung und Vorschau ist ein Neustart oder Neulade" +
-	"n erforderlich.\x02Eingebettete Compiler-Schriftarten ignorieren\x02Eing" +
-	"ebettete Schriftarten ignorieren oder nicht. Dies funktioniert nur beim " +
-	"Exportieren von Dateien.\x02Abhängigkeitsdatei generieren\x02Schreibt di" +
-	"e Abhängigkeiten der kompilierten Datei in eine Datei namens deps.json i" +
-	"n Ihrem Projektverzeichnis.\x02TPIX\x02API-Schlüssel:\x02Fügen Sie Ihren" +
-	" vom TPIX-Server ausgestellten API-Schlüssel ein, um den TPIX-Dienst zu " +
-	"nutzen.\x02TPIX ist ein Cloud-Dienst, mit dem Sie persönliche oder Team-" +
-	"Pakete und sogar Bibliografien finden und verwalten können.\x04\x00\x01 " +
-	"-\x02Um mehr über TPIX zu erfahren, besuchen Sie\x02Über\x02git checkout" +
-	" %[1]s fehlgeschlagen: %[2]v\x02Willkommen bei Acribo\x02Schreiben Sie D" +
-	"okumente mit Typst und sehen Sie das Ergebnis schon beim Tippen. Diese k" +
-	"urze Tour zeigt Ihnen die wichtigsten Teile des Fensters.\x02Ihr Projekt" +
-	"\x02Ein Projekt ist ein Ordner mit Ihren Dokumenten, Bildern und Literat" +
-	"urverzeichnissen. Hier sehen Sie seine Dateien. Über die Leiste am Rand " +
-	"wechseln Sie zur Gliederung des Dokuments.\x02Hier schreiben Sie\x02Eine" +
-	" Zeile, die mit = beginnt, ist eine Überschrift, *Sterne* machen Text fe" +
-	"tt und $Dollarzeichen$ umschließen Formeln. Beim Tippen erscheinen Vorsc" +
-	"hläge, und Ihre Änderungen werden automatisch gespeichert.\x02Ohne Code" +
-	"\x02Die Schaltfläche mit dem Stift öffnet den visuellen Editor. Er zeigt" +
-	" Überschriften, Tabellen, Bilder und Formeln statt ihres Codes. Wechseln" +
-	" Sie jederzeit, beide bearbeiten denselben Text.\x02Live-Vorschau\x02Die" +
-	" Seiten werden beim Tippen aktualisiert. Klicken Sie in der Vorschau auf" +
-	" einen Text, um zu seiner Stelle im Editor zu springen.\x02Diese Schaltf" +
-	"läche zeigt die Seiten Ihres Dokuments, die beim Tippen aktualisiert wer" +
-	"den.\x02Alles finden\x02Suchen Sie nach Dateien und Text in Ihrem Projek" +
-	"t.\x02Dasselbe Fenster listet alle Befehle von Acribo auf.\x02Exportiere" +
-	"n und Hilfe erhalten\x02Exportieren Sie Ihr Dokument als PDF oder als Bi" +
-	"lder.\x02Der KI-Assistent beantwortet Fragen und bearbeitet Ihre Dokumen" +
-	"te. Er wird erst gestartet, wenn Sie ihn öffnen.\x02Ganz nach Ihrem Gesc" +
-	"hmack\x02Ändern Sie das Design, die Schriftarten und alle Tastenkürzel i" +
-	"n den Einstellungen.\x02Sie können diese Tour auf der Willkommensseite o" +
-	"der mit dem Befehl „Tour anzeigen“ wiederholen.\x02Überspringen\x02Zurüc" +
-	"k\x02Weiter\x02Jetzt schreiben\x02Tour beginnen\x02Breite: %[1]d, Höhe: " +
-	"%[2]d\x02Vorschau in einem separaten Fenster anzeigen\x02Alles auswählen" +
-	"\x02Zellen verbinden\x02Zelle teilen\x02Zeile unterhalb einfügen\x02Spal" +
-	"te danach einfügen\x02Zeile löschen\x02Spalte löschen\x02Nach oben\x02Na" +
-	"ch unten\x02Duplizieren\x02Label\x02Typst-Code bearbeiten\x02Löschen\x02" +
-	"Ein eindeutiger Name für Verweise, zum Beispiel fig:ergebnisse\x02Vorher" +
-	"iger Treffer\x02Nächster Treffer\x02Seitenumbruch\x02Inhaltsverzeichnis" +
-	"\x02Tabelle %[1]d:\x02Listing %[1]d:\x02Abbildung %[1]d:\x02%[1]s kann n" +
-	"icht angezeigt werden\x02Fußnote\x02Der Text der Fußnote, oder leer, um " +
-	"sie zu entfernen\x02Die Sprache des Codes, zum Beispiel python\x02Bild" +
-	"\x02Formel\x02Codeblock\x02Zitat\x02Zitat\x02Verweis\x02Horizontale Lini" +
-	"e\x02Literaturverzeichnis\x02%[1]d Zeilen, %[2]d Spalten\x02Zeile oberha" +
-	"lb einfügen\x02Spalte davor einfügen\x02Nach links\x02Nach rechts\x02Bre" +
-	"ite an Inhalt anpassen\x02Alle Spalten gleich breit\x02Originalgröße\x02" +
-	"Schreiben Sie, oder tippen Sie = für eine Überschrift, - für eine Liste " +
-	"oder # für Code.\x02Überschrift\x02Beschriftung\x02Überschrift %[1]d\x02" +
-	"Tabelle\x02Aufzählung\x02Nummerierte Liste\x02Trennlinie\x02Typst-Code" +
-	"\x02Durchgestrichen\x02Hervorheben\x02Code\x02Tabelle einfügen\x02Zeile" +
-	"\x02Spalte\x02Spalte linksbündig ausrichten\x02Spalte zentrieren\x02Spal" +
-	"te rechtsbündig ausrichten\x02Kopfzeile\x02Breite: %[1]s\x02Bibliografie" +
-	" öffnen\x02Dateispeicherort öffnen\x02Ordnerspeicherort öffnen"
+	"rden.\x02Erneut versuchen\x02KI-Assistent wird gestartet...\x02Änderunge" +
+	"n\x02Übernommene Dateien: %[1]s\x02Commit erstellen\x02Alle\x02Bitte war" +
+	"ten …\x02Seit dem letzten Commit wurde nichts geändert.\x02%[1]s von %[2" +
+	"]s Dateien\x02Was haben Sie geändert?\x02Neu\x02Gelöscht\x02Umbenannt" +
+	"\x02Konflikt\x02Geändert\x02Git bewahrt die Schritte Ihrer Arbeit auf un" +
+	"d lässt Sie diese mit anderen teilen. Erstellen Sie ein Repository für d" +
+	"ieses Projekt, um seine Dateien zu übernehmen.\x02Öffnen Sie ein Projekt" +
+	", um seine Änderungen zu sehen.\x02Git ist nicht installiert. Laden Sie " +
+	"es von git-scm.com herunter und starten Sie Acribo neu.\x02Repository er" +
+	"stellen\x02Änderungen: %[1]s\x02Datei öffnen\x02Die Änderungen dieser Da" +
+	"tei können nicht angezeigt werden.\x02Der Text ist derselbe wie im letzt" +
+	"en Commit.\x02Bibliografie synchronisieren\x02Absenden\x02Fehler beim Er" +
+	"stellen der verwalteten Bibliografie: %[1]s\x02Verwaltete Bibliografie e" +
+	"rfolgreich erstellt: %[1]s\x02Bibliografie-Dateiname\x02Der Name der ver" +
+	"walteten Bibliografie-Datei, z. B. 'bib-file-name.bib'. Lassen Sie das F" +
+	"eld leer, um einen automatisch generierten Namen zu verwenden.\x02Sammlu" +
+	"ngen\x04\x00\x01 \xa0\x01\x02Wählen Sie die zu synchronisierende Sammlun" +
+	"g aus. Stellen Sie sicher, dass Sie oder Ihr Team den Zotero-API-Schlüss" +
+	"el auf dem TPIX-Server hinzugefügt haben.\x02Sammlungen werden geladen.." +
+	".\x02Keine Sammlungen gefunden\x02Verwaltete Bibliografie anzeigen\x02Ve" +
+	"rknüpfung aufheben\x02Fehler beim Aufheben der Bibliografie-Verknüpfung:" +
+	" %[1]s\x02Bibliografie-Verknüpfung erfolgreich aufgehoben: %[1]s\x02Der " +
+	"Pfad der verwalteten Bibliografie-Datei. Durch Klicken auf Verknüpfung a" +
+	"ufheben wird sie zu einer normalen Datei und nicht mehr mit der entfernt" +
+	"en Zotero-Sammlung synchronisiert.\x02Format:\x02Zotero-Sammlungsinfo" +
+	"\x02Namespace: %[1]s\x02Bibliothek: %[1]s\x02Sammlung: %[1]s\x02Neues Pr" +
+	"ojekt erstellen\x02Erstellen\x02Bitte geben Sie einen Namen für Ihr Proj" +
+	"ekt an.\x02Bitte wählen Sie den Speicherort des Projekts aus.\x02Bitte g" +
+	"eben Sie einen gültigen vollständigen Vorlagennamen ein.\x02Bitte geben " +
+	"Sie einen Namen für Ihr Paket/Ihre Vorlage an.\x02Der Name des Projekts " +
+	"kann nicht für einen Ordner verwendet werden.\x02Der Speicherort des Pro" +
+	"jekts existiert nicht.\x02Projekt wird erstellt …\x02Projekttyp\x02Proje" +
+	"ktname\x02Der Name Ihres Projekts. Im ausgewählten Verzeichnis wird ein " +
+	"neuer Ordner erstellt.\x02Projektstandort\x02Wählen Sie den Speicherort " +
+	"für das Projekt aus.\x02Ordner auswählen\x02Namen einer Vorlage eingeben" +
+	" …\x02Der vollständige Name einer öffentlichen Vorlage oder einer Vorlag" +
+	"e Ihrer Teams, zum Beispiel: @preview/aero-check:0.1.1\x02Aus der Liste " +
+	"auswählen …\x02Typst-Vorlage\x02Datei/Ordner löschen\x02Bestätigen\x02Mö" +
+	"chten Sie '%[1]s' wirklich löschen?\x02Sie können diese Datei aus dem Pa" +
+	"pierkorb wiederherstellen.\x02Abbrechen\x02Datei/Ordner verschieben\x02M" +
+	"öchten Sie wirklich\x02'%[1]s' nach '%[2]s' verschieben?\x02Das Format " +
+	"der Ausgabedatei.\x02Erstellen und Exportieren\x02Kein Dokument zum Expo" +
+	"rtieren.\x02Datei wird exportiert...\x02Hauptdatei\x02Die zu exportieren" +
+	"de Datei. Wenn im Dateibaum eine Hauptdatei angeheftet ist, wird sie una" +
+	"bhängig vom geöffneten Dokument verwendet.\x02Exportiertes Dateiformat" +
+	"\x02Seiten\x02Welche Seiten exportiert werden sollen. Gültige Werte sind" +
+	" durch Kommas getrennte Seitenzahlen und Seitenbereiche, z. B. 1,3,5,6-9" +
+	". Wenn nicht angegeben, werden alle Seiten exportiert.\x02Dateiname\x02G" +
+	"ibt den Ausgabedateinamen an. Wenn mehrere Dateien generiert werden, wir" +
+	"d der Dateiname mit einer Nummer versehen. Wenn nicht angegeben, wird de" +
+	"r Name der Quelldatei verwendet.\x02PPI\x02Die für den PNG-Export zu ver" +
+	"wendende PPI (Pixel pro Zoll).\x02PDF-Versionen\x02PDF-Version, deren Ko" +
+	"nformität Acribo erzwingt.\x02PDF-Standards\x02PDF-Standards, deren Konf" +
+	"ormität Acribo erzwingt.\x02PDF-Tags deaktivieren\x02Standardmäßig wird " +
+	"ein getaggtes PDF generiert, um grundlegende Barrierefreiheit zu gewährl" +
+	"eisten. In einigen Fällen ist dies möglicherweise nicht erwünscht. Aktiv" +
+	"ieren Sie diese Option, um es zu deaktivieren.\x02Keine PDF-Tags\x02Absc" +
+	"hlussarbeit\x02Artikel\x02Bericht\x02Buch\x02Präsentation\x02Lebenslauf" +
+	"\x02Poster\x02Büro\x02Flyer\x02Vorlagen suchen, zum Beispiel: thesis, IE" +
+	"EE, letter\x02Vorlagen werden geladen …\x02Die Vorlagen können ohne Verb" +
+	"indung nicht geladen werden. Es werden nur die auf diesem Computer angez" +
+	"eigt.\x02Keine Pakete/Vorlagen gefunden\x02Ein leeres Dokument enthält n" +
+	"ur eine leere Datei.\x02Leeres Dokument\x02Dateieinzug ändern\x02Einzug " +
+	"mit Leerzeichen oder Tabs\x02Wählen Sie den Einzugsstil für die aktuelle" +
+	" Datei.\x02Tab-Breite\x02Tab-Anzeigegröße ändern.\x02Einzug konvertieren" +
+	"\x02Konvertiert den Einzug je nach Auswahl von Leerzeichen zu Tabs oder " +
+	"von Tabs zu Leerzeichen.\x02Anwenden\x02https://example.com, oder leer, " +
+	"um den Link zu entfernen\x02Öffnen mit...\x02Möchten Sie die Datei '%[1]" +
+	"s' wirklich öffnen?\x02Paket veröffentlichen\x02Fehler beim Veröffentlic" +
+	"hen des Pakets: %[1]s\x02Paket erfolgreich veröffentlicht: %[1]s\x02Bünd" +
+	"eln\x02Die Projektdateien zu einem gültigen Typst-Paket/einer Vorlage bü" +
+	"ndeln.\x02Erstellen\x02Bündel erstellt: %[1]s\x02Namespace\x04\x00\x01 " +
+	"\xab\x01\x02Wählen Sie den Namespace für die Veröffentlichung. Stellen S" +
+	"ie sicher, dass Sie in der App bei TPIX angemeldet sind und Zugriff auf " +
+	"Namespaces Ihres TPIX-Kontos haben.\x02Namespaces werden geladen...\x02K" +
+	"eine beschreibbaren Namespaces\x02Acribo einrichten\x02Acribo arbeitet m" +
+	"it diesen Programmen. Fehlende werden von GitHub in den Datenordner von " +
+	"Acribo heruntergeladen, sonst wird auf Ihrem Computer nichts geändert." +
+	"\x02Optional\x02Erforderlich\x02Für diesen Computer gibt es keinen Downl" +
+	"oad. Bitte installieren Sie es selbst und geben Sie den Pfad in den Eins" +
+	"tellungen an, falls es nicht gefunden wird.\x02Installiert\x02Version %[" +
+	"1]s, %[2]d MB\x02Weiter\x02Im Hintergrund fortsetzen\x02Nicht jetzt\x02I" +
+	"nstallieren\x02Exportiert Ihre Dokumente als PDF und zeichnet Formeln." +
+	"\x02Zeigt beim Schreiben die Live-Vorschau, Vorschläge und Fehler.\x02Pr" +
+	"üft englische Rechtschreibung und Grammatik. Ihre Dokumente werden nie " +
+	"hochgeladen.\x02Visueller Editor\x02Diese Datei wird mit TPIX synchronis" +
+	"iert, wobei alle Änderungen ersetzt werden. Ändern Sie die Quellen dort." +
+	"\x02Diese Bibliografie ist leer.\x02Quelle hinzufügen\x02Typst kann dies" +
+	"e Datei nicht lesen, da sie Fehler enthält: %[1]d\x02Im Quelltext anzeig" +
+	"en\x02%[1]d Quellen durchsuchen\x02Rückgängig\x02Wiederholen\x02Nicht zi" +
+	"tiert\x02Zitate: %[1]d\x02Zurück zur Liste\x02Quelle löschen\x02Das Doku" +
+	"ment wurde von einem anderen Programm geändert.\x02Hier kann kein Zitat " +
+	"eingefügt werden.\x02%[1]s hat bereits ein Literaturverzeichnis.\x021 Se" +
+	"ite\x02%[1]d Seiten\x02Kompilierungsfehler\x02Versionsverlauf\x02Zitat e" +
+	"infügen oder bearbeiten\x02%[1]s von %[2]s Wörtern\x02%[1]s / %[2]s Wört" +
+	"er\x02%[1]d Wörter\x02Auswahl\x02Abschnitt\x02Diese Datei\x02Gesamtes Do" +
+	"kument\x02Ziel für diese Datei\x02Wörter\x02Formel einfügen\x02Formel be" +
+	"arbeiten\x02Geben Sie eine Formel ein, zum Beispiel x^2, 1/2 oder alpha " +
+	"und ein Leerzeichen.\x02Diese Formel kann nur als Code bearbeitet werden" +
+	".\x02Typst-Code\x02Namen, die im Dokument definiert sind, sind hier nich" +
+	"t bekannt.\x02Im Text\x02Eigene Zeile\x02+ Zeile\x02+ Spalte\x02− Zeile" +
+	"\x02− Spalte\x02Einfügen\x02Bruch\x02Hochgestellt\x02Tiefgestellt\x02Tie" +
+	"f- und hochgestellt\x02Quadratwurzel\x02Wurzel\x02Runde Klammern\x02Ecki" +
+	"ge Klammern\x02Geschweifte Klammern\x02Betrag\x02Norm\x02Summe\x02Produk" +
+	"t\x02Integral\x02Grenzwert\x02Matrix\x02Vektor\x02Fallunterscheidung\x02" +
+	"Binomialkoeffizient\x02Dach\x02Vektorpfeil\x02Überstrich\x02Punkt darübe" +
+	"r\x02Klammer darunter\x02Klammer darüber\x02Doppelstrich\x02Kalligrafisc" +
+	"h\x02Fett\x02Text\x02Griechisch\x02Operatoren\x02Relationen\x02Pfeile" +
+	"\x02Mengen und Logik\x02Große Operatoren\x02Verschiedenes\x02Zuletzt ver" +
+	"wendet\x02Symbole suchen\x02Verlauf: %[1]s\x02Name der Version\x02Zum Be" +
+	"ispiel: Erster Entwurf. Leer lassen, um den Namen zu entfernen\x02Versio" +
+	"n speichern\x02Der Name der Version, zum Beispiel: An die Betreuung gesc" +
+	"hickt\x02Versionen\x02Es gibt noch keine Versionen. Sie entstehen, währe" +
+	"nd Sie die Datei bearbeiten.\x02Heute\x02Gestern\x02Geöffnet\x02Geschlos" +
+	"sen\x02Bevor Text entfernt wurde\x02Von einem anderen Programm geändert" +
+	"\x02Bevor eine Version wiederhergestellt wurde\x02Bevor Text im Projekt " +
+	"ersetzt wurde\x02Bearbeitet\x02Änderungen seitdem\x02Änderungen in diese" +
+	"r Version\x02Wiederherstellen\x02Diese Version entspricht dem aktuellen " +
+	"Text.\x02In dieser Version wurde nichts geändert.\x02Explorer\x02Datei o" +
+	"der Ordner öffnen\x02Neues Projekt\x02Neues Fenster\x02Explorer auf die " +
+	"andere Seite verschieben\x02Projekt schließen\x02Neue Datei\x02Neuer Ord" +
+	"ner\x02Ordner einklappen\x02Tinymist fehlt, daher gibt es keine Vorschau" +
+	". Installieren Sie es mit dem Befehl „Komponenten installieren“.\x02Öffn" +
+	"en Sie einen Ordner, um hier seine Dateien zu sehen.\x02Fehler beim Abru" +
+	"fen der Abhängigkeiten: %[1]s\x02Abhängigkeiten erfolgreich abgerufen!" +
+	"\x02Abhängigkeiten synchronisieren\x02Bibliografien synchronisieren\x02B" +
+	"ibliografie-Info anzeigen\x02Festlegen der Hauptdatei fehlgeschlagen: %[" +
+	"1]s\x02Hauptdatei gelöst, Vorschau und Export folgen dem aktiven Dokumen" +
+	"t.\x02Hauptdatei auf %[1]s festgelegt\x02Als Hauptdatei anheften\x02Haup" +
+	"tdatei lösen\x02Der Ordner existiert nicht mehr:\x02Datei-Explorer\x02Gl" +
+	"iederung\x02Hier werden die Überschriften des geöffneten Typst-Dokuments" +
+	" angezeigt.\x02Anmelden\x02Quellen\x02Typst-Paketzentrum\x02Einstellunge" +
+	"n\x02Zwischengespeichert\x02Pakete werden geladen...\x02Kategorie\x02Lös" +
+	"chen\x02Paketart\x02Pakete/Vorlagen auf TPIX suchen\x02Durchsuchen Sie T" +
+	"ausende von Paketen und Vorlagen auf dem TPIX-Server, einschließlich öff" +
+	"entlicher Namespaces und privater Namespaces Ihrer Teams.\x02TPIX durchs" +
+	"uchen...\x02Pakete abfragen...\x04\x00\x01 \x1d\x02Paketabfrage fehlgesc" +
+	"hlagen:\x02Typst-Paketinformationen geladen.\x04\x00\x01 \x1f\x02Paket-D" +
+	"ownload fehlgeschlagen:\x04\x00\x01 \x1d\x02Paket %[1]s heruntergeladen." +
+	"\x02Paket %[1]s und %[2]d transitive Abhängigkeiten heruntergeladen.\x02" +
+	"%[1]d Pakete gefunden.\x02Es wurden keine Probleme gefunden.\x02Zeile %[" +
+	"1]s\x02In diesem Text wurde keine Quelle gefunden.\x02Einige Einträge si" +
+	"nd nicht lesbar und werden ausgelassen: %[1]d\x02Suche läuft…\x02Die Bib" +
+	"liografie enthält diese Quelle bereits: %[1]s\x02Zu dieser Nummer gibt e" +
+	"s keine Quelle.\x02Das ist keine DOI, arXiv-Nummer, ISBN und kein BibTeX" +
+	"-Eintrag.\x02Der Server hat nicht rechtzeitig geantwortet.\x02Die Suche " +
+	"ist fehlgeschlagen: %[1]s\x02Wählen Sie eine BibTeX-Datei mit der Endung" +
+	" .bib.\x02Geben Sie eine DOI ein oder füllen Sie das Formular aus.\x02Di" +
+	"e Bibliografie enthält alle diese Quellen bereits.\x02DOI, arXiv-Nummer," +
+	" ISBN oder BibTeX\x02Nachschlagen\x02Datei importieren…\x02„Nachschlagen" +
+	"“ sendet nur die Nummer an doi.org, arxiv.org oder openlibrary.org." +
+	"\x02„Nachschlagen“ sendet nur die Nummer an %[1]s.\x02Bereits in der Bib" +
+	"liografie\x02Hinzufügen\x02%[1]d Quellen hinzufügen\x02Zitat bearbeiten" +
+	"\x02Zitat einfügen\x02Nach Autor, Titel, Jahr oder Schlüssel suchen\x02D" +
+	"as Projekt hat noch keine Quellen.\x02Wählen Sie eine oder mehrere Quell" +
+	"en.\x02Seite, zum Beispiel S. 12\x02Entfernen\x02Im Satz\x02Nur Autor" +
+	"\x02Nur Jahr\x02Vollständige Angabe\x02Normal\x02Nicht gespeichert, da g" +
+	"eschweifte Klammern fehlen.\x02Nicht gespeichert, da Typst eine Zahl mit" +
+	" bis zu vier Ziffern benötigt.\x02Nicht gespeichert, da ein Dollarzeiche" +
+	"n fehlt. Schreiben Sie \\$ für das Zeichen selbst.\x02Weitere Felder\x02" +
+	"Fehlt\x02Typst kann diesen Wert nicht lesen und zeigt keine Quelle aus d" +
+	"ieser Datei an.\x02Typ\x02Schlüssel\x02Umbenennen\x02Beim Umbenennen wer" +
+	"den auch die Zitate im Projekt geändert: %[1]d\x02Name eines weiteren Fe" +
+	"lds\x02Feld hinzufügen\x02Zeitschriftenartikel\x02Teil eines Buchs\x02Be" +
+	"itrag in einem Sammelband\x02Konferenzbeitrag\x02Tagungsband\x02Disserta" +
+	"tion\x02Masterarbeit\x02Website\x02Sonstiges\x02Unveröffentlichtes Werk" +
+	"\x02Handbuch\x02Autoren\x02Herausgeber\x02Übersetzer\x02Titel\x02Unterti" +
+	"tel\x02Zeitschrift\x02Titel des Buchs\x02Jahr\x02Datum\x02Monat\x02Band" +
+	"\x02Nummer\x02Kapitel\x02Auflage\x02Reihe\x02Verlag\x02Ort\x02Organisati" +
+	"on\x02Institution\x02Universität\x02Art der Veröffentlichung\x02Abgerufe" +
+	"n am\x02Notiz\x02Zusammenfassung\x02Schlagwörter\x02Nachname, Vorname an" +
+	"d Nachname, Vorname\x02JJJJ-MM-TT\x02Die Datei existiert nicht\x02Ein Ei" +
+	"ntrag ist nicht lesbar\x02Zitiert, aber nicht in der Bibliografie\x02Sti" +
+	"l\x02Zitiert\x02Nicht zitiert\x02An der Einfügemarke zitieren\x02Quelle " +
+	"bearbeiten\x02Hier werden die Bücher, Artikel und Websites des Projekts " +
+	"aufgelistet. Fügen Sie die erste Quelle hinzu oder importieren Sie eine " +
+	"BibTeX-Datei aus Zotero oder einem anderen Programm.\x02Öffnen Sie ein P" +
+	"rojekt, um seine Quellen zu sehen.\x02Die Quelle kann nicht angezeigt we" +
+	"rden: %[1]s\x02Der Schlüssel wird mehrfach verwendet\x02Nicht lesbar: %[" +
+	"1]s\x02Fehlt: %[1]s\x02Zitierstil\x02Anderer Stil\x02CSL-Datei auswählen" +
+	"…\x02Auf zotero.org/styles gibt es Tausende von Stilen.\x02Weitere Sti" +
+	"le\x02Wählen Sie eine Datei mit der Endung .csl.\x02Dateien suchen\x02Te" +
+	"xt im Projekt suchen\x02Im Projekt ersetzen\x02Alle Befehle anzeigen\x02" +
+	"Datei\x02Datei oder Ordner in neuem Fenster öffnen\x02Fenster schließen" +
+	"\x02Tab schließen\x02Nächster Tab\x02Vorheriger Tab\x02Dokument exportie" +
+	"ren\x02Versionsverlauf anzeigen\x02Ansicht\x02Datei-Explorer ein-/ausble" +
+	"nden\x02Gliederung ein-/ausblenden\x02Quellen ein- oder ausblenden\x02Än" +
+	"derungen ein-/ausblenden\x02Seitenleiste ein-/ausblenden\x02KI-Assistent" +
+	" ein-/ausblenden\x02Vorschau ein-/ausblenden\x02Konsole ein-/ausblenden" +
+	"\x02Probleme ein-/ausblenden\x02Wortzahl und Ziel\x02Paketzentrum öffnen" +
+	"\x02Einstellungen öffnen\x02Tastenkürzel öffnen\x02Layout\x02KI-Assisten" +
+	"t links andocken\x02KI-Assistent rechts andocken\x02KI-Assistent als Tab" +
+	" öffnen\x02Neue Unterhaltung mit dem KI-Assistenten\x02Hilfe\x02Tour anz" +
+	"eigen\x02Komponenten installieren\x02Editor\x02Speichern\x02Suchen und E" +
+	"rsetzen\x02Vorschläge anzeigen\x02Zeilenumbruch umschalten\x02Schreibsch" +
+	"utz umschalten\x02Zwischen Quelltext und visuellem Editor wechseln\x02Ku" +
+	"rsiv\x02Unterstrichen\x02Absatz oder Zeile nach oben verschieben\x02Absa" +
+	"tz oder Zeile nach unten verschieben\x02Spalte nach links verschieben" +
+	"\x02Spalte nach rechts verschieben\x02Absatz oder Zeile duplizieren\x02D" +
+	"ateien\x02Text in Dateien\x02Öffnen Sie ein Projekt, um seine Dateien zu" +
+	" durchsuchen.\x02Suche läuft...\x02Geben Sie den gesuchten Text ein.\x02" +
+	"Auswählen\x02Befehle\x02Nur Text\x02Die Datei wurde inzwischen geändert." +
+	" Bitte prüfen Sie ihre Treffer erneut.\x02Die Datei wird mit TPIX synchr" +
+	"onisiert, wodurch alle Änderungen ersetzt werden.\x02Suchen\x02Ersetzen " +
+	"durch\x02Ausgewählte ersetzen\x02Wird ersetzt …\x02Ersetzt: %[1]s, in Da" +
+	"teien: %[2]s. Jede Datei lässt sich über ihren Versionsverlauf wiederher" +
+	"stellen.\x02Der Text wird im Quelltext aller Dateien ersetzt, auch inner" +
+	"halb von Befehlen.\x02Es wurde nichts gefunden.\x02Es gibt zu viele Tref" +
+	"fer. Nur die ersten werden angezeigt.\x02Treffer: %[1]s, in Dateien: %[2" +
+	"]s, ausgewählt: %[3]s\x02%[1]s wurde nicht geändert: %[2]s\x02Agent\x02K" +
+	"onfigurieren Sie den Agenten für den KI-Assistenten. Sie können entweder" +
+	" Ihren eigenen Agenten manuell konfigurieren oder einen aus der untenste" +
+	"henden Agenten-Registry auswählen.\x02Agenten-Registry\x02Wählen Sie ein" +
+	"en Agenten aus der Registry. Klicken Sie auf Verwenden, um die obige Kon" +
+	"figuration zu überschreiben.\x02MCP\x02Der integrierte MCP-Server verwen" +
+	"det standardmäßig einen dynamischen Netzwerkport und registriert sich zu" +
+	"r Laufzeit beim Agenten.\x0aEinige Agenten unterstützen keine Laufzeitre" +
+	"gistrierung. Sie müssen den MCP-Server-Port festlegen und den Server man" +
+	"uell registrieren. Bei Verwendung eines statischen Ports lautet die Serv" +
+	"eradresse 127.0.0.1:5322, Transport: http.\x02Verwenden\x02Aktualisieren" +
+	"\x02ID:\x02Version:\x02Lizenz:\x02Autoren:\x02Repository:\x02Bereit — np" +
+	"x ist auf Ihrem System verfügbar.\x02Erfordert Node.js. Installieren Sie" +
+	" es von https://nodejs.org und starten Sie dann Acribo neu.\x02Wenn der " +
+	"Agent nicht startet, versuchen Sie die manuelle Installation: npm instal" +
+	"l -g %[1]s\x02Installation (npx)\x02Bereit — uvx ist auf Ihrem System ve" +
+	"rfügbar.\x02Erfordert uvx. Installieren Sie es über `pip install uv` ode" +
+	"r https://docs.astral.sh/uv und starten Sie dann Acribo neu.\x02Wenn der" +
+	" Agent nicht startet, versuchen Sie die manuelle Installation: uv pip in" +
+	"stall %[1]s\x02Installation (uvx)\x02Installation (Binär)\x02Laden Sie d" +
+	"as Archiv für Ihre Plattform herunter, entpacken Sie es und stellen Sie " +
+	"sicher, dass die Binärdatei in Ihrem PATH ist.\x02Installation\x02Dieser" +
+	" Agent ist für Ihre Plattform nicht direkt verfügbar. Besuchen Sie die A" +
+	"CP-Registry für weitere Details.\x02Siehe https://agentclientprotocol.co" +
+	"m/get-started/registry\x02Agentenname\x02Wählen Sie unten einen Agenten " +
+	"aus oder geben Sie direkt einen Namen ein.\x02Befehl\x02Wählen Sie unten" +
+	" einen Agenten aus oder bearbeiten Sie direkt, z. B. npx -y @scope/packa" +
+	"ge\x02npx -y @scope/package\x02Umgebung\x02Zusätzliche Umgebungsvariable" +
+	"n, durch Leerzeichen getrennte SCHLÜSSEL=Wert-Paare, z. B. FOO=bar BAZ=q" +
+	"ux\x02FOO=bar BAZ=qux\x02Grammatik\x02Grammatikprüfung\x02Acribo verwend" +
+	"et Harper, um englische Rechtschreibung und Grammatik in Typst-, Markdow" +
+	"n- und Textdateien zu prüfen. Harper läuft auf Ihrem Computer, Ihre Doku" +
+	"mente werden niemals hochgeladen.\x02Grammatikprüfung aktivieren\x02Wenn" +
+	" aktiviert, werden Rechtschreib- und Grammatikprobleme im Editor unterst" +
+	"richen.\x02Englische Sprachvariante\x02Legt die in Ihren Dokumenten verw" +
+	"endete Variante des Englischen fest.\x02Rechtschreibprüfung\x02Wenn akti" +
+	"viert, werden neben Grammatikproblemen auch unbekannte Wörter gemeldet." +
+	"\x02Nur englischen Text prüfen\x02Wenn aktiviert, werden Sätze übersprun" +
+	"gen, die nicht wie Englisch aussehen. Aktivieren Sie dies für mehrsprach" +
+	"ige Dokumente.\x02Externer Harper-Pfad\x02Gibt den Pfad zu Ihrer eigenen" +
+	" Version der ausführbaren Datei harper-ls an. Leer lassen, um die instal" +
+	"lierte Version zu verwenden.\x02Wird heruntergeladen... %[1]s\x02Harper " +
+	"installieren\x02Version %[1]s, etwa 16 MB, wird von GitHub heruntergelad" +
+	"en\x02Für diese Plattform gibt es keinen Harper-Download. Bitte geben Si" +
+	"e unten den Pfad zur ausführbaren Datei harper-ls an.\x02Version\x02Vors" +
+	"chau im Browser\x02Wenn aktiviert, wird die Dokumentvorschau in Ihrem St" +
+	"andardbrowser geöffnet. Andernfalls wird die integrierte Vorschau verwen" +
+	"det.\x02Teilweise Vorschau aktivieren\x02Wenn aktiviert, werden nur die " +
+	"sichtbaren Seiten gerendert. Das verbessert die Leistung, besonders bei " +
+	"großen Dokumenten.\x02Debug-Protokoll\x02Wenn aktiviert, werden Protokol" +
+	"le des integrierten LSP-Servers (Language Server Protocol) im Konsolenbe" +
+	"reich ausgegeben. Ein Neustart oder Neuladen ist erforderlich.\x02Energi" +
+	"esparmodus\x02Wenn aktiviert, läuft der LSP-Server im Energiesparmodus. " +
+	"Nur grundlegende Syntaxprüfung und Codevervollständigung sind verfügbar," +
+	" Diagnose und Vorschau funktionieren nicht. Ein Neustart oder Neuladen i" +
+	"st erforderlich.\x02Sprachserver\x02Tastenkürzel\x02Nach Name oder Taste" +
+	"nkürzel suchen\x02Alle zurücksetzen\x02Tastenkürzel hinzufügen\x02Auf St" +
+	"andard zurücksetzen\x02Neues Tastenkürzel drücken, oder Esc zum Abbreche" +
+	"n\x02Enter zum Speichern, oder eine zweite Taste drücken\x02Bereits verw" +
+	"endet von: %[1]s\x02Sprache\x02Legen Sie die Anzeigesprache der Benutzer" +
+	"oberfläche fest.\x02UI-Schriftgröße\x02Legen Sie die Schriftgröße für di" +
+	"e Benutzeroberfläche fest. Die Einheit ist skalierungsunabhängige Pixel " +
+	"(sp).\x02UI-Schriftfamilie\x02Legen Sie die gewünschten Schriftarten für" +
+	" die UI fest. Verwenden Sie die CSS-Schriftfamilien-Syntax als kommagetr" +
+	"ennte Liste. Sie können das Feld auch leer lassen, damit die Anwendung e" +
+	"ine Fallback-Schriftart wählt.\x02Schriftfamilie\x02Design\x02Wählen Sie" +
+	" Ihr bevorzugtes Farbdesign für die Benutzeroberfläche.\x02Position des " +
+	"Datei-Explorers\x02Die Seite des Fensters, auf der der Datei-Explorer an" +
+	"gezeigt wird.\x02Links\x02Rechts\x02Position des KI-Assistenten\x02Der A" +
+	"ssistent kann an einer Seite des Fensters angedockt oder in einem Tab ge" +
+	"öffnet werden.\x02Tab\x02Komponenten\x02Der Typst-Compiler, der Sprachs" +
+	"erver und die Grammatikprüfung. Fehlende können heruntergeladen werden." +
+	"\x02Externer Typst-Compiler-Pfad\x02Gibt einen Pfad zu Ihrer eigenen Ver" +
+	"sion des Typst-Compilers an. Lassen Sie das Feld leer, um die integriert" +
+	"e Version zu verwenden. Bitte überprüfen Sie die Kompatibilität vor dem " +
+	"Wechsel. Ein Neustart ist erforderlich.\x02Externer LSP-Server-Pfad (Tin" +
+	"ymist)\x02Gibt einen Pfad zu Ihrer eigenen Version von Tinymist an. Lass" +
+	"en Sie das Feld leer, um die integrierte Version zu verwenden. Bitte übe" +
+	"rprüfen Sie die Kompatibilität vor dem Wechsel. Ein Neustart ist erforde" +
+	"rlich.\x02Allgemein\x02Automatisches Speicherintervall\x02Legen Sie die " +
+	"Verzögerung für das automatische Speichern fest (in Sekunden). Kann nich" +
+	"t vollständig deaktiviert werden.\x02Legen Sie die gewünschten Schriftar" +
+	"ten für den Editor fest. Verwenden Sie die CSS-Schriftfamilien-Syntax al" +
+	"s kommagetrennte Liste. Sie können das Feld auch leer lassen, damit die " +
+	"Anwendung eine Fallback-Schriftart wählt.\x02Schriftgröße\x02Legen Sie d" +
+	"ie Schriftgröße für den Editor fest. Die Einheit ist skalierungsunabhäng" +
+	"ige Pixel (sp).\x02Schriftstärke\x02Legen Sie die erwartete Stärke (oder" +
+	" Fettung) des Textes fest. Dies gilt nur für variable Schriftarten.\x02Z" +
+	"eilenhöhenfaktor\x02Legen Sie den Zeilenhöhenfaktor für den Editor fest." +
+	" Der Zeilenhöhenfaktor wird mit der Zeilenhöhe multipliziert, um den end" +
+	"gültigen Abstand zwischen den Zeilen zu bestimmen.\x02Einzug\x02Legen Si" +
+	"e die erwarteten Zeichen fest, die beim Drücken der Tabulatortaste verwe" +
+	"ndet werden. Beachten Sie, dass dies nur für leere Dateien gilt. Der Ein" +
+	"zug für nicht-leere Dateien wird automatisch erkannt.\x02Legen Sie fest," +
+	" wie vielen Leerzeichen ein Tab entspricht. Beachten Sie, dass dies nur " +
+	"für leere Dateien gilt. Der Einzug für nicht-leere Dateien wird automati" +
+	"sch erkannt.\x02Typst\x02Paketverzeichnis\x02Gibt an, wo Ihre lokalen Ty" +
+	"pst-Pakete/Vorlagen gespeichert werden. Lassen Sie das Feld leer, um das" +
+	" Standardverzeichnis zu verwenden.\x02Paket-Cache-Verzeichnis\x02Gibt an" +
+	", wo die aus dem Netzwerk abgerufenen zwischengespeicherten Typst-Pakete" +
+	"/Vorlagen gespeichert werden. Lassen Sie das Feld leer, um das Standardv" +
+	"erzeichnis zu verwenden.\x02Zusätzlicher Schriftarten-Pfad\x02Das Verzei" +
+	"chnis, in dem beim Exportieren, Vorschauen und automatischen Vervollstän" +
+	"digen nach Schriftarten gesucht wird. Beachten Sie, dass das aktuelle Pr" +
+	"ojektstammverzeichnis immer durchsucht wird. Ein Neustart oder Neuladen " +
+	"ist erforderlich.\x02Exportverzeichnis\x02Das Verzeichnis zum Speichern " +
+	"exportierter Dateien, einschließlich deps.json. Wenn nicht festgelegt, w" +
+	"erden die exportierten Dateien in einem 'output'-Ordner neben der Quelld" +
+	"atei gespeichert.\x02Externe Eingaben laden\x02Lädt externe Eingaben aus" +
+	" einer Datei namens sys-inputs.json als sys.inputs. Wenn keine vorhanden" +
+	" ist, wird sie im Stammverzeichnis erstellt.\x0aEine sys-inputs.json-Dat" +
+	"ei enthält benutzerdefinierte Schlüssel-Wert-Paare, auf die über Typsts " +
+	"sys.inputs zugegriffen werden kann. Die Werte sollten immer als Zeichenk" +
+	"ette codierte Daten sein.\x0aEin Neustart oder Neuladen ist erforderlich" +
+	", damit Änderungen für Code-Prüfung, Autovervollständigung und Vorschau " +
+	"wirksam werden.\x02Systemschriftarten ignorieren\x02Systemschriftarten i" +
+	"gnorieren oder nicht. Für Code-Prüfung, Autovervollständigung und Vorsch" +
+	"au ist ein Neustart oder Neuladen erforderlich.\x02Eingebettete Compiler" +
+	"-Schriftarten ignorieren\x02Eingebettete Schriftarten ignorieren oder ni" +
+	"cht. Dies funktioniert nur beim Exportieren von Dateien.\x02Abhängigkeit" +
+	"sdatei generieren\x02Schreibt die Abhängigkeiten der kompilierten Datei " +
+	"in eine Datei namens deps.json in Ihrem Projektverzeichnis.\x02TPIX\x02A" +
+	"PI-Schlüssel:\x02Fügen Sie Ihren vom TPIX-Server ausgestellten API-Schlü" +
+	"ssel ein, um den TPIX-Dienst zu nutzen.\x02TPIX ist ein Cloud-Dienst, mi" +
+	"t dem Sie persönliche oder Team-Pakete und sogar Bibliografien finden un" +
+	"d verwalten können.\x04\x00\x01 -\x02Um mehr über TPIX zu erfahren, besu" +
+	"chen Sie\x02Über\x02git checkout %[1]s fehlgeschlagen: %[2]v\x02Willkomm" +
+	"en bei Acribo\x02Schreiben Sie Dokumente mit Typst und sehen Sie das Erg" +
+	"ebnis schon beim Tippen. Diese kurze Tour zeigt Ihnen die wichtigsten Te" +
+	"ile des Fensters.\x02Ihr Projekt\x02Ein Projekt ist ein Ordner mit Ihren" +
+	" Dokumenten, Bildern und Literaturverzeichnissen. Hier sehen Sie seine D" +
+	"ateien. Über die Leiste am Rand wechseln Sie zur Gliederung des Dokument" +
+	"s.\x02Hier schreiben Sie\x02Eine Zeile, die mit = beginnt, ist eine Über" +
+	"schrift, *Sterne* machen Text fett und $Dollarzeichen$ umschließen Forme" +
+	"ln. Beim Tippen erscheinen Vorschläge, und Ihre Änderungen werden automa" +
+	"tisch gespeichert.\x02Ohne Code\x02Die Schaltfläche mit dem Stift öffnet" +
+	" den visuellen Editor. Er zeigt Überschriften, Tabellen, Bilder und Form" +
+	"eln statt ihres Codes. Wechseln Sie jederzeit, beide bearbeiten denselbe" +
+	"n Text.\x02Live-Vorschau\x02Die Seiten werden beim Tippen aktualisiert. " +
+	"Klicken Sie in der Vorschau auf einen Text, um zu seiner Stelle im Edito" +
+	"r zu springen.\x02Diese Schaltfläche zeigt die Seiten Ihres Dokuments, d" +
+	"ie beim Tippen aktualisiert werden.\x02Alles finden\x02Suchen Sie nach D" +
+	"ateien und Text in Ihrem Projekt.\x02Dasselbe Fenster listet alle Befehl" +
+	"e von Acribo auf.\x02Exportieren und Hilfe erhalten\x02Exportieren Sie I" +
+	"hr Dokument als PDF oder als Bilder.\x02Der KI-Assistent beantwortet Fra" +
+	"gen und bearbeitet Ihre Dokumente. Er wird erst gestartet, wenn Sie ihn " +
+	"öffnen.\x02Ganz nach Ihrem Geschmack\x02Ändern Sie das Design, die Schr" +
+	"iftarten und alle Tastenkürzel in den Einstellungen.\x02Sie können diese" +
+	" Tour auf der Willkommensseite oder mit dem Befehl „Tour anzeigen“ wiede" +
+	"rholen.\x02Überspringen\x02Zurück\x02Weiter\x02Jetzt schreiben\x02Tour b" +
+	"eginnen\x02Breite: %[1]d, Höhe: %[2]d\x02Vorschau in einem separaten Fen" +
+	"ster anzeigen\x02Alles auswählen\x02Zellen verbinden\x02Zelle teilen\x02" +
+	"Zeile unterhalb einfügen\x02Spalte danach einfügen\x02Zeile löschen\x02S" +
+	"palte löschen\x02Nach oben\x02Nach unten\x02Duplizieren\x02Label\x02Typs" +
+	"t-Code bearbeiten\x02Löschen\x02Ein eindeutiger Name für Verweise, zum B" +
+	"eispiel fig:ergebnisse\x02Vorheriger Treffer\x02Nächster Treffer\x02Seit" +
+	"enumbruch\x02Inhaltsverzeichnis\x02Tabelle %[1]d:\x02Listing %[1]d:\x02A" +
+	"bbildung %[1]d:\x02%[1]s kann nicht angezeigt werden\x02Fußnote\x02Der T" +
+	"ext der Fußnote, oder leer, um sie zu entfernen\x02Die Sprache des Codes" +
+	", zum Beispiel python\x02Bild\x02Formel\x02Codeblock\x02Zitat\x02Zitat" +
+	"\x02Verweis\x02Horizontale Linie\x02Literaturverzeichnis\x02%[1]d Zeilen" +
+	", %[2]d Spalten\x02Zeile oberhalb einfügen\x02Spalte davor einfügen\x02N" +
+	"ach links\x02Nach rechts\x02Breite an Inhalt anpassen\x02Alle Spalten gl" +
+	"eich breit\x02Originalgröße\x02Schreiben Sie, oder tippen Sie = für eine" +
+	" Überschrift, - für eine Liste oder # für Code.\x02Überschrift\x02Beschr" +
+	"iftung\x02Überschrift %[1]d\x02Tabelle\x02Aufzählung\x02Nummerierte List" +
+	"e\x02Trennlinie\x02Typst-Code\x02Durchgestrichen\x02Hervorheben\x02Code" +
+	"\x02Tabelle einfügen\x02Zeile\x02Spalte\x02Spalte linksbündig ausrichten" +
+	"\x02Spalte zentrieren\x02Spalte rechtsbündig ausrichten\x02Kopfzeile\x02" +
+	"Breite: %[1]s\x02Bibliografie öffnen\x02Dateispeicherort öffnen\x02Ordne" +
+	"rspeicherort öffnen"
 
-var en_USIndex = []uint32{ // 778 elements
+var en_USIndex = []uint32{ // 799 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000011, 0x00000043, 0x0000006f,
 	0x00000072, 0x00000077, 0x00000083, 0x00000088,
@@ -1491,194 +1528,199 @@ var en_USIndex = []uint32{ // 778 elements
 	0x000007ef, 0x000007fc, 0x00000805, 0x0000080f,
 	0x0000081a, 0x00000826, 0x00000835, 0x0000085a,
 	0x0000085f, 0x00000883, 0x0000088d, 0x000008a6,
-	0x000008b8, 0x000008bf, 0x000008ea, 0x00000919,
+	0x000008ae, 0x000008c5, 0x000008cc, 0x000008d0,
 	// Entry 80 - 9F
-	0x00000930, 0x000009ac, 0x000009b8, 0x00000a26,
-	0x00000a3c, 0x00000a51, 0x00000a6b, 0x00000a72,
-	0x00000a9b, 0x00000ac8, 0x00000b65, 0x00000b6d,
-	0x00000b84, 0x00000b95, 0x00000ba4, 0x00000bb6,
-	0x00000bc9, 0x00000bd0, 0x00000bf4, 0x00000c1f,
-	0x00000c48, 0x00000c75, 0x00000ca9, 0x00000cd5,
-	0x00000ced, 0x00000cfa, 0x00000d07, 0x00000d60,
-	0x00000d71, 0x00000da8, 0x00000dbb, 0x00000dda,
+	0x000008df, 0x0000090a, 0x0000091f, 0x00000934,
+	0x00000938, 0x00000940, 0x00000948, 0x00000951,
+	0x00000959, 0x000009da, 0x000009fd, 0x00000a44,
+	0x00000a56, 0x00000a65, 0x00000a6f, 0x00000a9c,
+	0x00000ac8, 0x00000ada, 0x00000ae1, 0x00000b0c,
+	0x00000b3b, 0x00000b52, 0x00000bce, 0x00000bda,
+	0x00000c48, 0x00000c5e, 0x00000c73, 0x00000c8d,
+	0x00000c94, 0x00000cbd, 0x00000cea, 0x00000d87,
 	// Entry A0 - BF
-	0x00000e3d, 0x00000e55, 0x00000e64, 0x00000e77,
-	0x00000e7f, 0x00000ea8, 0x00000ed2, 0x00000ed9,
-	0x00000eea, 0x00000f08, 0x00000f1d, 0x00000f3c,
-	0x00000f4d, 0x00000f64, 0x00000f76, 0x00000f81,
-	0x00001003, 0x00001018, 0x0000101e, 0x000010c1,
-	0x000010cb, 0x00001177, 0x0000117b, 0x000011ac,
-	0x000011b9, 0x000011f0, 0x000011fe, 0x00001237,
-	0x00001248, 0x000012d5, 0x000012e1, 0x000012e8,
+	0x00000d8f, 0x00000da6, 0x00000db7, 0x00000dc6,
+	0x00000dd8, 0x00000deb, 0x00000df2, 0x00000e16,
+	0x00000e41, 0x00000e6a, 0x00000e97, 0x00000ecb,
+	0x00000ef7, 0x00000f0f, 0x00000f1c, 0x00000f29,
+	0x00000f82, 0x00000f93, 0x00000fca, 0x00000fdd,
+	0x00000ffc, 0x0000105f, 0x00001077, 0x00001086,
+	0x00001099, 0x000010a1, 0x000010ca, 0x000010f4,
+	0x000010fb, 0x0000110c, 0x0000112a, 0x0000113f,
 	// Entry C0 - DF
-	0x000012ee, 0x000012f5, 0x000012fa, 0x00001307,
-	0x0000130a, 0x00001311, 0x00001318, 0x0000131e,
-	0x00001322, 0x00001356, 0x0000136f, 0x000013cd,
-	0x000013e9, 0x00001412, 0x00001421, 0x00001439,
-	0x00001454, 0x00001487, 0x00001491, 0x000014aa,
-	0x000014c2, 0x00001525, 0x0000152b, 0x0000155c,
-	0x0000156e, 0x0000159a, 0x000015aa, 0x000015c7,
-	0x000015e8, 0x000015ef, 0x0000162b, 0x00001631,
+	0x0000115e, 0x0000116f, 0x00001186, 0x00001198,
+	0x000011a3, 0x00001225, 0x0000123a, 0x00001240,
+	0x000012e3, 0x000012ed, 0x00001399, 0x0000139d,
+	0x000013ce, 0x000013db, 0x00001412, 0x00001420,
+	0x00001459, 0x0000146a, 0x000014f7, 0x00001503,
+	0x0000150a, 0x00001510, 0x00001517, 0x0000151c,
+	0x00001529, 0x0000152c, 0x00001533, 0x0000153a,
+	0x00001540, 0x00001574, 0x0000158d, 0x000015eb,
 	// Entry E0 - FF
-	0x00001647, 0x00001651, 0x000016dd, 0x000016f3,
-	0x0000170a, 0x00001718, 0x000017ac, 0x000017b5,
-	0x000017be, 0x00001837, 0x00001841, 0x00001859,
-	0x00001862, 0x00001879, 0x00001881, 0x00001889,
-	0x000018bb, 0x000018fb, 0x00001943, 0x00001951,
-	0x000019af, 0x000019cb, 0x000019d9, 0x00001a0f,
-	0x00001a1e, 0x00001a36, 0x00001a3b, 0x00001a40,
-	0x00001a4a, 0x00001a5b, 0x00001a6c, 0x00001a7d,
+	0x00001607, 0x00001630, 0x0000163f, 0x00001657,
+	0x00001672, 0x000016a5, 0x000016af, 0x000016c8,
+	0x000016e0, 0x00001743, 0x00001749, 0x0000177a,
+	0x0000178c, 0x000017b8, 0x000017c8, 0x000017e5,
+	0x00001806, 0x0000180d, 0x00001849, 0x0000184f,
+	0x00001865, 0x0000186f, 0x000018fb, 0x00001911,
+	0x00001928, 0x00001936, 0x000019ca, 0x000019d3,
+	0x000019dc, 0x00001a55, 0x00001a5f, 0x00001a77,
 	// Entry 100 - 11F
-	0x00001aaa, 0x00001acd, 0x00001af5, 0x00001afc,
-	0x00001b08, 0x00001b16, 0x00001b26, 0x00001b3e,
-	0x00001b53, 0x00001b67, 0x00001b73, 0x00001b7d,
-	0x00001b85, 0x00001b8f, 0x00001b9e, 0x00001bb1,
-	0x00001bb7, 0x00001bc6, 0x00001bd3, 0x00001c0f,
-	0x00001c38, 0x00001c43, 0x00001c7f, 0x00001c87,
-	0x00001c90, 0x00001c96, 0x00001c9f, 0x00001ca7,
-	0x00001cb2, 0x00001cb9, 0x00001cc2, 0x00001cce,
+	0x00001a80, 0x00001a97, 0x00001a9f, 0x00001aa7,
+	0x00001ad9, 0x00001b19, 0x00001b61, 0x00001b6f,
+	0x00001bcd, 0x00001be9, 0x00001bf7, 0x00001c2d,
+	0x00001c3c, 0x00001c54, 0x00001c59, 0x00001c5e,
+	0x00001c68, 0x00001c79, 0x00001c8a, 0x00001c9b,
+	0x00001cc8, 0x00001ceb, 0x00001d13, 0x00001d1a,
+	0x00001d26, 0x00001d34, 0x00001d44, 0x00001d5c,
+	0x00001d71, 0x00001d85, 0x00001d91, 0x00001d9b,
 	// Entry 120 - 13F
-	0x00001cd8, 0x00001cf2, 0x00001cfe, 0x00001d03,
-	0x00001d0f, 0x00001d18, 0x00001d1f, 0x00001d2e,
-	0x00001d33, 0x00001d37, 0x00001d3f, 0x00001d48,
-	0x00001d4e, 0x00001d55, 0x00001d5c, 0x00001d62,
-	0x00001d6b, 0x00001d6f, 0x00001d7c, 0x00001d80,
-	0x00001d8b, 0x00001d97, 0x00001da3, 0x00001db3,
-	0x00001dc0, 0x00001dc5, 0x00001dca, 0x00001dd0,
-	0x00001dda, 0x00001de4, 0x00001deb, 0x00001dfa,
+	0x00001da3, 0x00001dad, 0x00001dbc, 0x00001dcf,
+	0x00001dd5, 0x00001de4, 0x00001df1, 0x00001e2d,
+	0x00001e56, 0x00001e61, 0x00001e9d, 0x00001ea5,
+	0x00001eae, 0x00001eb4, 0x00001ebd, 0x00001ec5,
+	0x00001ed0, 0x00001ed7, 0x00001ee0, 0x00001eec,
+	0x00001ef6, 0x00001f10, 0x00001f1c, 0x00001f21,
+	0x00001f2d, 0x00001f36, 0x00001f3d, 0x00001f4c,
+	0x00001f51, 0x00001f55, 0x00001f5d, 0x00001f66,
 	// Entry 140 - 15F
-	0x00001e08, 0x00001e16, 0x00001e1d, 0x00001e2c,
-	0x00001e3b, 0x00001e4f, 0x00001e82, 0x00001e8f,
-	0x00001ecb, 0x00001ed4, 0x00001f17, 0x00001f1d,
-	0x00001f27, 0x00001f2e, 0x00001f35, 0x00001f4d,
-	0x00001f68, 0x00001f86, 0x00001fae, 0x00001fb5,
-	0x00001fc8, 0x00001fe0, 0x00001fe8, 0x00002016,
-	0x0000203b, 0x00002044, 0x00002058, 0x00002064,
-	0x0000206f, 0x0000208f, 0x0000209d, 0x000020a6,
+	0x00001f6c, 0x00001f73, 0x00001f7a, 0x00001f80,
+	0x00001f89, 0x00001f8d, 0x00001f9a, 0x00001f9e,
+	0x00001fa9, 0x00001fb5, 0x00001fc1, 0x00001fd1,
+	0x00001fde, 0x00001fe3, 0x00001fe8, 0x00001fee,
+	0x00001ff8, 0x00002002, 0x00002009, 0x00002018,
+	0x00002026, 0x00002034, 0x0000203b, 0x0000204a,
+	0x00002059, 0x0000206d, 0x000020a0, 0x000020ad,
+	0x000020e9, 0x000020f2, 0x00002135, 0x0000213b,
 	// Entry 160 - 17F
-	0x000020b1, 0x000020c2, 0x00002127, 0x0000214c,
-	0x0000216b, 0x00002188, 0x0000219a, 0x000021ae,
-	0x000021c5, 0x000021e2, 0x00002227, 0x00002242,
-	0x00002254, 0x00002265, 0x00002288, 0x00002296,
-	0x0000229e, 0x000022d6, 0x000022de, 0x000022e9,
-	0x000022fe, 0x00002307, 0x0000230e, 0x00002322,
-	0x0000232b, 0x00002331, 0x0000233e, 0x00002360,
-	0x000023e0, 0x000023ef, 0x00002401, 0x0000241d,
+	0x00002145, 0x0000214c, 0x00002153, 0x0000216b,
+	0x00002186, 0x000021a4, 0x000021cc, 0x000021d3,
+	0x000021e6, 0x000021fe, 0x00002206, 0x00002234,
+	0x00002259, 0x00002262, 0x00002276, 0x00002282,
+	0x0000228d, 0x000022ad, 0x000022bb, 0x000022c4,
+	0x000022cf, 0x000022e0, 0x00002345, 0x0000236a,
+	0x00002389, 0x000023a6, 0x000023b8, 0x000023cc,
+	0x000023e3, 0x00002400, 0x00002445, 0x00002460,
 	// Entry 180 - 19F
-	0x00002439, 0x00002457, 0x00002476, 0x000024b2,
-	0x000024c8, 0x000024e0, 0x000024eb, 0x00002510,
-	0x00002544, 0x00002551, 0x00002584, 0x000025ac,
-	0x000025e3, 0x00002606, 0x0000261f, 0x0000264d,
-	0x0000266f, 0x000026a5, 0x000026c7, 0x000026cf,
-	0x000026de, 0x00002726, 0x0000274e, 0x0000276a,
-	0x0000276e, 0x00002783, 0x00002791, 0x000027a1,
-	0x000027c6, 0x000027e9, 0x00002808, 0x00002820,
+	0x00002472, 0x00002483, 0x000024a6, 0x000024b4,
+	0x000024bc, 0x000024f4, 0x000024fc, 0x00002507,
+	0x0000251c, 0x00002525, 0x0000252c, 0x00002540,
+	0x00002549, 0x0000254f, 0x0000255c, 0x0000257e,
+	0x000025fe, 0x0000260d, 0x0000261f, 0x0000263b,
+	0x00002657, 0x00002675, 0x00002694, 0x000026d0,
+	0x000026e6, 0x000026fe, 0x00002709, 0x0000272e,
+	0x00002762, 0x0000276f, 0x000027a2, 0x000027ca,
 	// Entry 1A0 - 1BF
-	0x00002827, 0x00002837, 0x00002843, 0x0000284d,
-	0x0000285c, 0x00002863, 0x00002896, 0x000028d1,
-	0x00002917, 0x00002924, 0x0000292c, 0x00002976,
-	0x0000297b, 0x0000297f, 0x00002986, 0x000029c0,
-	0x000029d6, 0x000029e0, 0x000029f0, 0x000029ff,
-	0x00002a17, 0x00002a28, 0x00002a3f, 0x00002a4f,
-	0x00002a5f, 0x00002a67, 0x00002a6d, 0x00002a7e,
-	0x00002a85, 0x00002a8d, 0x00002a95, 0x00002aa1,
+	0x00002801, 0x00002824, 0x0000283d, 0x0000286b,
+	0x0000288d, 0x000028c3, 0x000028e5, 0x000028ed,
+	0x000028fc, 0x00002944, 0x0000296c, 0x00002988,
+	0x0000298c, 0x000029a1, 0x000029af, 0x000029bf,
+	0x000029e4, 0x00002a07, 0x00002a26, 0x00002a3e,
+	0x00002a45, 0x00002a55, 0x00002a61, 0x00002a6b,
+	0x00002a7a, 0x00002a81, 0x00002ab4, 0x00002aef,
+	0x00002b35, 0x00002b42, 0x00002b4a, 0x00002b94,
 	// Entry 1C0 - 1DF
-	0x00002aa7, 0x00002ab0, 0x00002ab8, 0x00002aca,
-	0x00002acf, 0x00002ad4, 0x00002ada, 0x00002ae1,
-	0x00002ae8, 0x00002af0, 0x00002af8, 0x00002aff,
-	0x00002b09, 0x00002b0f, 0x00002b1c, 0x00002b28,
-	0x00002b33, 0x00002b41, 0x00002b4d, 0x00002b52,
-	0x00002b5b, 0x00002b64, 0x00002b94, 0x00002b9f,
-	0x00002bb7, 0x00002bce, 0x00002bf1, 0x00002bf7,
-	0x00002bfd, 0x00002c07, 0x00002c19, 0x00002c28,
+	0x00002b99, 0x00002b9d, 0x00002ba4, 0x00002bde,
+	0x00002bf4, 0x00002bfe, 0x00002c0e, 0x00002c1d,
+	0x00002c35, 0x00002c46, 0x00002c5d, 0x00002c6d,
+	0x00002c7d, 0x00002c85, 0x00002c8b, 0x00002c9c,
+	0x00002ca3, 0x00002cab, 0x00002cb3, 0x00002cbf,
+	0x00002cc5, 0x00002cce, 0x00002cd6, 0x00002ce8,
+	0x00002ced, 0x00002cf2, 0x00002cf8, 0x00002cff,
+	0x00002d06, 0x00002d0e, 0x00002d16, 0x00002d1d,
 	// Entry 1E0 - 1FF
-	0x00002cb4, 0x00002cda, 0x00002d02, 0x00002d21,
-	0x00002d35, 0x00002d44, 0x00002d53, 0x00002d5f,
-	0x00002d74, 0x00002dac, 0x00002db8, 0x00002ddf,
-	0x00002dec, 0x00002e03, 0x00002e16, 0x00002e28,
-	0x00002e2d, 0x00002e4f, 0x00002e5c, 0x00002e66,
-	0x00002e6f, 0x00002e7c, 0x00002e8c, 0x00002ea1,
-	0x00002ea6, 0x00002ebb, 0x00002eca, 0x00002edc,
-	0x00002eeb, 0x00002eff, 0x00002f0e, 0x00002f1d,
+	0x00002d27, 0x00002d2d, 0x00002d3a, 0x00002d46,
+	0x00002d51, 0x00002d5f, 0x00002d6b, 0x00002d70,
+	0x00002d79, 0x00002d82, 0x00002db2, 0x00002dbd,
+	0x00002dd5, 0x00002dec, 0x00002e0f, 0x00002e15,
+	0x00002e1b, 0x00002e25, 0x00002e37, 0x00002e46,
+	0x00002ed2, 0x00002ef8, 0x00002f20, 0x00002f3f,
+	0x00002f53, 0x00002f62, 0x00002f71, 0x00002f7d,
+	0x00002f92, 0x00002fca, 0x00002fd6, 0x00002ffd,
 	// Entry 200 - 21F
-	0x00002f2d, 0x00002f41, 0x00002f55, 0x00002f63,
-	0x00002f7b, 0x00002f82, 0x00002f99, 0x00002fb1,
-	0x00002fca, 0x00002fe0, 0x00002fe5, 0x00002fef,
-	0x00003002, 0x00003009, 0x0000300e, 0x0000301f,
-	0x00003033, 0x00003044, 0x00003055, 0x0000307d,
-	0x00003084, 0x0000308e, 0x000030a3, 0x000030ba,
-	0x000030cb, 0x000030dd, 0x000030f4, 0x000030fa,
-	0x00003108, 0x0000312c, 0x00003139, 0x00003154,
+	0x0000300a, 0x00003021, 0x00003034, 0x00003046,
+	0x0000304b, 0x0000306d, 0x0000307a, 0x00003084,
+	0x0000308d, 0x0000309a, 0x000030aa, 0x000030bf,
+	0x000030c4, 0x000030d9, 0x000030e8, 0x000030fa,
+	0x00003109, 0x00003118, 0x0000312c, 0x0000313b,
+	0x0000314a, 0x0000315a, 0x0000316e, 0x00003182,
+	0x00003190, 0x000031a8, 0x000031af, 0x000031c6,
+	0x000031de, 0x000031f7, 0x0000320d, 0x00003212,
 	// Entry 220 - 23F
-	0x0000315b, 0x00003164, 0x0000316e, 0x000031b4,
-	0x000031f4, 0x000031f9, 0x00003206, 0x00003217,
-	0x00003224, 0x0000327f, 0x000032d2, 0x000032e5,
-	0x00003320, 0x00003351, 0x0000336e, 0x00003374,
-	0x000033f4, 0x00003403, 0x00003456, 0x0000345a,
-	0x0000358d, 0x00003591, 0x00003599, 0x0000359d,
-	0x000035a6, 0x000035af, 0x000035b8, 0x000035c4,
-	0x000035ef, 0x00003637, 0x00003682, 0x00003695,
+	0x0000321c, 0x0000322f, 0x00003236, 0x0000323b,
+	0x0000324c, 0x00003260, 0x00003271, 0x00003282,
+	0x000032aa, 0x000032b1, 0x000032bb, 0x000032d0,
+	0x000032e7, 0x000032f8, 0x0000330a, 0x00003321,
+	0x00003327, 0x00003335, 0x00003359, 0x00003366,
+	0x00003381, 0x00003388, 0x00003391, 0x0000339b,
+	0x000033e1, 0x00003421, 0x00003426, 0x00003433,
+	0x00003444, 0x00003451, 0x000034ac, 0x000034ff,
 	// Entry 240 - 25F
-	0x000036c0, 0x0000371e, 0x00003769, 0x0000377c,
-	0x00003792, 0x000037ed, 0x000037fa, 0x0000385b,
-	0x00003894, 0x0000389f, 0x000038ce, 0x000038d6,
-	0x00003919, 0x0000392f, 0x0000393b, 0x0000398e,
-	0x0000399e, 0x000039a6, 0x000039b6, 0x00003a4f,
-	0x00003a64, 0x00003aac, 0x00003abc, 0x00003aef,
-	0x00003afb, 0x00003b43, 0x00003b5b, 0x00003bd5,
-	0x00003bea, 0x00003c55, 0x00003c6a, 0x00003c79,
+	0x00003512, 0x0000354d, 0x0000357e, 0x0000359b,
+	0x000035a1, 0x00003621, 0x00003630, 0x00003683,
+	0x00003687, 0x000037ba, 0x000037be, 0x000037c6,
+	0x000037ca, 0x000037d3, 0x000037dc, 0x000037e5,
+	0x000037f1, 0x0000381c, 0x00003864, 0x000038af,
+	0x000038c2, 0x000038ed, 0x0000394b, 0x00003996,
+	0x000039a9, 0x000039bf, 0x00003a1a, 0x00003a27,
+	0x00003a88, 0x00003ac1, 0x00003acc, 0x00003afb,
 	// Entry 260 - 27F
-	0x00003cac, 0x00003d12, 0x00003d1a, 0x00003d2d,
-	0x00003da8, 0x00003dbf, 0x00003e3d, 0x00003e47,
-	0x00003ee1, 0x00003eee, 0x00003fb8, 0x00003fc8,
-	0x00003fdb, 0x00003ff6, 0x00004000, 0x0000400d,
-	0x0000401e, 0x00004047, 0x0000406c, 0x00004083,
-	0x0000408c, 0x000040bf, 0x000040cc, 0x0000411f,
-	0x0000412e, 0x000041e1, 0x000041ed, 0x000041f3,
-	0x0000422c, 0x00004243, 0x0000427c, 0x00004281,
+	0x00003b03, 0x00003b46, 0x00003b5c, 0x00003b68,
+	0x00003bbb, 0x00003bcb, 0x00003bd3, 0x00003be3,
+	0x00003c7c, 0x00003c91, 0x00003cd9, 0x00003ce9,
+	0x00003d1c, 0x00003d28, 0x00003d70, 0x00003d88,
+	0x00003e02, 0x00003e17, 0x00003e82, 0x00003e97,
+	0x00003ea6, 0x00003ed9, 0x00003f3f, 0x00003f47,
+	0x00003f5a, 0x00003fd5, 0x00003fec, 0x0000406a,
+	0x00004074, 0x0000410e, 0x0000411b, 0x000041e5,
 	// Entry 280 - 29F
-	0x00004287, 0x0000429d, 0x000042e6, 0x000042ea,
-	0x000042f5, 0x00004356, 0x00004373, 0x00004429,
-	0x0000444c, 0x000044fc, 0x00004504, 0x00004517,
-	0x0000455c, 0x00004613, 0x0000461d, 0x00004668,
-	0x00004674, 0x000046c8, 0x000046da, 0x00004765,
-	0x00004771, 0x00004817, 0x000048b2, 0x000048b8,
-	0x000048c4, 0x00004929, 0x0000493b, 0x000049c0,
-	0x000049d0, 0x00004a97, 0x00004aa2, 0x00004b3e,
+	0x000041f5, 0x00004208, 0x00004223, 0x0000422d,
+	0x0000423a, 0x0000424b, 0x00004274, 0x00004299,
+	0x000042b0, 0x000042b9, 0x000042ec, 0x000042f9,
+	0x0000434c, 0x0000435b, 0x0000440e, 0x0000441a,
+	0x00004420, 0x00004459, 0x00004470, 0x000044a9,
+	0x000044ae, 0x000044b4, 0x000044ca, 0x00004513,
+	0x00004517, 0x00004522, 0x00004583, 0x000045a0,
+	0x00004656, 0x00004679, 0x00004729, 0x00004731,
 	// Entry 2A0 - 2BF
-	0x00004b53, 0x00004cd3, 0x00004ce7, 0x00004d62,
-	0x00004d81, 0x00004dc5, 0x00004de0, 0x00004e3d,
-	0x00004e42, 0x00004e4b, 0x00004e93, 0x00004f01,
-	0x00004f26, 0x00004f2c, 0x00004f4d, 0x00004f5f,
-	0x00004fdf, 0x00004fec, 0x0000508a, 0x00005095,
-	0x00005143, 0x00005150, 0x000051fa, 0x00005207,
-	0x00005270, 0x000052c0, 0x000052d0, 0x000052fb,
-	0x00005329, 0x0000533d, 0x00005364, 0x000053c6,
+	0x00004744, 0x00004789, 0x00004840, 0x0000484a,
+	0x00004895, 0x000048a1, 0x000048f5, 0x00004907,
+	0x00004992, 0x0000499e, 0x00004a44, 0x00004adf,
+	0x00004ae5, 0x00004af1, 0x00004b56, 0x00004b68,
+	0x00004bed, 0x00004bfd, 0x00004cc4, 0x00004ccf,
+	0x00004d6b, 0x00004d80, 0x00004f00, 0x00004f14,
+	0x00004f8f, 0x00004fae, 0x00004ff2, 0x0000500d,
+	0x0000506a, 0x0000506f, 0x00005078, 0x000050c0,
 	// Entry 2C0 - 2DF
-	0x000053d4, 0x0000541c, 0x00005470, 0x00005475,
-	0x0000547a, 0x0000547f, 0x0000548d, 0x0000549c,
-	0x000054b8, 0x000054ec, 0x000054f7, 0x00005503,
-	0x0000550e, 0x0000551f, 0x00005533, 0x0000553e,
-	0x0000554c, 0x00005554, 0x0000555e, 0x00005568,
-	0x0000556e, 0x0000557e, 0x00005585, 0x000055bb,
-	0x000055ca, 0x000055d5, 0x000055e0, 0x000055f2,
-	0x000055ff, 0x0000560e, 0x0000561c, 0x00005635,
+	0x0000512e, 0x00005153, 0x00005159, 0x0000517a,
+	0x0000518c, 0x0000520c, 0x00005219, 0x000052b7,
+	0x000052c2, 0x00005370, 0x0000537d, 0x00005427,
+	0x00005434, 0x0000549d, 0x000054ed, 0x000054fd,
+	0x00005528, 0x00005556, 0x0000556a, 0x00005591,
+	0x000055f3, 0x00005601, 0x00005649, 0x0000569d,
+	0x000056a2, 0x000056a7, 0x000056ac, 0x000056ba,
+	0x000056c9, 0x000056e5, 0x00005719, 0x00005724,
 	// Entry 2E0 - 2FF
-	0x0000563e, 0x0000566e, 0x0000569b, 0x000056a1,
-	0x000056a9, 0x000056b4, 0x000056ba, 0x000056c3,
-	0x000056cd, 0x000056dd, 0x000056f0, 0x0000570a,
-	0x0000571b, 0x00005730, 0x0000573a, 0x00005745,
-	0x0000575a, 0x00005775, 0x00005783, 0x000057c0,
-	0x000057c8, 0x000057d0, 0x000057de, 0x000057e4,
-	0x000057f0, 0x000057fe, 0x00005806, 0x00005811,
-	0x0000581f, 0x00005829, 0x0000582e, 0x0000583b,
+	0x00005730, 0x0000573b, 0x0000574c, 0x00005760,
+	0x0000576b, 0x00005779, 0x00005781, 0x0000578b,
+	0x00005795, 0x0000579b, 0x000057ab, 0x000057b2,
+	0x000057e8, 0x000057f7, 0x00005802, 0x0000580d,
+	0x0000581f, 0x0000582c, 0x0000583b, 0x00005849,
+	0x00005862, 0x0000586b, 0x0000589b, 0x000058c8,
+	0x000058ce, 0x000058d6, 0x000058e1, 0x000058e7,
+	0x000058f0, 0x000058fa, 0x0000590a, 0x0000591d,
 	// Entry 300 - 31F
-	0x0000583f, 0x00005846, 0x00005858, 0x00005866,
-	0x00005879, 0x00005884, 0x00005891, 0x000058a3,
-	0x000058b6, 0x000058cb,
-} // Size: 3136 bytes
+	0x00005937, 0x00005948, 0x0000595d, 0x00005967,
+	0x00005972, 0x00005987, 0x000059a2, 0x000059b0,
+	0x000059ed, 0x000059f5, 0x000059fd, 0x00005a0b,
+	0x00005a11, 0x00005a1d, 0x00005a2b, 0x00005a33,
+	0x00005a3e, 0x00005a4c, 0x00005a56, 0x00005a5b,
+	0x00005a68, 0x00005a6c, 0x00005a73, 0x00005a85,
+	0x00005a93, 0x00005aa6, 0x00005ab1, 0x00005abe,
+	0x00005ad0, 0x00005ae3, 0x00005af8,
+} // Size: 3220 bytes
 
-const en_USData string = "" + // Size: 22731 bytes
+const en_USData string = "" + // Size: 23288 bytes
 	"\x02Sign in to %[1]s\x02Please choose a method to authenticate the agent" +
 	":\x02Waiting for the authentication to finish...\x02ID\x02Name\x02Descri" +
 	"ption\x02Link\x02Required environment variables:\x02Args\x02Env\x02Worki" +
@@ -1715,322 +1757,331 @@ const en_USData string = "" + // Size: 22731 bytes
 	"t\x02More Actions\x02Position\x02Dock Left\x02Dock Right\x02Open as Tab" +
 	"\x02Agent Settings\x02Open a project to use the assistant.\x02Open\x02Th" +
 	"e assistant could not be started.\x02Try Again\x02Starting AI Assistant." +
-	"..\x02Sync Bibliography\x02Submit\x02Creating managed bibliography error" +
-	": %[1]s\x02Creating managed bibliography succeeded: %[1]s\x02Bibliograph" +
-	"y File Name\x02The name of the managed bibliography file, such as 'bib-f" +
-	"ile-name.bib'. You can leave it empty to use a auto generated one.\x02Co" +
-	"llections\x04\x00\x01 i\x02Select the collection to sync with. Make sure" +
-	" you or your team have added Zotero API key on TPIX server.\x02Loading c" +
-	"ollecions...\x02No collections found\x02View Managed Bibliography\x02Unl" +
-	"ink\x02Unlink managed bibliography error: %[1]s\x02Unlink managed biblio" +
-	"graphy succeeded: %[1]s\x02The path of the managed bibliography file. Cl" +
-	"icking unlink below will turn it to a regular file, and it will not sync" +
-	" with remote Zotero collection anymore.\x02Format:\x02Zotero Collection " +
-	"Info\x02Namespace: %[1]s\x02Library: %[1]s\x02Collection: %[1]s\x02Creat" +
-	"e New Project\x02Create\x02Please set a name for your project.\x02Please" +
-	" select the location of the project.\x02Please input a valid full templa" +
-	"te name.\x02Please set a name for your package/template.\x02The name of " +
-	"the project can't be used for a folder.\x02The location of the project d" +
-	"oes not exist.\x02Creating the project…\x02Project Type\x02Project Name" +
-	"\x02The name of your project. A new folder will be created inside of the" +
-	" directory selected.\x02Project Location\x02Select the location where th" +
-	"e project will be created.\x02Select a directory\x02Type the name of a t" +
-	"emplate…\x02The full name of a public template or of one of your teams, " +
-	"for example: @preview/aero-check:0.1.1\x02Choose from the list…\x02Typst" +
-	" Template\x02Delete File/Folder\x02Confirm\x02Are you sure you want to d" +
-	"elete '%[1]s'?\x02You can restore this file from the Trash.\x02Cancel" +
-	"\x02Move File/Folder\x02Are you sure you want to move\x02'%[1]s' into '%" +
-	"[2]s'\x02The format of the output file.\x02Build And Export\x02No docume" +
-	"nt to export.\x02Exporting file...\x02Entry File\x02The file to be expor" +
-	"ted. When an entry file is pinned in the file tree, the pinned file is u" +
-	"sed no matter which document is open.\x02Exported File Format\x02Pages" +
-	"\x02Which pages to export. Valid value can be comma seperated page numbe" +
-	"rs and page ranges, for example, 1,3,5,6-9. When unspecified, all docume" +
-	"nt pages are exported.\x02File Name\x02This specifies the output file na" +
-	"me. If multiple files is generated, the file name will be suffixed with " +
-	"a number. When not specified, the name of the source file is used.\x02PP" +
-	"I\x02The PPI (pixels per inch) to use for PNG export.\x02PDF Versions" +
-	"\x02PDF version that Acribo will enforce conformance with.\x02PDF Standa" +
-	"rds\x02PDF standards that Acribo will enforce conformance with.\x02Disab" +
-	"le PDF Tags\x02By default a tagged PDF is generated to provide base acce" +
-	"ssibility. In some cases this may be not desired. You can check this to " +
-	"disable it.\x02No PDF Tags\x02Thesis\x02Paper\x02Report\x02Book\x02Prese" +
-	"ntation\x02CV\x02Poster\x02Office\x02Flyer\x02All\x02Search templates, f" +
-	"or example: thesis, IEEE, letter\x02Loading the templates…\x02The templa" +
-	"tes can't be loaded without a connection. Only the ones on this computer" +
-	" are shown.\x02No packages/templates found\x02A blank document has only " +
-	"an empty file.\x02Blank document\x02Change File Indentation\x02Indent wi" +
-	"th spaces or tabs\x02Choose the indentation style for the current file." +
-	"\x02Tab Width\x02Change tab display size.\x02Convert the indentation\x02" +
-	"Convert the indentation from spaces to tabs or from tabs to spaces, depe" +
-	"nding on what you choosed.\x02Apply\x02https://example.com, or empty to " +
-	"remove the link\x02Open File With...\x02Are you sure you want to open fi" +
-	"le '%[1]s'?\x02Publish Package\x02publish package error: %[1]s\x02publis" +
-	"h package succeeded: %[1]s\x02Bundle\x02Bundle the project files to a va" +
-	"lid Typst package/template.\x02Build\x02Created Bundle: %[1]s\x02Namespa" +
-	"ce\x04\x00\x01 \x86\x01\x02Select the namespace to publish to. Make sure" +
-	" you have logged in TPIX in the app and have accessible namespaces of yo" +
-	"ur TPIX account.\x02Loading namespaces...\x02No writable namespaces\x02S" +
-	"et Up Acribo\x02Acribo works with these programs. Missing ones are downl" +
-	"oaded from GitHub into the data folder of Acribo, nothing else on your c" +
-	"omputer is changed.\x02Optional\x02Required\x02There is no download for " +
-	"this computer. Please install it yourself, and set its path in the setti" +
-	"ngs if it is not found.\x02Installed\x02Version %[1]s, %[2]d MB\x02Conti" +
-	"nue\x02Continue in Background\x02Not Now\x02Install\x02Exports your docu" +
-	"ments as PDF and draws formulas.\x02Shows the live preview, suggestions " +
-	"and errors while you write.\x02Checks English spelling and grammar. Your" +
-	" documents are never uploaded.\x02Visual Editor\x02This file is synchron" +
-	"ized with TPIX, which replaces all changes. Change the references there." +
-	"\x02This bibliography is empty.\x02Add Reference\x02Typst can't read thi" +
-	"s file, as it has mistakes: %[1]d\x02Show in Source\x02Search %[1]d refe" +
-	"rences\x02Undo\x02Redo\x02Not cited\x02Citations: %[1]d\x02Back to the L" +
-	"ist\x02Delete Reference\x02The document was changed by another program." +
-	"\x02A citation can't be inserted here.\x02%[1]s already has a list of re" +
-	"ferences.\x021 page\x02%[1]d pages\x02Compile error\x02Version History" +
-	"\x02Insert or Edit Citation\x02%[1]s of %[2]s words\x02%[1]s / %[2]s wor" +
-	"ds\x02%[1]d words\x02Selection\x02Section\x02This file\x02Whole document" +
-	"\x02Goal for this file\x02Words\x02Insert Formula\x02Edit Formula\x02Typ" +
-	"e a formula, for example x^2, 1/2, or alpha and a space.\x02This formula" +
-	" can only be edited as code.\x02Typst code\x02Names which are defined in" +
-	" the document are not known here.\x02In Text\x02Own Line\x02+ Row\x02+ C" +
-	"olumn\x02− Row\x02− Column\x02Insert\x02Fraction\x02Superscript\x02Subsc" +
-	"ript\x02Subscript and Superscript\x02Square Root\x02Root\x02Parentheses" +
-	"\x02Brackets\x02Braces\x02Absolute Value\x02Norm\x02Sum\x02Product\x02In" +
-	"tegral\x02Limit\x02Matrix\x02Vector\x02Cases\x02Binomial\x02Hat\x02Vecto" +
-	"r Arrow\x02Bar\x02Dot Accent\x02Brace Below\x02Brace Above\x02Blackboard" +
-	" Bold\x02Calligraphic\x02Bold\x02Text\x02Greek\x02Operators\x02Relations" +
-	"\x02Arrows\x02Sets and Logic\x02Big Operators\x02Miscellaneous\x02Recent" +
-	"\x02Search symbols\x02History: %[1]s\x02Name of the Version\x02For examp" +
-	"le: First draft. Empty to remove the name\x02Save Version\x02The name of" +
-	" the version, for example: Sent to my supervisor\x02Versions\x02There ar" +
-	"e no versions yet. They are added while you edit the file.\x02Today\x02Y" +
-	"esterday\x02Opened\x02Closed\x02Before text was removed\x02Changed by an" +
-	"other program\x02Before a version was restored\x02Before text was replac" +
-	"ed in the project\x02Edited\x02Changes since then\x02Changes in this ver" +
-	"sion\x02Restore\x02This version is the same as the current text.\x02Noth" +
-	"ing was changed in this version.\x02Explorer\x02Open File or Folder\x02N" +
-	"ew Project\x02New Window\x02Move Explorer to the Other Side\x02Close Pro" +
-	"ject\x02New File\x02New Folder\x02Collapse Folders\x02Tinymist is missin" +
-	"g, so there is no preview. Use the command “Install Components” to insta" +
-	"ll it.\x02Open a folder to see its files here.\x02pull dependencies erro" +
-	"r: %[1]s\x02pull dependencies succeeded!\x02Sync Dependencies\x02Sync Bi" +
-	"bliographies\x02View Bibliography Info\x02Set entry file failed: %[1]s" +
-	"\x02Entry file unpinned, preview and export follow the focused document." +
-	"\x02Entry file pinned to %[1]s\x02Pin as Entry File\x02Unpin Entry File" +
-	"\x02The folder does not exist anymore:\x02File Explorer\x02Outline\x02Th" +
-	"e headings of the open Typst document are shown here.\x02Sign In\x02Refe" +
-	"rences\x02Typst Package Center\x02Settings\x02Cached\x02Loading packages" +
-	"...\x02Category\x02Clear\x02Package kind\x02Search packages/templates on" +
-	" TPIX\x02Browsing thousands of packages and templates on TPIX server, in" +
-	"cluding public namespaces, and private namespaces of your teams.\x02Sear" +
-	"ch TPIX...\x02Query packages...\x04\x00\x01 \x17\x02Query packages faile" +
-	"d:\x02Typst packages info loaded.\x04\x00\x01 \x19\x02Download package f" +
-	"ailed:\x04\x00\x01 \x1a\x02Downloaded package %[1]s.\x02Downloaded packa" +
-	"ge %[1]s and %[2]d transitive dependencies.\x02Found %[1]d packages.\x02" +
-	"No problems were found.\x02Line %[1]s\x02No reference was found in this " +
-	"text.\x02Some entries can't be read, and are left out: %[1]d\x02Searchin" +
-	"g…\x02The bibliography already has this reference: %[1]s\x02There is no " +
-	"reference with this number.\x02This is not a DOI, arXiv number, ISBN or " +
-	"BibTeX entry.\x02The server did not answer in time.\x02The search failed" +
-	": %[1]s\x02Choose a BibTeX file with the extension .bib.\x02Enter a DOI," +
-	" or fill in the form.\x02The bibliography already has all of these refer" +
-	"ences.\x02DOI, arXiv number, ISBN or BibTeX\x02Look Up\x02Import File…" +
-	"\x02Look Up sends only the number to doi.org, arxiv.org or openlibrary.o" +
-	"rg.\x02Look Up sends only the number to %[1]s.\x02Already in the bibliog" +
-	"raphy\x02Add\x02Add %[1]d References\x02Edit Citation\x02Insert Citation" +
-	"\x02Search by author, title, year or key\x02The project has no reference" +
-	"s yet.\x02Select one or more references.\x02Page, for example p. 12\x02R" +
-	"emove\x02In the Sentence\x02Author Only\x02Year Only\x02Full Reference" +
-	"\x02Normal\x02Not saved, as the curly brackets are not balanced.\x02Not " +
-	"saved, as Typst needs a number with up to four digits.\x02Not saved, as " +
-	"a dollar sign is missing. Write \\$ for the sign itself.\x02Other Fields" +
-	"\x02Missing\x02Typst can't read this value, and doesn't show any referen" +
-	"ce of this file.\x02Type\x02Key\x02Rename\x02Renaming also changes the c" +
-	"itations in the project: %[1]d\x02Name of another field\x02Add Field\x02" +
-	"Journal Article\x02Part of a Book\x02Chapter in a Collection\x02Conferen" +
-	"ce Paper\x02Conference Proceedings\x02Doctoral Thesis\x02Master's Thesis" +
-	"\x02Website\x02Other\x02Unpublished Work\x02Manual\x02Authors\x02Editors" +
-	"\x02Translators\x02Title\x02Subtitle\x02Journal\x02Title of the Book\x02" +
-	"Year\x02Date\x02Month\x02Volume\x02Number\x02Chapter\x02Edition\x02Serie" +
-	"s\x02Publisher\x02Place\x02Organization\x02Institution\x02University\x02" +
-	"How Published\x02Accessed On\x02Note\x02Abstract\x02Keywords\x02Last Nam" +
-	"e, First Name and Last Name, First Name\x02YYYY-MM-DD\x02The file does n" +
-	"ot exist\x02An entry can't be read\x02Cited, but not in the bibliography" +
-	"\x02Style\x02Cited\x02Not Cited\x02Cite at the Caret\x02Edit Reference" +
-	"\x02The books, articles and websites of the project are listed here. Add" +
-	" the first one, or import a BibTeX file from Zotero or another program." +
-	"\x02Open a project to see its references.\x02The reference can't be disp" +
-	"layed: %[1]s\x02The key is used more than once\x02Not readable: %[1]s" +
-	"\x02Missing: %[1]s\x02Citation Style\x02Other Style\x02Choose a CSL File" +
-	"…\x02Thousands of styles are available at zotero.org/styles.\x02More S" +
-	"tyles\x02Choose a file with the extension .csl.\x02Search Files\x02Searc" +
-	"h Text in Project\x02Replace in Project\x02Show All Commands\x02File\x02" +
-	"Open File or Folder in New Window\x02Close Window\x02Close Tab\x02Next T" +
-	"ab\x02Previous Tab\x02Export Document\x02Show Version History\x02View" +
-	"\x02Toggle File Explorer\x02Toggle Outline\x02Toggle References\x02Toggl" +
-	"e Sidebar\x02Toggle AI Assistant\x02Toggle Preview\x02Toggle Console\x02" +
-	"Toggle Problems\x02Word Count and Goal\x02Open Package Center\x02Open Se" +
-	"ttings\x02Open Keyboard Shortcuts\x02Layout\x02Dock AI Assistant Left" +
-	"\x02Dock AI Assistant Right\x02Open AI Assistant as Tab\x02New AI Assist" +
-	"ant Chat\x02Help\x02Show Tour\x02Install Components\x02Editor\x02Save" +
-	"\x02Find and Replace\x02Trigger Suggestions\x02Toggle Line Wrap\x02Toggl" +
-	"e Read-Only\x02Switch between Source and Visual Editor\x02Italic\x02Unde" +
-	"rline\x02Move Block or Row Up\x02Move Block or Row Down\x02Move Column L" +
-	"eft\x02Move Column Right\x02Duplicate Block or Row\x02Files\x02Text in F" +
-	"iles\x02Open a project to search its files.\x02Searching...\x02Type the " +
-	"text to look for.\x02Select\x02Commands\x02Only text\x02The file was cha" +
-	"nged in the meantime. Please check its matches again.\x02The file is syn" +
-	"chronized with TPIX, which replaces all changes.\x02Find\x02Replace with" +
-	"\x02Replace Selected\x02Replacing…\x02Replaced: %[1]s, in files: %[2]s. " +
-	"Every file can be brought back with its version history.\x02The text is " +
-	"replaced in the source code of all files, and also inside of commands." +
-	"\x02Nothing was found.\x02There are too many matches. Only the first one" +
-	"s are shown.\x02Matches: %[1]s, in files: %[2]s, selected: %[3]s\x02%[1]" +
-	"s was not changed: %[2]s\x02Agent\x02Configure agent for AI assitant. Yo" +
-	"u can either manually configure your own agent, or select one from the A" +
-	"gent Registry below.\x02Agent Registry\x02Select an agent from the regis" +
-	"try. Click use to overwrite the above configuration.\x02MCP\x02The built" +
-	"-in MCP server use dynamic network port by default, and it registers its" +
-	"elf to agent at runtime. \x0aSome agents does not support runtime regist" +
-	"ration, you have to fix the MCP server port and register the server manu" +
-	"ally. When using static port, the server address is 127.0.0.1:5322, tran" +
-	"sport: http.\x02Use\x02Refresh\x02ID:\x02Version:\x02License:\x02Authors" +
-	":\x02Repository:\x02Ready — npx is available on your system.\x02Requires" +
-	" Node.js. Install from https://nodejs.org, then restart Acribo.\x02If th" +
-	"e agent fails to start, try installing manually: npm install -g %[1]s" +
-	"\x02Installation (npx)\x02Ready — uvx is available on your system.\x02Re" +
-	"quires uvx. Install via `pip install uv` or https://docs.astral.sh/uv, t" +
-	"hen restart Acribo.\x02If the agent fails to start, try installing manua" +
-	"lly: uv pip install %[1]s\x02Installation (uvx)\x02Installation (Binary)" +
-	"\x02Download the archive for your platform, extract it, and ensure the b" +
-	"inary is on your PATH.\x02Installation\x02This agent is not directly ava" +
-	"ilable for your platform. Visit the ACP registry for more details.\x02Se" +
-	"e https://agentclientprotocol.com/get-started/registry\x02Agent Name\x02" +
-	"Select an agent below or type a name directly.\x02Command\x02Select an a" +
-	"gent below or edit directly, e.g. npx -y @scope/package\x02npx -y @scope" +
-	"/package\x02Environment\x02Extra environment variables, space-separated " +
-	"KEY=value pairs, e.g. FOO=bar BAZ=qux\x02FOO=bar BAZ=qux\x02Grammar\x02G" +
-	"rammar Checker\x02Acribo uses Harper to check English spelling and gramm" +
-	"ar in Typst, Markdown and text files. It runs on your computer, your doc" +
-	"uments are never uploaded.\x02Enable Grammar Check\x02When checked, spel" +
-	"ling and grammar issues are underlined in the editor.\x02English Dialect" +
-	"\x02Set the variety of English used in your documents.\x02Spell Check" +
-	"\x02When checked, unknown words are reported in addition to grammar issu" +
-	"es.\x02Only Check English Text\x02When checked, sentences that do not lo" +
-	"ok like English are skipped. Enable it for documents written in multiple" +
-	" languages.\x02External Harper Path\x02Specifies a path to your own vers" +
-	"ion of the harper-ls executable. Leave it empty to use the installed one" +
-	".\x02Downloading... %[1]s\x02Install Harper\x02Version %[1]s, about 16 M" +
-	"B, downloaded from GitHub\x02There is no Harper download for this platfo" +
-	"rm. Please set the path of the harper-ls executable below.\x02Version" +
-	"\x02Preview In Browser\x02When checked, document preview will be opening" +
-	" in your default browser. Otherwise the preview will use built-in previe" +
-	"wer.\x02Enable Partial Preview\x02The previewer will only render pages i" +
-	"nside the viewport if enabled. This improves performance especially for " +
-	"large document.\x02Debug Log\x02When checked, logs from the built-in LSP" +
-	" (Language Server Procotol) server is written to the console panel. It n" +
-	"eeds to restart or reload to take effect.\x02Power Saving\x02When checke" +
-	"d, LSP server runs in power saving mode, only basic syntax checking and " +
-	"code completion are avaliable, diagnostics and previewing will not work." +
-	" It needs to restart or reload to take effect.\x02Language Server\x02Key" +
-	"board Shortcuts\x02Search by name or shortcut\x02Reset All\x02Add Shortc" +
-	"ut\x02Reset to Default\x02Press the new shortcut, or Esc to cancel\x02En" +
-	"ter to save, or press a second key\x02Already used by: %[1]s\x02Language" +
-	"\x02Set the displaying language of the user interface.\x02UI Text Size" +
-	"\x02Set font size for the user interface. The unit is in scale-independe" +
-	"nt pixel (sp).\x02UI Font Family\x02Set the desired fonts for the UI. Us" +
-	"e CSS style font family syntax which is a list of comma separated names." +
-	" You can also leave it empty to let the application choose a fallback." +
-	"\x02Font Family\x02Theme\x02Choose your favorite color theme for the use" +
-	"r interface.\x02File Explorer Position\x02The side of the window where t" +
-	"he file explorer is shown.\x02Left\x02Right\x02AI Assistant Position\x02" +
-	"The assistant can be docked at a side of the window, or opened in a tab." +
-	"\x02Tab\x02Components\x02The Typst compiler, the language server and the" +
-	" grammar checker. Missing ones can be downloaded.\x02External Typst Comp" +
-	"iler Path\x02Specifies a path to your own version of Typst compiler. Lea" +
-	"ve it empty to use the built-in one. Please check the compatibility befo" +
-	"re you switch. It needs to restart to take effect.\x02External LSP Serve" +
-	"r(Tinymist) Path\x02Specifies a path to your own version of Tinymist. Le" +
-	"ave it empty to use the built-in one. Please check the compatibility bef" +
-	"ore you switch. It needs to restart to take effect.\x02General\x02Auto S" +
-	"ave Interval\x02Set the auto save delay (in seconds), cannot be complete" +
-	"ly disabled.\x02Set the desired fonts for the editor. Use CSS style font" +
-	" family syntax which is a list of comma separated names. You can also le" +
-	"ave it empty to let the application choose a fallback.\x02Text Size\x02S" +
-	"et font size for the editor. The unit is in scale-independent pixel (sp)" +
-	".\x02Font Weight\x02Set the expected weight (or boldness) of the text. T" +
-	"his is for variable fonts only.\x02Line Height Scale\x02Set the line hei" +
-	"ght scale of the lines in editor. Line height scale is multiplied by lin" +
-	"e height to determine the final gap between lines.\x02Indentation\x02Set" +
-	" the expected characters to use when pressing the Tab key. Please be not" +
-	"ed that this works only for empty file. Indentation for non-empty files " +
-	"are auto detected.\x02Set how many number of spaces the Tab is equal to." +
-	" Please be noted that this works only for empty file. Indentation for no" +
-	"n-empty files are auto detected.\x02Typst\x02Package Dir\x02Specifies wh" +
-	"ere to store your local Typst packages/templates. Leave it empty to use " +
-	"the default dir.\x02Package Cache Dir\x02Specifies where to store your t" +
-	"he cached Typst packages/templates retrieved from the network. Leave it " +
-	"empty to use the default dir.\x02Extra Font Path\x02The directory where " +
-	"to search for fonts when exporting, previewing and auto-completing. Be a" +
-	"ware that the current project root directory is always searched. Need to" +
-	" restart or reload to take effect.\x02Export Dir\x02The directory to sav" +
-	"e exported files to, including the deps.json. If not set, the exported f" +
-	"iles will be saved to a 'output' folder beside the source file.\x02Load " +
-	"External Inputs\x02Load external inputs from a file named sys-inputs.jso" +
-	"n as sys.inputs. If there is no such one, it is created at the root dir." +
-	" \x0aA sys-inputs.json file contains user defined key-value pairs which " +
-	"can be accessed via Typst's sys.inputs. The values should always be stri" +
-	"ng encoded data.\x0aNeed to restart or reload to take effect for code li" +
-	"nter, auto-completion, and preview when changed.\x02Ignore System Fonts" +
-	"\x02Ignore system fonts or not. For code linter, auto-completion and pre" +
-	"viewing, it needs to restart or reload to take effect.\x02Ignore Compile" +
-	"r Embedded Fonts\x02Ignore embedded Fonts or not. This only works when e" +
-	"xporting files.\x02Generate Dependencies file\x02Write dependencies of t" +
-	"he file compiled to a file named deps.json in your project directory." +
-	"\x02TPIX\x02API Key:\x02Paste your API Key issued from TPIX server to st" +
-	"art using TPIX service.\x02TPIX is a cloud service that you can use to f" +
-	"ind & manage personal or team packages, and even bibliographies.\x04\x00" +
-	"\x01  \x02To learn more about TPIX, go to\x02About\x02git checkout %[1]s" +
-	" failed: %[2]v\x02Welcome to Acribo\x02Write documents with Typst and se" +
-	"e the result while you type. This short tour shows you the most importan" +
-	"t parts of the window.\x02Your project\x02A project is a folder with you" +
-	"r documents, images and bibliographies. Its files are listed here. The b" +
-	"ar at the side switches to the outline of the document.\x02Write here" +
-	"\x02A line starting with = is a heading, *stars* make text bold and $dol" +
-	"lar signs$ enclose formulas. Suggestions appear while you type, and your" +
-	" changes are saved automatically.\x02Without code\x02The button with the" +
-	" pen opens the visual editor. It shows headings, tables, images and form" +
-	"ulas instead of their code. Switch whenever you like, both edit the same" +
-	" text.\x02Live preview\x02The pages are updated while you type. Click on" +
-	" a text in the preview to jump to its place in the editor.\x02This butto" +
-	"n shows the pages of your document, which are updated while you type." +
-	"\x02Find everything\x02Search for files and text in your project.\x02The" +
-	" same window lists all commands of Acribo.\x02Export and get help\x02Exp" +
-	"ort your document as PDF or images.\x02The AI assistant answers question" +
-	"s and edits your documents. It is only started when you open it.\x02Make" +
-	" it yours\x02Change the theme, the fonts and all keyboard shortcuts in t" +
-	"he settings.\x02You can repeat this tour from the welcome page or with t" +
-	"he command “Show Tour”.\x02Skip\x02Back\x02Next\x02Start Writing\x02Show" +
-	" Me Around\x02Width: %[1]d, Height: %[2]d\x02popup and display the previ" +
-	"ew in a dedicated window\x02Select All\x02Merge Cells\x02Split Cell\x02I" +
-	"nsert Row Below\x02Insert Column After\x02Delete Row\x02Delete Column" +
-	"\x02Move Up\x02Move Down\x02Duplicate\x02Label\x02Edit Typst Code\x02Del" +
-	"ete\x02A unique name for references, for example fig:results\x02Previous" +
-	" Match\x02Next Match\x02Page Break\x02Table of Contents\x02Table %[1]d:" +
-	"\x02Listing %[1]d:\x02Figure %[1]d:\x02%[1]s can't be displayed\x02Footn" +
-	"ote\x02The text of the footnote, or empty to remove it\x02The language o" +
-	"f the code, for example python\x02Image\x02Formula\x02Code Block\x02Quot" +
-	"e\x02Citation\x02Reference\x02Horizontal Line\x02List of References\x02%" +
-	"[1]d rows, %[2]d columns\x02Insert Row Above\x02Insert Column Before\x02" +
-	"Move Left\x02Move Right\x02Fit Width to Content\x02Same Width for All Co" +
-	"lumns\x02Original Size\x02Write, or type = for a heading, - for a list, " +
-	"or # for code.\x02Heading\x02Caption\x02Heading %[1]d\x02Table\x02Bullet" +
-	" List\x02Numbered List\x02Divider\x02Typst Code\x02Strikethrough\x02High" +
-	"light\x02Code\x02Insert Table\x02Row\x02Column\x02Align Column Left\x02C" +
-	"enter Column\x02Align Column Right\x02Header Row\x02Width: %[1]s\x02Open" +
-	" Bibliography\x02Open File Location\x02Open Folder Location"
+	"..\x02Changes\x02Committed files: %[1]s\x02Commit\x02All\x02Please wait…" +
+	"\x02Nothing was changed since the last commit.\x02%[1]s of %[2]s files" +
+	"\x02What did you change?\x02New\x02Deleted\x02Renamed\x02Conflict\x02Cha" +
+	"nged\x02Git keeps the steps of your work, and lets you share them with o" +
+	"thers. Create a repository for this project to commit its files.\x02Open" +
+	" a project to see its changes.\x02Git is not installed. Get it from git-" +
+	"scm.com, and start Acribo again.\x02Create Repository\x02Changes: %[1]s" +
+	"\x02Open File\x02The changes of this file can't be displayed.\x02The tex" +
+	"t is the same as in the last commit.\x02Sync Bibliography\x02Submit\x02C" +
+	"reating managed bibliography error: %[1]s\x02Creating managed bibliograp" +
+	"hy succeeded: %[1]s\x02Bibliography File Name\x02The name of the managed" +
+	" bibliography file, such as 'bib-file-name.bib'. You can leave it empty " +
+	"to use a auto generated one.\x02Collections\x04\x00\x01 i\x02Select the " +
+	"collection to sync with. Make sure you or your team have added Zotero AP" +
+	"I key on TPIX server.\x02Loading collecions...\x02No collections found" +
+	"\x02View Managed Bibliography\x02Unlink\x02Unlink managed bibliography e" +
+	"rror: %[1]s\x02Unlink managed bibliography succeeded: %[1]s\x02The path " +
+	"of the managed bibliography file. Clicking unlink below will turn it to " +
+	"a regular file, and it will not sync with remote Zotero collection anymo" +
+	"re.\x02Format:\x02Zotero Collection Info\x02Namespace: %[1]s\x02Library:" +
+	" %[1]s\x02Collection: %[1]s\x02Create New Project\x02Create\x02Please se" +
+	"t a name for your project.\x02Please select the location of the project." +
+	"\x02Please input a valid full template name.\x02Please set a name for yo" +
+	"ur package/template.\x02The name of the project can't be used for a fold" +
+	"er.\x02The location of the project does not exist.\x02Creating the proje" +
+	"ct…\x02Project Type\x02Project Name\x02The name of your project. A new f" +
+	"older will be created inside of the directory selected.\x02Project Locat" +
+	"ion\x02Select the location where the project will be created.\x02Select " +
+	"a directory\x02Type the name of a template…\x02The full name of a public" +
+	" template or of one of your teams, for example: @preview/aero-check:0.1." +
+	"1\x02Choose from the list…\x02Typst Template\x02Delete File/Folder\x02Co" +
+	"nfirm\x02Are you sure you want to delete '%[1]s'?\x02You can restore thi" +
+	"s file from the Trash.\x02Cancel\x02Move File/Folder\x02Are you sure you" +
+	" want to move\x02'%[1]s' into '%[2]s'\x02The format of the output file." +
+	"\x02Build And Export\x02No document to export.\x02Exporting file...\x02E" +
+	"ntry File\x02The file to be exported. When an entry file is pinned in th" +
+	"e file tree, the pinned file is used no matter which document is open." +
+	"\x02Exported File Format\x02Pages\x02Which pages to export. Valid value " +
+	"can be comma seperated page numbers and page ranges, for example, 1,3,5," +
+	"6-9. When unspecified, all document pages are exported.\x02File Name\x02" +
+	"This specifies the output file name. If multiple files is generated, the" +
+	" file name will be suffixed with a number. When not specified, the name " +
+	"of the source file is used.\x02PPI\x02The PPI (pixels per inch) to use f" +
+	"or PNG export.\x02PDF Versions\x02PDF version that Acribo will enforce c" +
+	"onformance with.\x02PDF Standards\x02PDF standards that Acribo will enfo" +
+	"rce conformance with.\x02Disable PDF Tags\x02By default a tagged PDF is " +
+	"generated to provide base accessibility. In some cases this may be not d" +
+	"esired. You can check this to disable it.\x02No PDF Tags\x02Thesis\x02Pa" +
+	"per\x02Report\x02Book\x02Presentation\x02CV\x02Poster\x02Office\x02Flyer" +
+	"\x02Search templates, for example: thesis, IEEE, letter\x02Loading the t" +
+	"emplates…\x02The templates can't be loaded without a connection. Only th" +
+	"e ones on this computer are shown.\x02No packages/templates found\x02A b" +
+	"lank document has only an empty file.\x02Blank document\x02Change File I" +
+	"ndentation\x02Indent with spaces or tabs\x02Choose the indentation style" +
+	" for the current file.\x02Tab Width\x02Change tab display size.\x02Conve" +
+	"rt the indentation\x02Convert the indentation from spaces to tabs or fro" +
+	"m tabs to spaces, depending on what you choosed.\x02Apply\x02https://exa" +
+	"mple.com, or empty to remove the link\x02Open File With...\x02Are you su" +
+	"re you want to open file '%[1]s'?\x02Publish Package\x02publish package " +
+	"error: %[1]s\x02publish package succeeded: %[1]s\x02Bundle\x02Bundle the" +
+	" project files to a valid Typst package/template.\x02Build\x02Created Bu" +
+	"ndle: %[1]s\x02Namespace\x04\x00\x01 \x86\x01\x02Select the namespace to" +
+	" publish to. Make sure you have logged in TPIX in the app and have acces" +
+	"sible namespaces of your TPIX account.\x02Loading namespaces...\x02No wr" +
+	"itable namespaces\x02Set Up Acribo\x02Acribo works with these programs. " +
+	"Missing ones are downloaded from GitHub into the data folder of Acribo, " +
+	"nothing else on your computer is changed.\x02Optional\x02Required\x02The" +
+	"re is no download for this computer. Please install it yourself, and set" +
+	" its path in the settings if it is not found.\x02Installed\x02Version %[" +
+	"1]s, %[2]d MB\x02Continue\x02Continue in Background\x02Not Now\x02Instal" +
+	"l\x02Exports your documents as PDF and draws formulas.\x02Shows the live" +
+	" preview, suggestions and errors while you write.\x02Checks English spel" +
+	"ling and grammar. Your documents are never uploaded.\x02Visual Editor" +
+	"\x02This file is synchronized with TPIX, which replaces all changes. Cha" +
+	"nge the references there.\x02This bibliography is empty.\x02Add Referenc" +
+	"e\x02Typst can't read this file, as it has mistakes: %[1]d\x02Show in So" +
+	"urce\x02Search %[1]d references\x02Undo\x02Redo\x02Not cited\x02Citation" +
+	"s: %[1]d\x02Back to the List\x02Delete Reference\x02The document was cha" +
+	"nged by another program.\x02A citation can't be inserted here.\x02%[1]s " +
+	"already has a list of references.\x021 page\x02%[1]d pages\x02Compile er" +
+	"ror\x02Version History\x02Insert or Edit Citation\x02%[1]s of %[2]s word" +
+	"s\x02%[1]s / %[2]s words\x02%[1]d words\x02Selection\x02Section\x02This " +
+	"file\x02Whole document\x02Goal for this file\x02Words\x02Insert Formula" +
+	"\x02Edit Formula\x02Type a formula, for example x^2, 1/2, or alpha and a" +
+	" space.\x02This formula can only be edited as code.\x02Typst code\x02Nam" +
+	"es which are defined in the document are not known here.\x02In Text\x02O" +
+	"wn Line\x02+ Row\x02+ Column\x02− Row\x02− Column\x02Insert\x02Fraction" +
+	"\x02Superscript\x02Subscript\x02Subscript and Superscript\x02Square Root" +
+	"\x02Root\x02Parentheses\x02Brackets\x02Braces\x02Absolute Value\x02Norm" +
+	"\x02Sum\x02Product\x02Integral\x02Limit\x02Matrix\x02Vector\x02Cases\x02" +
+	"Binomial\x02Hat\x02Vector Arrow\x02Bar\x02Dot Accent\x02Brace Below\x02B" +
+	"race Above\x02Blackboard Bold\x02Calligraphic\x02Bold\x02Text\x02Greek" +
+	"\x02Operators\x02Relations\x02Arrows\x02Sets and Logic\x02Big Operators" +
+	"\x02Miscellaneous\x02Recent\x02Search symbols\x02History: %[1]s\x02Name " +
+	"of the Version\x02For example: First draft. Empty to remove the name\x02" +
+	"Save Version\x02The name of the version, for example: Sent to my supervi" +
+	"sor\x02Versions\x02There are no versions yet. They are added while you e" +
+	"dit the file.\x02Today\x02Yesterday\x02Opened\x02Closed\x02Before text w" +
+	"as removed\x02Changed by another program\x02Before a version was restore" +
+	"d\x02Before text was replaced in the project\x02Edited\x02Changes since " +
+	"then\x02Changes in this version\x02Restore\x02This version is the same a" +
+	"s the current text.\x02Nothing was changed in this version.\x02Explorer" +
+	"\x02Open File or Folder\x02New Project\x02New Window\x02Move Explorer to" +
+	" the Other Side\x02Close Project\x02New File\x02New Folder\x02Collapse F" +
+	"olders\x02Tinymist is missing, so there is no preview. Use the command “" +
+	"Install Components” to install it.\x02Open a folder to see its files her" +
+	"e.\x02pull dependencies error: %[1]s\x02pull dependencies succeeded!\x02" +
+	"Sync Dependencies\x02Sync Bibliographies\x02View Bibliography Info\x02Se" +
+	"t entry file failed: %[1]s\x02Entry file unpinned, preview and export fo" +
+	"llow the focused document.\x02Entry file pinned to %[1]s\x02Pin as Entry" +
+	" File\x02Unpin Entry File\x02The folder does not exist anymore:\x02File " +
+	"Explorer\x02Outline\x02The headings of the open Typst document are shown" +
+	" here.\x02Sign In\x02References\x02Typst Package Center\x02Settings\x02C" +
+	"ached\x02Loading packages...\x02Category\x02Clear\x02Package kind\x02Sea" +
+	"rch packages/templates on TPIX\x02Browsing thousands of packages and tem" +
+	"plates on TPIX server, including public namespaces, and private namespac" +
+	"es of your teams.\x02Search TPIX...\x02Query packages...\x04\x00\x01 " +
+	"\x17\x02Query packages failed:\x02Typst packages info loaded.\x04\x00" +
+	"\x01 \x19\x02Download package failed:\x04\x00\x01 \x1a\x02Downloaded pac" +
+	"kage %[1]s.\x02Downloaded package %[1]s and %[2]d transitive dependencie" +
+	"s.\x02Found %[1]d packages.\x02No problems were found.\x02Line %[1]s\x02" +
+	"No reference was found in this text.\x02Some entries can't be read, and " +
+	"are left out: %[1]d\x02Searching…\x02The bibliography already has this r" +
+	"eference: %[1]s\x02There is no reference with this number.\x02This is no" +
+	"t a DOI, arXiv number, ISBN or BibTeX entry.\x02The server did not answe" +
+	"r in time.\x02The search failed: %[1]s\x02Choose a BibTeX file with the " +
+	"extension .bib.\x02Enter a DOI, or fill in the form.\x02The bibliography" +
+	" already has all of these references.\x02DOI, arXiv number, ISBN or BibT" +
+	"eX\x02Look Up\x02Import File…\x02Look Up sends only the number to doi.or" +
+	"g, arxiv.org or openlibrary.org.\x02Look Up sends only the number to %[1" +
+	"]s.\x02Already in the bibliography\x02Add\x02Add %[1]d References\x02Edi" +
+	"t Citation\x02Insert Citation\x02Search by author, title, year or key" +
+	"\x02The project has no references yet.\x02Select one or more references." +
+	"\x02Page, for example p. 12\x02Remove\x02In the Sentence\x02Author Only" +
+	"\x02Year Only\x02Full Reference\x02Normal\x02Not saved, as the curly bra" +
+	"ckets are not balanced.\x02Not saved, as Typst needs a number with up to" +
+	" four digits.\x02Not saved, as a dollar sign is missing. Write \\$ for t" +
+	"he sign itself.\x02Other Fields\x02Missing\x02Typst can't read this valu" +
+	"e, and doesn't show any reference of this file.\x02Type\x02Key\x02Rename" +
+	"\x02Renaming also changes the citations in the project: %[1]d\x02Name of" +
+	" another field\x02Add Field\x02Journal Article\x02Part of a Book\x02Chap" +
+	"ter in a Collection\x02Conference Paper\x02Conference Proceedings\x02Doc" +
+	"toral Thesis\x02Master's Thesis\x02Website\x02Other\x02Unpublished Work" +
+	"\x02Manual\x02Authors\x02Editors\x02Translators\x02Title\x02Subtitle\x02" +
+	"Journal\x02Title of the Book\x02Year\x02Date\x02Month\x02Volume\x02Numbe" +
+	"r\x02Chapter\x02Edition\x02Series\x02Publisher\x02Place\x02Organization" +
+	"\x02Institution\x02University\x02How Published\x02Accessed On\x02Note" +
+	"\x02Abstract\x02Keywords\x02Last Name, First Name and Last Name, First N" +
+	"ame\x02YYYY-MM-DD\x02The file does not exist\x02An entry can't be read" +
+	"\x02Cited, but not in the bibliography\x02Style\x02Cited\x02Not Cited" +
+	"\x02Cite at the Caret\x02Edit Reference\x02The books, articles and websi" +
+	"tes of the project are listed here. Add the first one, or import a BibTe" +
+	"X file from Zotero or another program.\x02Open a project to see its refe" +
+	"rences.\x02The reference can't be displayed: %[1]s\x02The key is used mo" +
+	"re than once\x02Not readable: %[1]s\x02Missing: %[1]s\x02Citation Style" +
+	"\x02Other Style\x02Choose a CSL File…\x02Thousands of styles are availab" +
+	"le at zotero.org/styles.\x02More Styles\x02Choose a file with the extens" +
+	"ion .csl.\x02Search Files\x02Search Text in Project\x02Replace in Projec" +
+	"t\x02Show All Commands\x02File\x02Open File or Folder in New Window\x02C" +
+	"lose Window\x02Close Tab\x02Next Tab\x02Previous Tab\x02Export Document" +
+	"\x02Show Version History\x02View\x02Toggle File Explorer\x02Toggle Outli" +
+	"ne\x02Toggle References\x02Toggle Changes\x02Toggle Sidebar\x02Toggle AI" +
+	" Assistant\x02Toggle Preview\x02Toggle Console\x02Toggle Problems\x02Wor" +
+	"d Count and Goal\x02Open Package Center\x02Open Settings\x02Open Keyboar" +
+	"d Shortcuts\x02Layout\x02Dock AI Assistant Left\x02Dock AI Assistant Rig" +
+	"ht\x02Open AI Assistant as Tab\x02New AI Assistant Chat\x02Help\x02Show " +
+	"Tour\x02Install Components\x02Editor\x02Save\x02Find and Replace\x02Trig" +
+	"ger Suggestions\x02Toggle Line Wrap\x02Toggle Read-Only\x02Switch betwee" +
+	"n Source and Visual Editor\x02Italic\x02Underline\x02Move Block or Row U" +
+	"p\x02Move Block or Row Down\x02Move Column Left\x02Move Column Right\x02" +
+	"Duplicate Block or Row\x02Files\x02Text in Files\x02Open a project to se" +
+	"arch its files.\x02Searching...\x02Type the text to look for.\x02Select" +
+	"\x02Commands\x02Only text\x02The file was changed in the meantime. Pleas" +
+	"e check its matches again.\x02The file is synchronized with TPIX, which " +
+	"replaces all changes.\x02Find\x02Replace with\x02Replace Selected\x02Rep" +
+	"lacing…\x02Replaced: %[1]s, in files: %[2]s. Every file can be brought b" +
+	"ack with its version history.\x02The text is replaced in the source code" +
+	" of all files, and also inside of commands.\x02Nothing was found.\x02The" +
+	"re are too many matches. Only the first ones are shown.\x02Matches: %[1]" +
+	"s, in files: %[2]s, selected: %[3]s\x02%[1]s was not changed: %[2]s\x02A" +
+	"gent\x02Configure agent for AI assitant. You can either manually configu" +
+	"re your own agent, or select one from the Agent Registry below.\x02Agent" +
+	" Registry\x02Select an agent from the registry. Click use to overwrite t" +
+	"he above configuration.\x02MCP\x02The built-in MCP server use dynamic ne" +
+	"twork port by default, and it registers itself to agent at runtime. \x0a" +
+	"Some agents does not support runtime registration, you have to fix the M" +
+	"CP server port and register the server manually. When using static port," +
+	" the server address is 127.0.0.1:5322, transport: http.\x02Use\x02Refres" +
+	"h\x02ID:\x02Version:\x02License:\x02Authors:\x02Repository:\x02Ready — n" +
+	"px is available on your system.\x02Requires Node.js. Install from https:" +
+	"//nodejs.org, then restart Acribo.\x02If the agent fails to start, try i" +
+	"nstalling manually: npm install -g %[1]s\x02Installation (npx)\x02Ready " +
+	"— uvx is available on your system.\x02Requires uvx. Install via `pip i" +
+	"nstall uv` or https://docs.astral.sh/uv, then restart Acribo.\x02If the " +
+	"agent fails to start, try installing manually: uv pip install %[1]s\x02I" +
+	"nstallation (uvx)\x02Installation (Binary)\x02Download the archive for y" +
+	"our platform, extract it, and ensure the binary is on your PATH.\x02Inst" +
+	"allation\x02This agent is not directly available for your platform. Visi" +
+	"t the ACP registry for more details.\x02See https://agentclientprotocol." +
+	"com/get-started/registry\x02Agent Name\x02Select an agent below or type " +
+	"a name directly.\x02Command\x02Select an agent below or edit directly, e" +
+	".g. npx -y @scope/package\x02npx -y @scope/package\x02Environment\x02Ext" +
+	"ra environment variables, space-separated KEY=value pairs, e.g. FOO=bar " +
+	"BAZ=qux\x02FOO=bar BAZ=qux\x02Grammar\x02Grammar Checker\x02Acribo uses " +
+	"Harper to check English spelling and grammar in Typst, Markdown and text" +
+	" files. It runs on your computer, your documents are never uploaded.\x02" +
+	"Enable Grammar Check\x02When checked, spelling and grammar issues are un" +
+	"derlined in the editor.\x02English Dialect\x02Set the variety of English" +
+	" used in your documents.\x02Spell Check\x02When checked, unknown words a" +
+	"re reported in addition to grammar issues.\x02Only Check English Text" +
+	"\x02When checked, sentences that do not look like English are skipped. E" +
+	"nable it for documents written in multiple languages.\x02External Harper" +
+	" Path\x02Specifies a path to your own version of the harper-ls executabl" +
+	"e. Leave it empty to use the installed one.\x02Downloading... %[1]s\x02I" +
+	"nstall Harper\x02Version %[1]s, about 16 MB, downloaded from GitHub\x02T" +
+	"here is no Harper download for this platform. Please set the path of the" +
+	" harper-ls executable below.\x02Version\x02Preview In Browser\x02When ch" +
+	"ecked, document preview will be opening in your default browser. Otherwi" +
+	"se the preview will use built-in previewer.\x02Enable Partial Preview" +
+	"\x02The previewer will only render pages inside the viewport if enabled." +
+	" This improves performance especially for large document.\x02Debug Log" +
+	"\x02When checked, logs from the built-in LSP (Language Server Procotol) " +
+	"server is written to the console panel. It needs to restart or reload to" +
+	" take effect.\x02Power Saving\x02When checked, LSP server runs in power " +
+	"saving mode, only basic syntax checking and code completion are avaliabl" +
+	"e, diagnostics and previewing will not work. It needs to restart or relo" +
+	"ad to take effect.\x02Language Server\x02Keyboard Shortcuts\x02Search by" +
+	" name or shortcut\x02Reset All\x02Add Shortcut\x02Reset to Default\x02Pr" +
+	"ess the new shortcut, or Esc to cancel\x02Enter to save, or press a seco" +
+	"nd key\x02Already used by: %[1]s\x02Language\x02Set the displaying langu" +
+	"age of the user interface.\x02UI Text Size\x02Set font size for the user" +
+	" interface. The unit is in scale-independent pixel (sp).\x02UI Font Fami" +
+	"ly\x02Set the desired fonts for the UI. Use CSS style font family syntax" +
+	" which is a list of comma separated names. You can also leave it empty t" +
+	"o let the application choose a fallback.\x02Font Family\x02Theme\x02Choo" +
+	"se your favorite color theme for the user interface.\x02File Explorer Po" +
+	"sition\x02The side of the window where the file explorer is shown.\x02Le" +
+	"ft\x02Right\x02AI Assistant Position\x02The assistant can be docked at a" +
+	" side of the window, or opened in a tab.\x02Tab\x02Components\x02The Typ" +
+	"st compiler, the language server and the grammar checker. Missing ones c" +
+	"an be downloaded.\x02External Typst Compiler Path\x02Specifies a path to" +
+	" your own version of Typst compiler. Leave it empty to use the built-in " +
+	"one. Please check the compatibility before you switch. It needs to resta" +
+	"rt to take effect.\x02External LSP Server(Tinymist) Path\x02Specifies a " +
+	"path to your own version of Tinymist. Leave it empty to use the built-in" +
+	" one. Please check the compatibility before you switch. It needs to rest" +
+	"art to take effect.\x02General\x02Auto Save Interval\x02Set the auto sav" +
+	"e delay (in seconds), cannot be completely disabled.\x02Set the desired " +
+	"fonts for the editor. Use CSS style font family syntax which is a list o" +
+	"f comma separated names. You can also leave it empty to let the applicat" +
+	"ion choose a fallback.\x02Text Size\x02Set font size for the editor. The" +
+	" unit is in scale-independent pixel (sp).\x02Font Weight\x02Set the expe" +
+	"cted weight (or boldness) of the text. This is for variable fonts only." +
+	"\x02Line Height Scale\x02Set the line height scale of the lines in edito" +
+	"r. Line height scale is multiplied by line height to determine the final" +
+	" gap between lines.\x02Indentation\x02Set the expected characters to use" +
+	" when pressing the Tab key. Please be noted that this works only for emp" +
+	"ty file. Indentation for non-empty files are auto detected.\x02Set how m" +
+	"any number of spaces the Tab is equal to. Please be noted that this work" +
+	"s only for empty file. Indentation for non-empty files are auto detected" +
+	".\x02Typst\x02Package Dir\x02Specifies where to store your local Typst p" +
+	"ackages/templates. Leave it empty to use the default dir.\x02Package Cac" +
+	"he Dir\x02Specifies where to store your the cached Typst packages/templa" +
+	"tes retrieved from the network. Leave it empty to use the default dir." +
+	"\x02Extra Font Path\x02The directory where to search for fonts when expo" +
+	"rting, previewing and auto-completing. Be aware that the current project" +
+	" root directory is always searched. Need to restart or reload to take ef" +
+	"fect.\x02Export Dir\x02The directory to save exported files to, includin" +
+	"g the deps.json. If not set, the exported files will be saved to a 'outp" +
+	"ut' folder beside the source file.\x02Load External Inputs\x02Load exter" +
+	"nal inputs from a file named sys-inputs.json as sys.inputs. If there is " +
+	"no such one, it is created at the root dir. \x0aA sys-inputs.json file c" +
+	"ontains user defined key-value pairs which can be accessed via Typst's s" +
+	"ys.inputs. The values should always be string encoded data.\x0aNeed to r" +
+	"estart or reload to take effect for code linter, auto-completion, and pr" +
+	"eview when changed.\x02Ignore System Fonts\x02Ignore system fonts or not" +
+	". For code linter, auto-completion and previewing, it needs to restart o" +
+	"r reload to take effect.\x02Ignore Compiler Embedded Fonts\x02Ignore emb" +
+	"edded Fonts or not. This only works when exporting files.\x02Generate De" +
+	"pendencies file\x02Write dependencies of the file compiled to a file nam" +
+	"ed deps.json in your project directory.\x02TPIX\x02API Key:\x02Paste you" +
+	"r API Key issued from TPIX server to start using TPIX service.\x02TPIX i" +
+	"s a cloud service that you can use to find & manage personal or team pac" +
+	"kages, and even bibliographies.\x04\x00\x01  \x02To learn more about TPI" +
+	"X, go to\x02About\x02git checkout %[1]s failed: %[2]v\x02Welcome to Acri" +
+	"bo\x02Write documents with Typst and see the result while you type. This" +
+	" short tour shows you the most important parts of the window.\x02Your pr" +
+	"oject\x02A project is a folder with your documents, images and bibliogra" +
+	"phies. Its files are listed here. The bar at the side switches to the ou" +
+	"tline of the document.\x02Write here\x02A line starting with = is a head" +
+	"ing, *stars* make text bold and $dollar signs$ enclose formulas. Suggest" +
+	"ions appear while you type, and your changes are saved automatically." +
+	"\x02Without code\x02The button with the pen opens the visual editor. It " +
+	"shows headings, tables, images and formulas instead of their code. Switc" +
+	"h whenever you like, both edit the same text.\x02Live preview\x02The pag" +
+	"es are updated while you type. Click on a text in the preview to jump to" +
+	" its place in the editor.\x02This button shows the pages of your documen" +
+	"t, which are updated while you type.\x02Find everything\x02Search for fi" +
+	"les and text in your project.\x02The same window lists all commands of A" +
+	"cribo.\x02Export and get help\x02Export your document as PDF or images." +
+	"\x02The AI assistant answers questions and edits your documents. It is o" +
+	"nly started when you open it.\x02Make it yours\x02Change the theme, the " +
+	"fonts and all keyboard shortcuts in the settings.\x02You can repeat this" +
+	" tour from the welcome page or with the command “Show Tour”.\x02Skip\x02" +
+	"Back\x02Next\x02Start Writing\x02Show Me Around\x02Width: %[1]d, Height:" +
+	" %[2]d\x02popup and display the preview in a dedicated window\x02Select " +
+	"All\x02Merge Cells\x02Split Cell\x02Insert Row Below\x02Insert Column Af" +
+	"ter\x02Delete Row\x02Delete Column\x02Move Up\x02Move Down\x02Duplicate" +
+	"\x02Label\x02Edit Typst Code\x02Delete\x02A unique name for references, " +
+	"for example fig:results\x02Previous Match\x02Next Match\x02Page Break" +
+	"\x02Table of Contents\x02Table %[1]d:\x02Listing %[1]d:\x02Figure %[1]d:" +
+	"\x02%[1]s can't be displayed\x02Footnote\x02The text of the footnote, or" +
+	" empty to remove it\x02The language of the code, for example python\x02I" +
+	"mage\x02Formula\x02Code Block\x02Quote\x02Citation\x02Reference\x02Horiz" +
+	"ontal Line\x02List of References\x02%[1]d rows, %[2]d columns\x02Insert " +
+	"Row Above\x02Insert Column Before\x02Move Left\x02Move Right\x02Fit Widt" +
+	"h to Content\x02Same Width for All Columns\x02Original Size\x02Write, or" +
+	" type = for a heading, - for a list, or # for code.\x02Heading\x02Captio" +
+	"n\x02Heading %[1]d\x02Table\x02Bullet List\x02Numbered List\x02Divider" +
+	"\x02Typst Code\x02Strikethrough\x02Highlight\x02Code\x02Insert Table\x02" +
+	"Row\x02Column\x02Align Column Left\x02Center Column\x02Align Column Righ" +
+	"t\x02Header Row\x02Width: %[1]s\x02Open Bibliography\x02Open File Locati" +
+	"on\x02Open Folder Location"
 
-var zh_CNIndex = []uint32{ // 778 elements
+var zh_CNIndex = []uint32{ // 799 elements
 	// Entry 0 - 1F
 	0x00000000, 0x0000000d, 0x00000032, 0x0000004e,
 	0x00000051, 0x00000058, 0x0000005f, 0x00000066,
@@ -2066,194 +2117,199 @@ var zh_CNIndex = []uint32{ // 778 elements
 	0x00000798, 0x000007a5, 0x000007ac, 0x000007bc,
 	0x000007cc, 0x000007e2, 0x000007ef, 0x0000080e,
 	0x00000815, 0x0000082b, 0x00000832, 0x0000084c,
-	0x0000085f, 0x00000866, 0x0000088c, 0x000008b2,
+	0x00000853, 0x0000086e, 0x00000875, 0x0000087c,
 	// Entry 80 - 9F
-	0x000008c8, 0x0000092b, 0x00000932, 0x000009a4,
-	0x000009ba, 0x000009ca, 0x000009e3, 0x000009f0,
-	0x00000a1c, 0x00000a48, 0x00000ac9, 0x00000ad1,
-	0x00000ae5, 0x00000af9, 0x00000b07, 0x00000b15,
-	0x00000b25, 0x00000b2c, 0x00000b4e, 0x00000b6a,
-	0x00000b92, 0x00000bbe, 0x00000be9, 0x00000c05,
-	0x00000c1b, 0x00000c28, 0x00000c35, 0x00000c75,
-	0x00000c82, 0x00000ca1, 0x00000cae, 0x00000cc4,
+	0x00000889, 0x000008ae, 0x000008c6, 0x000008dc,
+	0x000008e3, 0x000008ed, 0x000008fa, 0x00000901,
+	0x0000090b, 0x0000097c, 0x0000099e, 0x000009e7,
+	0x000009f4, 0x00000a03, 0x00000a10, 0x00000a32,
+	0x00000a51, 0x00000a64, 0x00000a6b, 0x00000a91,
+	0x00000ab7, 0x00000acd, 0x00000b30, 0x00000b37,
+	0x00000ba9, 0x00000bbf, 0x00000bcf, 0x00000be8,
+	0x00000bf5, 0x00000c21, 0x00000c4d, 0x00000cce,
 	// Entry A0 - BF
-	0x00000d17, 0x00000d2d, 0x00000d3a, 0x00000d51,
-	0x00000d58, 0x00000d75, 0x00000d9d, 0x00000da4,
-	0x00000dbb, 0x00000dcb, 0x00000de4, 0x00000dfd,
-	0x00000e0d, 0x00000e29, 0x00000e3f, 0x00000e4c,
-	0x00000ecb, 0x00000ede, 0x00000ee5, 0x00000f68,
-	0x00000f72, 0x00000fe8, 0x00000fec, 0x0000101f,
-	0x0000102a, 0x00001052, 0x0000105d, 0x00001085,
-	0x00001097, 0x00001118, 0x00001127, 0x00001134,
+	0x00000cd6, 0x00000cea, 0x00000cfe, 0x00000d0c,
+	0x00000d1a, 0x00000d2a, 0x00000d31, 0x00000d53,
+	0x00000d6f, 0x00000d97, 0x00000dc3, 0x00000dee,
+	0x00000e0a, 0x00000e20, 0x00000e2d, 0x00000e3a,
+	0x00000e7a, 0x00000e87, 0x00000ea6, 0x00000eb3,
+	0x00000ec9, 0x00000f1c, 0x00000f32, 0x00000f3f,
+	0x00000f56, 0x00000f5d, 0x00000f7a, 0x00000fa2,
+	0x00000fa9, 0x00000fc0, 0x00000fd0, 0x00000fe9,
 	// Entry C0 - DF
-	0x0000113b, 0x00001142, 0x00001149, 0x00001156,
-	0x0000115d, 0x00001164, 0x0000116b, 0x00001172,
-	0x00001179, 0x000011a8, 0x000011be, 0x0000120d,
-	0x00001221, 0x00001249, 0x00001256, 0x00001269,
-	0x00001288, 0x000012ad, 0x000012bd, 0x000012dc,
-	0x000012e9, 0x00001344, 0x0000134b, 0x00001377,
-	0x0000138d, 0x000013b0, 0x000013ba, 0x000013d1,
-	0x000013e8, 0x000013ef, 0x00001425, 0x0000142c,
+	0x00001002, 0x00001012, 0x0000102e, 0x00001044,
+	0x00001051, 0x000010d0, 0x000010e3, 0x000010ea,
+	0x0000116d, 0x00001177, 0x000011ed, 0x000011f1,
+	0x00001224, 0x0000122f, 0x00001257, 0x00001262,
+	0x0000128a, 0x0000129c, 0x0000131d, 0x0000132c,
+	0x00001339, 0x00001340, 0x00001347, 0x0000134e,
+	0x0000135b, 0x00001362, 0x00001369, 0x00001370,
+	0x00001377, 0x000013a6, 0x000013bc, 0x0000140b,
 	// Entry E0 - FF
-	0x00001449, 0x00001456, 0x000014d0, 0x000014ec,
-	0x00001508, 0x00001516, 0x000015a6, 0x000015ad,
-	0x000015b4, 0x00001621, 0x0000162b, 0x00001643,
-	0x0000164a, 0x0000165a, 0x00001667, 0x0000166e,
-	0x0000169a, 0x000016d1, 0x0000170e, 0x00001721,
-	0x00001779, 0x0000178f, 0x0000179c, 0x000017d5,
-	0x000017eb, 0x00001802, 0x00001809, 0x00001810,
-	0x0000181a, 0x0000182f, 0x0000183c, 0x00001849,
+	0x0000141f, 0x00001447, 0x00001454, 0x00001467,
+	0x00001486, 0x000014ab, 0x000014bb, 0x000014da,
+	0x000014e7, 0x00001542, 0x00001549, 0x00001575,
+	0x0000158b, 0x000015ae, 0x000015b8, 0x000015cf,
+	0x000015e6, 0x000015ed, 0x00001623, 0x0000162a,
+	0x00001647, 0x00001654, 0x000016ce, 0x000016ea,
+	0x00001706, 0x00001714, 0x000017a4, 0x000017ab,
+	0x000017b2, 0x0000181f, 0x00001829, 0x00001841,
 	// Entry 100 - 11F
-	0x0000186b, 0x0000188a, 0x000018ac, 0x000018b2,
-	0x000018bc, 0x000018c9, 0x000018d6, 0x000018ec,
-	0x000018fe, 0x00001910, 0x0000191a, 0x00001927,
-	0x0000192e, 0x00001938, 0x00001945, 0x00001958,
-	0x0000195f, 0x0000196c, 0x00001979, 0x000019b2,
-	0x000019da, 0x000019e7, 0x00001a15, 0x00001a1c,
-	0x00001a29, 0x00001a2f, 0x00001a35, 0x00001a3d,
-	0x00001a45, 0x00001a4c, 0x00001a53, 0x00001a5a,
+	0x00001848, 0x00001858, 0x00001865, 0x0000186c,
+	0x00001898, 0x000018cf, 0x0000190c, 0x0000191f,
+	0x00001977, 0x0000198d, 0x0000199a, 0x000019d3,
+	0x000019e9, 0x00001a00, 0x00001a07, 0x00001a0e,
+	0x00001a18, 0x00001a2d, 0x00001a3a, 0x00001a47,
+	0x00001a69, 0x00001a88, 0x00001aaa, 0x00001ab0,
+	0x00001aba, 0x00001ac7, 0x00001ad4, 0x00001aea,
+	0x00001afc, 0x00001b0e, 0x00001b18, 0x00001b25,
 	// Entry 120 - 13F
-	0x00001a61, 0x00001a6b, 0x00001a75, 0x00001a7c,
-	0x00001a86, 0x00001a90, 0x00001a9a, 0x00001aa4,
-	0x00001aab, 0x00001ab2, 0x00001ab9, 0x00001ac0,
-	0x00001ac7, 0x00001ace, 0x00001ad5, 0x00001adc,
-	0x00001aec, 0x00001af3, 0x00001b00, 0x00001b0a,
-	0x00001b11, 0x00001b1e, 0x00001b2b, 0x00001b38,
-	0x00001b3f, 0x00001b46, 0x00001b4d, 0x00001b5a,
-	0x00001b64, 0x00001b6e, 0x00001b75, 0x00001b85,
+	0x00001b2c, 0x00001b36, 0x00001b43, 0x00001b56,
+	0x00001b5d, 0x00001b6a, 0x00001b77, 0x00001bb0,
+	0x00001bd8, 0x00001be5, 0x00001c13, 0x00001c1a,
+	0x00001c27, 0x00001c2d, 0x00001c33, 0x00001c3b,
+	0x00001c43, 0x00001c4a, 0x00001c51, 0x00001c58,
+	0x00001c5f, 0x00001c69, 0x00001c73, 0x00001c7a,
+	0x00001c84, 0x00001c8e, 0x00001c98, 0x00001ca2,
+	0x00001ca9, 0x00001cb0, 0x00001cb7, 0x00001cbe,
 	// Entry 140 - 15F
-	0x00001b95, 0x00001b9c, 0x00001ba9, 0x00001bb6,
-	0x00001bc5, 0x00001bd2, 0x00001bfa, 0x00001c07,
-	0x00001c2f, 0x00001c36, 0x00001c6a, 0x00001c71,
-	0x00001c78, 0x00001c82, 0x00001c8c, 0x00001c9f,
-	0x00001cb5, 0x00001cc8, 0x00001ce7, 0x00001cf1,
-	0x00001d01, 0x00001d17, 0x00001d1e, 0x00001d40,
-	0x00001d5f, 0x00001d6f, 0x00001d88, 0x00001d95,
-	0x00001da2, 0x00001dc4, 0x00001dd1, 0x00001dde,
+	0x00001cc5, 0x00001ccc, 0x00001cd3, 0x00001cda,
+	0x00001cea, 0x00001cf1, 0x00001cfe, 0x00001d08,
+	0x00001d0f, 0x00001d1c, 0x00001d29, 0x00001d36,
+	0x00001d3d, 0x00001d44, 0x00001d4b, 0x00001d58,
+	0x00001d62, 0x00001d6c, 0x00001d73, 0x00001d83,
+	0x00001d93, 0x00001d9a, 0x00001da7, 0x00001db4,
+	0x00001dc3, 0x00001dd0, 0x00001df8, 0x00001e05,
+	0x00001e2d, 0x00001e34, 0x00001e68, 0x00001e6f,
 	// Entry 160 - 17F
-	0x00001dee, 0x00001dfe, 0x00001e56, 0x00001e84,
-	0x00001e9e, 0x00001eb2, 0x00001ebf, 0x00001ed2,
-	0x00001eeb, 0x00001f0b, 0x00001f51, 0x00001f70,
-	0x00001f86, 0x00001f9f, 0x00001fb9, 0x00001fcf,
-	0x00001fd6, 0x00002008, 0x0000200f, 0x0000201c,
-	0x0000202c, 0x00002033, 0x0000203d, 0x00002050,
-	0x00002057, 0x0000205e, 0x00002068, 0x00002085,
-	0x000020f5, 0x00002104, 0x00002111, 0x00002127,
+	0x00001e76, 0x00001e80, 0x00001e8a, 0x00001e9d,
+	0x00001eb3, 0x00001ec6, 0x00001ee5, 0x00001eef,
+	0x00001eff, 0x00001f15, 0x00001f1c, 0x00001f3e,
+	0x00001f5d, 0x00001f6d, 0x00001f86, 0x00001f93,
+	0x00001fa0, 0x00001fc2, 0x00001fcf, 0x00001fdc,
+	0x00001fec, 0x00001ffc, 0x00002054, 0x00002082,
+	0x0000209c, 0x000020b0, 0x000020bd, 0x000020d0,
+	0x000020e9, 0x00002109, 0x0000214f, 0x0000216e,
 	// Entry 180 - 19F
-	0x00002143, 0x00002159, 0x00002174, 0x000021a4,
-	0x000021bb, 0x000021ce, 0x000021dc, 0x000021fe,
-	0x0000222b, 0x0000223b, 0x0000225f, 0x00002284,
-	0x000022bd, 0x000022d9, 0x000022ee, 0x0000231e,
-	0x0000233f, 0x0000236a, 0x0000238f, 0x00002396,
-	0x000023a6, 0x000023f3, 0x0000241e, 0x00002431,
-	0x00002438, 0x0000244f, 0x0000245c, 0x00002469,
-	0x00002491, 0x000024ad, 0x000024cf, 0x000024e5,
+	0x00002184, 0x0000219d, 0x000021b7, 0x000021cd,
+	0x000021d4, 0x00002206, 0x0000220d, 0x0000221a,
+	0x0000222a, 0x00002231, 0x0000223b, 0x0000224e,
+	0x00002255, 0x0000225c, 0x00002266, 0x00002283,
+	0x000022f3, 0x00002302, 0x0000230f, 0x00002325,
+	0x00002341, 0x00002357, 0x00002372, 0x000023a2,
+	0x000023b9, 0x000023cc, 0x000023da, 0x000023fc,
+	0x00002429, 0x00002439, 0x0000245d, 0x00002482,
 	// Entry 1A0 - 1BF
-	0x000024ec, 0x000024f3, 0x000024fd, 0x00002507,
-	0x00002514, 0x0000251b, 0x0000253d, 0x0000256e,
-	0x000025bd, 0x000025ca, 0x000025d1, 0x0000261d,
-	0x00002624, 0x00002628, 0x00002632, 0x00002662,
-	0x00002678, 0x00002685, 0x00002692, 0x0000269f,
-	0x000026af, 0x000026bc, 0x000026cc, 0x000026d9,
-	0x000026e6, 0x000026ed, 0x000026f4, 0x00002704,
-	0x0000270b, 0x00002712, 0x00002719, 0x00002720,
+	0x000024bb, 0x000024d7, 0x000024ec, 0x0000251c,
+	0x0000253d, 0x00002568, 0x0000258d, 0x00002594,
+	0x000025a4, 0x000025f1, 0x0000261c, 0x0000262f,
+	0x00002636, 0x0000264d, 0x0000265a, 0x00002667,
+	0x0000268f, 0x000026ab, 0x000026cd, 0x000026e3,
+	0x000026ea, 0x000026f1, 0x000026fb, 0x00002705,
+	0x00002712, 0x00002719, 0x0000273b, 0x0000276c,
+	0x000027bb, 0x000027c8, 0x000027cf, 0x0000281b,
 	// Entry 1C0 - 1DF
-	0x00002727, 0x00002731, 0x00002738, 0x0000273f,
-	0x00002746, 0x0000274d, 0x00002754, 0x00002758,
-	0x0000275c, 0x00002760, 0x00002767, 0x0000276e,
-	0x00002778, 0x0000277f, 0x00002786, 0x0000278d,
-	0x00002794, 0x000027a1, 0x000027ae, 0x000027b5,
-	0x000027bc, 0x000027c6, 0x000027dc, 0x000027e7,
-	0x000027f7, 0x00002813, 0x00002835, 0x0000283c,
-	0x00002846, 0x00002850, 0x00002863, 0x00002870,
+	0x00002822, 0x00002826, 0x00002830, 0x00002860,
+	0x00002876, 0x00002883, 0x00002890, 0x0000289d,
+	0x000028ad, 0x000028ba, 0x000028ca, 0x000028d7,
+	0x000028e4, 0x000028eb, 0x000028f2, 0x00002902,
+	0x00002909, 0x00002910, 0x00002917, 0x0000291e,
+	0x00002925, 0x0000292f, 0x00002936, 0x0000293d,
+	0x00002944, 0x0000294b, 0x00002952, 0x00002956,
+	0x0000295a, 0x0000295e, 0x00002965, 0x0000296c,
 	// Entry 1E0 - 1FF
-	0x000028f6, 0x0000291e, 0x0000293c, 0x00002952,
-	0x00002967, 0x00002976, 0x00002983, 0x00002990,
-	0x000029a5, 0x000029d0, 0x000029dd, 0x00002a05,
-	0x00002a12, 0x00002a2b, 0x00002a3e, 0x00002a51,
-	0x00002a58, 0x00002a80, 0x00002a8d, 0x00002a9d,
-	0x00002ab0, 0x00002ac3, 0x00002ad0, 0x00002ae3,
-	0x00002aea, 0x00002b00, 0x00002b0d, 0x00002b20,
-	0x00002b30, 0x00002b41, 0x00002b4e, 0x00002b5e,
+	0x00002976, 0x0000297d, 0x00002984, 0x0000298b,
+	0x00002992, 0x0000299f, 0x000029ac, 0x000029b3,
+	0x000029ba, 0x000029c4, 0x000029da, 0x000029e5,
+	0x000029f5, 0x00002a11, 0x00002a33, 0x00002a3a,
+	0x00002a44, 0x00002a4e, 0x00002a61, 0x00002a6e,
+	0x00002af4, 0x00002b1c, 0x00002b3a, 0x00002b50,
+	0x00002b65, 0x00002b74, 0x00002b81, 0x00002b8e,
+	0x00002ba3, 0x00002bce, 0x00002bdb, 0x00002c03,
 	// Entry 200 - 21F
-	0x00002b71, 0x00002b81, 0x00002b91, 0x00002b9e,
-	0x00002bb4, 0x00002bbb, 0x00002bd8, 0x00002bf5,
-	0x00002c15, 0x00002c2c, 0x00002c33, 0x00002c40,
-	0x00002c4d, 0x00002c57, 0x00002c5e, 0x00002c6e,
-	0x00002c7b, 0x00002c8e, 0x00002c9b, 0x00002cc0,
-	0x00002cc7, 0x00002cd1, 0x00002ce1, 0x00002cf1,
-	0x00002cfb, 0x00002d05, 0x00002d15, 0x00002d1c,
-	0x00002d2f, 0x00002d51, 0x00002d61, 0x00002d7d,
+	0x00002c10, 0x00002c29, 0x00002c3c, 0x00002c4f,
+	0x00002c56, 0x00002c7e, 0x00002c8b, 0x00002c9b,
+	0x00002cae, 0x00002cc1, 0x00002cce, 0x00002ce1,
+	0x00002ce8, 0x00002cfe, 0x00002d0b, 0x00002d1e,
+	0x00002d2b, 0x00002d3b, 0x00002d4c, 0x00002d59,
+	0x00002d69, 0x00002d7c, 0x00002d8c, 0x00002d9c,
+	0x00002da9, 0x00002dbf, 0x00002dc6, 0x00002de3,
+	0x00002e00, 0x00002e20, 0x00002e37, 0x00002e3e,
 	// Entry 220 - 23F
-	0x00002d84, 0x00002d8b, 0x00002d95, 0x00002dcc,
-	0x00002e06, 0x00002e0d, 0x00002e17, 0x00002e24,
-	0x00002e34, 0x00002e8d, 0x00002ed3, 0x00002eec,
-	0x00002f1a, 0x00002f4b, 0x00002f63, 0x00002f69,
-	0x00002fdd, 0x00002fed, 0x00003036, 0x0000303a,
-	0x0000313f, 0x00003146, 0x0000314d, 0x00003151,
-	0x00003159, 0x00003161, 0x00003169, 0x00003171,
-	0x00003190, 0x000031db, 0x00003222, 0x00003235,
+	0x00002e4b, 0x00002e58, 0x00002e62, 0x00002e69,
+	0x00002e79, 0x00002e86, 0x00002e99, 0x00002ea6,
+	0x00002ecb, 0x00002ed2, 0x00002edc, 0x00002eec,
+	0x00002efc, 0x00002f06, 0x00002f10, 0x00002f20,
+	0x00002f27, 0x00002f3a, 0x00002f5c, 0x00002f6c,
+	0x00002f88, 0x00002f8f, 0x00002f96, 0x00002fa0,
+	0x00002fd7, 0x00003011, 0x00003018, 0x00003022,
+	0x0000302f, 0x0000303f, 0x00003098, 0x000030de,
 	// Entry 240 - 25F
-	0x00003254, 0x000032ba, 0x00003301, 0x00003314,
-	0x0000332d, 0x0000338b, 0x00003398, 0x000033ef,
-	0x0000342e, 0x0000343b, 0x00003474, 0x0000347b,
-	0x000034c9, 0x000034df, 0x000034ec, 0x0000353f,
-	0x0000354f, 0x00003556, 0x00003566, 0x000035fd,
-	0x00003610, 0x00003653, 0x00003660, 0x00003685,
-	0x00003692, 0x000036cc, 0x000036e2, 0x00003746,
-	0x0000375b, 0x000037b5, 0x000037cb, 0x000037d9,
+	0x000030f7, 0x00003125, 0x00003156, 0x0000316e,
+	0x00003174, 0x000031e8, 0x000031f8, 0x00003241,
+	0x00003245, 0x0000334a, 0x00003351, 0x00003358,
+	0x0000335c, 0x00003364, 0x0000336c, 0x00003374,
+	0x0000337c, 0x0000339b, 0x000033e6, 0x0000342d,
+	0x00003440, 0x0000345f, 0x000034c5, 0x0000350c,
+	0x0000351f, 0x00003538, 0x00003596, 0x000035a3,
+	0x000035fa, 0x00003639, 0x00003646, 0x0000367f,
 	// Entry 260 - 27F
-	0x00003806, 0x00003864, 0x0000386b, 0x00003881,
-	0x000038e2, 0x000038f5, 0x00003965, 0x00003972,
-	0x000039fb, 0x00003a08, 0x00003abb, 0x00003acb,
-	0x00003adb, 0x00003af7, 0x00003b04, 0x00003b14,
-	0x00003b21, 0x00003b4b, 0x00003b74, 0x00003b88,
-	0x00003b8f, 0x00003bb4, 0x00003bc4, 0x00003c0c,
-	0x00003c16, 0x00003cb3, 0x00003cba, 0x00003cc1,
-	0x00003cef, 0x00003d05, 0x00003d33, 0x00003d3a,
+	0x00003686, 0x000036d4, 0x000036ea, 0x000036f7,
+	0x0000374a, 0x0000375a, 0x00003761, 0x00003771,
+	0x00003808, 0x0000381b, 0x0000385e, 0x0000386b,
+	0x00003890, 0x0000389d, 0x000038d7, 0x000038ed,
+	0x00003951, 0x00003966, 0x000039c0, 0x000039d6,
+	0x000039e4, 0x00003a11, 0x00003a6f, 0x00003a76,
+	0x00003a8c, 0x00003aed, 0x00003b00, 0x00003b70,
+	0x00003b7d, 0x00003c06, 0x00003c13, 0x00003cc6,
 	// Entry 280 - 29F
-	0x00003d41, 0x00003d51, 0x00003d94, 0x00003d9e,
-	0x00003da5, 0x00003dfa, 0x00003e17, 0x00003ea0,
-	0x00003ec6, 0x00003f49, 0x00003f50, 0x00003f63,
-	0x00003f9d, 0x0000403f, 0x0000404c, 0x00004091,
-	0x0000409e, 0x000040ed, 0x000040fa, 0x00004164,
-	0x0000416b, 0x000041e3, 0x00004255, 0x0000425b,
-	0x00004265, 0x000042b3, 0x000042c3, 0x00004326,
-	0x00004339, 0x000043d3, 0x000043e0, 0x00004467,
+	0x00003cd6, 0x00003ce6, 0x00003d02, 0x00003d0f,
+	0x00003d1f, 0x00003d2c, 0x00003d56, 0x00003d7f,
+	0x00003d93, 0x00003d9a, 0x00003dbf, 0x00003dcf,
+	0x00003e17, 0x00003e21, 0x00003ebe, 0x00003ec5,
+	0x00003ecc, 0x00003efa, 0x00003f10, 0x00003f3e,
+	0x00003f45, 0x00003f4c, 0x00003f5c, 0x00003f9f,
+	0x00003fa9, 0x00003fb0, 0x00004005, 0x00004022,
+	0x000040ab, 0x000040d1, 0x00004154, 0x0000415b,
 	// Entry 2A0 - 2BF
-	0x0000447a, 0x000045d9, 0x000045ec, 0x0000465f,
-	0x0000467b, 0x000046b5, 0x000046c8, 0x00004713,
-	0x00004718, 0x00004724, 0x0000476c, 0x000047cc,
-	0x000047f6, 0x000047fd, 0x0000481e, 0x00004832,
-	0x000048ac, 0x000048b9, 0x0000494a, 0x0000495a,
-	0x000049e9, 0x000049f6, 0x00004aae, 0x00004abb,
-	0x00004b25, 0x00004b68, 0x00004b75, 0x00004b9a,
-	0x00004bcd, 0x00004be3, 0x00004c07, 0x00004c5c,
+	0x0000416e, 0x000041a8, 0x0000424a, 0x00004257,
+	0x0000429c, 0x000042a9, 0x000042f8, 0x00004305,
+	0x0000436f, 0x00004376, 0x000043ee, 0x00004460,
+	0x00004466, 0x00004470, 0x000044be, 0x000044ce,
+	0x00004531, 0x00004544, 0x000045de, 0x000045eb,
+	0x00004672, 0x00004685, 0x000047e4, 0x000047f7,
+	0x0000486a, 0x00004886, 0x000048c0, 0x000048d3,
+	0x0000491e, 0x00004923, 0x0000492f, 0x00004977,
 	// Entry 2C0 - 2DF
-	0x00004c6c, 0x00004ca9, 0x00004cfb, 0x00004d02,
-	0x00004d0c, 0x00004d16, 0x00004d23, 0x00004d30,
-	0x00004d4d, 0x00004d75, 0x00004d7c, 0x00004d8c,
-	0x00004d9c, 0x00004daf, 0x00004dc2, 0x00004dcc,
-	0x00004dd6, 0x00004ddd, 0x00004de4, 0x00004df1,
-	0x00004df8, 0x00004e0c, 0x00004e13, 0x00004e44,
-	0x00004e57, 0x00004e6a, 0x00004e74, 0x00004e7b,
-	0x00004e88, 0x00004e98, 0x00004ea5, 0x00004eb8,
+	0x000049d7, 0x00004a01, 0x00004a08, 0x00004a29,
+	0x00004a3d, 0x00004ab7, 0x00004ac4, 0x00004b55,
+	0x00004b65, 0x00004bf4, 0x00004c01, 0x00004cb9,
+	0x00004cc6, 0x00004d30, 0x00004d73, 0x00004d80,
+	0x00004da5, 0x00004dd8, 0x00004dee, 0x00004e12,
+	0x00004e67, 0x00004e77, 0x00004eb4, 0x00004f06,
+	0x00004f0d, 0x00004f17, 0x00004f21, 0x00004f2e,
+	0x00004f3b, 0x00004f58, 0x00004f80, 0x00004f87,
 	// Entry 2E0 - 2FF
-	0x00004ebf, 0x00004ee7, 0x00004f07, 0x00004f0e,
-	0x00004f15, 0x00004f1f, 0x00004f26, 0x00004f2d,
-	0x00004f3a, 0x00004f44, 0x00004f57, 0x00004f6d,
-	0x00004f80, 0x00004f93, 0x00004f9a, 0x00004fa1,
-	0x00004fb4, 0x00004fc4, 0x00004fd1, 0x0000501e,
-	0x00005025, 0x0000502c, 0x00005039, 0x00005040,
-	0x00005053, 0x00005060, 0x0000506a, 0x00005077,
-	0x00005081, 0x0000508e, 0x00005095, 0x000050a2,
+	0x00004f97, 0x00004fa7, 0x00004fba, 0x00004fcd,
+	0x00004fd7, 0x00004fe1, 0x00004fe8, 0x00004fef,
+	0x00004ffc, 0x00005003, 0x00005017, 0x0000501e,
+	0x0000504f, 0x00005062, 0x00005075, 0x0000507f,
+	0x00005086, 0x00005093, 0x000050a3, 0x000050b0,
+	0x000050c3, 0x000050ca, 0x000050f2, 0x00005112,
+	0x00005119, 0x00005120, 0x0000512a, 0x00005131,
+	0x00005138, 0x00005145, 0x0000514f, 0x00005162,
 	// Entry 300 - 31F
-	0x000050a6, 0x000050aa, 0x000050b7, 0x000050c1,
-	0x000050ce, 0x000050d8, 0x000050e7, 0x000050f7,
-	0x00005110, 0x0000512c,
-} // Size: 3136 bytes
+	0x00005178, 0x0000518b, 0x0000519e, 0x000051a5,
+	0x000051ac, 0x000051bf, 0x000051cf, 0x000051dc,
+	0x00005229, 0x00005230, 0x00005237, 0x00005244,
+	0x0000524b, 0x0000525e, 0x0000526b, 0x00005275,
+	0x00005282, 0x0000528c, 0x00005299, 0x000052a0,
+	0x000052ad, 0x000052b1, 0x000052b5, 0x000052c2,
+	0x000052cc, 0x000052d9, 0x000052e3, 0x000052f2,
+	0x00005302, 0x0000531b, 0x00005337,
+} // Size: 3220 bytes
 
-const zh_CNData string = "" + // Size: 20780 bytes
+const zh_CNData string = "" + // Size: 21303 bytes
 	"\x02登录 %[1]s\x02请选择一种方式验证代理：\x02正在等待验证完成...\x02ID\x02名称\x02描述\x02链接\x02需" +
 	"要的环境变量：\x02参数\x02环境变量\x02正在处理...\x02总结此文档\x02改进当前章节的表达\x02查找并修复编译错误" +
 	"\x02我们从哪里开始？\x02输入 @ 提及文件，输入 / 使用命令。\x02已使用 %.0[1]f%\x02发送\x02停止\x02关" +
@@ -2272,12 +2328,16 @@ const zh_CNData string = "" + // Size: 20780 bytes
 	"TPIX\x02Acribo\x02以思维的速度编写 Typst 文档。\x02欢迎, %[1]s!\x02助手不可用。\x02搜索对话\x02" +
 	"正在加载对话...\x02未找到对话。\x02刚刚\x02%[1]d 分钟前\x02%[1]d 小时前\x02对话\x02新对话\x02更多" +
 	"操作\x02位置\x02停靠在左侧\x02停靠在右侧\x02在标签页中打开\x02代理设置\x02打开项目以使用助手。\x02打开\x02无" +
-	"法启动助手。\x02重试\x02正在启动 AI 助手...\x02同步参考文献\x02提交\x02创建托管参考文献出错: %[1]s\x02" +
-	"创建托管参考文献成功: %[1]s\x02参考文献文件名\x02托管参考文献文件名，例如 'bib-file-name.bib'。留空则使用" +
-	"自动生成的名称。\x02集合\x04\x00\x01 m\x02选择要同步的集合。请确保您或您的团队已在 TPIX 服务器上添加了 Zote" +
-	"ro API 密钥。\x02正在加载集合...\x02未找到集合\x02查看托管参考文献\x02取消关联\x02取消关联托管参考文献出错: %[" +
-	"1]s\x02取消关联托管参考文献成功: %[1]s\x02托管参考文献文件路径。点击下方的取消关联将把它转为普通文件，不再与远程 Zotero" +
-	" 集合同步。\x02格式:\x02Zotero 集合信息\x02命名空间: %[1]s\x02文库: %[1]s\x02集合: %[1]s" +
+	"法启动助手。\x02重试\x02正在启动 AI 助手...\x02更改\x02已提交的文件：%[1]s\x02提交\x02全部\x02请稍候" +
+	"…\x02自上次提交以来没有更改。\x02%[1]s / %[2]s 个文件\x02您更改了什么？\x02新增\x02已删除\x02已重命名" +
+	"\x02冲突\x02已更改\x02Git 会保留您工作的每个步骤，并可与他人共享。为此项目创建仓库即可提交其文件。\x02打开项目以查看其更改。" +
+	"\x02未安装 Git。请从 git-scm.com 获取，然后重新启动 Acribo。\x02创建仓库\x02更改：%[1]s\x02打开文件" +
+	"\x02无法显示此文件的更改。\x02文本与上次提交相同。\x02同步参考文献\x02提交\x02创建托管参考文献出错: %[1]s\x02创建" +
+	"托管参考文献成功: %[1]s\x02参考文献文件名\x02托管参考文献文件名，例如 'bib-file-name.bib'。留空则使用自动" +
+	"生成的名称。\x02集合\x04\x00\x01 m\x02选择要同步的集合。请确保您或您的团队已在 TPIX 服务器上添加了 Zotero" +
+	" API 密钥。\x02正在加载集合...\x02未找到集合\x02查看托管参考文献\x02取消关联\x02取消关联托管参考文献出错: %[1]" +
+	"s\x02取消关联托管参考文献成功: %[1]s\x02托管参考文献文件路径。点击下方的取消关联将把它转为普通文件，不再与远程 Zotero 集" +
+	"合同步。\x02格式:\x02Zotero 集合信息\x02命名空间: %[1]s\x02文库: %[1]s\x02集合: %[1]s" +
 	"\x02创建新项目\x02创建\x02请为项目设置一个名称。\x02请选择项目的位置。\x02请输入有效的完整模板名称。\x02请为您的包/模板" +
 	"设置一个名称。\x02项目名称不能用作文件夹名称。\x02项目的位置不存在。\x02正在创建项目…\x02项目类型\x02项目名称\x02项" +
 	"目名称。将在所选目录中创建一个新文件夹。\x02项目位置\x02选择项目的创建位置。\x02选择目录\x02输入模板名称…\x02公共模板或" +
@@ -2289,129 +2349,129 @@ const zh_CNData string = "" + // Size: 20780 bytes
 	"文件名。如果生成多个文件，文件名将附带数字后缀。未指定时使用源文件名。\x02PPI\x02PNG 导出使用的 PPI（每英寸像素数）。" +
 	"\x02PDF 版本\x02Acribo 将强制遵循的 PDF 版本。\x02PDF 标准\x02Acribo 将强制遵循的 PDF 标准。" +
 	"\x02禁用 PDF 标签\x02默认生成带标签的 PDF 以提供基本的可访问性。在某些情况下可能不需要。勾选此选项可禁用它。\x02无 PDF" +
-	" 标签\x02学位论文\x02论文\x02报告\x02图书\x02演示文稿\x02简历\x02海报\x02办公\x02传单\x02全部\x02搜" +
-	"索模板，例如：thesis、IEEE、letter\x02正在加载模板…\x02没有网络连接，无法加载模板。仅显示此计算机上的模板。\x02" +
-	"未找到包/模板\x02空白文档只包含一个空文件。\x02空白文档\x02更改文件缩进\x02使用空格或制表符缩进\x02选择当前文件的缩进样" +
-	"式。\x02制表符宽度\x02更改制表符显示宽度。\x02转换缩进\x02根据您的选择，将缩进从空格转换为制表符或从制表符转换为空格。" +
-	"\x02应用\x02https://example.com，留空可移除链接\x02选择打开方式...\x02确定要打开文件 '%[1]s' 吗?" +
-	"\x02发布包\x02发布包出错: %[1]s\x02发布包成功: %[1]s\x02打包\x02将项目文件打包为有效的 Typst 包/模板。" +
-	"\x02构建\x02已创建打包文件: %[1]s\x02命名空间\x04\x00\x01 u\x02选择要发布到的命名空间。请确保您已在应用中登" +
-	"录 TPIX，并且拥有可访问的命名空间。\x02正在加载命名空间...\x02没有可写的命名空间\x02设置 Acribo\x02Acrib" +
-	"o 需要使用以下程序。缺少的程序会从 GitHub 下载到 Acribo 的数据文件夹，不会更改您电脑上的其他内容。\x02可选\x02必需" +
-	"\x02没有适用于此电脑的下载。请自行安装，如果未能找到，请在设置中指定其路径。\x02已安装\x02版本 %[1]s，%[2]d MB\x02" +
-	"继续\x02在后台继续\x02以后再说\x02安装\x02将文档导出为 PDF，并绘制公式。\x02在您写作时显示实时预览、建议和错误。" +
-	"\x02检查英文拼写和语法。绝不会上传您的文档。\x02可视化编辑器\x02此文件与 TPIX 同步，所有更改都会被覆盖。请在 TPIX 中修改" +
-	"文献。\x02此文献库为空。\x02添加文献\x02Typst 无法读取此文件，其中的错误数：%[1]d\x02在源代码中显示\x02搜索 " +
-	"%[1]d 条文献\x02撤销\x02重做\x02未引用\x02引用次数：%[1]d\x02返回列表\x02删除文献\x02文档已被其他程序更改" +
-	"。\x02无法在此处插入引用。\x02%[1]s 已有参考文献列表。\x021 页\x02%[1]d 页\x02编译错误\x02版本历史" +
-	"\x02插入或编辑引用\x02%[1]s / %[2]s 字\x02%[1]s / %[2]s 字\x02%[1]d 字\x02所选内容\x02" +
-	"章节\x02此文件\x02整个文档\x02此文件的目标\x02字数\x02插入公式\x02编辑公式\x02输入公式，例如 x^2、1/2，或" +
-	" alpha 加空格。\x02此公式只能以代码形式编辑。\x02Typst 代码\x02此处无法识别文档中定义的名称。\x02行内\x02独立成" +
-	"行\x02+ 行\x02+ 列\x02− 行\x02− 列\x02插入\x02分数\x02上标\x02下标\x02上下标\x02平方根" +
-	"\x02根式\x02圆括号\x02方括号\x02花括号\x02绝对值\x02范数\x02求和\x02求积\x02积分\x02极限\x02矩阵" +
-	"\x02向量\x02分段\x02二项式系数\x02尖帽\x02向量箭头\x02上划线\x02上点\x02下花括号\x02上花括号\x02黑板粗体" +
-	"\x02花体\x02粗体\x02文本\x02希腊字母\x02运算符\x02关系符\x02箭头\x02集合与逻辑\x02大型运算符\x02其他" +
-	"\x02最近使用\x02搜索符号\x02历史：%[1]s\x02版本名称\x02例如：初稿。留空则删除名称\x02保存版本\x02版本名称，例如" +
-	"：已发给导师\x02版本\x02还没有版本。编辑文件时会自动添加。\x02今天\x02昨天\x02打开时\x02关闭时\x02删除文本之前" +
-	"\x02被其他程序更改\x02恢复版本之前\x02在项目中替换文本之前\x02已编辑\x02此后的更改\x02此版本中的更改\x02恢复\x02" +
-	"此版本与当前文本相同。\x02此版本没有任何更改。\x02文件管理器\x02打开文件或文件夹\x02新建项目\x02新建窗口\x02将文件管" +
-	"理器移到另一侧\x02关闭项目\x02新建文件\x02新建文件夹\x02折叠文件夹\x02缺少 Tinymist，因此无法预览。请使用命令“" +
-	"安装组件”进行安装。\x02打开文件夹以在此处查看其文件。\x02拉取依赖出错: %[1]s\x02拉取依赖成功!\x02同步依赖\x02同" +
-	"步参考文献\x02查看参考文献信息\x02设置入口文件失败: %[1]s\x02已取消固定入口文件，预览和导出将跟随当前文档。\x02入口文" +
-	"件已固定为 %[1]s\x02固定为入口文件\x02取消固定入口文件\x02该文件夹已不存在:\x02文件文件管理器\x02大纲\x02此处" +
-	"显示已打开的 Typst 文档的标题。\x02登陆\x02参考文献\x02Typst 包中心\x02设置\x02已缓存\x02正在加载包.." +
-	".\x02分类\x02清除\x02包类型\x02在 TPIX 上搜索包/模板\x02浏览 TPIX 服务器上的数千个包和模板，包括公共命名空间和" +
-	"您团队的私有命名空间。\x02搜索 TPIX...\x02查询包...\x04\x00\x01 \x11\x02查询包失败:\x02Typs" +
-	"t 包信息已加载。\x04\x00\x01 \x11\x02下载包失败:\x04\x00\x01 \x16\x02已下载包 %[1]s。\x02" +
-	"已下载包 %[1]s 及 %[2]d 个传递依赖。\x02找到 %[1]d 个包。\x02未发现问题。\x02第 %[1]s 行\x02在此" +
-	"文本中未找到文献。\x02部分条目无法读取，已忽略：%[1]d\x02正在搜索…\x02文献库中已有此文献：%[1]s\x02没有与此编号对" +
-	"应的文献。\x02这不是 DOI、arXiv 编号、ISBN 或 BibTeX 条目。\x02服务器未及时响应。\x02搜索失败：%[1]s" +
-	"\x02请选择扩展名为 .bib 的 BibTeX 文件。\x02请输入 DOI 或填写表单。\x02文献库中已包含所有这些文献。\x02DOI" +
-	"、arXiv 编号、ISBN 或 BibTeX\x02查找\x02导入文件…\x02“查找”仅将编号发送到 doi.org、arxiv.or" +
-	"g 或 openlibrary.org。\x02“查找”仅将编号发送到 %[1]s。\x02已在文献库中\x02添加\x02添加 %[1]d 条" +
-	"文献\x02编辑引用\x02插入引用\x02按作者、标题、年份或键搜索\x02项目中还没有文献。\x02请选择一条或多条文献。\x02页码，" +
-	"例如 p. 12\x02移除\x02句中\x02仅作者\x02仅年份\x02完整文献\x02普通\x02未保存：花括号不匹配。\x02未保存" +
-	"：Typst 需要最多四位的数字。\x02未保存：缺少一个美元符号。要输入该符号本身，请写 \\$。\x02其他字段\x02缺失\x02Ty" +
-	"pst 无法读取此值，因此不会显示此文件中的任何文献。\x02类型\x02键\x02重命名\x02重命名也会更改项目中的引用：%[1]d\x02" +
-	"其他字段的名称\x02添加字段\x02期刊文章\x02图书章节\x02论文集章节\x02会议论文\x02会议论文集\x02博士论文\x02硕" +
-	"士论文\x02网站\x02其他\x02未发表作品\x02手册\x02作者\x02编者\x02译者\x02标题\x02副标题\x02期刊" +
-	"\x02书名\x02年份\x02日期\x02月份\x02卷\x02期\x02章\x02版次\x02丛书\x02出版社\x02地点\x02组织" +
-	"\x02机构\x02大学\x02发表方式\x02访问日期\x02备注\x02摘要\x02关键词\x02姓, 名 and 姓, 名\x02YYYY" +
-	"-MM-DD\x02文件不存在\x02有一个条目无法读取\x02已引用，但不在文献库中\x02样式\x02已引用\x02未引用\x02在光标处引" +
-	"用\x02编辑文献\x02这里会列出项目中的图书、文章和网站。请添加第一条文献，或从 Zotero 或其他程序导入 BibTeX 文件。" +
-	"\x02打开一个项目以查看其文献。\x02无法显示该文献：%[1]s\x02该键被多次使用\x02无法读取：%[1]s\x02缺失：%[1]s" +
-	"\x02引用样式\x02其他样式\x02选择 CSL 文件…\x02zotero.org/styles 提供数千种样式。\x02更多样式\x02" +
-	"请选择扩展名为 .csl 的文件。\x02搜索文件\x02在项目中搜索文本\x02在项目中替换\x02显示所有命令\x02文件\x02在新窗" +
-	"口中打开文件或文件夹\x02关闭窗口\x02关闭标签页\x02下一个标签页\x02上一个标签页\x02导出文档\x02显示版本历史\x02视" +
-	"图\x02切换文件管理器\x02切换大纲\x02切换参考文献\x02切换侧边栏\x02切换 AI 助手\x02切换预览\x02切换控制台" +
-	"\x02切换问题面板\x02字数与目标\x02打开包中心\x02打开设置\x02打开键盘快捷键\x02布局\x02将 AI 助手停靠在左侧" +
-	"\x02将 AI 助手停靠在右侧\x02在标签页中打开 AI 助手\x02新建 AI 助手对话\x02帮助\x02显示导览\x02安装组件" +
-	"\x02编辑器\x02保存\x02查找和替换\x02触发建议\x02切换自动换行\x02切换只读\x02切换源代码与可视化编辑器\x02斜体" +
-	"\x02下划线\x02上移块或行\x02下移块或行\x02左移列\x02右移列\x02复制块或行\x02文件\x02文件中的文本\x02打开项目" +
-	"以搜索其文件。\x02正在搜索...\x02输入要查找的文本。\x02选择\x02命令\x02仅文本\x02该文件已被更改。请重新检查其匹配" +
-	"项。\x02该文件与 TPIX 同步，所有更改都会被覆盖。\x02查找\x02替换为\x02替换所选\x02正在替换…\x02已替换：%[1" +
-	"]s，文件数：%[2]s。每个文件都可以通过版本历史恢复。\x02文本会在所有文件的源代码中替换，包括命令内部。\x02未找到任何内容。\x02" +
-	"匹配项过多，仅显示前面的部分。\x02匹配：%[1]s，文件：%[2]s，已选：%[3]s\x02%[1]s 未更改：%[2]s\x02Ag" +
-	"ent\x02为 AI 助手配置代理。您可以手动配置自己的代理，或从下方的代理注册表中选择一个。\x02代理注册表\x02从注册表中选择一个代理" +
-	"。点击使用以覆盖上述配置。\x02MCP\x02内置 MCP 服务器默认使用动态网络端口，并在运行时向代理注册。\x0a某些代理不支持运行时" +
-	"注册，您需要固定 MCP 服务器端口并手动注册。使用静态端口时，服务器地址为 127.0.0.1:5322，传输方式: http。\x02使" +
-	"用\x02刷新\x02ID:\x02版本:\x02许可:\x02作者:\x02仓库:\x02就绪 — 系统可用 npx。\x02需要 Nod" +
-	"e.js。请从 https://nodejs.org 安装，然后重启 Acribo。\x02如果代理启动失败，请尝试手动安装: npm inst" +
-	"all -g %[1]s\x02安装方式 (npx)\x02就绪 — 系统可用 uvx。\x02需要 uvx。请通过 `pip install " +
-	"uv` 或 https://docs.astral.sh/uv 安装，然后重启 Acribo。\x02如果代理启动失败，请尝试手动安装: uv " +
-	"pip install %[1]s\x02安装方式 (uvx)\x02安装方式 (二进制)\x02下载适用于您平台的压缩包，解压后确保将二进制文" +
-	"件添加到 PATH 中。\x02安装方式\x02该代理不直接适用于您的平台。请访问 ACP 注册表了解更多详情。\x02请参见 https:" +
-	"//agentclientprotocol.com/get-started/registry\x02代理名称\x02从下面选择一个Agent或者" +
-	"直接输入一个名字\x02命令\x02从下面选择一个Agent或者直接输入，例如：npx -y @scope/package\x02npx -" +
-	"y @scope/package\x02环境变量\x02额外的环境变量，空格分隔的 KEY=值 键值对，例如 FOO=bar BAZ=qux" +
-	"\x02FOO=bar BAZ=qux\x02语法\x02语法检查器\x02Acribo 使用 Harper 检查 Typst、Markdown" +
-	" 和文本文件中的英文拼写和语法。它在您的电脑上运行，绝不会上传您的文档。\x02启用语法检查\x02选中后，编辑器会用下划线标出拼写和语法问题。" +
-	"\x02英语变体\x02设置文档使用的英语变体。\x02拼写检查\x02选中后，除语法问题外还会报告未知单词。\x02仅检查英文文本\x02选中" +
-	"后，将跳过看起来不是英文的句子。适用于使用多种语言编写的文档。\x02外部 Harper 路径\x02指定您自己的 harper-ls 可执" +
-	"行文件路径。留空则使用已安装的版本。\x02正在下载... %[1]s\x02安装 Harper\x02版本 %[1]s，约 16 MB，从" +
-	" GitHub 下载\x02此平台没有可下载的 Harper。请在下方设置 harper-ls 可执行文件的路径。\x02版本\x02在浏览器中" +
-	"预览\x02勾选后，文档预览将在默认浏览器中打开。否则预览将使用内置预览器。\x02启用部分预览\x02启用后，预览器仅渲染可见区域内的页面" +
-	"。这可以提升性能，尤其是对于大型文档。\x02调试日志\x02勾选后，内置 LSP（语言服务器协议）服务器的日志将写入控制台面板。需要重启或" +
-	"重新加载才能生效。\x02省电模式\x02勾选后，LSP 服务器将运行在省电模式，仅提供基本语法检查和代码补全功能，诊断和预览将无法使用。需" +
-	"要重启或重新加载才能生效。\x02语言服务器\x02键盘快捷键\x02按名称或快捷键搜索\x02全部重置\x02添加快捷键\x02恢复默认" +
-	"\x02按下新的快捷键，或按 Esc 取消\x02按 Enter 保存，或按下第二个键\x02已被使用: %[1]s\x02语言\x02设置用户" +
-	"界面的显示语言。\x02UI 文字大小\x02设置用户界面的字体大小。单位为缩放无关像素 (sp)。\x02UI 字体\x02设置 UI 所" +
-	"需的字体。使用 CSS 样式的字体族语法，即以逗号分隔的名称列表。您也可以留空让应用程序选择后备字体。\x02字体\x02主题\x02选择您" +
-	"喜欢的用户界面颜色主题。\x02文件管理器位置\x02文件管理器显示在窗口的哪一侧。\x02左侧\x02右侧\x02AI 助手位置\x02助" +
-	"手可以停靠在窗口的一侧，或在标签页中打开。\x02标签页\x02组件\x02Typst 编译器、语言服务器和语法检查器。缺少的组件可以下载。" +
-	"\x02外部 Typst 编译器路径\x02指定您自己的 Typst 编译器版本路径。留空则使用内置版本。切换前请检查兼容性。需要重启才能生效。" +
-	"\x02外部 LSP 服务器(Tinymist) 路径\x02指定您自己的 Tinymist 版本路径。留空则使用内置版本。切换前请检查兼容性。" +
-	"需要重启才能生效。\x02通用\x02自动保存间隔\x02设置自动保存延迟（秒），无法完全禁用。\x02设置编辑器所需的字体。使用 CSS " +
-	"样式的字体族语法，即以逗号分隔的名称列表。您也可以留空让应用程序选择后备字体。\x02文字大小\x02设置编辑器的字体大小。单位为缩放无关像" +
-	"素 (sp)。\x02字体粗细\x02设置文本的预期粗细（或加粗程度）。仅适用于可变字体。\x02行高倍率\x02设置编辑器中行的行高倍率。" +
-	"行高倍率乘以行高以确定行与行之间的最终间距。\x02缩进\x02设置按 Tab 键时要使用的字符。请注意，这仅适用于空文件。非空文件的缩进将" +
-	"自动检测。\x02设置 Tab 等于多少个空格。请注意，这仅适用于空文件。非空文件的缩进将自动检测。\x02Typst\x02包目录\x02" +
-	"指定存储本地 Typst 包/模板的位置。留空则使用默认目录。\x02包缓存目录\x02指定存储从网络获取的已缓存 Typst 包/模板的位" +
-	"置。留空则使用默认目录。\x02额外字体路径\x02导出、预览和自动补全时搜索字体的目录。请注意，当前项目根目录始终会被搜索。需要重启或重新" +
-	"加载才能生效。\x02导出目录\x02保存导出文件的目录，包括 deps.json。如果未设置，导出文件将保存到源文件旁边的 'output" +
-	"' 文件夹中。\x02加载外部输入\x02从名为 sys-inputs.json 的文件加载外部输入作为 sys.inputs。如果没有此文件，" +
-	"将在根目录创建。\x0asys-inputs.json 文件包含用户定义的键值对，可通过 Typst 的 sys.inputs 访问。值应始" +
-	"终为字符串编码数据。\x0a更改后需要重启或重新加载才能对代码检查器、自动补全和预览生效。\x02忽略系统字体\x02是否忽略系统字体。对于" +
-	"代码检查、自动补全和预览，需要重启或重新加载才能生效。\x02忽略编译器嵌入字体\x02是否忽略嵌入字体。仅在导出文件时生效。\x02生成依" +
-	"赖文件\x02将编译文件的依赖写入项目目录中名为 deps.json 的文件。\x02TPIX\x02API 密钥:\x02粘贴 TPIX " +
-	"服务器签发的 API 密钥以开始使用 TPIX 服务。\x02TPIX 是一项云服务，可用于查找和管理个人或团队的包，甚至参考文献。\x04" +
-	"\x00\x01 %\x02了解更多 TPIX 信息，请访问\x02关于\x02git checkout %[1]s 失败: %[2]v\x02" +
-	"欢迎使用 Acribo\x02使用 Typst 编写文档，边输入边查看结果。这个简短的导览将为您介绍窗口中最重要的部分。\x02您的项目" +
-	"\x02项目是包含文档、图片和参考文献的文件夹，其中的文件列在这里。通过侧边的工具栏可以切换到文档大纲。\x02在这里写作\x02以 = 开头的" +
-	"行是标题，*星号*使文本加粗，$美元符号$包围公式。输入时会显示建议，您的更改会自动保存。\x02无需代码\x02带有笔形图标的按钮可打开可" +
-	"视化编辑器。它直接显示标题、表格、图片和公式，而不是代码。您可以随时切换，两者编辑的是同一文本。\x02实时预览\x02页面会在您输入时更新" +
-	"。点击预览中的文本，即可跳转到编辑器中的对应位置。\x02此按钮显示文档的页面，页面会在您输入时更新。\x02查找一切\x02在项目中搜索文" +
-	"件和文本。\x02同一窗口还会列出 Acribo 的所有命令。\x02导出和获取帮助\x02将文档导出为 PDF 或图片。\x02AI 助手" +
-	"可以回答问题并编辑文档。只有在您打开它时才会启动。\x02个性化设置\x02在设置中更改主题、字体和所有键盘快捷键。\x02您可以从欢迎页面" +
-	"或使用命令“显示导览”再次查看此导览。\x02跳过\x02上一步\x02下一步\x02开始写作\x02带我看看\x02宽度: %[1]d, " +
-	"高度: %[2]d\x02弹出并在独立窗口中显示预览\x02全选\x02合并单元格\x02拆分单元格\x02在下方插入行\x02在后面插入列" +
-	"\x02删除行\x02删除列\x02上移\x02下移\x02创建副本\x02标签\x02编辑 Typst 代码\x02删除\x02用于引用的唯一" +
-	"名称，例如 fig:results\x02上一个匹配项\x02下一个匹配项\x02分页符\x02目录\x02表 %[1]d：\x02代码 %" +
-	"[1]d：\x02图 %[1]d：\x02无法显示 %[1]s\x02脚注\x02脚注的文本，留空则删除脚注\x02代码的语言，例如 pytho" +
-	"n\x02图片\x02公式\x02代码块\x02引用\x02引用\x02交叉引用\x02水平线\x02参考文献列表\x02%[1]d 行，%[2" +
-	"]d 列\x02在上方插入行\x02在前面插入列\x02左移\x02右移\x02列宽适应内容\x02所有列等宽\x02原始大小\x02开始书写，" +
-	"或输入 = 创建标题、- 创建列表、# 插入代码。\x02标题\x02题注\x02标题 %[1]d\x02表格\x02项目符号列表\x02编" +
-	"号列表\x02分隔线\x02Typst 代码\x02删除线\x02突出显示\x02代码\x02插入表格\x02行\x02列\x02列左对齐" +
-	"\x02列居中\x02列右对齐\x02标题行\x02宽度：%[1]s\x02打开文献库\x02打开文件所在位置\x02打开文件夹所在位置"
+	" 标签\x02学位论文\x02论文\x02报告\x02图书\x02演示文稿\x02简历\x02海报\x02办公\x02传单\x02搜索模板，例如" +
+	"：thesis、IEEE、letter\x02正在加载模板…\x02没有网络连接，无法加载模板。仅显示此计算机上的模板。\x02未找到包/模" +
+	"板\x02空白文档只包含一个空文件。\x02空白文档\x02更改文件缩进\x02使用空格或制表符缩进\x02选择当前文件的缩进样式。\x02" +
+	"制表符宽度\x02更改制表符显示宽度。\x02转换缩进\x02根据您的选择，将缩进从空格转换为制表符或从制表符转换为空格。\x02应用" +
+	"\x02https://example.com，留空可移除链接\x02选择打开方式...\x02确定要打开文件 '%[1]s' 吗?\x02发布" +
+	"包\x02发布包出错: %[1]s\x02发布包成功: %[1]s\x02打包\x02将项目文件打包为有效的 Typst 包/模板。\x02" +
+	"构建\x02已创建打包文件: %[1]s\x02命名空间\x04\x00\x01 u\x02选择要发布到的命名空间。请确保您已在应用中登录 " +
+	"TPIX，并且拥有可访问的命名空间。\x02正在加载命名空间...\x02没有可写的命名空间\x02设置 Acribo\x02Acribo 需要" +
+	"使用以下程序。缺少的程序会从 GitHub 下载到 Acribo 的数据文件夹，不会更改您电脑上的其他内容。\x02可选\x02必需\x02" +
+	"没有适用于此电脑的下载。请自行安装，如果未能找到，请在设置中指定其路径。\x02已安装\x02版本 %[1]s，%[2]d MB\x02继续" +
+	"\x02在后台继续\x02以后再说\x02安装\x02将文档导出为 PDF，并绘制公式。\x02在您写作时显示实时预览、建议和错误。\x02检查" +
+	"英文拼写和语法。绝不会上传您的文档。\x02可视化编辑器\x02此文件与 TPIX 同步，所有更改都会被覆盖。请在 TPIX 中修改文献。" +
+	"\x02此文献库为空。\x02添加文献\x02Typst 无法读取此文件，其中的错误数：%[1]d\x02在源代码中显示\x02搜索 %[1]d" +
+	" 条文献\x02撤销\x02重做\x02未引用\x02引用次数：%[1]d\x02返回列表\x02删除文献\x02文档已被其他程序更改。\x02" +
+	"无法在此处插入引用。\x02%[1]s 已有参考文献列表。\x021 页\x02%[1]d 页\x02编译错误\x02版本历史\x02插入或" +
+	"编辑引用\x02%[1]s / %[2]s 字\x02%[1]s / %[2]s 字\x02%[1]d 字\x02所选内容\x02章节" +
+	"\x02此文件\x02整个文档\x02此文件的目标\x02字数\x02插入公式\x02编辑公式\x02输入公式，例如 x^2、1/2，或 alp" +
+	"ha 加空格。\x02此公式只能以代码形式编辑。\x02Typst 代码\x02此处无法识别文档中定义的名称。\x02行内\x02独立成行" +
+	"\x02+ 行\x02+ 列\x02− 行\x02− 列\x02插入\x02分数\x02上标\x02下标\x02上下标\x02平方根\x02根式" +
+	"\x02圆括号\x02方括号\x02花括号\x02绝对值\x02范数\x02求和\x02求积\x02积分\x02极限\x02矩阵\x02向量" +
+	"\x02分段\x02二项式系数\x02尖帽\x02向量箭头\x02上划线\x02上点\x02下花括号\x02上花括号\x02黑板粗体\x02花体" +
+	"\x02粗体\x02文本\x02希腊字母\x02运算符\x02关系符\x02箭头\x02集合与逻辑\x02大型运算符\x02其他\x02最近使用" +
+	"\x02搜索符号\x02历史：%[1]s\x02版本名称\x02例如：初稿。留空则删除名称\x02保存版本\x02版本名称，例如：已发给导师" +
+	"\x02版本\x02还没有版本。编辑文件时会自动添加。\x02今天\x02昨天\x02打开时\x02关闭时\x02删除文本之前\x02被其他程序" +
+	"更改\x02恢复版本之前\x02在项目中替换文本之前\x02已编辑\x02此后的更改\x02此版本中的更改\x02恢复\x02此版本与当前文" +
+	"本相同。\x02此版本没有任何更改。\x02文件管理器\x02打开文件或文件夹\x02新建项目\x02新建窗口\x02将文件管理器移到另一侧" +
+	"\x02关闭项目\x02新建文件\x02新建文件夹\x02折叠文件夹\x02缺少 Tinymist，因此无法预览。请使用命令“安装组件”进行安装" +
+	"。\x02打开文件夹以在此处查看其文件。\x02拉取依赖出错: %[1]s\x02拉取依赖成功!\x02同步依赖\x02同步参考文献\x02" +
+	"查看参考文献信息\x02设置入口文件失败: %[1]s\x02已取消固定入口文件，预览和导出将跟随当前文档。\x02入口文件已固定为 %[1" +
+	"]s\x02固定为入口文件\x02取消固定入口文件\x02该文件夹已不存在:\x02文件文件管理器\x02大纲\x02此处显示已打开的 Typs" +
+	"t 文档的标题。\x02登陆\x02参考文献\x02Typst 包中心\x02设置\x02已缓存\x02正在加载包...\x02分类\x02清除" +
+	"\x02包类型\x02在 TPIX 上搜索包/模板\x02浏览 TPIX 服务器上的数千个包和模板，包括公共命名空间和您团队的私有命名空间。" +
+	"\x02搜索 TPIX...\x02查询包...\x04\x00\x01 \x11\x02查询包失败:\x02Typst 包信息已加载。\x04" +
+	"\x00\x01 \x11\x02下载包失败:\x04\x00\x01 \x16\x02已下载包 %[1]s。\x02已下载包 %[1]s 及 " +
+	"%[2]d 个传递依赖。\x02找到 %[1]d 个包。\x02未发现问题。\x02第 %[1]s 行\x02在此文本中未找到文献。\x02部分" +
+	"条目无法读取，已忽略：%[1]d\x02正在搜索…\x02文献库中已有此文献：%[1]s\x02没有与此编号对应的文献。\x02这不是 DO" +
+	"I、arXiv 编号、ISBN 或 BibTeX 条目。\x02服务器未及时响应。\x02搜索失败：%[1]s\x02请选择扩展名为 .bib " +
+	"的 BibTeX 文件。\x02请输入 DOI 或填写表单。\x02文献库中已包含所有这些文献。\x02DOI、arXiv 编号、ISBN " +
+	"或 BibTeX\x02查找\x02导入文件…\x02“查找”仅将编号发送到 doi.org、arxiv.org 或 openlibrary" +
+	".org。\x02“查找”仅将编号发送到 %[1]s。\x02已在文献库中\x02添加\x02添加 %[1]d 条文献\x02编辑引用\x02插" +
+	"入引用\x02按作者、标题、年份或键搜索\x02项目中还没有文献。\x02请选择一条或多条文献。\x02页码，例如 p. 12\x02移除" +
+	"\x02句中\x02仅作者\x02仅年份\x02完整文献\x02普通\x02未保存：花括号不匹配。\x02未保存：Typst 需要最多四位的数字" +
+	"。\x02未保存：缺少一个美元符号。要输入该符号本身，请写 \\$。\x02其他字段\x02缺失\x02Typst 无法读取此值，因此不会显" +
+	"示此文件中的任何文献。\x02类型\x02键\x02重命名\x02重命名也会更改项目中的引用：%[1]d\x02其他字段的名称\x02添加字" +
+	"段\x02期刊文章\x02图书章节\x02论文集章节\x02会议论文\x02会议论文集\x02博士论文\x02硕士论文\x02网站\x02其" +
+	"他\x02未发表作品\x02手册\x02作者\x02编者\x02译者\x02标题\x02副标题\x02期刊\x02书名\x02年份\x02日" +
+	"期\x02月份\x02卷\x02期\x02章\x02版次\x02丛书\x02出版社\x02地点\x02组织\x02机构\x02大学\x02发" +
+	"表方式\x02访问日期\x02备注\x02摘要\x02关键词\x02姓, 名 and 姓, 名\x02YYYY-MM-DD\x02文件不存在" +
+	"\x02有一个条目无法读取\x02已引用，但不在文献库中\x02样式\x02已引用\x02未引用\x02在光标处引用\x02编辑文献\x02这里" +
+	"会列出项目中的图书、文章和网站。请添加第一条文献，或从 Zotero 或其他程序导入 BibTeX 文件。\x02打开一个项目以查看其文献。" +
+	"\x02无法显示该文献：%[1]s\x02该键被多次使用\x02无法读取：%[1]s\x02缺失：%[1]s\x02引用样式\x02其他样式" +
+	"\x02选择 CSL 文件…\x02zotero.org/styles 提供数千种样式。\x02更多样式\x02请选择扩展名为 .csl 的文件" +
+	"。\x02搜索文件\x02在项目中搜索文本\x02在项目中替换\x02显示所有命令\x02文件\x02在新窗口中打开文件或文件夹\x02关闭" +
+	"窗口\x02关闭标签页\x02下一个标签页\x02上一个标签页\x02导出文档\x02显示版本历史\x02视图\x02切换文件管理器\x02" +
+	"切换大纲\x02切换参考文献\x02切换更改\x02切换侧边栏\x02切换 AI 助手\x02切换预览\x02切换控制台\x02切换问题面板" +
+	"\x02字数与目标\x02打开包中心\x02打开设置\x02打开键盘快捷键\x02布局\x02将 AI 助手停靠在左侧\x02将 AI 助手停靠" +
+	"在右侧\x02在标签页中打开 AI 助手\x02新建 AI 助手对话\x02帮助\x02显示导览\x02安装组件\x02编辑器\x02保存" +
+	"\x02查找和替换\x02触发建议\x02切换自动换行\x02切换只读\x02切换源代码与可视化编辑器\x02斜体\x02下划线\x02上移块或" +
+	"行\x02下移块或行\x02左移列\x02右移列\x02复制块或行\x02文件\x02文件中的文本\x02打开项目以搜索其文件。\x02正在" +
+	"搜索...\x02输入要查找的文本。\x02选择\x02命令\x02仅文本\x02该文件已被更改。请重新检查其匹配项。\x02该文件与 TP" +
+	"IX 同步，所有更改都会被覆盖。\x02查找\x02替换为\x02替换所选\x02正在替换…\x02已替换：%[1]s，文件数：%[2]s。每个" +
+	"文件都可以通过版本历史恢复。\x02文本会在所有文件的源代码中替换，包括命令内部。\x02未找到任何内容。\x02匹配项过多，仅显示前面的部" +
+	"分。\x02匹配：%[1]s，文件：%[2]s，已选：%[3]s\x02%[1]s 未更改：%[2]s\x02Agent\x02为 AI 助" +
+	"手配置代理。您可以手动配置自己的代理，或从下方的代理注册表中选择一个。\x02代理注册表\x02从注册表中选择一个代理。点击使用以覆盖上述配" +
+	"置。\x02MCP\x02内置 MCP 服务器默认使用动态网络端口，并在运行时向代理注册。\x0a某些代理不支持运行时注册，您需要固定 MC" +
+	"P 服务器端口并手动注册。使用静态端口时，服务器地址为 127.0.0.1:5322，传输方式: http。\x02使用\x02刷新\x02ID" +
+	":\x02版本:\x02许可:\x02作者:\x02仓库:\x02就绪 — 系统可用 npx。\x02需要 Node.js。请从 https:/" +
+	"/nodejs.org 安装，然后重启 Acribo。\x02如果代理启动失败，请尝试手动安装: npm install -g %[1]s" +
+	"\x02安装方式 (npx)\x02就绪 — 系统可用 uvx。\x02需要 uvx。请通过 `pip install uv` 或 https:" +
+	"//docs.astral.sh/uv 安装，然后重启 Acribo。\x02如果代理启动失败，请尝试手动安装: uv pip install " +
+	"%[1]s\x02安装方式 (uvx)\x02安装方式 (二进制)\x02下载适用于您平台的压缩包，解压后确保将二进制文件添加到 PATH 中。" +
+	"\x02安装方式\x02该代理不直接适用于您的平台。请访问 ACP 注册表了解更多详情。\x02请参见 https://agentclientp" +
+	"rotocol.com/get-started/registry\x02代理名称\x02从下面选择一个Agent或者直接输入一个名字\x02命令" +
+	"\x02从下面选择一个Agent或者直接输入，例如：npx -y @scope/package\x02npx -y @scope/package" +
+	"\x02环境变量\x02额外的环境变量，空格分隔的 KEY=值 键值对，例如 FOO=bar BAZ=qux\x02FOO=bar BAZ=qu" +
+	"x\x02语法\x02语法检查器\x02Acribo 使用 Harper 检查 Typst、Markdown 和文本文件中的英文拼写和语法。它在" +
+	"您的电脑上运行，绝不会上传您的文档。\x02启用语法检查\x02选中后，编辑器会用下划线标出拼写和语法问题。\x02英语变体\x02设置文档" +
+	"使用的英语变体。\x02拼写检查\x02选中后，除语法问题外还会报告未知单词。\x02仅检查英文文本\x02选中后，将跳过看起来不是英文的句" +
+	"子。适用于使用多种语言编写的文档。\x02外部 Harper 路径\x02指定您自己的 harper-ls 可执行文件路径。留空则使用已安装" +
+	"的版本。\x02正在下载... %[1]s\x02安装 Harper\x02版本 %[1]s，约 16 MB，从 GitHub 下载\x02" +
+	"此平台没有可下载的 Harper。请在下方设置 harper-ls 可执行文件的路径。\x02版本\x02在浏览器中预览\x02勾选后，文档" +
+	"预览将在默认浏览器中打开。否则预览将使用内置预览器。\x02启用部分预览\x02启用后，预览器仅渲染可见区域内的页面。这可以提升性能，尤其是" +
+	"对于大型文档。\x02调试日志\x02勾选后，内置 LSP（语言服务器协议）服务器的日志将写入控制台面板。需要重启或重新加载才能生效。" +
+	"\x02省电模式\x02勾选后，LSP 服务器将运行在省电模式，仅提供基本语法检查和代码补全功能，诊断和预览将无法使用。需要重启或重新加载才能生" +
+	"效。\x02语言服务器\x02键盘快捷键\x02按名称或快捷键搜索\x02全部重置\x02添加快捷键\x02恢复默认\x02按下新的快捷键，" +
+	"或按 Esc 取消\x02按 Enter 保存，或按下第二个键\x02已被使用: %[1]s\x02语言\x02设置用户界面的显示语言。" +
+	"\x02UI 文字大小\x02设置用户界面的字体大小。单位为缩放无关像素 (sp)。\x02UI 字体\x02设置 UI 所需的字体。使用 CS" +
+	"S 样式的字体族语法，即以逗号分隔的名称列表。您也可以留空让应用程序选择后备字体。\x02字体\x02主题\x02选择您喜欢的用户界面颜色主题。" +
+	"\x02文件管理器位置\x02文件管理器显示在窗口的哪一侧。\x02左侧\x02右侧\x02AI 助手位置\x02助手可以停靠在窗口的一侧，或在" +
+	"标签页中打开。\x02标签页\x02组件\x02Typst 编译器、语言服务器和语法检查器。缺少的组件可以下载。\x02外部 Typst 编" +
+	"译器路径\x02指定您自己的 Typst 编译器版本路径。留空则使用内置版本。切换前请检查兼容性。需要重启才能生效。\x02外部 LSP 服" +
+	"务器(Tinymist) 路径\x02指定您自己的 Tinymist 版本路径。留空则使用内置版本。切换前请检查兼容性。需要重启才能生效。" +
+	"\x02通用\x02自动保存间隔\x02设置自动保存延迟（秒），无法完全禁用。\x02设置编辑器所需的字体。使用 CSS 样式的字体族语法，即以" +
+	"逗号分隔的名称列表。您也可以留空让应用程序选择后备字体。\x02文字大小\x02设置编辑器的字体大小。单位为缩放无关像素 (sp)。\x02" +
+	"字体粗细\x02设置文本的预期粗细（或加粗程度）。仅适用于可变字体。\x02行高倍率\x02设置编辑器中行的行高倍率。行高倍率乘以行高以确定" +
+	"行与行之间的最终间距。\x02缩进\x02设置按 Tab 键时要使用的字符。请注意，这仅适用于空文件。非空文件的缩进将自动检测。\x02设置" +
+	" Tab 等于多少个空格。请注意，这仅适用于空文件。非空文件的缩进将自动检测。\x02Typst\x02包目录\x02指定存储本地 Typst " +
+	"包/模板的位置。留空则使用默认目录。\x02包缓存目录\x02指定存储从网络获取的已缓存 Typst 包/模板的位置。留空则使用默认目录。" +
+	"\x02额外字体路径\x02导出、预览和自动补全时搜索字体的目录。请注意，当前项目根目录始终会被搜索。需要重启或重新加载才能生效。\x02导出目" +
+	"录\x02保存导出文件的目录，包括 deps.json。如果未设置，导出文件将保存到源文件旁边的 'output' 文件夹中。\x02加载外" +
+	"部输入\x02从名为 sys-inputs.json 的文件加载外部输入作为 sys.inputs。如果没有此文件，将在根目录创建。\x0a" +
+	"sys-inputs.json 文件包含用户定义的键值对，可通过 Typst 的 sys.inputs 访问。值应始终为字符串编码数据。\x0a" +
+	"更改后需要重启或重新加载才能对代码检查器、自动补全和预览生效。\x02忽略系统字体\x02是否忽略系统字体。对于代码检查、自动补全和预览，需" +
+	"要重启或重新加载才能生效。\x02忽略编译器嵌入字体\x02是否忽略嵌入字体。仅在导出文件时生效。\x02生成依赖文件\x02将编译文件的依" +
+	"赖写入项目目录中名为 deps.json 的文件。\x02TPIX\x02API 密钥:\x02粘贴 TPIX 服务器签发的 API 密钥以" +
+	"开始使用 TPIX 服务。\x02TPIX 是一项云服务，可用于查找和管理个人或团队的包，甚至参考文献。\x04\x00\x01 %\x02" +
+	"了解更多 TPIX 信息，请访问\x02关于\x02git checkout %[1]s 失败: %[2]v\x02欢迎使用 Acribo" +
+	"\x02使用 Typst 编写文档，边输入边查看结果。这个简短的导览将为您介绍窗口中最重要的部分。\x02您的项目\x02项目是包含文档、图片和" +
+	"参考文献的文件夹，其中的文件列在这里。通过侧边的工具栏可以切换到文档大纲。\x02在这里写作\x02以 = 开头的行是标题，*星号*使文本加" +
+	"粗，$美元符号$包围公式。输入时会显示建议，您的更改会自动保存。\x02无需代码\x02带有笔形图标的按钮可打开可视化编辑器。它直接显示标题" +
+	"、表格、图片和公式，而不是代码。您可以随时切换，两者编辑的是同一文本。\x02实时预览\x02页面会在您输入时更新。点击预览中的文本，即可跳" +
+	"转到编辑器中的对应位置。\x02此按钮显示文档的页面，页面会在您输入时更新。\x02查找一切\x02在项目中搜索文件和文本。\x02同一窗口" +
+	"还会列出 Acribo 的所有命令。\x02导出和获取帮助\x02将文档导出为 PDF 或图片。\x02AI 助手可以回答问题并编辑文档。只" +
+	"有在您打开它时才会启动。\x02个性化设置\x02在设置中更改主题、字体和所有键盘快捷键。\x02您可以从欢迎页面或使用命令“显示导览”再次" +
+	"查看此导览。\x02跳过\x02上一步\x02下一步\x02开始写作\x02带我看看\x02宽度: %[1]d, 高度: %[2]d\x02" +
+	"弹出并在独立窗口中显示预览\x02全选\x02合并单元格\x02拆分单元格\x02在下方插入行\x02在后面插入列\x02删除行\x02删除" +
+	"列\x02上移\x02下移\x02创建副本\x02标签\x02编辑 Typst 代码\x02删除\x02用于引用的唯一名称，例如 fig:r" +
+	"esults\x02上一个匹配项\x02下一个匹配项\x02分页符\x02目录\x02表 %[1]d：\x02代码 %[1]d：\x02图 %[" +
+	"1]d：\x02无法显示 %[1]s\x02脚注\x02脚注的文本，留空则删除脚注\x02代码的语言，例如 python\x02图片\x02公式" +
+	"\x02代码块\x02引用\x02引用\x02交叉引用\x02水平线\x02参考文献列表\x02%[1]d 行，%[2]d 列\x02在上方插入" +
+	"行\x02在前面插入列\x02左移\x02右移\x02列宽适应内容\x02所有列等宽\x02原始大小\x02开始书写，或输入 = 创建标题、" +
+	"- 创建列表、# 插入代码。\x02标题\x02题注\x02标题 %[1]d\x02表格\x02项目符号列表\x02编号列表\x02分隔线" +
+	"\x02Typst 代码\x02删除线\x02突出显示\x02代码\x02插入表格\x02行\x02列\x02列左对齐\x02列居中\x02列右" +
+	"对齐\x02标题行\x02宽度：%[1]s\x02打开文献库\x02打开文件所在位置\x02打开文件夹所在位置"
 
-	// Total table size 80403 bytes (78KiB); checksum: 36C37538
+	// Total table size 82452 bytes (80KiB); checksum: 11493D59

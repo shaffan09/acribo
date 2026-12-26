@@ -15,6 +15,7 @@ import (
 	"acribo/service/bus"
 	"acribo/service/settings"
 	"acribo/ui/assistant"
+	"acribo/ui/changes"
 	"acribo/ui/dialog"
 	"acribo/ui/formula"
 	"acribo/ui/navpanel"
@@ -619,7 +620,8 @@ func newHome(window *app.Window, srv *service.ServiceFacade) *HomeView {
 		assistantDock:  widgets.Dock{Width: unit.Dp(places.AssistantWidth), MinWidth: minAssistantWidth, MaxWidth: maxAssistantWidth},
 	}
 	hv.queue.Invalidate = vm.Invalidate
-	hv.sidebar = navpanel.NewNavDrawer(vm, srv, hv.Run, references.Host{Open: hv.openReference, Cite: hv.cite, Run: hv.Run, Add: hv.addReference})
+	hv.sidebar = navpanel.NewNavDrawer(vm, srv, hv.Run, references.Host{Open: hv.openReference, Cite: hv.cite, Run: hv.Run, Add: hv.addReference},
+		changes.Host{Show: func(change utils.GitFileChange) { hv.request(changes.Intent(change)) }})
 	hv.rail = navpanel.NewRail(srv, hv.Run, func() { hv.request(st.Intent(st.TpixTab)) })
 	hv.assistant = assistant.NewPanel(srv, hv.previewer, hv.Run, vm.Invalidate)
 	hv.assistant.OpenSettings = func() { hv.request(st.Intent(st.AgentTab)) }

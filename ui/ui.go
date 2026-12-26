@@ -23,6 +23,7 @@ import (
 	"acribo/service"
 	"acribo/service/settings"
 	"acribo/ui/assistant"
+	"acribo/ui/changes"
 	"acribo/ui/dialog"
 	"acribo/ui/editors"
 	"acribo/ui/formula"
@@ -155,6 +156,11 @@ func (ui *UI) registerViews() {
 	vm.Register(history.ViewID, func() view.View {
 		return history.NewView(ui.srv, func(path string) {
 			// The editor can only be focused in a frame in which it is laid out.
+			vm.queue.Post(func() { vm.navigateTo(path); vm.focusEditor = true })
+		})
+	})
+	vm.Register(changes.ViewID, func() view.View {
+		return changes.NewView(ui.srv, func(path string) {
 			vm.queue.Post(func() { vm.navigateTo(path); vm.focusEditor = true })
 		})
 	})

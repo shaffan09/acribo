@@ -8,6 +8,7 @@ import (
 	"github.com/oligo/gioview/view"
 
 	"acribo/service"
+	"acribo/ui/changes"
 	"acribo/ui/problems"
 	"acribo/ui/references"
 	"acribo/ui/search"
@@ -109,3 +110,5 @@ func (ui *UIForTest) PreviewVisible() bool {
 
 // References returns the section of the sidebar with the references.
 func (ui *UIForTest) References() *references.Panel { return ui.vm.sidebar.References() }
+
+func (ui *UIForTest) Changes() *changes.Panel { return ui.vm.sidebar.Changes() }

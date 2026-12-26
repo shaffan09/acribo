@@ -9,7 +9,9 @@ const (
 	TopicWorkspaceFileChanged = "workspace.file.changed"
 	TopicGitBranchChanged     = "git.branch.changed"
 	TopicGitFileStaged        = "git.file.staged"
-	TopicPreviewToggle        = "preview.toggle" // for agent tool
+	// TopicRepositoryUpdated is emitted after the state of the Git repository was read.
+	TopicRepositoryUpdated = "repository.updated"
+	TopicPreviewToggle     = "preview.toggle" // for agent tool
 	// an executable is installed, or that has failed. The data is a ComponentEvent.
 	TopicComponentInstalled = "component.installed"
 	// request to show the errors and warnings.
@@ -33,6 +35,7 @@ var allTopics = []string{
 	TopicWorkspaceFileChanged,
 	TopicGitBranchChanged,
 	TopicGitFileStaged,
+	TopicRepositoryUpdated,
 	TopicPreviewToggle,
 	TopicComponentInstalled,
 	TopicShowProblems,

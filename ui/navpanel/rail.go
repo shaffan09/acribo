@@ -25,6 +25,7 @@ var (
 	settingsIcon   = icons.NewSvgIcon(icons.Cog)
 	userIcon       = icons.NewSvgIcon(icons.User)
 	referencesIcon = icons.NewSvgIcon(icons.BookOpen)
+	changesIcon    = icons.NewSvgIcon(icons.GitBranch)
 )
 
 // Rail is the bar with the buttons to switch between the sections of the sidebar, and to
@@ -36,7 +37,7 @@ type Rail struct {
 	OpenAccount func()
 
 	explorer, outline, search   widgets.IconButton
-	references                  widgets.IconButton
+	references, changes         widgets.IconButton
 	packages, account, settings widgets.IconButton
 
 	// SettingsArea is the position of the button for the settings in the rail.
@@ -93,6 +94,7 @@ func (r *Rail) Layout(gtx C, th *theme.Theme, right, visible bool, current Secti
 			button(&r.search, searchIcon, i18n.Translate("Search"), keymap.SearchFiles, false),
 			button(&r.outline, tocIcon, i18n.Translate("Outline"), keymap.ToggleOutline, visible && current == OutlineSection),
 			button(&r.references, referencesIcon, i18n.Translate("References"), keymap.ToggleReferences, visible && current == ReferencesSection),
+			button(&r.changes, changesIcon, i18n.Translate("Changes"), keymap.ToggleChanges, visible && current == ChangesSection),
 			layout.Flexed(1, func(gtx C) D { return D{Size: image.Pt(gtx.Constraints.Max.X, gtx.Constraints.Max.Y)} }),
 			button(&r.packages, pkgManagerIcon, i18n.Translate("Typst Package Center"), keymap.OpenPackages, false),
 			layout.Rigid(func(gtx C) D {

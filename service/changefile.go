@@ -38,6 +38,26 @@ func (s *ServiceFacade) OpenTexts() map[string]string {
 	return texts
 }
 
+// SaveDocuments returns a function which saves the changes of all open files. It can be called by
+// another goroutine.
+func (s *ServiceFacade) SaveDocuments() func() error {
+	var saves []func() error
+	if s.vm != nil {
+		for _, v := range s.vm.OpenedViews() {
+			if doc, ok := v.(interface{ Save() error }); ok {
+				saves = append(saves, doc.Save)
+			}
+		}
+	}
+	return func() error {
+		var errs []error
+		for _, save := range saves {
+			errs = append(errs, save())
+		}
+		return errors.Join(errs...)
+	}
+}
+
 // ChangeFile changes a file. If it is open in an editor, the change can be undone there.
 // Otherwise the old content is kept in the history. With a reason, that is always done. It has
 // to be called by the UI goroutine.

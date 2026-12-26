@@ -8,6 +8,7 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"strings"
 	"sync"
@@ -34,6 +35,8 @@ type WorkspaceSettings struct {
 }
 
 type GitRepoState struct {
+	// Revision changes with the branch and the changed files.
+	Revision int
 	// current git branch
 	Branch      string
 	Changes     []utils.GitFileChange
@@ -104,7 +107,11 @@ type WorkspaceService struct {
 	eventBus    *bus.EventBus
 
 	gitRepoState *GitRepoState
-	gitMu        sync.Mutex
+	// gitDir is the folder with the data of the watched repository.
+	gitDir string
+	gitMu  sync.Mutex
+	// gitUpdate is held while the state is read, so that an older one is never the last.
+	gitUpdate sync.Mutex
 
 	gitDebounceTimer *time.Timer
 	gitRepoDirty     atomic.Bool
@@ -140,16 +147,44 @@ func (rp *WorkspaceService) SwitchWorkspace(projectDir string) {
 
 	// unwatch last git repo if it is a git repo.
 	if lastWorkspaceDir != "" {
-		rp.unwatchGitRepo(lastWorkspaceDir)
+		rp.unwatchGitRepo()
 	}
 
 	rp.gitMu.Lock()
 	rp.gitRepoState = &GitRepoState{}
 	rp.gitMu.Unlock()
-	if rp.updateGitRepoState(projectDir); rp.gitRepoState.Branch != "" {
+	rp.startGit(projectDir)
+}
+
+func (rp *WorkspaceService) startGit(projectDir string) {
+	if rp.updateGitRepoState(projectDir); rp.GitRepo().Branch != "" {
 		rp.watchGitRepo()
 	}
+}
 
+// CreateGitRepo creates a repository in the folder of the project.
+func (rp *WorkspaceService) CreateGitRepo() error {
+	rp.mu.Lock()
+	dir := rp.currentWorkspace.Path
+	rp.mu.Unlock()
+	if dir == "" || rp.GitRepo().Branch != "" {
+		return nil
+	}
+	if err := utils.GitInit(dir); err != nil {
+		return err
+	}
+	rp.startGit(dir)
+	return nil
+}
+
+// RefreshGitRepo reads the state of the repository again. New files are not noticed otherwise.
+func (rp *WorkspaceService) RefreshGitRepo() {
+	rp.mu.Lock()
+	dir := rp.currentWorkspace.Path
+	rp.mu.Unlock()
+	if dir != "" {
+		rp.updateGitRepoState(dir)
+	}
 }
 
 // CloseWorkspace closes the project.
@@ -160,7 +195,7 @@ func (rp *WorkspaceService) CloseWorkspace() {
 	rp.entryFile = ""
 	rp.mu.Unlock()
 	if dir != "" {
-		rp.unwatchGitRepo(dir)
+		rp.unwatchGitRepo()
 	}
 
 	rp.gitMu.Lock()
@@ -504,16 +539,26 @@ func (rp *WorkspaceService) watchGitRepo() {
 	}
 
 	workspaceRoot := rp.currentWorkspace.Path
-	log.Println("watch git repo: ", workspaceRoot)
+	// The project can be in a folder of the repository.
+	gitDir, err := utils.GitDir(workspaceRoot)
+	if err != nil {
+		log.Println("find git repo failed: ", err)
+		return
+	}
+	log.Println("watch git repo: ", gitDir)
+	rp.gitMu.Lock()
+	rp.gitDir = gitDir
+	rp.gitMu.Unlock()
+	rp.fileWatcher.setGitDir(gitDir)
 
-	if err := rp.WatchFile(filepath.Join(workspaceRoot, ".git", "HEAD")); err != nil {
+	if err := rp.WatchFile(filepath.Join(gitDir, "HEAD")); err != nil {
 		log.Println("watch git branch switch failed: ", err)
 		return
 	}
 
-	if err := rp.WatchFile(filepath.Join(workspaceRoot, ".git", "index")); err != nil {
+	if err := rp.WatchFile(filepath.Join(gitDir, "index")); err != nil {
+		// There is no index before the first file is added.
 		log.Println("watch git staging failed: ", err)
-		return
 	}
 
 	// watch for event bus events:
@@ -527,22 +572,27 @@ func (rp *WorkspaceService) watchGitRepo() {
 
 }
 
-func (rp *WorkspaceService) unwatchGitRepo(workspaceDir string) {
-
-	err := rp.UnwatchFile(filepath.Join(workspaceDir, ".git", "HEAD"))
-	if err != nil && !errors.Is(err, fsnotify.ErrNonExistentWatch) {
-		log.Println("unwatch file failed: ", err)
-	}
-
-	err = rp.UnwatchFile(filepath.Join(workspaceDir, ".git", "index"))
-	if err != nil && !errors.Is(err, fsnotify.ErrNonExistentWatch) {
-		log.Println("unwatch file failed: ", err)
+func (rp *WorkspaceService) unwatchGitRepo() {
+	rp.gitMu.Lock()
+	gitDir := rp.gitDir
+	rp.gitDir = ""
+	rp.gitMu.Unlock()
+	if gitDir != "" {
+		for _, name := range []string{"HEAD", "index"} {
+			err := rp.UnwatchFile(filepath.Join(gitDir, name))
+			if err != nil && !errors.Is(err, fsnotify.ErrNonExistentWatch) {
+				log.Println("unwatch file failed: ", err)
+			}
+		}
+		rp.fileWatcher.setGitDir("")
 	}
 
 	rp.eventBus.Unsubscribe(rp)
 }
 
 func (rp *WorkspaceService) updateGitRepoState(workspaceRoot string) {
+	rp.gitUpdate.Lock()
+	defer rp.gitUpdate.Unlock()
 	branch, err := utils.CurrentGitBranch(workspaceRoot)
 	if err != nil {
 		return
@@ -571,8 +621,18 @@ func (rp *WorkspaceService) updateGitRepoState(workspaceRoot string) {
 	}
 
 	rp.gitMu.Lock()
-	defer rp.gitMu.Unlock()
-	rp.gitRepoState = newState
+	newState.Revision = rp.gitRepoState.Revision
+	changed := !reflect.DeepEqual(newState, rp.gitRepoState)
+	if changed {
+		if newState.Branch != rp.gitRepoState.Branch || !reflect.DeepEqual(newState.Changes, rp.gitRepoState.Changes) {
+			newState.Revision++
+		}
+		rp.gitRepoState = newState
+	}
+	rp.gitMu.Unlock()
+	if changed {
+		rp.eventBus.Emit(bus.TopicRepositoryUpdated, nil)
+	}
 }
 
 func (rp *WorkspaceService) GitRepo() GitRepoState {
