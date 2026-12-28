@@ -6,11 +6,14 @@
 
 The cross-platform desktop editor for Typst. Unlock the power of Typst with Acribo. Get the professional power of LaTeX with a modern, intuitive editor designed for seamless typesetting and development.
 
+Acribo is written in [Go](https://go.dev/) and uses [Gio](https://gioui.org/) for the UI.
 
 ## Run
 
+On Linux, install the [system dependencies of Gio](https://gioui.org/doc/install/linux) first.
+
 ```sh
-git clone https://github.com/shaffan09/typstify.git acribo
+git clone https://github.com/shaffan09/acribo.git
 cd acribo
 go run .
 ```
@@ -19,7 +22,7 @@ Acribo needs the Typst compiler `typst` and the language server `tinymist`. At t
 
 You can also provide them yourself:
 * Place the executables `typst` and `tinymist` (or `typst.exe` and `tinymist.exe`) in the root folder, or in a folder of the `PATH`.
-* Or set custom executable paths for Typst and Tinymist in the setting page.
+* Or set custom executable paths for Typst and Tinymist in the settings.
 
 A new user gets a short tour of the window. To see it again, use *Take the Tour* on the welcome page or *Show Tour* in the command palette.
 
@@ -149,7 +152,7 @@ All shortcuts can be changed in *Settings > Keyboard Shortcuts*. In the chat, pr
 
 ## Build
 
-This project uses [Gio](https://gioui.org/) to build the UI. To build a binary release, you have to install and use the gogio tool, please 
+To build a binary release, you have to install and use the gogio tool, please
 refer to [gio-cmd](https://git.sr.ht/~eliasnaur/gio-cmd) to learn more. Also CGO must be enabled to build it.
 
 ```sh
@@ -160,7 +163,7 @@ The icon is drawn in `version/appicon.svg`. Render it to `version/appicon.png` w
 
 ## Contribute
 
-Please feel free to contribute by filing issues or creating pull requests. 
+Please feel free to contribute by filing issues or creating pull requests.
 
 ## Coming from Typstify
 
