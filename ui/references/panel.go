@@ -165,12 +165,16 @@ func (p *Panel) update(gtx C) {
 	if p.moreBtn.Clicked(gtx) && r.missing != "" {
 		p.host.Add(r.missing)
 	}
-	if p.addBtn.Clicked(gtx) || p.firstBtn.Clicked(gtx) {
+	if p.firstBtn.Clicked(gtx) {
 		p.host.Add("")
 	}
 }
 
 func (p *Panel) LayoutHeader(gtx C, th *theme.Theme) D {
+	// The header is drawn before update is called, and drawing a button drops its clicks.
+	if p.addBtn.Clicked(gtx) {
+		p.host.Add("")
+	}
 	return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
 		layout.Flexed(1, func(gtx C) D {
 			return layout.Inset{Left: unit.Dp(6)}.Layout(gtx, heading(th, p.Title()).Layout)
