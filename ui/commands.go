@@ -179,7 +179,7 @@ func (hv *HomeView) closeProject() {
 
 // choosePath asks for a file or a folder and opens it.
 func (hv *HomeView) choosePath(open func(path string)) {
-	if hv.choosing.Swap(true) {
+	if !dialog.StartChoosing(&hv.choosing) {
 		return
 	}
 	dir := hv.srv.CurrentProjectDir()
