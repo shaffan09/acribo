@@ -82,7 +82,7 @@ func TestMigrateAppData(t *testing.T) {
 		t.Error("the log was copied")
 	}
 	if runtime.GOOS != "windows" {
-		for name, mode := range map[string]os.FileMode{"settings.json": 0o600, "recent.db": 0o600, "bin/harper/harper-ls": 0o755} {
+		for name, mode := range map[string]os.FileMode{"settings.json": 0o600, "recent.db": 0o600} {
 			info, err := os.Stat(filepath.Join(dir, name))
 			if err != nil {
 				t.Fatal(err)
@@ -90,6 +90,14 @@ func TestMigrateAppData(t *testing.T) {
 			if info.Mode().Perm() != mode {
 				t.Errorf("unexpected mode %v of %s", info.Mode(), name)
 			}
+		}
+		// The other bits depend on the umask.
+		info, err := os.Stat(filepath.Join(dir, "bin", "harper", "harper-ls"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if info.Mode().Perm()&0o100 == 0 {
+			t.Errorf("harper-ls is not executable: %v", info.Mode())
 		}
 	}
 
