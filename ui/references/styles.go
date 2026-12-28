@@ -70,7 +70,7 @@ func (m *StyleMenu) items(current string) []widgets.MenuItem {
 
 // chooseFile lets the user select a file with a style.
 func (m *StyleMenu) chooseFile() {
-	if m.choosing.Swap(true) {
+	if !dialog.StartChoosing(&m.choosing) {
 		return
 	}
 	dir := m.srv.CurrentProjectDir()

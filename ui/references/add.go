@@ -227,7 +227,7 @@ func lookupMessage(err error) string {
 
 // importFile lets the user choose a file with references.
 func (d *AddDialog) importFile() {
-	if d.choosing.Swap(true) {
+	if !dialog.StartChoosing(&d.choosing) {
 		return
 	}
 	dir := d.srv.CurrentProjectDir()
