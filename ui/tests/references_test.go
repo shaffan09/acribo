@@ -15,7 +15,9 @@ import (
 	"acribo/keymap"
 	"acribo/typst/richdoc"
 	"acribo/ui/editors"
+	"acribo/ui/navpanel"
 	"acribo/ui/references"
+	"acribo/widgets"
 )
 
 const refsBib = `@book{newton,
@@ -365,6 +367,19 @@ func TestCiteInVisual(t *testing.T) {
 	a.press("Z", key.ModShortcut)
 	if got := a.source().Text(); !strings.Contains(got, "See @newton[p. 7] and") {
 		t.Errorf("got %q", got)
+	}
+}
+
+// TestAddReferenceButton clicks with the mouse, as drawing the button must not drop the click.
+func TestAddReferenceButton(t *testing.T) {
+	a, _ := openReferences(t)
+	a.shortcut(keymap.ToggleReferences)
+	// The button is at the right side of the header.
+	right := float32(navpanel.RailWidth) + a.srv.Settings().Layout().ExplorerWidth
+	a.click(right-19, float32(widgets.HeaderHeight)/2)
+	a.waitForModal(true)
+	if _, ok := a.Modal().(*references.AddDialog); !ok {
+		t.Errorf("got the dialog %q", a.Modal().Title())
 	}
 }
 
